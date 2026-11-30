@@ -173,8 +173,8 @@ Formula cards use the same markup as linear algebra, so every card appears in th
 - Short URLs (`/oscilloscope`, `/simulator`, `/op-amp`, `/bode`, `/ad9833` …) are in `_redirects`.
 
 ## Control systems engineering (added 2026-10-12)
-Series `control-systems` in `TOPICS` (build.mjs), topic 11. It is the first series with `parts`: 9 parts × 26 sub-pages
-(introduction F, modeling M, block-diagrams B, time-response T, steady-state-error E, stability S, routh-hurwitz R,
+Series `control-systems` in `TOPICS` (build.mjs), topic 11. It is the first series with `parts`: 9 parts × 29 sub-pages
+(introduction F, modeling M, sheet 3.1–3.3 tf-electrical / tf-mechanical / tf-thermal-fluid M13–M39, block-diagrams B, time-response T, steady-state-error E, stability S, routh-hurwitz R,
 root-locus L, root-locus-sketching W, root-locus-design J, frequency-response Q, bode-plot D, margins G, nyquist N,
 compensators C, pid P, pid-tuning Z, state-space X, controllability-observability O, state-feedback V, digital-control Y,
 nonlinear-robust U, mechatronics K, robotics A, power-electronics-control H, examples gallery).
@@ -191,6 +191,14 @@ nonlinear-robust U, mechatronics K, robotics A, power-electronics-control H, exa
   - `assets/cs-pid.js` (needs cs-ui.js) — `<div class="pid-lab" data-presets='[{"n":"…","plant":"…","kp":1,"ki":0,"kd":0,"tend":20,"umax":2}]'>`.
 - Figures: `python3 scripts/cs_figs.py` fills empty `<!--FIG:key--><!--/FIG-->` blocks in the series pages from
   `scripts/cs_figs.py` (root loci, Bode, Nyquist, step responses, block diagrams); `--all` redraws every figure.
+- **Sheet 3 (added 2026-11-30):** three beginner-paced teaching sheets inserted after `modeling` (chapters 13.3–13.5; every later page's
+  eyebrow moved up by three). Formula cards continue the modeling page's IDs: M13–M24 (3.1 circuits), M25–M34 (3.2 mechanical + DC motor),
+  M35–M39 (3.3 thermal, fluid, linearization, dead time). Figures: `python3 scripts/tfm_figs.py` fills `<!--TFIG:key--><!--/TFIG-->` blocks
+  (a separate marker so `cs_figs.py` ignores them; uses `scripts/svglib.py`, `.fgfig` styles) and rewrites `assets/cs-tfm-figs.js`
+  (`window.TFM_FIGS`, the lab's schematics). Practice lab `assets/cs-tfm.js`: `<div class="tfm-lab" data-group="elec|mech|therm|all" data-sys="rc,rlc,…">`
+  — explore mode (sliders → derivation with numbers, G(s), poles/zeros, step response) and practice mode (random system and values,
+  the student types G(s), checked by comparing G(jω) at 25 frequencies; hints are the derivation lines). `SYSTEMS` in that file is the
+  only place a system is defined; `#lab=<id>` opens one. Test: `node scripts/test-tfm.mjs`.
 - Every worked-example number was checked with python-control / sympy before publishing.
 - Short URLs (`/control`, `/routh`, `/root-locus`, `/bode-plot`, `/pid`, `/robotics` …) are in `_redirects`.
 

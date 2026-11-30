@@ -3,7 +3,7 @@ title: "ตัวควบคุม P, PI, PD และ PID"
 url: https://modsengineeringmath.com/learn/control-systems/pid/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-18
+updated: 2026-11-30
 ---
 
 > ตัวควบคุม PID ครบทุกมุม รูปแบบขนาน มาตรฐาน (ISA) และอนุกรม ผลของ Kp Ki Kd ต่อ rise time overshoot settling time และความผิดพลาดอยู่ตัว ออกแบบ P PI PD PID ด้วยการวางขั้ว ความสัมพันธ์กับตัวชดเชย lead lag derivative kick setpoint weighting integral windup และ anti-windup วงจร PID ด้วยออปแอมป์ พร้อมแล็บจำลอง PID ที่ปรับเกนได้ มีการอิ่มตัวและสัญญาณรบกวน
@@ -12,7 +12,7 @@ updated: 2026-11-18
 
 # ตัวควบคุม P, PI, PD และ PID
 
-// บทที่ 13.16 · ระบบควบคุม · PID Control
+// บทที่ 13.19 · ระบบควบคุม · PID Control
 
 
 กว่า 90% ของลูปควบคุมในโรงงาน และแทบทุกลูปในมอเตอร์ไดรฟ์ โดรน และพาวเวอร์ซัพพลาย ใช้ PID หรือญาติของมัน สามเทอมนี้ดูความผิดพลาดในปัจจุบัน (P) อดีต (I) และแนวโน้มอนาคต (D) หน้านี้อธิบายว่าแต่ละเทอมเปลี่ยนขั้ว ศูนย์ และเฟสอย่างไร ออกแบบด้วยการวางขั้ว สร้างจริงด้วยออปแอมป์ และเจอปัญหาจริงอย่าง windup แล้วแก้อย่างไร สูตรใช้รหัส P

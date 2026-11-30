@@ -3,7 +3,7 @@ title: "การจูน PID: Ziegler–Nichols, Cohen–Coon, IMC และ�
 url: https://modsengineeringmath.com/learn/control-systems/pid-tuning/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-18
+updated: 2026-11-30
 ---
 
 > วิธีจูน PID เมื่อไม่มีแบบจำลอง Ziegler–Nichols แบบเกนวิกฤต (ultimate gain) และแบบกราฟตอบสนองขั้นบันได (reaction curve) Tyreus–Luyben Cohen–Coon การจูนแบบ IMC/Lambda และ SIMC ของ Skogestad relay auto-tune ของ Åström–Hägglund ระบุแบบจำลอง FOPDT จากกราฟ เปรียบเทียบผลจำลองจริง และขั้นตอนจูนด้วยมือหน้างาน
@@ -12,7 +12,7 @@ updated: 2026-11-18
 
 # การจูน PID: Ziegler–Nichols, Cohen–Coon, IMC และงานจริง
 
-// บทที่ 13.17 · ระบบควบคุม · PID Tuning
+// บทที่ 13.20 · ระบบควบคุม · PID Tuning
 
 
 ในโรงงาน เรามักไม่มีสมการของพลานต์ แต่มีพลานต์ตัวจริงให้ทดลอง ปี 1942 ซีเกลอร์และนิโคลส์ (Ziegler & Nichols) เสนอวิธีหาเกน PID จากการทดลองง่าย ๆ สองแบบ จากนั้นมีกฎที่ดีขึ้นเรื่อย ๆ หน้านี้รวบรวมกฎที่ใช้จริง พร้อมผลจำลองเปรียบเทียบว่าแต่ละกฎให้ระบบดุดันหรือนุ่มนวลแค่ไหน แล้วจบที่ขั้นตอนจูนหน้างาน สูตรใช้รหัส Z

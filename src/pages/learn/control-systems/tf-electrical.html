@@ -1,0 +1,382 @@
+<!--meta
+{
+  "title": "ชีทชุดที่ 3.1 ฟังก์ชันถ่ายโอนจากวงจรไฟฟ้า: RC RL RLC วงจรสองชั้น ออปแอมป์ ทำทีละขั้น | อาจารย์มด",
+  "h1": "ชีทชุดที่ 3.1 · ฟังก์ชันถ่ายโอนจากวงจรไฟฟ้า ทีละขั้นจาก KVL ถึง G(s)",
+  "description": "ชีทเรียนระบบควบคุมชุดที่ 3.1 สำหรับผู้เริ่มต้น: แบบจำลองทางคณิตศาสตร์คืออะไร หาฟังก์ชันถ่ายโอนด้วยห้าขั้นตอน ขั้ว ศูนย์ อันดับ เกน DC วิธีอิมพีแดนซ์ sL และ 1/sC การตรวจคำตอบด้วย s→0 และ s→∞ วงจร RC RL RLC ทุกเอาต์พุต วงจร RC สองชั้นกับผลการโหลด วงจรกรอง LC ของบั๊กคอนเวอร์เตอร์ ออปแอมป์ อินทิเกรเตอร์ วงจรกรองแอกทีฟ ตัวควบคุม PI พร้อมโจทย์ฝึกและแล็บที่ตรวจคำตอบให้",
+  "ogTitle": "ชีท 3.1 ฟังก์ชันถ่ายโอนจากวงจรไฟฟ้า ทีละขั้น",
+  "lesson": "control-systems",
+  "sub": "tf-electrical",
+  "nav": "cs",
+  "katex": true,
+  "scripts": ["/assets/vendor/katex.min.js", "/assets/cs-core.js", "/assets/cs-tfm-figs.js", "/assets/cs-tfm.js"],
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "level": ["Undergraduate"],
+  "about": ["Transfer function", "Mathematical model", "Impedance method", "RC circuit", "RLC circuit", "Loading effect", "Operational amplifier", "PI controller"],
+  "faq": [
+    {"q": "ฟังก์ชันถ่ายโอนกับสมการเชิงอนุพันธ์ต่างกันอย่างไร?", "a": "เป็นข้อมูลชุดเดียวกันในสองภาษา สมการเชิงอนุพันธ์บอกความสัมพันธ์ในโดเมนเวลา ส่วนฟังก์ชันถ่ายโอนคือสมการนั้นหลังแปลงลาปลาซโดยให้เงื่อนไขเริ่มต้นเป็นศูนย์ แล้วจัดเป็นอัตราส่วน Y(s)/U(s) ข้อดีคือการต่อระบบหลายชิ้นเข้าด้วยกันกลายเป็นการคูณและบวกพหุนาม ไม่ต้องแก้สมการเชิงอนุพันธ์ทุกครั้ง"},
+    {"q": "ทำไมวงจร RC สองชั้นไม่เท่ากับ RC ชั้นเดียวคูณกันสองครั้ง?", "a": "เพราะชั้นที่สองดึงกระแสจากโหนดกลางของชั้นแรก (ผลการโหลด หรือ loading) แรงดันที่โหนดกลางจึงไม่เท่ากับตอนที่ชั้นแรกอยู่ลำพัง การคูณฟังก์ชันถ่ายโอนตรง ๆ ใช้ได้เฉพาะเมื่อมีบัฟเฟอร์ เช่น ออปแอมป์ตามแรงดัน คั่นระหว่างสองชั้น"},
+    {"q": "ตรวจว่าฟังก์ชันถ่ายโอนของวงจรถูกหรือไม่แบบเร็ว ๆ ทำอย่างไร?", "a": "แทน s = 0 แล้วเทียบกับวงจร DC ที่ตัวเหนี่ยวนำลัดวงจรและตัวเก็บประจุเปิดวงจร จากนั้นดูกรณี s → ∞ ที่ตัวเหนี่ยวนำเปิดวงจรและตัวเก็บประจุลัดวงจร ถ้าทั้งสองกรณีตรงกับที่มองจากวงจร และอันดับของตัวส่วนเท่ากับจำนวนตัวเก็บพลังงานอิสระ (L และ C) คำตอบมักถูก"}
+  ]
+}
+-->
+<div class="wrap lesson-wrap lesson-layout">
+  <aside class="lesson-side"><!--toc--></aside>
+  <article class="lesson int-page la-page cs-page" id="csArticle">
+    <header>
+      <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/learn/control-systems/">ระบบควบคุม</a></li><li><a href="/learn/control-systems/modeling/">แบบจำลอง</a></li><li>ชีท 3.1 วงจรไฟฟ้า</li></ol>
+      <!--series-nav-->
+      <p class="eyebrow">// บทที่ 13.3 · ชีทชุดที่ 3.1 · Transfer Functions of Electrical Circuits</p>
+      <h1>ชีทชุดที่ 3.1 · ฟังก์ชันถ่ายโอนจากวงจรไฟฟ้า ทีละขั้นจาก KVL ถึง G(s)</h1>
+      <p class="lede">ชีทชุดที่ 3 ว่าด้วย<strong>แบบจำลองทางคณิตศาสตร์</strong>ของระบบจริง เขียนออกมาในรูป<strong>ฟังก์ชันถ่ายโอน</strong> G(s) แบ่งเป็นสามชีทย่อย ชีทนี้ (3.1) เริ่มจากสิ่งที่นักศึกษาไฟฟ้าคุ้นที่สุดคือวงจร R L C และออปแอมป์ เขียนช้า ๆ ทุกบรรทัด ไม่ข้ามขั้น ใครที่พื้นลาปลาซยังไม่แน่นก็อ่านตามได้ ท้ายชีทมีโจทย์ฝึกพร้อมเฉลย และแล็บที่สุ่มโจทย์ให้ทำแล้วตรวจคำตอบให้ทันที</p>
+      <div class="lesson-meta"><span>เขียนโดย <a href="/about/">อาจารย์มด</a></span><span>อัปเดต <!--updated--></span></div>
+      <div class="tldr">
+        <b>สรุปใน 30 วินาที</b>
+        <ul>
+          <li>ฟังก์ชันถ่ายโอน \(G(s) = Y(s)/U(s)\) โดยให้เงื่อนไขเริ่มต้นทุกตัวเป็นศูนย์ หาได้ด้วยห้าขั้น: เลือก u, y → กฎฟิสิกส์ → ลาปลาซ → จัดรูป → ตรวจ</li>
+          <li>วงจรไฟฟ้ามีทางลัด: เปลี่ยน R, L, C เป็นอิมพีแดนซ์ \(R,\ sL,\ \tfrac{1}{sC}\) แล้วใช้ตัวแบ่งแรงดัน โนด เมช เหมือนวงจร DC</li>
+          <li>ตรวจคำตอบเสมอ: \(s \to 0\) (L ลัด, C ขาด) และ \(s \to \infty\) (L ขาด, C ลัด) ต้องตรงกับที่มองจากวงจร</li>
+          <li>ต่อวงจรสองชั้นเข้าหากันโดยไม่มีบัฟเฟอร์ <em>ห้าม</em>คูณ G ตรง ๆ เพราะผลการโหลด · ออปแอมป์กลับเฟส: \(-Z_f/Z_i\)</li>
+        </ul>
+      </div>
+      <div class="toc-inline"><!--toc--></div>
+    </header>
+
+    <div class="tf-filter" role="search">
+      <label for="tfFilter">ค้นหาสูตรในหน้านี้</label>
+      <input id="tfFilter" type="search" placeholder="พิมพ์ เช่น impedance, RC, RLC, loading, op-amp, PI, DC gain" autocomplete="off">
+      <span class="tf-count mono" id="tfCount" aria-live="polite"></span>
+      <button type="button" class="btn btn-ghost btn-sm" id="practiceBtn" aria-pressed="false">โหมดฝึกทำ: ซ่อนวิธีทำ</button>
+    </div>
+
+    <!-- ============ 0 ============ -->
+    <section class="tsec" aria-labelledby="map">
+    <h2 id="map">แผนที่ชีทชุดที่ 3 และสิ่งที่ต้องรู้ก่อน</h2>
+    <div class="table-wrap"><table class="tfm-map">
+      <thead><tr><th>ชีท</th><th>เนื้อหา</th><th>ได้อะไรติดมือ</th></tr></thead>
+      <tbody>
+        <tr><td><b>3.1</b> (หน้านี้)</td><td>นิยาม ขั้ว ศูนย์ วิธีอิมพีแดนซ์ วงจร RC RL RLC วงจรสองชั้น LC ฟิลเตอร์ ออปแอมป์</td><td>หา G(s) ของวงจรใด ๆ ได้ และตรวจคำตอบเองเป็น</td></tr>
+        <tr><td><a href="/learn/control-systems/tf-mechanical/"><b>3.2</b></a></td><td>มวล สปริง ดัมเปอร์ ระบบหมุน เฟือง อุปมาไฟฟ้า–กล มอเตอร์ไฟฟ้ากระแสตรง</td><td>แบบจำลองมอเตอร์ DC ที่ใช้ต่อทั้งวิชา</td></tr>
+        <tr><td><a href="/learn/control-systems/tf-thermal-fluid/"><b>3.3</b></a></td><td>ระบบความร้อน ถังน้ำ การทำให้เป็นเชิงเส้น เวลาหน่วง และโจทย์รวมทั้งชุด</td><td>ใช้วิธีเดียวกันได้ทุกโดเมน</td></tr>
+      </tbody>
+    </table></div>
+    <p>ก่อนเริ่ม ลองตอบสามข้อนี้ในใจ ถ้าตอบไม่ได้ให้เปิดลิงก์ทบทวนก่อน ใช้เวลาไม่นาน แต่ทำให้อ่านชีทนี้ลื่นขึ้นมาก</p>
+    <ol>
+      <li>\(\mathcal{L}\{u(t)\}\) เท่ากับอะไร และทำไมต้องมีเงื่อนไข \(\operatorname{Re}\{s\} &gt; 0\) → <a href="/learn/laplace-transform/why-re-s-positive/">ℒ{c} = c/s ทำไมต้อง Re{s} &gt; 0</a></li>
+      <li>\(\mathcal{L}\{\dot y(t)\} = sY(s) - y(0)\) มาจากไหน → <a href="/learn/laplace-transform/">การแปลงลาปลาซ</a> (หัวข้อคุณสมบัติอนุพันธ์)</li>
+      <li>แรงดันคร่อม L และกระแสผ่าน C เขียนเป็นสมการอย่างไร → <a href="/learn/dc-circuits/">วงจรไฟฟ้ากระแสตรง</a> (ทรานเซียนต์ RC RL RLC)</li>
+    </ol>
+    <p class="hint">สูตรในชีทนี้ใช้รหัส M13 ถึง M24 ต่อจากสรุปสูตร M1–M12 ในหน้า<a href="/learn/control-systems/modeling/">แบบจำลองทางคณิตศาสตร์</a> ซึ่งเป็นหน้าสรุปแบบกระชับ ชีทนี้คือฉบับขยายที่อธิบายทุกขั้น</p>
+    </section>
+
+    <!-- ============ 1 ============ -->
+    <section class="tsec" aria-labelledby="why-model">
+    <h2 id="why-model">แบบจำลองทางคณิตศาสตร์คืออะไร ทำไมต้องมี <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ลองนึกถึงการปรับความเร็วพัดลม หมุนปุ่มแล้วรอดูว่าเร็วพอหรือยัง ถ้าช้าไปก็หมุนเพิ่ม วิธีนี้ใช้ได้กับพัดลม แต่ใช้ไม่ได้กับมอเตอร์ลิฟต์ แขนกล หรือบั๊กคอนเวอร์เตอร์ที่ต้องตอบสนองในเสี้ยววินาที วิศวกรต้อง<strong>รู้ล่วงหน้า</strong>ว่าระบบจะตอบสนองอย่างไรก่อนต่อวงจรจริง เครื่องมือที่ทำให้รู้ล่วงหน้าได้คือ <strong>แบบจำลองทางคณิตศาสตร์ (mathematical model)</strong> หมายถึงสมการที่บอกว่าเมื่อป้อนอินพุตแบบนี้ เอาต์พุตจะออกมาแบบไหน</p>
+    <figure class="fgfig"><!--TFIG:tfm-box--><svg viewBox="0 0 620 190" role="img" aria-label="ระบบมองเป็นกล่องที่มีอินพุตและเอาต์พุต ในโดเมนเวลาเชื่อมกันด้วยสมการเชิงอนุพันธ์ ในโดเมน s เชื่อมกันด้วยการคูณกับฟังก์ชันถ่ายโอน G(s)"><defs><marker id="tba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><rect class="bx2" x="230" y="40" width="160" height="70" rx="10"/><text x="310" y="72" class="t" text-anchor="middle">ระบบ (system)</text><text x="310" y="94" class="a" text-anchor="middle">G(s)</text><line class="ar" x1="70" y1="75" x2="228" y2="75" marker-end="url(#tba)"/><line class="ar" x1="392" y1="75" x2="550" y2="75" marker-end="url(#tba)"/><text x="150" y="64" class="t" text-anchor="middle">อินพุต u(t)</text><text x="150" y="96" class="s" text-anchor="middle">U(s)</text><text x="470" y="64" class="t" text-anchor="middle">เอาต์พุต y(t)</text><text x="470" y="96" class="s" text-anchor="middle">Y(s)</text><text x="310" y="150" class="s" text-anchor="middle">โดเมนเวลา: y(t) ผูกกับ u(t) ด้วยสมการเชิงอนุพันธ์ (ยาก)</text><text x="310" y="172" class="t" text-anchor="middle">โดเมน s: Y(s) = G(s) · U(s)  แค่คูณ (ง่าย)</text></svg><!--/TFIG--><figcaption>มองระบบเป็นกล่อง: สนใจแค่ว่าใส่อะไรเข้าไป (u) แล้วได้อะไรออกมา (y)</figcaption></figure>
+    <p>แบบจำลองไม่จำเป็นต้องตรงกับของจริงร้อยเปอร์เซ็นต์ เหมือนแผนที่ที่ไม่ต้องวาดต้นไม้ทุกต้น ขอแค่พาไปถึงที่หมายได้ ในวิชานี้เราใช้แบบจำลองที่เป็น<strong>ระบบเชิงเส้นไม่แปรตามเวลา (LTI: Linear Time-Invariant)</strong> ซึ่งแปลเป็นภาษาง่าย ๆ ได้สองข้อ</p>
+    <ul>
+      <li><b>เชิงเส้น:</b> ป้อนอินพุตเป็นสองเท่า เอาต์พุตก็เป็นสองเท่า และป้อนสองอินพุตพร้อมกัน เอาต์พุตคือผลรวมของแต่ละอินพุต (หลักการซ้อนทับ เหมือน superposition ในวงจร)</li>
+      <li><b>ไม่แปรตามเวลา:</b> ค่า R, L, C, มวล, สปริง ไม่เปลี่ยนไปตามเวลา ทดลองวันนี้กับพรุ่งนี้ได้ผลเหมือนกัน</li>
+    </ul>
+    <p>วงจร R L C ในอุดมคติเป็นระบบ LTI อยู่แล้ว ส่วนระบบที่ไม่เชิงเส้น เช่น ลูกตุ้มหรือฮีตเตอร์ เราจะทำให้เป็นเชิงเส้นรอบจุดทำงานในชีท 3.3</p>
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section class="tsec" aria-labelledby="definition">
+    <h2 id="definition">จากสมการเชิงอนุพันธ์สู่ฟังก์ชันถ่ายโอน <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ระบบ LTI ทุกตัวที่เราเจอในวิชานี้ เขียนเป็นสมการเชิงอนุพันธ์เชิงเส้นสัมประสิทธิ์คงที่ได้ ปัญหาคือสมการเชิงอนุพันธ์แก้ยาก และถ้าต่อระบบหลายตัวเข้าด้วยกันจะยิ่งยุ่ง การแปลงลาปลาซช่วยเปลี่ยน<strong>อนุพันธ์ให้เป็นการคูณด้วย s</strong> สมการเชิงอนุพันธ์จึงกลายเป็นสมการพีชคณิตธรรมดา</p>
+    <div class="tf-grid">
+      <div class="tf wide" id="M13" data-k="laplace derivative integral rules zero initial conditions d/dt s 1/s ลาปลาซ อนุพันธ์ ปริพันธ์">
+        <p class="tf-n"><b><span class="fid">M13</span> Laplace rules used in modeling</b> กฎลาปลาซที่ใช้ทำแบบจำลอง (IC = 0)</p>
+        \[ \mathcal{L}\{\dot y\} = sY(s) - y(0) \ \xrightarrow{\ y(0)=0\ }\ sY(s), \qquad \mathcal{L}\{\ddot y\} = s^2Y(s), \qquad \mathcal{L}\Big\{\int_0^t y\,d\tau\Big\} = \frac{Y(s)}{s} \]
+        <p class="tf-x">จำง่าย ๆ: เห็น \(\tfrac{d}{dt}\) ให้เขียน \(s\) · เห็น \(\int dt\) ให้เขียน \(\tfrac1s\) · ค่าคงที่ที่คูณอยู่คงไว้เหมือนเดิม</p>
+      </div>
+      <div class="tf wide" id="M14" data-k="transfer function definition ratio output input zero initial condition ฟังก์ชันถ่ายโอน นิยาม">
+        <p class="tf-n"><b><span class="fid">M14</span> Transfer function</b> นิยามฟังก์ชันถ่ายโอน</p>
+        \[ G(s) = \left.\frac{Y(s)}{U(s)}\right|_{\text{IC}=0} = \frac{b_ms^m + \cdots + b_1s + b_0}{a_ns^n + \cdots + a_1s + a_0} \qquad\Longrightarrow\qquad Y(s) = G(s)\,U(s) \]
+        <p class="tf-x">G(s) เป็นสมบัติของ<strong>ระบบ</strong> ไม่ขึ้นกับว่าป้อนอินพุตอะไร · ถ้าป้อนอิมพัลส์ \(U(s) = 1\) จะได้ \(Y(s) = G(s)\) พอดี</p>
+      </div>
+    </div>
+    <h3 id="why-ic-zero">ทำไมต้องให้เงื่อนไขเริ่มต้นเป็นศูนย์</h3>
+    <p>ถ้าตัวเก็บประจุมีประจุค้างอยู่ตั้งแต่แรก เอาต์พุตจะมีส่วนที่มาจากประจุค้างนั้น ไม่ได้มาจากอินพุต อัตราส่วน Y/U ก็จะเปลี่ยนไปตามประจุค้าง ไม่ใช่สมบัติของวงจรอีกต่อไป เราจึงตกลงกันว่าฟังก์ชันถ่ายโอนคิดตอนที่ระบบ "ว่าง" อยู่ ส่วนผลของเงื่อนไขเริ่มต้นค่อยบวกเพิ่มทีหลังได้เพราะระบบเป็นเชิงเส้น</p>
+    <figure class="fgfig"><!--TFIG:tfm-recipe--><svg viewBox="0 0 640 360" role="img" aria-label="ห้าขั้นตอนหาฟังก์ชันถ่ายโอน: 1 เลือกอินพุตเอาต์พุต 2 เขียนกฎฟิสิกส์ 3 แปลงลาปลาซโดยให้เงื่อนไขเริ่มต้นเป็นศูนย์ 4 จัดรูป Y ส่วน U 5 ตรวจคำตอบด้วยหน่วย ค่า DC และ s เข้าใกล้อนันต์"><defs><marker id="tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><rect class="bx" x="40" y="22" width="560" height="52" rx="8"/><circle class="bx2" cx="72" cy="48" r="15"/><text x="72" y="53" class="t" text-anchor="middle">1</text><text x="100" y="44" class="t">เลือกอินพุต u และเอาต์พุต y</text><text x="100" y="64" class="s">วงกลมตัวแปรที่ "สั่ง" และ "อยากรู้"</text><line class="ar" x1="320" y1="74" x2="320" y2="92" marker-end="url(#tra)"/><rect class="bx" x="40" y="92" width="560" height="52" rx="8"/><circle class="bx2" cx="72" cy="118" r="15"/><text x="72" y="123" class="t" text-anchor="middle">2</text><text x="100" y="114" class="t">เขียนกฎฟิสิกส์</text><text x="100" y="134" class="s">KVL · KCL · นิวตัน ΣF = ma · สมดุลพลังงาน</text><line class="ar" x1="320" y1="144" x2="320" y2="162" marker-end="url(#tra)"/><rect class="bx" x="40" y="162" width="560" height="52" rx="8"/><circle class="bx2" cx="72" cy="188" r="15"/><text x="72" y="193" class="t" text-anchor="middle">3</text><text x="100" y="184" class="t">แปลงลาปลาซ (IC = 0)</text><text x="100" y="204" class="s">d/dt → s ,  ∫dt → 1/s</text><line class="ar" x1="320" y1="214" x2="320" y2="232" marker-end="url(#tra)"/><rect class="bx2" x="40" y="232" width="560" height="52" rx="8"/><circle class="bx2" cx="72" cy="258" r="15"/><text x="72" y="263" class="t" text-anchor="middle">4</text><text x="100" y="254" class="t">จัดรูปเป็น Y(s)/U(s)</text><text x="100" y="274" class="s">กำจัดตัวแปรกลาง เหลือแค่ Y กับ U</text><line class="ar" x1="320" y1="284" x2="320" y2="302" marker-end="url(#tra)"/><rect class="bx" x="40" y="302" width="560" height="52" rx="8"/><circle class="bx2" cx="72" cy="328" r="15"/><text x="72" y="333" class="t" text-anchor="middle">5</text><text x="100" y="324" class="t">ตรวจคำตอบ</text><text x="100" y="344" class="s">หน่วย · s → 0 (DC) · s → ∞ · อันดับ</text></svg><!--/TFIG--><figcaption>ห้าขั้นตอนนี้ใช้ได้ทุกระบบในชีทชุดที่ 3 ทั้งไฟฟ้า กลไก ความร้อน และของไหล</figcaption></figure>
+
+    <div class="wx" id="ex-rc">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-1 · วงจร RC แบบเขียนเต็มทุกขั้น</span><h3>วงจร RC ในรูป \(R = 10\ \text{k}\Omega,\ C = 10\ \mu\text{F}\) อินพุตคือแรงดันแหล่งจ่าย \(v_i(t)\) เอาต์พุตคือแรงดันคร่อมตัวเก็บประจุ \(v_C(t)\) จงหา \(G(s) = V_C(s)/V_i(s)\)</h3></div>
+      <figure class="fgfig"><!--TFIG:tfm-rc--><svg viewBox="0 0 540 220" role="img" aria-label="วงจร RC: แหล่งแรงดัน v_i ต่ออนุกรมกับ R แล้วต่อ C ลงกราวด์ เอาต์พุตคือแรงดันคร่อม C"><defs><marker id="rca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="60" cy="120" r="18"/><text x="32" y="124" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan>(t)</text><text x="82" y="103" class="a" text-anchor="middle">+</text><text x="82" y="151" class="a" text-anchor="middle">−</text><text x="175" y="32" class="t" text-anchor="middle">R</text><text x="324" y="124" class="t">C</text><path class="sw" d="M51 120 q4.5 -10 9 0 t9 0 M60 102 L60 50 L120 50 M120 50 L152 50 L155.8 56 L163.5 44 L171.2 56 L178.8 44 L186.5 56 L194.2 44 L198 50 L230 50 M230 50 L300 50 M300 50 L300 116.5 M300 123.5 L300 190 M287 116.5 L313 116.5 M287 123.5 L313 123.5 M60 138 L60 190 L300 190 M300 50 L420 50 M300 190 L420 190"/><circle class="ar-h" cx="300" cy="50" r="3"/><circle class="ar-h" cx="300" cy="190" r="3"/><circle cx="420" cy="50" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="420" cy="190" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="420" y="79" class="a" text-anchor="middle">+</text><text x="420" y="173" class="a" text-anchor="middle">−</text><text x="436" y="124" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan> = v<tspan dy="4" style="font-size:.78em">C</tspan><tspan dy="-4">​</tspan></text><line class="ar" x1="110" y1="36" x2="140" y2="36" marker-end="url(#rca)"/><text x="96" y="34" class="s" text-anchor="end">i</text></svg><!--/TFIG--></figure>
+      <ol class="steps">
+        <li><p><b>ขั้น 1 เลือกตัวแปร</b> อินพุต \(u = v_i\) เอาต์พุต \(y = v_C\) ตัวแปรกลางที่จะต้องกำจัดทิ้งคือกระแส \(i\)</p></li>
+        <li><p><b>ขั้น 2 กฎฟิสิกส์</b> KVL รอบวง: \(v_i = Ri + v_C\) และกระแสผ่านตัวเก็บประจุ \(i = C\,\dfrac{dv_C}{dt}\) แทน \(i\) ลงไป</p>
+          \[ v_i = RC\frac{dv_C}{dt} + v_C \]
+          <p>นี่คือสมการเชิงอนุพันธ์อันดับหนึ่ง (มีอนุพันธ์สูงสุดอันดับหนึ่ง) เพราะมีตัวเก็บพลังงานตัวเดียวคือ C</p></li>
+        <li><p><b>ขั้น 3 ลาปลาซ</b> ให้ \(v_C(0) = 0\) แล้วใช้ <a class="tag tf" href="#M13">M13</a>: \(\tfrac{d}{dt} \to s\)</p>
+          \[ V_i(s) = RCs\,V_C(s) + V_C(s) = (RCs + 1)\,V_C(s) \]</li>
+        <li><p><b>ขั้น 4 จัดรูป</b> หารทั้งสองข้างให้เหลือ \(V_C/V_i\)</p>
+          \[ G(s) = \frac{V_C(s)}{V_i(s)} = \frac{1}{RCs + 1}, \qquad RC = (10^4)(10\times10^{-6}) = 0.1\ \text{s} \]</li>
+        <li><p><b>ขั้น 5 ตรวจ</b> หน่วย: \(RC\) มีหน่วยวินาที คูณกับ \(s\) (หน่วย 1/วินาที) ได้ไม่มีหน่วย บวกกับ 1 ได้ ✓ · \(s = 0\): \(G(0) = 1\) ตรงกับวงจร DC ที่ C ขาด กระแสไม่ไหล \(v_C = v_i\) ✓ · \(s \to \infty\): \(G \to 0\) ตรงกับ C ลัดวงจรที่ความถี่สูง ✓</p></li>
+      </ol>
+      <p class="answer">\(G(s) = \dfrac{1}{0.1s + 1}\) · ขั้วที่ \(s = -10\) · ค่าคงเวลา \(\tau = RC = 0.1\) s ป้อนขั้นบันได 5 V แล้ว \(v_C\) ขึ้นถึง 3.16 V (63.2%) ที่ 0.1 s และเกือบเต็ม (98%) ที่ 0.4 s</p>
+    </div>
+    <figure class="fgfig"><!--TFIG:tfm-rc-step--><svg viewBox="0 0 560 270" role="img" aria-label="ผลตอบสนองขั้นบันไดของวงจร RC ที่ τ = RC: ขึ้นถึง 63.2 เปอร์เซ็นต์ที่ τ 86.5 ที่ 2τ 95 ที่ 3τ และ 98.2 ที่ 4τ"><defs><marker id="rsa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><line class="gr" x1="140" y1="30" x2="140" y2="220"/><text x="140" y="240" class="s" text-anchor="middle">1τ</text><line class="gr" x1="220" y1="30" x2="220" y2="220"/><text x="220" y="240" class="s" text-anchor="middle">2τ</text><line class="gr" x1="300" y1="30" x2="300" y2="220"/><text x="300" y="240" class="s" text-anchor="middle">3τ</text><line class="gr" x1="380" y1="30" x2="380" y2="220"/><text x="380" y="240" class="s" text-anchor="middle">4τ</text><line class="gr" x1="460" y1="30" x2="460" y2="220"/><text x="460" y="240" class="s" text-anchor="middle">5τ</text><line class="ax" x1="60" y1="220" x2="472" y2="220" marker-end="url(#rsa)"/><line class="ax" x1="60" y1="220" x2="60" y2="20" marker-end="url(#rsa)"/><text x="474" y="224" class="s">t</text><text x="66" y="18" class="s">v_C / V</text><path class="w1" d="M60 220 L61 217.9 L62 215.7 L63 213.6 L64 211.6 L65 209.5 L66 207.5 L67 205.5 L68 203.6 L69 201.6 L70 199.7 L71 197.8 L72 195.9 L73 194.1 L74 192.3 L75 190.5 L76 188.7 L77 186.9 L78 185.2 L79 183.5 L80 181.8 L81 180.1 L82 178.5 L83 176.8 L84 175.2 L85 173.6 L86 172.1 L87 170.5 L88 169 L89 167.5 L90 166 L91 164.5 L92 163.1 L93 161.6 L94 160.2 L95 158.8 L96 157.4 L97 156 L98 154.7 L99 153.4 L100 152 L101 150.7 L102 149.5 L103 148.2 L104 146.9 L105 145.7 L106 144.5 L107 143.3 L108 142.1 L109 140.9 L110 139.7 L111 138.6 L112 137.4 L113 136.3 L114 135.2 L115 134.1 L116 133 L117 132 L118 130.9 L119 129.9 L120 128.9 L121 127.8 L122 126.8 L123 125.9 L124 124.9 L125 123.9 L126 123 L127 122 L128 121.1 L129 120.2 L130 119.3 L131 118.4 L132 117.5 L133 116.6 L134 115.8 L135 114.9 L136 114.1 L137 113.2 L138 112.4 L139 111.6 L140 110.8 L141 110 L142 109.2 L143 108.5 L144 107.7 L145 107 L146 106.2 L147 105.5 L148 104.8 L149 104.1 L150 103.3 L151 102.7 L152 102 L153 101.3 L154 100.6 L155 100 L156 99.3 L157 98.7 L158 98 L159 97.4 L160 96.8 L161 96.1 L162 95.5 L163 94.9 L164 94.3 L165 93.8 L166 93.2 L167 92.6 L168 92.1 L169 91.5 L170 90.9 L171 90.4 L172 89.9 L173 89.3 L174 88.8 L175 88.3 L176 87.8 L177 87.3 L178 86.8 L179 86.3 L180 85.8 L181 85.3 L182 84.9 L183 84.4 L184 83.9 L185 83.5 L186 83 L187 82.6 L188 82.1 L189 81.7 L190 81.3 L191 80.9 L192 80.4 L193 80 L194 79.6 L195 79.2 L196 78.8 L197 78.4 L198 78 L199 77.7 L200 77.3 L201 76.9 L202 76.5 L203 76.2 L204 75.8 L205 75.5 L206 75.1 L207 74.8 L208 74.4 L209 74.1 L210 73.8 L211 73.4 L212 73.1 L213 72.8 L214 72.5 L215 72.2 L216 71.8 L217 71.5 L218 71.2 L219 70.9 L220 70.6 L221 70.4 L222 70.1 L223 69.8 L224 69.5 L225 69.2 L226 69 L227 68.7 L228 68.4 L229 68.2 L230 67.9 L231 67.6 L232 67.4 L233 67.1 L234 66.9 L235 66.7 L236 66.4 L237 66.2 L238 65.9 L239 65.7 L240 65.5 L241 65.3 L242 65 L243 64.8 L244 64.6 L245 64.4 L246 64.2 L247 64 L248 63.7 L249 63.5 L250 63.3 L251 63.1 L252 62.9 L253 62.7 L254 62.6 L255 62.4 L256 62.2 L257 62 L258 61.8 L259 61.6 L260 61.5 L261 61.3 L262 61.1 L263 60.9 L264 60.8 L265 60.6 L266 60.4 L267 60.3 L268 60.1 L269 59.9 L270 59.8 L271 59.6 L272 59.5 L273 59.3 L274 59.2 L275 59 L276 58.9 L277 58.7 L278 58.6 L279 58.5 L280 58.3 L281 58.2 L282 58 L283 57.9 L284 57.8 L285 57.6 L286 57.5 L287 57.4 L288 57.3 L289 57.1 L290 57 L291 56.9 L292 56.8 L293 56.7 L294 56.5 L295 56.4 L296 56.3 L297 56.2 L298 56.1 L299 56 L300 55.9 L301 55.8 L302 55.7 L303 55.6 L304 55.5 L305 55.4 L306 55.3 L307 55.2 L308 55.1 L309 55 L310 54.9 L311 54.8 L312 54.7 L313 54.6 L314 54.5 L315 54.4 L316 54.3 L317 54.2 L318 54.1 L319 54.1 L320 54 L321 53.9 L322 53.8 L323 53.7 L324 53.6 L325 53.6 L326 53.5 L327 53.4 L328 53.3 L329 53.3 L330 53.2 L331 53.1 L332 53 L333 53 L334 52.9 L335 52.8 L336 52.8 L337 52.7 L338 52.6 L339 52.6 L340 52.5 L341 52.4 L342 52.4 L343 52.3 L344 52.2 L345 52.2 L346 52.1 L347 52.1 L348 52 L349 51.9 L350 51.9 L351 51.8 L352 51.8 L353 51.7 L354 51.7 L355 51.6 L356 51.5 L357 51.5 L358 51.4 L359 51.4 L360 51.3 L361 51.3 L362 51.2 L363 51.2 L364 51.1 L365 51.1 L366 51 L367 51 L368 50.9 L369 50.9 L370 50.9 L371 50.8 L372 50.8 L373 50.7 L374 50.7 L375 50.6 L376 50.6 L377 50.6 L378 50.5 L379 50.5 L380 50.4 L381 50.4 L382 50.4 L383 50.3 L384 50.3 L385 50.2 L386 50.2 L387 50.2 L388 50.1 L389 50.1 L390 50.1 L391 50 L392 50 L393 50 L394 49.9 L395 49.9 L396 49.9 L397 49.8 L398 49.8 L399 49.8 L400 49.7 L401 49.7 L402 49.7 L403 49.6 L404 49.6 L405 49.6 L406 49.6 L407 49.5 L408 49.5 L409 49.5 L410 49.4 L411 49.4 L412 49.4 L413 49.4 L414 49.3 L415 49.3 L416 49.3 L417 49.3 L418 49.2 L419 49.2 L420 49.2 L421 49.2 L422 49.1 L423 49.1 L424 49.1 L425 49.1 L426 49.1 L427 49 L428 49 L429 49 L430 49 L431 48.9 L432 48.9 L433 48.9 L434 48.9 L435 48.9 L436 48.8 L437 48.8 L438 48.8 L439 48.8 L440 48.8 L441 48.7 L442 48.7 L443 48.7 L444 48.7 L445 48.7 L446 48.7 L447 48.6 L448 48.6 L449 48.6 L450 48.6 L451 48.6 L452 48.6 L453 48.5 L454 48.5 L455 48.5 L456 48.5 L457 48.5 L458 48.5 L459 48.5 L460 48.4"/><line class="dsh" x1="60" y1="47.3" x2="460" y2="47.3"/><text x="466" y="51.3" class="s">V</text><circle class="ar-h" cx="140" cy="110.8" r="3.2"/><text x="146" y="126.8" class="s">63.2%</text><circle class="ar-h" cx="220" cy="70.6" r="3.2"/><text x="226" y="86.6" class="s">86.5%</text><circle class="ar-h" cx="300" cy="55.9" r="3.2"/><text x="306" y="71.9" class="s">95.0%</text><circle class="ar-h" cx="380" cy="50.4" r="3.2"/><text x="386" y="66.4" class="s">98.2%</text><line class="dsh" x1="60" y1="220" x2="140" y2="47.3"/><text x="268" y="142.3" class="s" text-anchor="middle">เส้นประจาก 0: สัมผัสโค้งที่ t = 0 ตัดค่าสุดท้ายที่ τ</text><text x="60" y="240" class="s" text-anchor="middle">0</text></svg><!--/TFIG--><figcaption>ระบบอันดับหนึ่ง \(\frac{1}{\tau s+1}\) ทุกตัวมีรูปร่างผลตอบสนองแบบนี้ ต่างกันแค่สเกลเวลา ลองปรับ τ เองใน<a href="/learn/first-order-system/">แล็บระบบอันดับหนึ่ง</a></figcaption></figure>
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section class="tsec" aria-labelledby="language">
+    <h2 id="language">ภาษาของ G(s): อันดับ ขั้ว ศูนย์ และเกน DC <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>พอได้ G(s) มาแล้ว อย่าเพิ่งรีบไปต่อ อ่านมันก่อน G(s) หนึ่งตัวบอกเรื่องของระบบได้หลายอย่างโดยไม่ต้องจำลองอะไรเลย</p>
+    <div class="tf-grid">
+      <div class="tf" id="M15" data-k="poles zeros order roots denominator numerator ขั้ว ศูนย์ อันดับ ราก">
+        <p class="tf-n"><b><span class="fid">M15</span> Poles, zeros, order</b> ขั้ว ศูนย์ อันดับ</p>
+        \[ G(s) = K\,\frac{(s - z_1)(s - z_2)\cdots}{(s - p_1)(s - p_2)\cdots} \]
+        <p class="tf-x">\(p_i\) = ขั้ว (ตัวส่วนเป็นศูนย์ G พุ่งเป็นอนันต์) · \(z_i\) = ศูนย์ (ตัวเศษเป็นศูนย์) · อันดับ = กำลังสูงสุดของตัวส่วน = จำนวนตัวเก็บพลังงานอิสระ</p>
+      </div>
+      <div class="tf" id="M16" data-k="dc gain steady state final value G(0) เกน DC ค่าสุดท้าย">
+        <p class="tf-n"><b><span class="fid">M16</span> DC gain</b> เกน DC</p>
+        \[ K_{dc} = G(0) = \frac{b_0}{a_0}, \qquad y(\infty) = G(0)\cdot U_0 \ \ (\text{ขั้นบันไดขนาด } U_0) \]
+        <p class="tf-x">ใช้ได้เมื่อระบบเสถียร (ขั้วทุกตัวอยู่ซีกซ้าย) มาจาก<a href="/learn/control-systems/steady-state-error/">ทฤษฎีบทค่าสุดท้าย</a></p>
+      </div>
+      <div class="tf wide" id="M17" data-k="standard form first order second order time constant natural frequency damping ratio รูปมาตรฐาน ค่าคงเวลา ความถี่ธรรมชาติ อัตราส่วนหน่วง">
+        <p class="tf-n"><b><span class="fid">M17</span> Standard forms</b> รูปมาตรฐานที่ต้องจัดให้ได้</p>
+        \[ \text{อันดับหนึ่ง: } \frac{K}{\tau s + 1} \qquad\qquad \text{อันดับสอง: } \frac{K\,\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} \]
+        <p class="tf-x">อันดับหนึ่ง: ทำให้ค่าคงที่ของตัวส่วนเป็น 1 แล้วอ่าน τ · อันดับสอง: ทำให้สัมประสิทธิ์ \(s^2\) เป็น 1 แล้วอ่าน \(\omega_n^2\) จากพจน์คงที่ \(2\zeta\omega_n\) จากพจน์ \(s\) ดู<a href="/learn/second-order-system/">แล็บระบบอันดับสอง</a></p>
+      </div>
+    </div>
+    <figure class="fgfig"><!--TFIG:tfm-pz--><svg viewBox="0 0 560 300" role="img" aria-label="ระนาบ s ของ G(s) = 2(s+3)/((s+1)(s+2+j2)(s+2−j2)) ขั้วสามตัวแสดงด้วยกากบาท ศูนย์หนึ่งตัวแสดงด้วยวงกลม ซีกซ้ายคือเสถียร"><defs><marker id="pza" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><rect x="70" y="30" width="315" height="230" style="fill:color-mix(in srgb,#16a34a 7%,transparent)"/><line class="gr" x1="105" y1="30" x2="105" y2="260"/><text x="105" y="163" class="s" text-anchor="middle">−4</text><line class="gr" x1="175" y1="30" x2="175" y2="260"/><text x="175" y="163" class="s" text-anchor="middle">−3</text><line class="gr" x1="245" y1="30" x2="245" y2="260"/><text x="245" y="163" class="s" text-anchor="middle">−2</text><line class="gr" x1="315" y1="30" x2="315" y2="260"/><text x="315" y="163" class="s" text-anchor="middle">−1</text><line class="gr" x1="385" y1="30" x2="385" y2="260"/><text x="385" y="163" class="s" text-anchor="middle">0</text><line class="gr" x1="455" y1="30" x2="455" y2="260"/><text x="455" y="163" class="s" text-anchor="middle">1</text><line class="gr" x1="70" y1="221.7" x2="490" y2="221.7"/><text x="391" y="225.7" class="s">−j2</text><line class="gr" x1="70" y1="68.3" x2="490" y2="68.3"/><text x="391" y="72.3" class="s">j2</text><line class="ax" x1="70" y1="145" x2="500" y2="145" marker-end="url(#pza)"/><line class="ax" x1="385" y1="262" x2="385" y2="22" marker-end="url(#pza)"/><text x="506" y="149" class="t">σ</text><text x="393" y="26" class="t">jω</text><path class="w3" d="M308 138 L322 152 M322 138 L308 152"/><path class="w3" d="M238 61.3 L252 75.3 M252 61.3 L238 75.3"/><path class="w3" d="M238 214.7 L252 228.7 M252 214.7 L238 228.7"/><circle class="w2" cx="175" cy="145" r="7"/><text x="175" y="131" class="s" text-anchor="middle">ศูนย์ −3</text><text x="325" y="133" class="s">ขั้ว −1</text><text x="257" y="72.3" class="s">ขั้ว −2+j2</text><text x="257" y="225.7" class="s">ขั้ว −2−j2</text><text x="84" y="50" class="t">ซีกซ้าย: เสถียร</text><text x="395.5" y="50" class="s">ซีกขวา: ไม่เสถียร</text><text x="280" y="290" class="s" text-anchor="middle">× = ขั้ว (รากตัวส่วน)    ○ = ศูนย์ (รากตัวเศษ)</text></svg><!--/TFIG--><figcaption>วาดขั้ว (×) และศูนย์ (○) บนระนาบ s ตำแหน่งของขั้วบอกความเร็วและการแกว่งของระบบ รายละเอียดอยู่ในบท<a href="/learn/control-systems/time-response/">ผลตอบสนองเวลา</a></figcaption></figure>
+    <p>สามเรื่องที่อ่านได้จากรูปนี้ทันที แม้ยังไม่เรียนบทผลตอบสนองเวลา</p>
+    <ul>
+      <li><b>ขั้วอยู่ซีกซ้ายทั้งหมด</b> (ส่วนจริงติดลบ) → ระบบเสถียร ผลตอบสนองค่อย ๆ เข้าที่</li>
+      <li><b>ขั้วยิ่งห่างจากแกน jω ไปทางซ้าย</b> → ส่วนนั้นตายเร็ว ขั้วที่ −10 ตายเร็วกว่าขั้วที่ −1 สิบเท่า</li>
+      <li><b>ขั้วเป็นคู่เชิงซ้อน</b> (มีส่วนจินตภาพ) → ผลตอบสนองแกว่งก่อนเข้าที่ ส่วนจินตภาพบอกความถี่ที่แกว่ง</li>
+    </ul>
+    <div class="wx" id="ex-read">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-2 · อ่าน G(s) ให้เป็น</span><h3>ระบบหนึ่งมี \(G(s) = \dfrac{20}{2s + 4}\) จงหาอันดับ ขั้ว เกน DC ค่าคงเวลา และเอาต์พุตสุดท้ายเมื่อป้อนขั้นบันได 3 หน่วย</h3></div>
+      <ol class="steps">
+        <li><p>จัดรูปมาตรฐาน <a class="tag tf" href="#M17">M17</a>: หารบนล่างด้วย 4 ให้ค่าคงที่ตัวส่วนเป็น 1 → \(G(s) = \dfrac{5}{0.5s + 1}\) จึงได้ \(K = 5\), \(\tau = 0.5\) s</p></li>
+        <li><p>อันดับ 1 (ตัวส่วนกำลังสูงสุดคือ \(s^1\)) · ขั้ว: \(2s + 4 = 0 \Rightarrow s = -2\) (เท่ากับ \(-1/\tau\) พอดี) · ไม่มีศูนย์</p></li>
+        <li><p>เกน DC <a class="tag tf" href="#M16">M16</a>: \(G(0) = 20/4 = 5\) · ขั้วอยู่ซีกซ้ายจึงเสถียร ใช้ทฤษฎีบทค่าสุดท้ายได้: \(y(\infty) = 5 \times 3 = 15\)</p></li>
+      </ol>
+      <p class="answer">อันดับ 1 · ขั้ว −2 · \(K_{dc} = 5\) · \(\tau = 0.5\) s · \(y(\infty) = 15\) และใช้เวลาประมาณ \(4\tau = 2\) s จึงเข้าที่ (ภายใน 2%)</p>
+    </div>
+    </section>
+
+    <!-- ============ 4 ============ -->
+    <section class="tsec" aria-labelledby="impedance">
+    <h2 id="impedance">ทางลัดของคนไฟฟ้า: วิธีอิมพีแดนซ์ <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ตัวอย่าง RC ข้างบนต้องเขียนสมการเชิงอนุพันธ์ก่อนแล้วค่อยแปลง ถ้าวงจรมีหลายวงจะยาวมาก ทางลัดคือแปลง<strong>ชิ้นส่วนแต่ละตัว</strong>เป็นโดเมน s ตั้งแต่แรก แล้ววิเคราะห์วงจรด้วยกฎเดิม ๆ ที่รู้จักอยู่แล้ว</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ชิ้นส่วน</th><th>โดเมนเวลา</th><th>ลาปลาซ (IC = 0)</th><th>อิมพีแดนซ์ \(Z = V/I\)</th><th>เทียบ AC ที่คุ้นเคย</th></tr></thead>
+      <tbody>
+        <tr><td>ตัวต้านทาน</td><td>\(v = Ri\)</td><td>\(V = RI\)</td><td>\(R\)</td><td>\(R\)</td></tr>
+        <tr><td>ตัวเหนี่ยวนำ</td><td>\(v = L\,\dfrac{di}{dt}\)</td><td>\(V = sL\,I\)</td><td>\(sL\)</td><td>\(j\omega L\)</td></tr>
+        <tr><td>ตัวเก็บประจุ</td><td>\(i = C\,\dfrac{dv}{dt}\)</td><td>\(I = sC\,V\)</td><td>\(\dfrac{1}{sC}\)</td><td>\(\dfrac{1}{j\omega C}\)</td></tr>
+      </tbody>
+    </table></div>
+    <p>ถ้าเคยเรียนเฟสเซอร์มาแล้ว จะเห็นว่าแค่เปลี่ยน \(j\omega\) เป็น \(s\) ทุกอย่างที่ทำกับวงจร AC ใช้ได้หมด ทั้งอนุกรม ขนาน ตัวแบ่งแรงดัน ตัวแบ่งกระแส โนด เมช เทวินิน</p>
+    <div class="tf-grid">
+      <div class="tf" id="M18" data-k="impedance series parallel voltage divider current divider อิมพีแดนซ์ อนุกรม ขนาน ตัวแบ่งแรงดัน">
+        <p class="tf-n"><b><span class="fid">M18</span> Series, parallel, divider</b> อนุกรม ขนาน ตัวแบ่ง</p>
+        \[ Z_{\text{อนุกรม}} = Z_1 + Z_2, \qquad Z_1 \parallel Z_2 = \frac{Z_1Z_2}{Z_1 + Z_2}, \qquad \frac{V_o}{V_i} = \frac{Z_{\text{ล่าง}}}{Z_{\text{บน}} + Z_{\text{ล่าง}}} \]
+        <p class="tf-x">ตัวแบ่งแรงดันใช้ได้เมื่อ "ไม่มีอะไรดึงกระแส" ออกจากจุดเอาต์พุต (เอาต์พุตเปิดวงจร)</p>
+      </div>
+      <div class="tf" id="M19" data-k="check limits s to zero dc s to infinity high frequency short open ตรวจคำตอบ ลัดวงจร เปิดวงจร">
+        <p class="tf-n"><b><span class="fid">M19</span> Sanity checks</b> ตรวจคำตอบสองปลาย</p>
+        \[ s \to 0:\ \ sL \to 0\ (\text{ลัด}),\ \ \tfrac{1}{sC} \to \infty\ (\text{ขาด}) \qquad s \to \infty:\ \ \text{กลับกัน} \]
+        <p class="tf-x">แทน s = 0 ใน G(s) ต้องได้ค่าเดียวกับวงจร DC · ดีกรีตัวส่วน = จำนวน L และ C ที่เก็บพลังงานแยกกันได้</p>
+      </div>
+    </div>
+    <figure class="fgfig"><!--TFIG:tfm-limits--><svg viewBox="0 0 640 230" role="img" aria-label="ตรวจคำตอบด้วยกรณีสุดขั้ว: เมื่อ s เข้าใกล้ศูนย์ (DC) ตัวเหนี่ยวนำเหมือนลัดวงจร ตัวเก็บประจุเหมือนเปิดวงจร เมื่อ s เข้าใกล้อนันต์ (ความถี่สูงมาก) กลับกัน"><defs><marker id="lma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><text x="170" y="24" class="t" text-anchor="middle">s → 0  (DC, ความถี่ต่ำ)</text><text x="470" y="24" class="t" text-anchor="middle">s → ∞  (ความถี่สูงมาก)</text><line class="gr" x1="320" y1="10" x2="320" y2="220"/><text x="140" y="75" class="t">→</text><text x="80" y="100" class="s" text-anchor="middle">L: |Z| = |sL| → 0</text><text x="210" y="100" class="s" text-anchor="middle">ลัดวงจร (สายไฟ)</text><text x="140" y="165" class="t">→</text><text x="80" y="195" class="s" text-anchor="middle">C: |Z| = |1/sC| → ∞</text><text x="210" y="195" class="s" text-anchor="middle">เปิดวงจร (ขาด)</text><text x="440" y="75" class="t">→</text><text x="380" y="100" class="s" text-anchor="middle">L: |sL| → ∞</text><text x="510" y="100" class="s" text-anchor="middle">เปิดวงจร</text><text x="440" y="165" class="t">→</text><text x="380" y="195" class="s" text-anchor="middle">C: |1/sC| → 0</text><text x="510" y="195" class="s" text-anchor="middle">ลัดวงจร</text><path class="sw" d="M40 70 L60 70 M60 70 Q65 59 70 70 Q75 59 80 70 Q85 59 90 70 Q95 59 100 70 M100 70 L120 70 M170 70 L250 70 M40 160 L76.5 160 M83.5 160 L120 160 M76.5 173 L76.5 147 M83.5 173 L83.5 147 M170 160 L200 160 M220 160 L250 160 M340 70 L360 70 M360 70 Q365 59 370 70 Q375 59 380 70 Q385 59 390 70 Q395 59 400 70 M400 70 L420 70 M470 70 L500 70 M520 70 L550 70 M340 160 L376.5 160 M383.5 160 L420 160 M376.5 173 L376.5 147 M383.5 173 L383.5 147 M470 160 L550 160"/></svg><!--/TFIG--><figcaption>สองกรณีสุดขั้วนี้ตรวจคำตอบได้ภายในสิบวินาที นักศึกษาที่ทำโจทย์ผิดส่วนใหญ่จะจับผิดได้ด้วยวิธีนี้</figcaption></figure>
+    <div class="wx" id="ex-rc-z">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-3 · RC ด้วยวิธีอิมพีแดนซ์</span><h3>ทำตัวอย่าง 3.1-1 ซ้ำด้วยวิธีอิมพีแดนซ์ และหาเพิ่มอีกหนึ่งเอาต์พุต: แรงดันคร่อมตัวต้านทาน \(V_R/V_i\)</h3></div>
+      <ol class="steps">
+        <li><p>เปลี่ยนชิ้นส่วน: R คงเดิม, C → \(\tfrac{1}{sC}\) วงจรกลายเป็นตัวแบ่งแรงดันของ \(R\) กับ \(\tfrac{1}{sC}\) <a class="tag tf" href="#M18">M18</a></p></li>
+        <li><p>เอาต์พุตคร่อม C: \(\dfrac{V_C}{V_i} = \dfrac{1/(sC)}{R + 1/(sC)}\) คูณบนล่างด้วย \(sC\) → \(\dfrac{1}{RCs + 1}\) ได้คำตอบเดิมในบรรทัดเดียว</p></li>
+        <li><p>เอาต์พุตคร่อม R: \(\dfrac{V_R}{V_i} = \dfrac{R}{R + 1/(sC)} = \dfrac{RCs}{RCs + 1}\) ตรวจ <a class="tag tf" href="#M19">M19</a>: \(s = 0\) ได้ 0 (C ขาด ไม่มีกระแส ไม่มีแรงดันตก R ✓) · \(s \to \infty\) ได้ 1 (C ลัด แรงดันตกที่ R ทั้งหมด ✓)</p></li>
+      </ol>
+      <p class="answer">\(\dfrac{V_C}{V_i} = \dfrac{1}{0.1s + 1}\) (กรองผ่านต่ำ) · \(\dfrac{V_R}{V_i} = \dfrac{0.1s}{0.1s + 1}\) (กรองผ่านสูง มีศูนย์ที่ s = 0) · วงจรเดียวกัน ขั้วเดียวกันที่ −10 ต่างกันแค่ตัวเศษ</p>
+    </div>
+    <p class="check"><b>ข้อสังเกตสำคัญ:</b> เปลี่ยนเอาต์พุตแล้ว<strong>ตัวส่วนไม่เปลี่ยน</strong> ขั้วเป็นสมบัติของวงจร (ขึ้นกับว่า R L C ต่อกันอย่างไร) ส่วนตัวเศษขึ้นกับว่าเราวัดตรงไหน หลักนี้ใช้ตรวจคำตอบได้อีกทาง</p>
+    </section>
+
+    <!-- ============ 5 ============ -->
+    <section class="tsec" aria-labelledby="rl-rlc">
+    <h2 id="rl-rlc">วงจร RL และ RLC อนุกรม ทุกเอาต์พุต <span class="lv lv-b">พื้นฐาน</span></h2>
+    <div class="wx" id="ex-rl">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-4 · RL: เอาต์พุตเป็นแรงดันหรือกระแสก็ได้</span><h3>วงจร RL อนุกรม \(R = 10\ \Omega,\ L = 0.5\ \text{H}\) (เช่น ขดลวดรีเลย์หรือโซลินอยด์) จงหา \(V_R/V_i\) และ \(I/V_i\)</h3></div>
+      <figure class="fgfig"><!--TFIG:tfm-rl--><svg viewBox="0 0 540 220" role="img" aria-label="วงจร RL: แหล่งแรงดัน v_i ต่ออนุกรมกับ L แล้วต่อ R ลงกราวด์ เอาต์พุตคือแรงดันคร่อม R"><defs><marker id="rla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="60" cy="120" r="18"/><text x="32" y="124" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan>(t)</text><text x="82" y="103" class="a" text-anchor="middle">+</text><text x="82" y="151" class="a" text-anchor="middle">−</text><text x="175" y="32" class="t" text-anchor="middle">L</text><text x="324" y="124" class="t">R</text><path class="sw" d="M51 120 q4.5 -10 9 0 t9 0 M60 102 L60 50 L120 50 M120 50 L155 50 M155 50 Q160 39 165 50 Q170 39 175 50 Q180 39 185 50 Q190 39 195 50 M195 50 L230 50 M230 50 L300 50 M300 80 L300 100 L294 103.3 L306 110 L294 116.7 L306 123.3 L294 130 L306 136.7 L300 140 L300 160 M300 50 L300 80 M300 160 L300 190 M60 138 L60 190 L300 190 M300 50 L420 50 M300 190 L420 190"/><circle class="ar-h" cx="300" cy="50" r="3"/><circle class="ar-h" cx="300" cy="190" r="3"/><circle cx="420" cy="50" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="420" cy="190" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="420" y="79" class="a" text-anchor="middle">+</text><text x="420" y="173" class="a" text-anchor="middle">−</text><text x="436" y="124" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan> = v<tspan dy="4" style="font-size:.78em">R</tspan><tspan dy="-4">​</tspan></text><line class="ar" x1="110" y1="36" x2="140" y2="36" marker-end="url(#rla)"/><text x="96" y="34" class="s" text-anchor="end">i</text></svg><!--/TFIG--></figure>
+      <ol class="steps">
+        <li><p>อิมพีแดนซ์รวม \(Z = R + sL\) ดังนั้นกระแส \(I = \dfrac{V_i}{R + sL}\) → \(\dfrac{I}{V_i} = \dfrac{1}{Ls + R} = \dfrac{1}{0.5s + 10}\)</p></li>
+        <li><p>จัดรูปมาตรฐาน <a class="tag tf" href="#M17">M17</a>: หารด้วย R → \(\dfrac{1/R}{(L/R)s + 1} = \dfrac{0.1}{0.05s + 1}\) จึงได้ \(\tau = L/R = 0.05\) s และเกน DC = 0.1 A/V (= 1/R ตามกฎของโอห์มตอน L ลัดวงจร ✓)</p></li>
+        <li><p>แรงดันคร่อม R \(= R \cdot I\) → \(\dfrac{V_R}{V_i} = \dfrac{R}{Ls + R} = \dfrac{1}{0.05s + 1}\)</p></li>
+      </ol>
+      <p class="answer">\(\dfrac{I}{V_i} = \dfrac{0.1}{0.05s + 1}\) A/V · \(\dfrac{V_R}{V_i} = \dfrac{1}{0.05s + 1}\) · ป้อน 12 V กระแสขึ้นสู่ 1.2 A ด้วย τ = 50 ms หน่วยของ G(s) คือหน่วยเอาต์พุตต่อหน่วยอินพุต (ที่นี่ A/V = S)</p>
+    </div>
+
+    <h3 id="rlc">วงจร RLC อนุกรม: ระบบอันดับสองตัวแรก</h3>
+    <figure class="fgfig"><!--TFIG:tfm-rlc--><svg viewBox="0 0 600 240" role="img" aria-label="วงจร RLC อนุกรม: แหล่ง v_i ต่อ R L และ C อนุกรมกัน กระแส i เดียวกันไหลผ่านทุกตัว แรงดัน v_R v_L v_C เป็นเอาต์พุตที่เลือกได้"><defs><marker id="rlca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="60" cy="130" r="18"/><text x="32" y="134" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan>(t)</text><text x="82" y="113" class="a" text-anchor="middle">+</text><text x="82" y="161" class="a" text-anchor="middle">−</text><text x="150" y="30" class="t" text-anchor="middle">R</text><text x="290" y="30" class="t" text-anchor="middle">L</text><text x="452" y="134" class="t">C</text><text x="130" y="78" class="a" text-anchor="middle">+</text><text x="172" y="78" class="a" text-anchor="middle">−</text><text x="150" y="96" class="a" text-anchor="middle">v<tspan dy="4" style="font-size:.78em">R</tspan><tspan dy="-4">​</tspan></text><text x="262" y="78" class="a" text-anchor="middle">+</text><text x="318" y="78" class="a" text-anchor="middle">−</text><text x="290" y="96" class="a" text-anchor="middle">v<tspan dy="4" style="font-size:.78em">L</tspan><tspan dy="-4">​</tspan></text><text x="408" y="100" class="a" text-anchor="middle">+</text><text x="408" y="172" class="a" text-anchor="middle">−</text><text x="498" y="134" class="a">v<tspan dy="4" style="font-size:.78em">C</tspan><tspan dy="-4">​</tspan></text><line class="ar" x1="90" y1="36" x2="120" y2="36" marker-end="url(#rlca)"/><text x="82" y="34" class="s" text-anchor="end">i(t)</text><path class="sw" d="M51 130 q4.5 -10 9 0 t9 0 M60 112 L60 50 L100 50 M100 50 L127 50 L130.8 56 L138.5 44 L146.2 56 L153.8 44 L161.5 56 L169.2 44 L173 50 L200 50 M200 50 L240 50 M240 50 L270 50 M270 50 Q275 39 280 50 Q285 39 290 50 Q295 39 300 50 Q305 39 310 50 M310 50 L340 50 M340 50 L430 50 M430 50 L430 126.5 M430 133.5 L430 210 M417 126.5 L443 126.5 M417 133.5 L443 133.5 M60 148 L60 210 L430 210"/><text x="300" y="234" class="s" text-anchor="middle">กระแส i เดียวกันไหลผ่าน R, L, C  →  เลือกแรงดันตัวไหนเป็นเอาต์พุตก็ได้</text></svg><!--/TFIG--></figure>
+    <p>กระแส \(I\) ไหลผ่านทุกตัวเท่ากัน หากระแสครั้งเดียวแล้วคูณด้วยอิมพีแดนซ์ของตัวที่ต้องการก็ได้ทุกเอาต์พุต</p>
+    \[ I(s) = \frac{V_i(s)}{R + sL + \frac{1}{sC}} = \frac{sC\,V_i(s)}{LCs^2 + RCs + 1} \quad(\text{คูณบนล่างด้วย } sC) \]
+    <div class="tf-grid">
+      <div class="tf wide" id="M20" data-k="series rlc all outputs vc vr vl current second order natural frequency damping RLC อนุกรม ทุกเอาต์พุต">
+        <p class="tf-n"><b><span class="fid">M20</span> Series RLC, every output</b> RLC อนุกรม ครบทุกเอาต์พุต</p>
+        \[ \frac{V_C}{V_i} = \frac{1}{LCs^2 + RCs + 1}, \quad \frac{V_R}{V_i} = \frac{RCs}{LCs^2 + RCs + 1}, \quad \frac{V_L}{V_i} = \frac{LCs^2}{LCs^2 + RCs + 1}, \quad \frac{I}{V_i} = \frac{Cs}{LCs^2 + RCs + 1} \]
+        <p class="tf-x">ตัวส่วนเดียวกันหมด · \(\omega_n = \dfrac{1}{\sqrt{LC}}\) · \(\zeta = \dfrac R2\sqrt{\dfrac CL}\) · ศูนย์: \(V_C\) ไม่มี, \(V_R\) และ \(I\) มีที่ 0 หนึ่งตัว, \(V_L\) มีที่ 0 สองตัว · ตรวจ: \(V_C + V_R + V_L = V_i\) (บวกตัวเศษได้ตัวส่วนพอดี ✓)</p>
+      </div>
+    </div>
+    <div class="wx" id="ex-rlc">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-5 · RLC: จัดรูปอันดับสองแล้วอ่าน ωn และ ζ</span><h3>\(R = 10\ \Omega,\ L = 10\ \text{mH},\ C = 100\ \mu\text{F}\) จงหา \(V_C/V_i\) ในรูปมาตรฐาน พร้อม \(\omega_n\), \(\zeta\), ขั้ว และเปอร์เซ็นต์พุ่งเกิน</h3></div>
+      <ol class="steps">
+        <li><p>คำนวณสัมประสิทธิ์ก่อน: \(LC = (10^{-2})(10^{-4}) = 10^{-6}\), \(RC = (10)(10^{-4}) = 10^{-3}\) → \(\dfrac{V_C}{V_i} = \dfrac{1}{10^{-6}s^2 + 10^{-3}s + 1}\)</p></li>
+        <li><p>ทำให้สัมประสิทธิ์ \(s^2\) เป็น 1 <a class="tag tf" href="#M17">M17</a>: คูณบนล่างด้วย \(10^6\) → \(\dfrac{10^6}{s^2 + 1000s + 10^6}\)</p></li>
+        <li><p>เทียบกับ \(s^2 + 2\zeta\omega_ns + \omega_n^2\): \(\omega_n^2 = 10^6 \Rightarrow \omega_n = 1000\) rad/s และ \(2\zeta\omega_n = 1000 \Rightarrow \zeta = 0.5\) (ตรงกับสูตร \(\tfrac{R}{2}\sqrt{C/L} = 5\sqrt{0.01} = 0.5\) ✓)</p></li>
+        <li><p>ขั้ว: \(s = -\zeta\omega_n \pm j\omega_n\sqrt{1 - \zeta^2} = -500 \pm j866\) · พุ่งเกิน \(\%OS = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 16.3\%\)</p></li>
+      </ol>
+      <p class="answer">\(\dfrac{V_C}{V_i} = \dfrac{10^6}{s^2 + 1000s + 10^6}\) · \(\omega_n = 1000\) rad/s (159 Hz), \(\zeta = 0.5\), ขั้ว \(-500 \pm j866\) · ป้อนขั้นบันได 10 V แรงดัน C จะพุ่งไปถึงประมาณ 11.6 V ก่อนแกว่งเข้าที่ 10 V</p>
+    </div>
+    <p>ลองเพิ่ม R เป็น 20 Ω จะได้ \(\zeta = 1\) (หน่วงวิกฤต ไม่พุ่งเกินเลย) ลด R เป็น 2 Ω ได้ \(\zeta = 0.1\) แกว่งนานมาก R ทำหน้าที่ "เบรก" เหมือนโช้คอัปของรถ เรื่องนี้จะกลับมาอีกครั้งในชีท 3.2 ตอนเทียบกับมวล–สปริง–ดัมเปอร์</p>
+    </section>
+
+    <!-- ============ 6 ============ -->
+    <section class="tsec" aria-labelledby="loading">
+    <h2 id="loading">วงจรหลายชั้น ผลการโหลด และวิธีโนด <span class="lv lv-i">กลาง</span></h2>
+    <p>นี่คือจุดที่นักศึกษาตกหลุมกันมากที่สุด เห็นวงจร RC สองชั้นแล้วคิดว่า "ชั้นละ \(\tfrac{1}{RCs+1}\) ก็คูณกันสองที" คำตอบผิด เพราะชั้นที่สองดึงกระแสออกจากโหนดกลาง แรงดัน \(v_1\) จึงไม่เท่ากับตอนที่ชั้นแรกอยู่ลำพัง</p>
+    <figure class="fgfig"><!--TFIG:tfm-rc2--><svg viewBox="0 0 600 230" role="img" aria-label="วงจร RC สองชั้น: v_i ผ่าน R1 ไปโหนด v1 มี C1 ลงกราวด์ แล้วผ่าน R2 ไปโหนดเอาต์พุต v_o มี C2 ลงกราวด์ ชั้นที่สองดึงกระแสจากชั้นแรก (loading)"><defs><marker id="r2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="50" cy="120" r="18"/><text x="26" y="124" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan></text><text x="140" y="30" class="t" text-anchor="middle">R<tspan dy="4" style="font-size:.78em">1</tspan><tspan dy="-4">​</tspan></text><text x="262" y="124" class="t">C<tspan dy="4" style="font-size:.78em">1</tspan><tspan dy="-4">​</tspan></text><text x="380" y="30" class="t" text-anchor="middle">R<tspan dy="4" style="font-size:.78em">2</tspan><tspan dy="-4">​</tspan></text><text x="492" y="124" class="t">C<tspan dy="4" style="font-size:.78em">2</tspan><tspan dy="-4">​</tspan></text><path class="sw" d="M41 120 q4.5 -10 9 0 t9 0 M50 102 L50 50 L90 50 M90 50 L117 50 L120.8 56 L128.5 44 L136.2 56 L143.8 44 L151.5 56 L159.2 44 L163 50 L190 50 M190 50 L330 50 M240 50 L240 116.5 M240 123.5 L240 190 M227 116.5 L253 116.5 M227 123.5 L253 123.5 M330 50 L357 50 L360.8 56 L368.5 44 L376.2 56 L383.8 44 L391.5 56 L399.2 44 L403 50 L430 50 M430 50 L520 50 M470 50 L470 116.5 M470 123.5 L470 190 M457 116.5 L483 116.5 M457 123.5 L483 123.5 M50 138 L50 190 L520 190"/><circle class="ar-h" cx="240" cy="50" r="3"/><circle class="ar-h" cx="470" cy="50" r="3"/><circle class="ar-h" cx="240" cy="190" r="3"/><circle class="ar-h" cx="470" cy="190" r="3"/><circle cx="520" cy="50" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="520" cy="190" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="240" y="36" class="a" text-anchor="middle">v<tspan dy="4" style="font-size:.78em">1</tspan><tspan dy="-4">​</tspan></text><text x="536" y="124" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan></text><line class="ar" x1="300" y1="66" x2="300" y2="96" marker-end="url(#r2a)"/><text x="306" y="90" class="s">i<tspan dy="4" style="font-size:.78em">2</tspan><tspan dy="-4">​</tspan></text><text x="300" y="222" class="s" text-anchor="middle">ชั้นที่ 2 ดึงกระแส i₂ ออกจากโหนด v₁  →  G(s) ≠ (1/(R₁C₁s+1))·(1/(R₂C₂s+1))</text></svg><!--/TFIG--></figure>
+    <div class="wx" id="ex-rc2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-6 · RC สองชั้นด้วยวิธีโนด + กฎของคราเมอร์</span><h3>\(R_1 = R_2 = 1\ \text{k}\Omega,\ C_1 = C_2 = 100\ \mu\text{F}\) จงหา \(V_o/V_i\) แล้วเทียบกับคำตอบที่ (ผิด) จากการคูณสองชั้น</h3></div>
+      <ol class="steps">
+        <li><p>โหนดที่ไม่รู้ค่ามีสองโหนดคือ \(V_1\) และ \(V_o\) เขียน KCL "กระแสออกจากโหนดรวมกันเป็นศูนย์" โดยใช้ admittance \(sC\) ของตัวเก็บประจุ</p>
+          \[ \text{โหนด } V_1:\ \ \frac{V_1 - V_i}{R_1} + sC_1V_1 + \frac{V_1 - V_o}{R_2} = 0 \]
+          \[ \text{โหนด } V_o:\ \ \frac{V_o - V_1}{R_2} + sC_2V_o = 0 \]</li>
+        <li><p>จากโหนด \(V_o\): \(V_1 = (R_2C_2s + 1)V_o\) แทนลงในสมการแรกแล้วคูณด้วย \(R_1\) (หรือจัดเป็นเมทริกซ์แล้วใช้<a href="/learn/linear-algebra/cramers-rule/">กฎของคราเมอร์</a> ซึ่งทำงานกับตัวแปร s ได้เหมือนตัวเลข)</p>
+          \[ \frac{V_o}{V_i} = \frac{1}{R_1C_1R_2C_2\,s^2 + (R_1C_1 + R_2C_2 + R_1C_2)\,s + 1} \]</li>
+        <li><p>แทนค่า: \(R_1C_1 = R_2C_2 = R_1C_2 = 0.1\) → \(\dfrac{V_o}{V_i} = \dfrac{1}{0.01s^2 + 0.3s + 1}\) ขั้ว: \(s^2 + 30s + 100 = 0 \Rightarrow s = -3.82,\ -26.18\)</p></li>
+        <li><p>คำตอบที่ผิด (คูณสองชั้น): \(\dfrac{1}{(0.1s+1)^2} = \dfrac{1}{0.01s^2 + 0.2s + 1}\) ขั้วซ้ำที่ −10 สองตัว · ต่างกันที่พจน์ \(R_1C_2\,s\) ซึ่งเป็นผลการโหลดล้วน ๆ</p></li>
+      </ol>
+      <p class="answer">\(\dfrac{V_o}{V_i} = \dfrac{1}{0.01s^2 + 0.3s + 1}\) ขั้ว −3.82 และ −26.18 · ระบบจริงช้ากว่าที่คำตอบผิดทำนาย (ขั้วเด่น −3.82 อยู่ใกล้แกน jω กว่า −10) ถ้าใส่ออปแอมป์ตามแรงดัน (buffer) คั่นกลาง การคูณจึงจะถูก</p>
+    </div>
+    <div class="tf-grid">
+      <div class="tf wide" id="M21" data-k="loading effect cascade buffer two stage rc ladder ผลการโหลด สองชั้น บัฟเฟอร์">
+        <p class="tf-n"><b><span class="fid">M21</span> Loading effect</b> ผลการโหลดในวงจรสองชั้น</p>
+        \[ \frac{V_o}{V_i} = \frac{1}{R_1C_1R_2C_2\,s^2 + (R_1C_1 + R_2C_2 + \underbrace{R_1C_2}_{\text{โหลด}})\,s + 1} \ \ne\ \frac{1}{R_1C_1s + 1}\cdot\frac{1}{R_2C_2s + 1} \]
+        <p class="tf-x">คูณ G ของแต่ละชั้นได้ก็ต่อเมื่อชั้นหลังไม่ดึงกระแสจากชั้นหน้า (อิมพีแดนซ์อินพุตสูงมาก หรือมีบัฟเฟอร์) · หลักเดียวกับที่บล็อกไดอะแกรมต่ออนุกรมได้ใน<a href="/learn/control-systems/block-diagrams/">บทบล็อกไดอะแกรม</a></p>
+      </div>
+    </div>
+
+    <h3 id="lc-filter">วงจรกรอง LC ของบั๊กคอนเวอร์เตอร์</h3>
+    <p>วงจรนี้คือภาคเอาต์พุตของ<a href="/learn/power-electronics/buck-converter/">บั๊กคอนเวอร์เตอร์</a>ทุกตัว: L อนุกรม แล้ว C ขนานกับโหลด R ใช้ตัวแบ่งแรงดันที่ "ขาล่าง" เป็น \(R \parallel \tfrac{1}{sC}\)</p>
+    <figure class="fgfig"><!--TFIG:tfm-lcr--><svg viewBox="0 0 560 220" role="img" aria-label="วงจรกรอง LC ของบั๊กคอนเวอร์เตอร์: v_i ผ่าน L ไปโหนดเอาต์พุต ซึ่งมี C และโหลด R ขนานกันลงกราวด์"><defs><marker id="lca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="60" cy="120" r="18"/><text x="32" y="124" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan></text><text x="165" y="30" class="t" text-anchor="middle">L</text><text x="312" y="124" class="t">C</text><text x="410" y="124" class="t">R (โหลด)</text><path class="sw" d="M51 125 h4 v-10 h5 v10 h5 v-10 h4 M60 102 L60 50 L110 50 M110 50 L145 50 M145 50 Q150 39 155 50 Q160 39 165 50 Q170 39 175 50 Q180 39 185 50 M185 50 L220 50 M220 50 L460 50 M290 50 L290 116.5 M290 123.5 L290 190 M277 116.5 L303 116.5 M277 123.5 L303 123.5 M390 80 L390 100 L384 103.3 L396 110 L384 116.7 L396 123.3 L384 130 L396 136.7 L390 140 L390 160 M390 50 L390 80 M390 160 L390 190 M60 138 L60 190 L460 190"/><circle class="ar-h" cx="290" cy="50" r="3"/><circle class="ar-h" cx="390" cy="50" r="3"/><circle class="ar-h" cx="290" cy="190" r="3"/><circle class="ar-h" cx="390" cy="190" r="3"/><circle cx="460" cy="50" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="460" cy="190" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="460" y="79" class="a" text-anchor="middle">+</text><text x="460" y="173" class="a" text-anchor="middle">−</text><text x="476" y="124" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan></text></svg><!--/TFIG--></figure>
+    <div class="tf-grid">
+      <div class="tf wide" id="M22" data-k="lc filter buck converter output filter load resistor parallel second order วงจรกรอง LC บั๊ก">
+        <p class="tf-n"><b><span class="fid">M22</span> LC filter with load</b> วงจรกรอง LC มีโหลด R</p>
+        \[ Z_{\text{ล่าง}} = R \parallel \frac{1}{sC} = \frac{R}{RCs + 1}, \qquad \frac{V_o}{V_i} = \frac{Z_{\text{ล่าง}}}{sL + Z_{\text{ล่าง}}} = \frac{1}{LCs^2 + \frac{L}{R}s + 1} \]
+        <p class="tf-x">\(\omega_n = 1/\sqrt{LC}\) · \(\zeta = \dfrac{1}{2R}\sqrt{\dfrac LC}\) · โหลดเบา (R มาก) → ζ เล็ก ยอดเรโซแนนซ์สูง · ต่อยอดที่<a href="/learn/power-electronics/buck-transfer-functions/">ฟังก์ชันถ่ายโอนบั๊ก</a></p>
+      </div>
+    </div>
+    <div class="wx" id="ex-lc">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-7 · ฟิลเตอร์บั๊ก</span><h3>\(L = 100\ \mu\text{H},\ C = 100\ \mu\text{F},\ R = 5\ \Omega\) จงหา \(\omega_n\), \(\zeta\) และบอกว่าทำไมนักออกแบบแหล่งจ่ายถึงกังวลกับวงจรนี้</h3></div>
+      <ol class="steps">
+        <li><p><a class="tag tf" href="#M22">M22</a>: \(LC = 10^{-8}\), \(L/R = 2\times10^{-5}\) → \(\dfrac{V_o}{V_i} = \dfrac{1}{10^{-8}s^2 + 2\times10^{-5}s + 1}\)</p></li>
+        <li><p>\(\omega_n = 1/\sqrt{10^{-8}} = 10^4\) rad/s (1.59 kHz) · \(\zeta = \dfrac{1}{2(5)}\sqrt{\dfrac{10^{-4}}{10^{-4}}} = 0.1\)</p></li>
+      </ol>
+      <p class="answer">\(\omega_n = 10^4\) rad/s, \(\zeta = 0.1\) หน่วงน้อยมาก: ขั้นบันไดของแรงดันอินพุตทำให้เอาต์พุตพุ่งเกินถึง 73% และกราฟโบดมียอดเรโซแนนซ์สูงราว 14 dB ตัวควบคุมของคอนเวอร์เตอร์จึงต้องออกแบบมาชดเชยเรื่องนี้ (ดู<a href="/learn/control-systems/power-electronics-control/">ควบคุมตัวแปลงกำลัง</a>)</p>
+    </div>
+    </section>
+
+    <!-- ============ 7 ============ -->
+    <section class="tsec" aria-labelledby="opamp">
+    <h2 id="opamp">วงจรออปแอมป์: ตัวควบคุมที่สร้างได้จริง <span class="lv lv-i">กลาง</span></h2>
+    <p>ตัวควบคุมแบบแอนะล็อก (P, PI, PD, lead, lag) ส่วนใหญ่สร้างจากออปแอมป์หนึ่งตัวกับ R และ C ไม่กี่ตัว การหา G(s) ของมันง่ายกว่าวงจร RC สองชั้นเสียอีก ถ้าจำ "กฎทองสองข้อ" ของออปแอมป์อุดมคติที่ต่อป้อนกลับลบได้</p>
+    <ol>
+      <li><b>ไม่มีกระแสไหลเข้าขาอินพุต</b> (อิมพีแดนซ์อินพุตเป็นอนันต์)</li>
+      <li><b>แรงดันขาบวกเท่ากับขาลบ</b> ขาบวกลงกราวด์ ขาลบจึงเป็น "กราวด์เสมือน" \(V_- = 0\)</li>
+    </ol>
+    <figure class="fgfig"><!--TFIG:tfm-opamp--><svg viewBox="0 0 500 256" role="img" aria-label="ออปแอมป์ขยายกลับเฟสแบบทั่วไป: อินพุตผ่านอิมพีแดนซ์ Z_i เข้าขาลบ อิมพีแดนซ์ Z_f ป้อนกลับจากเอาต์พุตมาขาลบ ขาบวกลงกราวด์"><defs><marker id="oaa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="50" cy="140" r="18"/><text x="26" y="144" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan></text><path class="sw" d="M41 140 q4.5 -10 9 0 t9 0 M50 122 L50 110 L80 110 M80 110 L105 110 M165 110 L190 110"/><rect class="bx2" x="105" y="96" width="60" height="28" rx="6"/><text x="135" y="115" class="t" text-anchor="middle">Z<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan>(s)</text><text x="238" y="110.9" class="t">−</text><text x="238" y="147.1" class="t">+</text><path class="sw" d="M190 110 L230 110 M230 87.9 L314 124 L230 160.1 L230 87.9 M215 110 L215 50 M215 50 L240 50 M320 50 L345 50"/><rect class="bx2" x="240" y="36" width="80" height="28" rx="6"/><text x="280" y="55" class="t" text-anchor="middle">Z<tspan dy="4" style="font-size:.78em">f</tspan><tspan dy="-4">​</tspan>(s)</text><path class="sw" d="M345 50 L345 124 M314 124 L420 124 M230 142.1 L205 142.1 L205 200 M50 158 L50 200 L420 200 M205 200 L205 208 M195 208 L215 208 M199 212 L211 212 M203 216 L207 216"/><circle class="ar-h" cx="215" cy="110" r="3"/><circle class="ar-h" cx="345" cy="124" r="3"/><circle cx="420" cy="124" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="420" cy="200" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="436" y="166" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan></text><text x="200" y="104" class="s" text-anchor="end">v<tspan dy="4" style="font-size:.78em">−</tspan><tspan dy="-4">​</tspan></text><text x="250" y="244" class="s" text-anchor="middle">Vₒ/Vᵢ = −Z_f(s) / Z_i(s)  (f = feedback, i = input)</text></svg><!--/TFIG--></figure>
+    <p>กระแสที่ไหลผ่าน \(Z_i\) คือ \(\dfrac{V_i - 0}{Z_i}\) กระแสนี้ไหลเข้าขาลบไม่ได้ (กฎข้อ 1) จึงต้องไหลต่อผ่าน \(Z_f\) ทั้งหมด: \(\dfrac{V_i}{Z_i} = \dfrac{0 - V_o}{Z_f}\) จัดรูปได้สูตรเดียวที่ใช้กับทุกวงจรในหัวข้อนี้</p>
+    <div class="tf-grid">
+      <div class="tf wide" id="M23" data-k="op-amp inverting general formula -zf/zi virtual ground integrator low pass ออปแอมป์ กลับเฟส กราวด์เสมือน">
+        <p class="tf-n"><b><span class="fid">M23</span> Inverting op-amp stage</b> ออปแอมป์กลับเฟสแบบทั่วไป</p>
+        \[ \frac{V_o(s)}{V_i(s)} = -\frac{Z_f(s)}{Z_i(s)} \qquad \text{(ไม่กลับเฟส: } \tfrac{V_o}{V_i} = 1 + \tfrac{Z_f}{Z_i}\text{)} \]
+        <p class="tf-x">\(Z_i = R\), \(Z_f = \tfrac{1}{sC}\) → \(-\tfrac{1}{RCs}\) อินทิเกรเตอร์ · \(Z_f = R_2 \parallel \tfrac{1}{sC}\) → กรองผ่านต่ำ · \(Z_f = R_2 + \tfrac{1}{sC}\) → PI</p>
+      </div>
+      <div class="tf wide" id="M24" data-k="op-amp pi controller proportional integral kp ki R2/R1 1/(R1C) ตัวควบคุม PI ออปแอมป์">
+        <p class="tf-n"><b><span class="fid">M24</span> Op-amp PI controller</b> ตัวควบคุม PI ด้วยออปแอมป์</p>
+        \[ \frac{V_o}{V_i} = -\frac{R_2 + \frac{1}{sC}}{R_1} = -\frac{R_2Cs + 1}{R_1Cs} = -\Big(\underbrace{\frac{R_2}{R_1}}_{K_p} + \underbrace{\frac{1}{R_1C}}_{K_i}\cdot\frac1s\Big) \]
+        <p class="tf-x">เครื่องหมายลบแก้ได้ด้วยออปแอมป์กลับเฟสอีกตัวที่เกน −1 · ต่อยอดที่<a href="/learn/control-systems/pid/">ตัวควบคุม PID</a> และ<a href="/learn/power-electronics/analog-control/">ควบคุมด้วยออปแอมป์ในอิเล็กทรอนิกส์กำลัง</a></p>
+      </div>
+    </div>
+    <div class="tfm-figrow">
+      <figure class="fgfig"><!--TFIG:tfm-opamp-int--><svg viewBox="0 0 500 256" role="img" aria-label="วงจรอินทิเกรเตอร์ด้วยออปแอมป์: R ที่อินพุต C ที่ป้อนกลับ"><defs><marker id="oia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="50" cy="140" r="18"/><text x="26" y="144" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan></text><text x="135" y="92" class="t" text-anchor="middle">R</text><text x="238" y="110.9" class="t">−</text><text x="238" y="147.1" class="t">+</text><text x="280" y="30" class="t" text-anchor="middle">C</text><path class="sw" d="M41 140 q4.5 -10 9 0 t9 0 M50 122 L50 110 L80 110 M80 110 L113 110 L116.7 116 L124 104 L131.3 116 L138.7 104 L146 116 L153.3 104 L157 110 L190 110 M190 110 L230 110 M230 87.9 L314 124 L230 160.1 L230 87.9 M215 110 L215 50 M215 50 L276.5 50 M283.5 50 L345 50 M276.5 63 L276.5 37 M283.5 63 L283.5 37 M345 50 L345 124 M314 124 L420 124 M230 142.1 L205 142.1 L205 200 M50 158 L50 200 L420 200 M205 200 L205 208 M195 208 L215 208 M199 212 L211 212 M203 216 L207 216"/><circle class="ar-h" cx="215" cy="110" r="3"/><circle class="ar-h" cx="345" cy="124" r="3"/><circle cx="420" cy="124" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="420" cy="200" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="436" y="166" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan></text><text x="200" y="104" class="s" text-anchor="end">v<tspan dy="4" style="font-size:.78em">−</tspan><tspan dy="-4">​</tspan></text><text x="250" y="244" class="s" text-anchor="middle">อินทิเกรเตอร์: −1/(RCs)</text></svg><!--/TFIG--></figure>
+      <figure class="fgfig"><!--TFIG:tfm-opamp-lp--><svg viewBox="0 0 500 256" role="img" aria-label="วงจรกรองผ่านต่ำแบบแอกทีฟ: R1 ที่อินพุต R2 ขนานกับ C ที่ป้อนกลับ"><defs><marker id="ola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar-h" d="M0 0 L10 5 L0 10z"/></marker></defs><circle class="bx" cx="50" cy="140" r="18"/><text x="26" y="144" class="t" text-anchor="end">v<tspan dy="4" style="font-size:.78em">i</tspan><tspan dy="-4">​</tspan></text><text x="135" y="92" class="t" text-anchor="middle">R<tspan dy="4" style="font-size:.78em">1</tspan><tspan dy="-4">​</tspan></text><text x="238" y="110.9" class="t">−</text><text x="238" y="147.1" class="t">+</text><text x="280" y="14" class="t" text-anchor="middle">R<tspan dy="4" style="font-size:.78em">2</tspan><tspan dy="-4">​</tspan></text><text x="280" y="100" class="t" text-anchor="middle">C</text><path class="sw" d="M41 140 q4.5 -10 9 0 t9 0 M50 122 L50 110 L80 110 M80 110 L113 110 L116.7 116 L124 104 L131.3 116 L138.7 104 L146 116 L153.3 104 L157 110 L190 110 M190 110 L230 110 M230 87.9 L314 124 L230 160.1 L230 87.9 M215 110 L215 50 M215 50 L230 50 L230 28 L245 28 M245 28 L260 28 L263.3 34 L270 22 L276.7 34 L283.3 22 L290 34 L296.7 22 L300 28 L315 28 M315 28 L330 28 L330 50 L345 50 M230 50 L230 72 L245 72 M245 72 L276.5 72 M283.5 72 L315 72 M276.5 85 L276.5 59 M283.5 85 L283.5 59 M315 72 L330 72 L330 50 M345 50 L345 124 M314 124 L420 124 M230 142.1 L205 142.1 L205 200 M50 158 L50 200 L420 200 M205 200 L205 208 M195 208 L215 208 M199 212 L211 212 M203 216 L207 216"/><circle class="ar-h" cx="215" cy="110" r="3"/><circle class="ar-h" cx="345" cy="124" r="3"/><circle cx="420" cy="124" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><circle cx="420" cy="200" r="4" style="fill:var(--card);stroke:currentColor;stroke-width:1.6"/><text x="436" y="166" class="a">v<tspan dy="4" style="font-size:.78em">o</tspan><tspan dy="-4">​</tspan></text><text x="200" y="104" class="s" text-anchor="end">v<tspan dy="4" style="font-size:.78em">−</tspan><tspan dy="-4">​</tspan></text><text x="250" y="244" class="s" text-anchor="middle">กรองผ่านต่ำแอกทีฟ: −(R₂/R₁)/(R₂Cs+1)</text></svg><!--/TFIG--></figure>
+    </div>
+    <div class="wx" id="ex-opamp">
+      <div class="wx-head"><span class="mono">ตัวอย่าง 3.1-8 · กรองผ่านต่ำแอกทีฟ และ PI</span><h3>(ก) \(R_1 = 10\ \text{k}\Omega,\ R_2 = 100\ \text{k}\Omega,\ C = 0.1\ \mu\text{F}\) ต่อแบบกรองผ่านต่ำ (\(R_2\) ขนาน C) · (ข) ใช้ \(R_1 = 10\ \text{k}\Omega,\ R_2 = 100\ \text{k}\Omega,\ C = 1\ \mu\text{F}\) ต่อแบบ PI (\(R_2\) อนุกรม C) จงหา G(s) ทั้งสองวงจร</h3></div>
+      <ol class="steps">
+        <li><p>(ก) \(Z_f = R_2 \parallel \tfrac{1}{sC} = \dfrac{R_2}{R_2Cs + 1}\) แทนใน <a class="tag tf" href="#M23">M23</a>: \(\dfrac{V_o}{V_i} = -\dfrac{R_2/R_1}{R_2Cs + 1}\)</p></li>
+        <li><p>แทนค่า (ก): \(R_2/R_1 = 10\), \(R_2C = 10^5 \times 10^{-7} = 0.01\) s → \(-\dfrac{10}{0.01s + 1}\) เกน DC −10 (20 dB) ความถี่มุม \(1/0.01 = 100\) rad/s (15.9 Hz)</p></li>
+        <li><p>(ข) <a class="tag tf" href="#M24">M24</a>: \(R_2C = 0.1\), \(R_1C = 0.01\) → \(-\dfrac{0.1s + 1}{0.01s} = -\Big(10 + \dfrac{100}{s}\Big)\)</p></li>
+      </ol>
+      <p class="answer">(ก) \(-\dfrac{10}{0.01s+1}\) · (ข) \(-\dfrac{0.1s+1}{0.01s}\) คือ PI ที่ \(K_p = 10,\ K_i = 100\ \text{s}^{-1}\) มีขั้วที่ 0 (อินทิเกรเตอร์) และศูนย์ที่ −10</p>
+    </div>
+    </section>
+
+    <!-- ============ 8 ============ -->
+    <section class="tsec" aria-labelledby="mistakes">
+    <h2 id="mistakes">ข้อผิดพลาดที่เจอบ่อยในห้องสอบ</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ทำผิด</th><th>ทำไมผิด</th><th>แก้อย่างไร</th></tr></thead>
+      <tbody>
+        <tr><td>เขียน \(Z_C = sC\)</td><td>สับสนกับ admittance</td><td>ตรวจหน่วย: \(1/(sC)\) มีหน่วยโอห์ม \(sC\) มีหน่วยซีเมนส์</td></tr>
+        <tr><td>คูณ G ของวงจรสองชั้นที่ต่อตรง</td><td>ลืมผลการโหลด</td><td>เขียนโนดของวงจรทั้งก้อน หรือใส่บัฟเฟอร์ (M21)</td></tr>
+        <tr><td>ใส่เงื่อนไขเริ่มต้นลงใน G(s)</td><td>G(s) นิยามที่ IC = 0</td><td>ตัด \(y(0)\) ทิ้งตอนแปลงลาปลาซ (M13)</td></tr>
+        <tr><td>อ่าน τ จาก \(\frac{5}{2s+4}\) เป็น 2</td><td>ยังไม่จัดรูปมาตรฐาน</td><td>ทำค่าคงที่ตัวส่วนให้เป็น 1 ก่อน ได้ τ = 0.5 (M17)</td></tr>
+        <tr><td>อ่าน ωn จาก \(\frac{1}{LCs^2+RCs+1}\) เป็น \(\sqrt{RC}\)</td><td>สัมประสิทธิ์ \(s^2\) ยังไม่เป็น 1</td><td>หารด้วย LC ก่อน แล้วอ่าน \(\omega_n^2\) จากพจน์คงที่</td></tr>
+        <tr><td>ลืมเครื่องหมายลบของออปแอมป์กลับเฟส</td><td>ข้ามกฎกราวด์เสมือน</td><td>เขียน \(V_i/Z_i = -V_o/Z_f\) ทุกครั้ง</td></tr>
+      </tbody>
+    </table></div>
+    </section>
+
+    <!-- ============ 9 ============ -->
+    <section class="tsec" aria-labelledby="lab">
+    <h2 id="lab">แล็บฝึกหาฟังก์ชันถ่ายโอน: วงจรไฟฟ้า</h2>
+    <p>แล็บนี้มีสองโหมด <b>สำรวจ</b>: เลือกวงจร ปรับค่า R L C แล้วดูวิธีทำทีละบรรทัด G(s) ขั้วบนระนาบ s และกราฟผลตอบสนองขั้นบันไดเปลี่ยนตามทันที · <b>ฝึกทำโจทย์</b>: แล็บสุ่มวงจรและค่าให้ พิมพ์ G(s) ที่หาได้ เช่น <code>1/(0.1s+1)</code> หรือ <code>10^6/(s^2+1000s+10^6)</code> แล้วกดตรวจ แล็บจะเทียบคำตอบให้ว่าเหมือนกันทางคณิตศาสตร์หรือไม่ (เขียนรูปไหนก็ได้ที่เท่ากัน) ถ้าติดขัดกดขอคำใบ้ได้ทีละขั้น</p>
+    <div class="tfm-lab" id="tfmLab" data-group="elec" data-sys="rc,rl,rlc,rc2,lcr,opamp-inv,opamp-int,opamp-lp,opamp-pi"></div>
+    <p class="hint">เปิดแล็บแบบรวมทุกโดเมนได้ที่<a href="/learn/control-systems/tf-thermal-fluid/#lab">ท้ายชีท 3.3</a> · ลิงก์ตรงไปยังวงจรหนึ่งได้ เช่น <code>#lab=rlc</code></p>
+    </section>
+
+    <!-- ============ 10 ============ -->
+    <section class="tsec" aria-labelledby="exercises">
+    <h2 id="exercises">โจทย์ฝึกท้ายชีท 3.1</h2>
+    <p>ทำเองก่อน แล้วค่อยกดดูเฉลย ข้อที่มี ★ ใช้ความรู้เกินชีทนี้เล็กน้อย</p>
+    <ol class="tfm-ex">
+      <li><p>วงจร RC มี \(R = 4.7\ \text{k}\Omega,\ C = 22\ \mu\text{F}\) หา \(V_C/V_i\) ค่าคงเวลา และเวลาที่ใช้เข้าที่ (2%)</p>
+        <details><summary>เฉลย</summary><p>\(RC = 4700 \times 22\times10^{-6} = 0.1034\) s → \(G = \dfrac{1}{0.1034s + 1}\) · \(\tau = 103\) ms · \(t_s \approx 4\tau = 0.41\) s</p></details></li>
+      <li><p>วงจร RL \(R = 2\ \Omega,\ L = 40\ \text{mH}\) หา \(I/V_i\) ในรูปมาตรฐาน ป้อน 24 V กระแสสุดท้ายเท่าไร</p>
+        <details><summary>เฉลย</summary><p>\(\dfrac{I}{V_i} = \dfrac{1}{0.04s + 2} = \dfrac{0.5}{0.02s + 1}\) A/V · \(\tau = 20\) ms · \(I(\infty) = 0.5 \times 24 = 12\) A</p></details></li>
+      <li><p>วงจร RLC อนุกรม \(L = 1\ \text{H},\ C = 1\ \text{mF}\) ต้องการ \(\zeta = 0.7\) ต้องใช้ R เท่าไร และ \(\omega_n\) เป็นเท่าไร</p>
+        <details><summary>เฉลย</summary><p>\(\omega_n = 1/\sqrt{10^{-3}} = 31.6\) rad/s · \(\zeta = \tfrac R2\sqrt{C/L} \Rightarrow R = 2\zeta\sqrt{L/C} = 2(0.7)(31.6) = 44.3\ \Omega\)</p></details></li>
+      <li><p>จากวงจร RLC ข้อ 3 (ใช้ R ที่ได้) หา \(V_L/V_i\) แล้วตรวจด้วย \(s \to 0\) และ \(s \to \infty\)</p>
+        <details><summary>เฉลย</summary><p>\(\dfrac{V_L}{V_i} = \dfrac{LCs^2}{LCs^2 + RCs + 1} = \dfrac{0.001s^2}{0.001s^2 + 0.0443s + 1}\) · \(s = 0\): 0 (L ลัด ไม่มีแรงดันคร่อม ✓) · \(s \to \infty\): 1 (L ขาด แรงดันทั้งหมดตกที่ L ✓)</p></details></li>
+      <li><p>วงจร RC ต่อกลับด้าน (C อนุกรมก่อน แล้ว R ลงกราวด์) เอาต์พุตคร่อม R หา G(s) และบอกว่าเป็นวงจรกรองแบบไหน</p>
+        <details><summary>เฉลย</summary><p>\(\dfrac{V_R}{V_i} = \dfrac{R}{R + 1/(sC)} = \dfrac{RCs}{RCs + 1}\) กรองผ่านสูง (DC ผ่านไม่ได้ ความถี่สูงผ่านได้) มีศูนย์ที่ s = 0 ขั้วที่ \(-1/RC\)</p></details></li>
+      <li><p>RC สองชั้นแบบใส่บัฟเฟอร์คั่น \(R_1C_1 = 0.1,\ R_2C_2 = 0.02\) หา G(s) และขั้ว</p>
+        <details><summary>เฉลย</summary><p>มีบัฟเฟอร์จึงคูณได้: \(\dfrac{1}{(0.1s+1)(0.02s+1)} = \dfrac{1}{0.002s^2 + 0.12s + 1}\) ขั้วที่ −10 และ −50</p></details></li>
+      <li><p>ออปแอมป์กลับเฟสมี \(Z_i = R_1 = 10\ \text{k}\Omega\) และ \(Z_f = \tfrac{1}{sC}\) ที่ \(C = 1\ \mu\text{F}\) หา G(s) ป้อนขั้นบันได 0.5 V เอาต์พุตเป็นอย่างไร (ยังไม่อิ่มตัว)</p>
+        <details><summary>เฉลย</summary><p>\(G = -\dfrac{1}{0.01s}\) อินทิเกรเตอร์ · \(V_o(s) = -\dfrac{100}{s}\cdot\dfrac{0.5}{s}\) → \(v_o(t) = -50t\) V ลดลงเป็นเส้นตรง 50 V/s จนชนไฟเลี้ยง</p></details></li>
+      <li><p>ออกแบบตัวควบคุม PI ด้วยออปแอมป์ให้ได้ \(K_p = 2\) และ \(K_i = 50\ \text{s}^{-1}\) โดยใช้ \(C = 1\ \mu\text{F}\)</p>
+        <details><summary>เฉลย</summary><p>\(K_i = \dfrac{1}{R_1C} \Rightarrow R_1 = \dfrac{1}{50 \times 10^{-6}} = 20\ \text{k}\Omega\) · \(K_p = R_2/R_1 \Rightarrow R_2 = 40\ \text{k}\Omega\) · ศูนย์ที่ \(-1/(R_2C) = -25\)</p></details></li>
+      <li><p>★ วงจรกรอง LC ของบั๊ก \(L = 47\ \mu\text{H},\ C = 220\ \mu\text{F}\) ต้องการ \(\zeta \ge 0.3\) โหลด R ต้องไม่เกินเท่าไร (โหลดเบาคือ R มาก)</p>
+        <details><summary>เฉลย</summary><p>\(\zeta = \dfrac{1}{2R}\sqrt{L/C} \ge 0.3 \Rightarrow R \le \dfrac{\sqrt{L/C}}{0.6} = \dfrac{0.462}{0.6} = 0.77\ \Omega\) ที่โหลดเบากว่านี้ฟิลเตอร์จะหน่วงน้อย ζ ต่ำกว่า 0.3</p></details></li>
+      <li><p>★ วงจร: \(v_i\) → R อนุกรม → โหนดเอาต์พุตที่มี L ขนาน C ลงกราวด์ หา \(V_o/V_i\) แล้วบอกว่าที่ความถี่ใดเอาต์พุตใหญ่ที่สุด</p>
+        <details><summary>เฉลย</summary><p>\(Z_{\text{ล่าง}} = sL \parallel \tfrac{1}{sC} = \dfrac{sL}{LCs^2 + 1}\) → \(\dfrac{V_o}{V_i} = \dfrac{sL}{RLCs^2 + sL + R} = \dfrac{(1/RC)s}{s^2 + (1/RC)s + 1/(LC)}\) กรองผ่านแถบ ใหญ่ที่สุด (เท่ากับ 1) ที่ \(\omega = 1/\sqrt{LC}\)</p></details></li>
+    </ol>
+    <p>ทำครบแล้วไปต่อ<a href="/learn/control-systems/tf-mechanical/">ชีท 3.2 ระบบกลไกและมอเตอร์ไฟฟ้ากระแสตรง</a> จะเห็นว่าสมการของมวล สปริง ดัมเปอร์ หน้าตาเหมือน RLC ที่เพิ่งทำมาทุกอย่าง</p>
+    </section>
+
+    <!--faq-->
+    <div class="author">
+      <div class="avatar" aria-hidden="true"><span>มด</span></div>
+      <p><b>อาจารย์มด · ธีรวุฒิ แสวงบุญ</b><br>อาจารย์สาขาวิชาวิศวกรรมไฟฟ้า มหาวิทยาลัยราชภัฏธนบุรี สมุทรปราการ · <a href="/about/">ดูโปรไฟล์</a></p>
+    </div>
+    <!--pager-->
+  </article>
+</div>

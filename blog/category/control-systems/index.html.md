@@ -3,7 +3,7 @@ title: "บทความระบบควบคุมและ PID: หลั
 url: https://modsengineeringmath.com/blog/category/control-systems/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 > รวมบทความระบบควบคุมภาษาไทย PID controller คืออะไร ทำงานอย่างไร และคู่มือจูน PID ฉบับเต็มตั้งแต่ step test และ Ziegler–Nichols ไปจนถึง anti-windup พร้อมผลจำลองที่ตรวจแล้ว
@@ -36,7 +36,7 @@ PID Controller คืออะไร: Kp Ki Kd ทำงานอย่างไ
 
 ## เรียนต่อให้ลึกในคลังความรู้
 
-วิศวกรรมระบบควบคุม 26 หน้า →
+วิศวกรรมระบบควบคุม 29 หน้า →
 ตัวควบคุม PID
 การจูน PID พร้อมแล็บ
 บทความทั้งหมด
