@@ -3,7 +3,7 @@ title: "ตารางสูตรอินทิเกรต (Table of Integra
 url: https://modsengineeringmath.com/learn/integral-calculus/integral-table/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-14
+updated: 2026-12-01
 ---
 
 > ตารางสูตรอินทิเกรตทั้งหมดที่ใช้บ่อยในหน้าเดียว 64 สูตร: ยกกำลัง เลขชี้กำลัง ลอการิทึม ตรีโกณมิติ sec csc กำลังสอง รูปอาร์กแทนเจนต์ อาร์กไซน์ รากที่สอง ทีละส่วน ไฮเพอร์โบลิก สูตรลดกำลัง และอินทิกรัลจำกัดเขต ทุกสูตรตรวจด้วยการดิฟแล้ว พิมพ์เก็บไว้ได้
@@ -172,7 +172,7 @@ x ส่วนราก a² − x² |
 
 ## ผลคูณ: x กับ eˣ, ln x, sin x และฟังก์ชันผกผัน กลาง
 
-ผลคูณของฟังก์ชันต่างชนิดใช้การอินทิเกรตทีละส่วน $\int u\,dv=uv-\int v\,du$ เลือก u ตามลำดับ LIATE: Log, Inverse trig, Algebraic, Trig, Exponential
+ผลคูณของฟังก์ชันต่างชนิดใช้การอินทิเกรตทีละส่วน $\int u\,dv=uv-\int v\,du$ เลือก u ตามลำดับ LIATE: Log, Inverse trig, Algebraic, Trig, Exponential · ที่มาของสูตรและวิธีตาราง DI อยู่ที่อินทิเกรตทีละส่วน
 
 | # | อินทิกรัล | ผลลัพธ์ | ชื่อสูตร |
 

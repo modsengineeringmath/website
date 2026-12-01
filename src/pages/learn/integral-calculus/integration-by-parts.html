@@ -1,0 +1,839 @@
+<!--meta
+{
+  "title": "อินทิเกรตทีละส่วน (Integration by Parts): ที่มาของสูตร เลือก u กับ dv วิธีตาราง DI พร้อมโจทย์ | อาจารย์มด",
+  "h1": "อินทิเกรตทีละส่วน (Integration by Parts): ที่มาของสูตร การเลือก u กับ dv และวิธีตาราง (DI Method)",
+  "description": "อินทิเกรตทีละส่วนฉบับเต็ม: ทำไมอินทิกรัลไม่มีกฎผลคูณ พิสูจน์สูตร ∫u dv = uv − ∫v du จากกฎผลคูณของอนุพันธ์ หลักเลือก u และ dv (LIATE) เลือกผิดแล้วเกิดอะไรพร้อมชื่อเรียกสากล วิธีตาราง DI หยุดได้ 3 แบบ โจทย์ประยุกต์ โจทย์ซับซ้อน โจทย์ย้อนกลับ และโจทย์หาจุดผิด",
+  "ogTitle": "อินทิเกรตทีละส่วน: ที่มาของสูตร เลือก u กับ dv และวิธีตาราง DI",
+  "lesson": "integral-calculus",
+  "sub": "integration-by-parts",
+  "nav": "int",
+  "katex": true,
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "level": ["High school", "Undergraduate"],
+  "keywords": ["อินทิเกรตทีละส่วน", "integration by parts", "อินทิเกรต by parts", "สูตรอินทิเกรตทีละส่วน", "บายพาร์ท", "วิธีตาราง", "tabular integration", "DI method", "LIATE", "ILATE", "เลือก u กับ dv", "อินทิเกรตผลคูณ", "อินทิเกรตแบบวนกลับ", "reduction formula"],
+  "about": ["Integration by parts", "Tabular integration", "LIATE rule", "Product rule", "Reduction formula", "Nonelementary integral", "Liouville's theorem", "Gamma function"],
+  "scripts": ["/assets/integral.js"],
+  "og": {"title": "อินทิเกรตทีละส่วน", "sub": "ที่มาของสูตร · เลือก u กับ dv · เลือกผิดเกิดอะไร · วิธีตาราง DI หยุด 3 แบบ · โจทย์ย้อนกลับ", "eyebrow": "บทที่ 5.5 · Integration by Parts", "sym": "∫u dv"},
+  "faq": [
+    {"q": "อินทิเกรตทีละส่วน (integration by parts) คืออะไร ใช้เมื่อไร?", "a": "คือสูตร \\(\\int u\\,dv = uv - \\int v\\,du\\) ที่ได้จากการอินทิเกรตกฎผลคูณของอนุพันธ์ ใช้กับผลคูณของฟังก์ชันต่างชนิด เช่น \\(x e^x\\), \\(x\\sin x\\), \\(x^3\\ln x\\), \\(e^x\\cos x\\) และฟังก์ชันตัวเดียวที่อินทิเกรตตรง ๆ ไม่ได้ เช่น \\(\\ln x\\), \\(\\arctan x\\) สูตรนี้ไม่ได้ให้คำตอบทันที แต่แลกโจทย์เดิมเป็น \\(\\int v\\,du\\) ซึ่งควรง่ายกว่า"},
+    {"q": "เลือก u กับ dv อย่างไร?", "a": "ใช้ลำดับ LIATE: Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential ตัวที่มาก่อนเป็น u ตัวที่เหลือเป็น dv เหตุผลคือ u ควรดิฟแล้วง่ายลง และ dv ต้องอินทิเกรตได้ LIATE เป็นแนวทาง ไม่ใช่กฎบังคับ เช่น \\(\\int x^3 e^{x^2}\\,dx\\) ต้องให้ \\(u = x^2\\) และ \\(dv = x e^{x^2}\\,dx\\)"},
+    {"q": "วิธีตาราง (DI method) ใช้ได้กับทุกข้อไหม?", "a": "ใช้ได้ทุกข้อที่ใช้ทีละส่วน แต่ต้องรู้ว่าจะหยุดตอนไหน หยุดได้ 3 แบบ: (1) คอลัมน์ D เป็นศูนย์ (พหุนามคูณ eˣ, sin, cos) (2) ผลคูณในแถวเดียวกันอินทิเกรตได้ (ln x หรือ arctan x คูณพหุนาม) (3) ผลคูณในแถววนกลับเป็นโจทย์เดิม (eˣ คูณ sin หรือ cos) แล้วย้ายข้างแก้สมการ"},
+    {"q": "ตอนหา v จาก dv ทำไมไม่ต้องบวก C?", "a": "เพราะถ้าใช้ \\(v + K\\) แทน \\(v\\) พจน์ \\(Ku\\) ใน \\(uv\\) จะหักล้างกับ \\(-\\int K\\,du = -Ku\\) พอดี ผลลัพธ์ไม่เปลี่ยน จึงเลือก \\(K = 0\\) แล้วบวก C ครั้งเดียวตอนจบ"},
+    {"q": "ทำไม ∫eˣ sin x dx ทำทีละส่วนสองรอบแล้วได้ 0 = 0?", "a": "เพราะรอบที่สองเลือก u สลับชนิดกับรอบแรก (รอบแรกให้ u เป็นตรีโกณ รอบสองให้ u เป็น eˣ) ขั้นที่สองจึงย้อนขั้นแรกพอดี ได้ I = I ที่จริงแต่ไม่มีข้อมูล วิธีแก้คือให้ u เป็นชนิดเดิมทั้งสองรอบ จะได้ \\(I = e^x\\sin x - e^x\\cos x - I\\) แล้วย้ายข้าง"},
+    {"q": "ทีละส่วนกับการเปลี่ยนตัวแปร u ต่างกันอย่างไร?", "a": "การเปลี่ยนตัวแปรย้อนกฎลูกโซ่ ใช้เมื่อมีฟังก์ชันซ้อนกับอนุพันธ์ของก้อนข้างในคูณอยู่ เช่น \\(x e^{x^2}\\) ส่วนทีละส่วนย้อนกฎผลคูณ ใช้เมื่อเป็นผลคูณของสองชนิดที่ไม่เกี่ยวกันแบบนั้น เช่น \\(x e^x\\) ควรตรวจการเปลี่ยนตัวแปรก่อนเสมอ เพราะสั้นกว่า"}
+  ]
+}
+-->
+<div class="wrap lesson-wrap lesson-layout">
+  <aside class="lesson-side"><!--toc--></aside>
+  <article class="lesson int-page la-page" id="intArticle">
+    <header>
+      <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/learn/">คลังความรู้</a></li><li><a href="/learn/integral-calculus/">อินทิกรัล</a></li><li>อินทิเกรตทีละส่วน</li></ol>
+      <!--series-nav-->
+      <p class="eyebrow">// บทที่ 5.5 · อินทิกรัล · Integration by Parts</p>
+      <h1>อินทิเกรตทีละส่วน (Integration by Parts): ที่มาของสูตร การเลือก u กับ dv และวิธีตาราง (DI Method)</h1>
+      <p class="lede">หน้านี้เริ่มจากคำถามว่าทำไมอินทิกรัลไม่มีกฎผลคูณแบบอนุพันธ์ แล้วพิสูจน์สูตรทีละส่วนจากกฎผลคูณ ต่อด้วยหลักเลือก u กับ dv และสิ่งที่เกิดเมื่อเลือกผิด หัวใจของหน้าคือ<strong>วิธีตาราง (DI method)</strong> ไล่จากข้อง่ายไปจนถึงข้อที่วนกลับ ปิดท้ายด้วยโจทย์ประยุกต์ โจทย์ซับซ้อน โจทย์ถามย้อนกลับ และโจทย์หาจุดผิด ทุกคำตอบตรวจด้วยการดิฟกลับและด้วยโปรแกรม sympy แล้ว</p>
+      <div class="lesson-meta"><span>เขียนโดย <a href="/about/">อาจารย์มด</a></span><span>อัปเดต <!--updated--></span></div>
+      <div class="trig-quick">
+        <a class="btn btn-primary btn-sm" href="#tabular">วิธีตาราง DI</a>
+        <a class="btn btn-ghost btn-sm" href="#derivation">ที่มาของสูตร</a>
+        <a class="btn btn-ghost btn-sm" href="#choose-u">เลือก u กับ dv</a>
+        <a class="btn btn-ghost btn-sm" href="#wrong-choice">เลือกผิดเกิดอะไร</a>
+        <a class="btn btn-ghost btn-sm" href="#selection-summary">สรุปการเลือก</a>
+        <a class="btn btn-ghost btn-sm" href="#reverse">โจทย์ย้อนกลับ</a>
+      </div>
+      <div class="tldr">
+        <b>สรุปใน 30 วินาที</b>
+        <ul>
+          <li>อินทิกรัลไม่มีกฎผลคูณ: \(\int fg\,dx \ne \int f\,dx\cdot\int g\,dx\) ทีละส่วนจึงไม่ใช่สูตรสำเร็จ แต่เป็นการ “แลก” โจทย์เดิมเป็นโจทย์ใหม่ที่ควรง่ายกว่า</li>
+          <li>สูตรได้จากการอินทิเกรตกฎผลคูณของอนุพันธ์: \(\int u\,dv = uv - \int v\,du\)</li>
+          <li>เลือก u ตามลำดับ LIATE (ln, arctan, พหุนาม, ตรีโกณ, eˣ) ตัวที่มาก่อนเป็น u ตัวที่เหลือเป็น dv</li>
+          <li>ถ้าต้องทำหลายรอบ ใช้วิธีตาราง: ดิฟคอลัมน์ D อินทิเกรตคอลัมน์ I คูณทแยงลง เครื่องหมายสลับ + − + − และหยุดได้ 3 แบบ</li>
+        </ul>
+      </div>
+      <div class="int-legend" aria-label="ความหมายของสีในวิธีทำ">
+        <b class="mono">อ่านวิธีทำ</b>
+        <span><i class="lg-u"></i>u และ du</span>
+        <span><i class="lg-p"></i>dv และ v</span>
+        <span><i class="lg-f"></i>สูตรหรือพจน์ที่กำลังใช้</span>
+        <span><i class="lg-x"></i>เส้นแดง = ตัดหรือหักล้างกัน</span>
+      </div>
+      <div class="toc-inline"><!--toc--></div>
+    </header>
+
+    <div class="tf-filter" role="group" aria-label="โหมดฝึกทำ">
+      <span class="mono">ลองทำเองก่อน: ซ่อนวิธีทำทุกตัวอย่าง แล้วกดดูทีละขั้น</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="practiceBtn" aria-pressed="false">โหมดฝึกทำ: ซ่อนวิธีทำ</button>
+    </div>
+
+    <!-- ============ 1. WHY NO PRODUCT RULE ============ -->
+    <section class="tsec" aria-labelledby="why-no-product-rule">
+    <h2 id="why-no-product-rule">ทำไมอินทิกรัลไม่มีกฎผลคูณ (No Product Rule for Integrals) <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ตอนเรียนอนุพันธ์ เรามีกฎผลคูณ (product rule) ใช้ได้กับผลคูณทุกคู่ รู้อนุพันธ์ของแต่ละตัวก็หาอนุพันธ์ของผลคูณได้ทันที แต่ฝั่งอินทิกรัลไม่มีสูตรคู่กันแบบนั้น วางสองการ์ดเทียบกันจะเห็นความต่าง</p>
+    <div class="tf-grid">
+      <div class="tf" id="B1" data-k="product rule derivative กฎผลคูณ อนุพันธ์ ดิฟผลคูณ">
+        <p class="tf-n"><b><span class="fid">B1</span> Product rule (derivatives)</b> กฎผลคูณของอนุพันธ์</p>
+        \[ \frac{d}{dx}\big[f(x)\,g(x)\big] = f'(x)\,g(x) + f(x)\,g'(x) \]
+        <p class="tf-x">รู้ \(f'\) กับ \(g'\) ก็หาอนุพันธ์ของผลคูณได้เสมอ</p>
+      </div>
+      <div class="tf warn" id="B2" data-k="no product rule integral ไม่มีกฎผลคูณ อินทิกรัลของผลคูณ">
+        <p class="tf-n"><b><span class="fid">B2</span> No product rule for integrals</b> อินทิกรัลไม่มีกฎผลคูณ</p>
+        \[ \int f(x)\,g(x)\,dx \ne \int f(x)\,dx \cdot \int g(x)\,dx \]
+        <p class="tf-x">รู้อินทิกรัลของแต่ละตัว ก็ยังบอกอินทิกรัลของผลคูณไม่ได้ (คุณสมบัติ <a href="/learn/integral-calculus/#P6">P6</a> ในหน้าหลัก)</p>
+      </div>
+    </div>
+
+    <div class="note warn"><b>ลองกับตัวอย่างที่ง่ายที่สุด \(\int x\cdot x\,dx\)</b><br>
+      ถ้าอินทิเกรตแยกแล้วคูณ: \(\int x\,dx\cdot\int x\,dx = \tfrac{x^2}{2}\cdot\tfrac{x^2}{2} = \tfrac{x^4}{4}\) ดิฟกลับได้ \(x^3\) ไม่ใช่ \(x^2\) จึงผิด · ที่ถูกคือรวมเป็น \(x^2\) ก่อน แล้วได้ \(\int x^2\,dx = \tfrac{x^3}{3} + C\)</div>
+
+    <h3 id="why-local">เหตุผลที่ 1: อนุพันธ์ดูแค่จุดเดียว อินทิกรัลสะสมทั้งช่วง</h3>
+    <p>กฎผลคูณของอนุพันธ์เกิดได้เพราะอนุพันธ์ดูการเปลี่ยนแปลงเล็ก ๆ ที่จุดเดียว เมื่อ \(f\) เปลี่ยนไป \(\Delta f\) และ \(g\) เปลี่ยนไป \(\Delta g\)</p>
+    \[ \begin{aligned} \Delta(fg) &= (f+\Delta f)(g+\Delta g) - fg \\ &= f\,\Delta g + g\,\Delta f + \rc{\Delta f\,\Delta g} \end{aligned} \]
+    <p>หารด้วย \(\Delta x\) แล้วให้ \(\Delta x \to 0\) พจน์สุดท้ายเป็น “เล็กคูณเล็ก” จึงหายไป เหลือ \(f g' + g f'\) พอดี ส่วนอินทิกรัลคือผลรวมของ \(f(x)\,g(x)\,\Delta x\) <em>ตลอดทั้งช่วง</em> ค่าของ \(f\) กับ \(g\) ที่จุดเดียวกันต้องคูณกันก่อนแล้วจึงสะสม ผลรวมของ \(f\) และผลรวมของ \(g\) ที่แยกกันสะสมมา จึงไม่มีข้อมูลพอจะบอกผลรวมของผลคูณ</p>
+    <p>ตัวอย่างจากงานไฟฟ้าทำให้เห็นชัดที่สุด ให้แรงดันและกระแสในหนึ่งคาบ \(0 \le t \le 2\pi\) เป็นสองกรณี</p>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>กรณี</th><th>\(\int_0^{2\pi} v\,dt\)</th><th>\(\int_0^{2\pi} i\,dt\)</th><th>\(\int_0^{2\pi} v\,i\,dt\) (พลังงาน)</th></tr></thead>
+      <tbody>
+        <tr><td>\(v = \sin t,\ i = \sin t\) (ตัวต้านทาน)</td><td>\(0\)</td><td>\(0\)</td><td>\(\int_0^{2\pi}\sin^2 t\,dt = \pi\)</td></tr>
+        <tr><td>\(v = \sin t,\ i = \cos t\) (ตัวเก็บประจุ ต่างเฟส 90°)</td><td>\(0\)</td><td>\(0\)</td><td>\(\int_0^{2\pi}\sin t\cos t\,dt = 0\)</td></tr>
+      </tbody>
+    </table></div>
+    <p>อินทิกรัลของแต่ละตัวเท่ากันทุกช่อง แต่อินทิกรัลของผลคูณได้ \(\pi\) กับ \(0\) ถ้ามีสูตรใดที่คำนวณ \(\int vi\,dt\) จาก \(\int v\,dt\) และ \(\int i\,dt\) ได้ สองกรณีนี้ต้องได้ค่าเท่ากัน จึงเป็นไปไม่ได้ ในทางไฟฟ้า นี่คือเหตุผลที่กำลังจริงต้องคิดจากผลคูณ \(v\,i\) ทีละขณะ (ดู<a href="/learn/power-factor/">เพาเวอร์แฟกเตอร์</a>)</p>
+
+    <h3 id="why-nonelementary">เหตุผลที่ 2: ผลคูณบางคู่ไม่มีปฏิยานุพันธ์ในรูปฟังก์ชันพื้นฐานเลย</h3>
+    <p>\(\int e^x\,dx = e^x\) และ \(\int \tfrac{1}{x}\,dx = \ln|x|\) เป็นฟังก์ชันพื้นฐานทั้งคู่ แต่ผลคูณ \(\int \tfrac{e^x}{x}\,dx\) พิสูจน์ได้ว่าเขียนเป็นฟังก์ชันพื้นฐาน (พหุนาม เลขชี้กำลัง ลอการิทึม ตรีโกณ และการประกอบกันของมัน) ไม่ได้เลย ผลนี้มาจาก<strong>ทฤษฎีบทของลียูวิลล์ (Liouville's theorem)</strong> อินทิกรัลแบบนี้เรียกว่า <strong>nonelementary integral</strong> นักคณิตศาสตร์ตั้งชื่อฟังก์ชันใหม่ให้มัน คือ exponential integral \(\operatorname{Ei}(x)\) เช่นเดียวกับ \(\int \tfrac{\sin x}{x}\,dx = \operatorname{Si}(x)\) ถ้ามีกฎผลคูณสำหรับอินทิกรัลที่ให้คำตอบเป็นฟังก์ชันพื้นฐานเสมอ ผลคูณสองคู่นี้ต้องอินทิเกรตได้ จึงไม่มีกฎแบบนั้น</p>
+
+    <h3 id="trade">ทีละส่วนจึงไม่ใช่ “สูตรผลคูณ” แต่เป็นการแลกโจทย์</h3>
+    <p>สิ่งที่ดีที่สุดที่ทำได้คือย้อนกฎผลคูณ B1 ซึ่งจะได้สูตรที่<strong>ย้ายงาน</strong>จากอินทิกรัลหนึ่งไปอีกอินทิกรัลหนึ่ง ไม่ได้ทำงานให้จบในขั้นเดียว ถ้าโจทย์ใหม่ง่ายกว่าเดิม เราชนะ ถ้ายากกว่าเดิม เราแพ้ ทั้งหมดขึ้นกับว่าเราเลือกแบ่งผลคูณอย่างไร หัวข้อที่เหลือของหน้านี้จึงว่าด้วยการเลือกเกือบทั้งหมด</p>
+    </section>
+
+    <!-- ============ 2. DERIVATION ============ -->
+    <section class="tsec" aria-labelledby="derivation">
+    <h2 id="derivation">ที่มาของสูตร: เริ่มจากกฎผลคูณของอนุพันธ์ <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ให้ \(u = u(x)\) และ \(v = v(x)\) เป็นฟังก์ชันที่ดิฟได้ แล้วทำสี่ขั้นนี้</p>
+    <div class="wx" id="ex-derive">
+      <div class="wx-head"><span class="mono">พิสูจน์ · จากกฎผลคูณสู่สูตรทีละส่วน</span><h3>พิสูจน์ \(\displaystyle\int u\,dv = uv - \int v\,du\)</h3></div>
+      <ol class="steps">
+        <li><p>เขียนกฎผลคูณ <a class="tag tf" href="#B1">B1</a> ด้วยตัวแปร u และ v</p>
+          \[ \frac{d}{dx}(uv) = u'v + uv' \]</li>
+        <li><p>อินทิเกรตทั้งสองข้างเทียบกับ x ฝั่งซ้ายเป็นอินทิกรัลของอนุพันธ์ จึงได้ \(uv\) กลับมา <a class="tag tp" href="/learn/integral-calculus/#P5">P5</a> และฝั่งขวาแยกทีละพจน์ได้ <a class="tag tp" href="/learn/integral-calculus/#P2">P2</a></p>
+          \[ uv = \int u'v\,dx + \int uv'\,dx \]
+          <p>ค่าคงที่ของฝั่งซ้ายยังซ่อนอยู่ในอินทิกรัลไม่จำกัดเขตฝั่งขวา จึงยังไม่ต้องเขียน C</p></li>
+        <li><p>ย้าย \(\int u'v\,dx\) ไปอีกข้าง</p>
+          \[ \int u\,v'\,dx = uv - \int v\,u'\,dx \]</li>
+        <li><p>เขียนแบบย่อด้วยดิฟเฟอเรนเชียล \(dv = v'\,dx\) และ \(du = u'\,dx\)</p>
+          \[ \int \hlU{u}\,\hlP{dv} = \hlU{u}\,\hlP{v} - \int \hlP{v}\,\hlU{du} \]</li>
+      </ol>
+      <p class="answer">ได้สูตรทีละส่วน <a class="tag tf" href="#B3">B3</a> ชื่อ “ทีละส่วน” (by parts) มาจากการแบ่งตัวถูกอินทิเกรตเป็นสองส่วน คือ u กับ dv ส่วนเครื่องหมายลบมาจากการย้ายข้างในขั้นที่ 3</p>
+    </div>
+
+    <div class="tf-grid">
+      <div class="tf wide" id="B3" data-k="integration by parts formula สูตรทีละส่วน u dv uv v du บายพาร์ท">
+        <p class="tf-n"><b><span class="fid">B3</span> Integration by parts</b> สูตรอินทิเกรตทีละส่วน</p>
+        \[ \int u\,dv = uv - \int v\,du \]
+        <p class="tf-x">รูปเดียวกันเมื่อเขียนด้วย x: \(\int f(x)\,g'(x)\,dx = f(x)\,g(x) - \int f'(x)\,g(x)\,dx\) · ท่องว่า “ยูวี ลบ อินทิกรัล วีดียู” (ตำราอังกฤษใช้ “ultraviolet voodoo”) · สูตรเดียวกับ <a href="/learn/integral-calculus/#T3">T3</a> ในหน้าหลัก</p>
+      </div>
+      <div class="tf wide" id="B4" data-k="definite integration by parts จำกัดเขต ขอบเขต uv">
+        <p class="tf-n"><b><span class="fid">B4</span> Integration by parts, definite</b> ทีละส่วนแบบจำกัดเขต</p>
+        \[ \int_a^b u\,dv = \Big[uv\Big]_a^b - \int_a^b v\,du \]
+        <p class="tf-x">แทนขอบเขตกับ \(uv\) ได้ทันที ไม่ต้องรอให้เสร็จทั้งข้อ · ไม่มี C เพราะหักล้างกันเอง</p>
+      </div>
+    </div>
+
+    <h3 id="no-c-in-v">ตอนหา v จาก dv ทำไมไม่ต้องบวก C</h3>
+    <p>สมมติเติมค่าคงที่ K ให้ v แล้วใส่ในสูตรทุกที่</p>
+    \[ \begin{aligned} &u\,(v+K) - \int (v+K)\,du \\ &= uv + \rc{Ku} - \int v\,du - \rc{Ku} \\ &= uv - \int v\,du \end{aligned} \]
+    <p>K หักล้างกันเองเสมอ จึงเลือก \(K = 0\) ให้สั้นที่สุด แล้วบวก C ครั้งเดียวตอนจบ แต่บางข้อ เลือก K เป็นค่าพิเศษแล้วช่วยลดงานได้ ดูเคล็ดลับในตัวอย่าง <a href="#ex-d6">D6</a></p>
+
+    <h3 id="geometry">ความหมายเชิงเรขาคณิต: พื้นที่สองส่วนรวมกันเป็นสี่เหลี่ยม</h3>
+    <p>วาดเส้นโค้งในระนาบ u–v จากจุด \((u_1, v_1)\) ไป \((u_2, v_2)\) พื้นที่ใต้เส้นโค้ง (มองจากแกน u) คือ \(\int v\,du\) และพื้นที่ทางซ้ายของเส้นโค้ง (มองจากแกน v) คือ \(\int u\,dv\)</p>
+    <figure class="lt-wide"><svg class="mf" viewBox="0 0 520 300" role="img" aria-label="พื้นที่ใต้เส้นโค้งคืออินทิกรัล v du พื้นที่ทางซ้ายของเส้นโค้งคืออินทิกรัล u dv รวมกันเท่ากับ u2 v2 ลบ u1 v1">
+      <rect class="mf-bg" x="10" y="10" width="500" height="280" rx="6"/>
+      <path class="mf-fill2" d="M60 200 L170 200 C250 195 330 150 400 70 L60 70 Z"/>
+      <path class="mf-fill" d="M170 260 L170 200 C250 195 330 150 400 70 L400 260 Z"/>
+      <rect class="mf-dash" x="60" y="200" width="110" height="60"/>
+      <line class="mf-dash" x1="400" y1="70" x2="400" y2="260"/>
+      <line class="mf-dash" x1="60" y1="70" x2="400" y2="70"/>
+      <line class="mf-ax" x1="60" y1="260" x2="484" y2="260"/>
+      <line class="mf-ax" x1="60" y1="260" x2="60" y2="26"/>
+      <path class="mf-dot" d="M490 260 l-10 -4 v8 z"/>
+      <path class="mf-dot" d="M60 20 l-4 10 h8 z"/>
+      <path class="mf-sig" d="M170 200 C250 195 330 150 400 70"/>
+      <circle class="mf-dot" cx="170" cy="200" r="4"/>
+      <circle class="mf-dot" cx="400" cy="70" r="4"/>
+      <text class="mf-h" x="300" y="228" text-anchor="middle">∫ v du</text>
+      <text class="mf-k" x="300" y="246" text-anchor="middle">ใต้เส้นโค้ง</text>
+      <text class="mf-h" x="190" y="125" text-anchor="middle">∫ u dv</text>
+      <text class="mf-k" x="190" y="143" text-anchor="middle">ทางซ้ายของเส้นโค้ง</text>
+      <text class="mf-k" x="115" y="236" text-anchor="middle">u₁v₁</text>
+      <text class="mf-l" x="170" y="279" text-anchor="middle">u₁</text>
+      <text class="mf-l" x="400" y="279" text-anchor="middle">u₂</text>
+      <text class="mf-l" x="44" y="204" text-anchor="middle">v₁</text>
+      <text class="mf-l" x="44" y="74" text-anchor="middle">v₂</text>
+      <text class="mf-lab" x="494" y="250" text-anchor="end">u</text>
+      <text class="mf-lab" x="74" y="30" text-anchor="start">v</text>
+      <text class="mf-k" x="410" y="64" text-anchor="start">(u₂, v₂)</text>
+      <text class="mf-k" x="162" y="190" text-anchor="end">(u₁, v₁)</text>
+    </svg>
+    <figcaption>สองพื้นที่ที่แรเงารวมกันเท่ากับสี่เหลี่ยมใหญ่ \(u_2v_2\) ลบสี่เหลี่ยมเล็กเส้นประ \(u_1v_1\) จึงได้ \(\int u\,dv + \int v\,du = \big[uv\big]\) ซึ่งก็คือสูตร B4 ที่ย้ายข้างแล้ว</figcaption></figure>
+    </section>
+
+    <!-- ============ 3. CHOOSING u AND dv ============ -->
+    <section class="tsec" aria-labelledby="choose-u">
+    <h2 id="choose-u">หลักการเลือก u และ dv <span class="lv lv-b">พื้นฐาน → กลาง</span></h2>
+    <p>สูตร B3 ไม่ได้บอกว่าตัวไหนคือ u ตัวไหนคือ dv ผู้ทำต้องเลือกเอง และเลือกผิดก็ยังเขียนสมการที่ถูกได้ เพียงแต่ไม่พาไปสู่คำตอบ ก่อนเลือกให้ถามสองข้อนี้</p>
+    <div class="note"><b>เงื่อนไขสองข้อของการเลือกที่ดี</b>
+      <ol>
+        <li><strong>dv ต้องอินทิเกรตได้</strong> ถ้าหา v ไม่ได้ ก็ไปต่อไม่ได้ตั้งแต่บรรทัดแรก</li>
+        <li><strong>\(\int v\,du\) ต้องง่ายกว่าโจทย์เดิม</strong> แปลว่า u ควรเป็นตัวที่ดิฟแล้ว “ง่ายลง” (พหุนามกำลังลด, \(\ln x\) กลายเป็น \(\tfrac1x\)) ส่วน dv ควรเป็นตัวที่อินทิเกรตแล้ว “ไม่ยากขึ้น” (\(e^x\), \(\sin x\), \(\cos x\))</li>
+      </ol>
+    </div>
+    <div class="tf-grid">
+      <div class="tf wide" id="B5" data-k="liate ilate lipet order choose u ลำดับเลือก u kasube">
+        <p class="tf-n"><b><span class="fid">B5</span> LIATE rule</b> ลำดับเลือก u (ตัวที่มาก่อนเป็น u)</p>
+        <div class="liate"><span><b>L</b>Logarithmic<br>ln x</span><span><b>I</b>Inverse trig<br>arctan x</span><span><b>A</b>Algebraic<br>x³, x</span><span><b>T</b>Trigonometric<br>sin x</span><span><b>E</b>Exponential<br>eˣ</span></div>
+        <p class="tf-x">ซ้ายสุดควรเป็น u มากที่สุด ขวาสุดควรเป็น dv มากที่สุด · เสนอโดย Herbert E. Kasube ในวารสาร American Mathematical Monthly ปี 1983 · บางตำราใช้ ILATE (สลับ L กับ I) หรือ LIPET (P = polynomial) ซึ่งให้ผลเหมือนกันเกือบทุกข้อ</p>
+      </div>
+    </div>
+
+    <h3 id="why-liate">ทำไม LIATE เรียงแบบนี้</h3>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>ชนิด</th><th>ดิฟแล้วได้</th><th>อินทิเกรตแล้วได้</th><th>จึงเหมาะเป็น</th></tr></thead>
+      <tbody>
+        <tr><td><b>L</b> \(\ln x\)</td><td>\(\tfrac{1}{x}\) กลายเป็นพีชคณิต ง่ายลงมาก</td><td>\(x\ln x - x\) ยากขึ้น</td><td>u</td></tr>
+        <tr><td><b>I</b> \(\arctan x\)</td><td>\(\tfrac{1}{1+x^2}\) กลายเป็นพีชคณิต</td><td>\(x\arctan x - \tfrac12\ln(1+x^2)\) ยากขึ้น</td><td>u</td></tr>
+        <tr><td><b>A</b> \(x^3\)</td><td>\(3x^2\) กำลังลด ดิฟต่อจนเป็น 0</td><td>\(\tfrac{x^4}{4}\) กำลังเพิ่ม</td><td>u (ถ้าอีกตัวเป็น T หรือ E)</td></tr>
+        <tr><td><b>T</b> \(\sin x\)</td><td>\(\cos x\) วนอยู่ในตระกูลเดิม</td><td>\(-\cos x\) วนอยู่ในตระกูลเดิม</td><td>dv</td></tr>
+        <tr><td><b>E</b> \(e^x\)</td><td>\(e^x\) เหมือนเดิม</td><td>\(e^x\) เหมือนเดิม</td><td>dv</td></tr>
+      </tbody>
+    </table></div>
+    <p>สรุปเหตุผล: L กับ I ดิฟแล้ว “หลุด” จากตระกูลตัวเองกลายเป็นพีชคณิต แต่อินทิเกรตยาก จึงต้องเป็น u · T กับ E ดิฟหรืออินทิเกรตก็ไม่ง่ายลงและไม่ยากขึ้น จึงเหมาะเป็น dv · A อยู่ตรงกลาง ดิฟแล้วกำลังลดทีละหนึ่งจนหมดไป</p>
+
+    <h3 id="choose-table">เลือก u กับ dv ของโจทย์ที่พบบ่อย</h3>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>โจทย์</th><th>u</th><th>dv</th><th>เหตุผล</th></tr></thead>
+      <tbody>
+        <tr><td>\(\int x e^x\,dx\)</td><td>\(x\)</td><td>\(e^x\,dx\)</td><td>A ก่อน E · ดิฟ x เหลือ 1</td></tr>
+        <tr><td>\(\int x^2\sin x\,dx\)</td><td>\(x^2\)</td><td>\(\sin x\,dx\)</td><td>A ก่อน T · ต้องทำสองรอบ ใช้ตารางเร็วกว่า</td></tr>
+        <tr><td>\(\int x^3\ln x\,dx\)</td><td>\(\ln x\)</td><td>\(x^3\,dx\)</td><td>L ก่อน A · ถ้าให้ \(u = x^3\) ต้องอินทิเกรต \(\ln x\) ซ้ำหลายรอบ</td></tr>
+        <tr><td>\(\int \arctan x\,dx\)</td><td>\(\arctan x\)</td><td>\(dx\)</td><td>มีตัวเดียว ให้ \(dv = dx\)</td></tr>
+        <tr><td>\(\int e^x\cos x\,dx\)</td><td>\(e^x\) หรือ \(\cos x\)</td><td>ตัวที่เหลือ</td><td>T กับ E เลือกได้ทั้งคู่ แต่รอบสองต้องเลือก<b>ชนิดเดิม</b></td></tr>
+        <tr class="hl"><td>\(\int x^3 e^{x^2}\,dx\)</td><td>\(x^2\)</td><td>\(x e^{x^2}\,dx\)</td><td>ข้อยกเว้นของ LIATE: แบ่ง \(x^3 = x^2\cdot x\) เพื่อให้ dv อินทิเกรตได้ (ตัวอย่าง <a href="#ex-c3">C3</a>)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="usub-first">ก่อนใช้ทีละส่วน ตรวจก่อนว่าเป็นการเปลี่ยนตัวแปรหรือเปล่า</h3>
+    <p>ถ้าในโจทย์มีก้อนข้างในพร้อมอนุพันธ์ของมันคูณอยู่ เช่น \(\int x e^{x^2}\,dx\), \(\int x\cos(x^2)\,dx\), \(\int \tfrac{\ln x}{x}\,dx\) ให้ใช้<a href="/learn/integral-calculus/#u-substitution">การเปลี่ยนตัวแปร u</a> จะจบในบรรทัดเดียว ถ้าฝืนใช้ทีละส่วนกับ \(\int x e^{x^2}\,dx\) จะติดตั้งแต่บรรทัดแรก: ให้ \(dv = e^{x^2}dx\) ก็หา v ไม่ได้ (เป็น nonelementary) ให้ \(dv = x\,dx\) ก็ได้ \(\int x^3 e^{x^2}\,dx\) ที่ยากกว่าเดิม</p>
+    <div class="note"><b>จำง่าย:</b> เปลี่ยนตัวแปร u ย้อน<strong>กฎลูกโซ่</strong> (ฟังก์ชันซ้อน × อนุพันธ์ข้างใน) · ทีละส่วนย้อน<strong>กฎผลคูณ</strong> (สองชนิดที่ไม่เกี่ยวกัน คูณกัน)</div>
+    </section>
+
+    <!-- ============ 4. WRONG CHOICES ============ -->
+    <section class="tsec" aria-labelledby="wrong-choice">
+    <h2 id="wrong-choice">เลือกผิดแล้วเกิดอะไร: สลับ u กับ dv ให้เห็นปัญหา <span class="lv lv-i">กลาง</span></h2>
+    <p>สี่ตัวอย่างนี้ตั้งใจเลือกผิดหรือทำผิดจังหวะ เพื่อให้เห็นว่าปัญหาหน้าตาเป็นอย่างไร จะได้จำได้เมื่อเจอในข้อสอบ</p>
+
+    <div class="wx" id="ex-w1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง W1 · สลับ u กับ dv แล้วโจทย์ยากขึ้น</span><h3>\(\displaystyle\int x e^x\,dx\) เมื่อให้ \(u = e^x,\ dv = x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>เลือกสวน LIATE (E มาก่อน A)</p>
+          \[ \begin{gathered} \hlU{u = e^x} \Rightarrow \hlU{du = e^x\,dx} \\ \hlP{dv = x\,dx} \Rightarrow \hlP{v = \tfrac{x^2}{2}} \end{gathered} \]</li>
+        <li><p>แทนในสูตร <a class="tag tf" href="#B3">B3</a></p>
+          \[ \int x e^x\,dx = \frac{x^2}{2}e^x - \int \hlF{\frac{x^2}{2}e^x}\,dx \]</li>
+        <li><p>อินทิกรัลใหม่มี \(x^2\) แทน \(x\) กำลังเพิ่มขึ้น ถ้าทำต่อแบบเดิมจะได้ \(x^3, x^4, \dots\) ไม่มีวันจบ</p>
+          \[ \int x e^x\,dx \;\to\; \int \tfrac{x^2}{2}e^x\,dx \;\to\; \int \tfrac{x^3}{6}e^x\,dx \;\to\; \cdots \]</li>
+        <li><p>เทียบกับการเลือกตาม LIATE \(u = x\) ซึ่งเหลือ \(\int e^x\,dx\) ที่จบทันที</p>
+          \[ \int x e^x\,dx = x e^x - \int e^x\,dx = (x-1)e^x + C \]</li>
+      </ol>
+      <p class="answer">สมการในขั้นที่ 2 ถูกต้องทุกตัว แต่ไม่พาไปสู่คำตอบ: <b>เลือกผิดในทีละส่วนไม่ได้ทำให้ได้คำตอบผิด แต่ทำให้ไม่ได้คำตอบ</b> · เฉลยละเอียดของข้อนี้: <a href="/solutions/integral-by-parts-x-ex/">∫x eˣ dx</a></p>
+    </div>
+
+    <div class="wx" id="ex-w2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง W2 · เลือกสวน LIATE แต่ยังรอด</span><h3>\(\displaystyle\int x\ln x\,dx\) เมื่อให้ \(u = x,\ dv = \ln x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ต้องรู้ก่อนว่า \(\int \ln x\,dx = x\ln x - x\) (<a href="/solutions/integral-ln-x-by-parts/">เฉลย ∫ln x dx</a>)</p>
+          \[ \begin{gathered} \hlU{u = x} \Rightarrow \hlU{du = dx} \\ \hlP{dv = \ln x\,dx} \Rightarrow \hlP{v = x\ln x - x} \end{gathered} \]</li>
+        <li><p>ให้ \(I = \int x\ln x\,dx\) แล้วแทนในสูตร</p>
+          \[ \begin{aligned} I &= x(x\ln x - x) - \int (x\ln x - x)\,dx \\ &= x^2\ln x - x^2 - \hlF{I} + \frac{x^2}{2} \end{aligned} \]</li>
+        <li><p>โจทย์เดิม \(I\) โผล่กลับมาทางขวาพร้อมเครื่องหมายลบ ย้ายข้างได้ <a class="tag tf" href="#B8">B8</a></p>
+          \[ 2I = x^2\ln x - \frac{x^2}{2} \;\Rightarrow\; I = \frac{x^2}{2}\ln x - \frac{x^2}{4} + C \]</li>
+        <li><p>เลือกตาม LIATE (\(u = \ln x,\ dv = x\,dx\)) ได้คำตอบเดียวกันในสองบรรทัด</p>
+          \[ \frac{x^2}{2}\ln x - \int \frac{x^2}{2}\cdot\frac{1}{x}\,dx = \frac{x^2}{2}\ln x - \int \frac{x}{2}\,dx = \frac{x^2}{2}\ln x - \frac{x^2}{4} + C \]</li>
+      </ol>
+      <p class="answer">LIATE เป็น<b>แนวทาง (heuristic)</b> ไม่ใช่กฎบังคับ เลือกสวนก็อาจได้คำตอบ แต่มักยาวกว่า และต้องรู้ปฏิยานุพันธ์ของตัวที่ยากกว่าก่อน</p>
+    </div>
+
+    <div class="wx" id="ex-w3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง W3 · รอบสองเลือกสลับชนิด แล้ววนกลับที่เดิม</span><h3>\(\displaystyle\int e^x\sin x\,dx\) ทำสองรอบแล้วได้ \(I = I\)</h3></div>
+      <ol class="steps">
+        <li><p>รอบแรก ให้ u เป็นตรีโกณ: \(u = \sin x,\ dv = e^x\,dx\)</p>
+          \[ I = \int e^x\sin x\,dx = e^x\sin x - \int e^x\cos x\,dx \]</li>
+        <li><p>รอบสอง <b>เลือกสลับชนิด</b>: ให้ \(u = e^x\) (ตัวที่รอบแรกเป็น dv) และ \(dv = \cos x\,dx\)</p>
+          \[ \int e^x\cos x\,dx = e^x\sin x - \int e^x\sin x\,dx = e^x\sin x - I \]</li>
+        <li><p>แทนกลับในขั้นที่ 1</p>
+          \[ I = e^x\sin x - \big(e^x\sin x - I\big) = \rc{e^x\sin x} - \rc{e^x\sin x} + I = I \]</li>
+        <li><p>ได้ \(I = I\) (หรือ \(0 = 0\)) ซึ่งจริงแต่ไม่มีข้อมูล เพราะรอบสอง “ทำย้อน” รอบแรกพอดี: รอบแรกย้ายอนุพันธ์จาก \(e^x\) ไปที่ \(\sin x\) รอบสองย้ายกลับ</p></li>
+      </ol>
+      <p class="answer">วิธีแก้: รอบสองให้ u เป็นชนิดเดิม (\(u = \cos x\)) จะได้ \(I = e^x\sin x - e^x\cos x - I\) จึง \(I = \tfrac12 e^x(\sin x - \cos x) + C\) · เฉลยเต็ม: <a href="/solutions/integral-ex-sin-x-cyclic-by-parts/">∫eˣ sin x dx แบบวนกลับ</a> · วิธีตารางล็อกชนิดให้เองทุกแถว จึงไม่มีทางพลาดแบบนี้ (ตัวอย่าง <a href="#ex-d7">D7</a>)</p>
+    </div>
+
+    <div class="wx" id="ex-w4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง W4 · ปฏิทรรศน์ 0 = 1</span><h3>ใช้ทีละส่วนกับ \(\displaystyle\int \frac{dx}{x}\) แล้วได้ \(0 = 1\) จริงหรือ</h3></div>
+      <ol class="steps">
+        <li><p>ให้ \(u = \tfrac1x,\ dv = dx\)</p>
+          \[ \begin{gathered} \hlU{u = \tfrac{1}{x}} \Rightarrow \hlU{du = -\tfrac{1}{x^2}\,dx} \\ \hlP{dv = dx} \Rightarrow \hlP{v = x} \end{gathered} \]</li>
+        <li><p>แทนในสูตร</p>
+          \[ \int \frac{dx}{x} = \frac{1}{\rc{x}}\cdot \rc{x} - \int x\left(-\frac{1}{x^2}\right)dx = 1 + \int \frac{dx}{x} \]</li>
+        <li><p>ลบ \(\int \tfrac{dx}{x}\) ออกทั้งสองข้าง ดูเหมือนได้ \(0 = 1\)</p></li>
+        <li><p>จุดผิด: \(\int \tfrac{dx}{x}\) ไม่ใช่ฟังก์ชันตัวเดียว แต่เป็นกลุ่ม \(\ln|x| + C\) ข้างซ้ายคือ \(\ln|x| + C_1\) ข้างขวาคือ \(1 + \ln|x| + C_2\) เท่ากันเมื่อ \(C_1 = C_2 + 1\) ไม่มีอะไรขัดแย้ง ถ้าใช้ขอบเขต <a class="tag tf" href="#B4">B4</a> จะได้ \(\big[1\big]_a^b = 1 - 1 = 0\) ถูกต้อง</p></li>
+      </ol>
+      <p class="answer">ห้ามลบอินทิกรัลไม่จำกัดเขตที่หน้าตาเหมือนกันทิ้งสองข้างโดยไม่คิดค่าคงที่ ส่วนในวิธีวนกลับ (W2, D7) เราย้ายข้างได้เพราะสัมประสิทธิ์ของ I ไม่หักล้างจนเป็นศูนย์ แล้วจึงเติม C ตอนจบ</p>
+    </div>
+
+    <h3 id="naming">ปัญหาเหล่านี้มีชื่อเรียกทางสากลไหม</h3>
+    <p>บางปรากฏการณ์มีศัพท์ทางการ บางอันเป็นแค่คำบรรยายที่ตำราภาษาอังกฤษใช้ตรงกัน ตารางนี้แยกให้ชัด จะได้ใช้คำค้นที่ถูกเวลาหาอ่านต่อ</p>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>ปรากฏการณ์</th><th>คำที่ใช้ในตำราภาษาอังกฤษ</th><th>สถานะของคำ</th></tr></thead>
+      <tbody>
+        <tr><td>อินทิกรัลใหม่ยากกว่าเดิม กำลังเพิ่มทุกรอบ (W1)</td><td>บรรยายว่า “the new integral is more complicated than the original” · ในวิธีตารางเรียกว่าตารางไม่สิ้นสุด (non-terminating table)</td><td>ไม่มีชื่อเฉพาะ เป็นคำบรรยาย</td></tr>
+        <tr><td>รอบสองย้อนรอบแรก ได้ I = I (W3)</td><td>“undoing the integration by parts”, “going around in circles” · ผลที่ได้เป็น trivial identity</td><td>ไม่เป็นทางการ</td></tr>
+        <tr><td>โจทย์เดิมโผล่กลับมาพร้อมสัมประสิทธิ์อื่น แล้วแก้สมการหา I (W2, D7, C1)</td><td>cyclic integration by parts หรือ “solving for the integral”</td><td>ใช้กันแพร่หลาย แต่ไม่ใช่ศัพท์ทฤษฎี</td></tr>
+        <tr><td>สูตรที่ลดกำลังลงทีละขั้น \(I_n\) ไป \(I_{n-1}\) (C6)</td><td><b>reduction formula</b> (สูตรลดทอน)</td><td>ศัพท์ทางการ</td></tr>
+        <tr><td>ได้ 0 = 1 จากการลบอินทิกรัลทิ้ง (W4)</td><td>เป็น mathematical fallacy ชนิดหนึ่ง มักเรียกกันว่า integration by parts paradox หรือ 0 = 1 paradox</td><td>ชื่อเรียกติดปาก ต้นเหตุคือค่าคงที่ของการอินทิเกรต</td></tr>
+        <tr><td>ผลคูณที่ไม่มีคำตอบในรูปฟังก์ชันพื้นฐาน ไม่ว่าเลือกอย่างไร (\(\int \tfrac{e^x}{x}dx\))</td><td><b>nonelementary integral</b> พิสูจน์ด้วย Liouville's theorem</td><td>ศัพท์ทางการ</td></tr>
+      </tbody>
+    </table></div>
+    </section>
+
+    <!-- ============ 5. TABULAR / DI METHOD ============ -->
+    <section class="tsec" aria-labelledby="tabular">
+    <h2 id="tabular">วิธีตาราง (Tabular Integration / DI Method) <span class="lv lv-i">กลาง</span></h2>
+    <p>ถ้าต้องทำทีละส่วนหลายรอบ เช่น \(\int x^3 e^{-x}\,dx\) ต้องทำ 3 รอบ การเขียนสูตรซ้ำทุกรอบทำให้เครื่องหมายผิดได้ง่ายมาก วิธีตารางจัดงานทั้งหมดลงตารางสามคอลัมน์ เห็นทุกพจน์ในครั้งเดียว ตำราภาษาอังกฤษเรียกว่า <strong>tabular integration</strong> หรือ <strong>DI method</strong> (D = differentiate, I = integrate) บทความที่ทำให้วิธีนี้เป็นที่รู้จักในห้องเรียนคือ “Tabular Integration by Parts” ของ David Horowitz ใน The College Mathematics Journal (1990)</p>
+
+    <h3 id="di-origin">ตารางมาจากไหน: ทีละส่วนซ้ำหลายรอบ</h3>
+    <p>ให้ \(G_1 = \int g\,dx\), \(G_2 = \int G_1\,dx\), \(G_3 = \int G_2\,dx\), … (ไม่ต้องบวก C) แล้วทำทีละส่วนซ้ำ โดยทุกรอบให้ u เป็นอนุพันธ์ล่าสุดของ f และ dv เป็นอินทิกรัลล่าสุดของ g</p>
+    \[ \begin{aligned} \int f g\,dx &= fG_1 - \int f'G_1\,dx \\ &= fG_1 - \Big(f'G_2 - \int f''G_2\,dx\Big) \\ &= fG_1 - f'G_2 + \int f''G_2\,dx \\ &= fG_1 - f'G_2 + f''G_3 - \int f'''G_3\,dx \end{aligned} \]
+    <div class="tf-grid">
+      <div class="tf wide" id="B6" data-k="tabular integration di method repeated integration by parts วิธีตาราง ทีละส่วนซ้ำ">
+        <p class="tf-n"><b><span class="fid">B6</span> Tabular integration (repeated parts)</b> สูตรของวิธีตาราง</p>
+        \[ \int f\,g\,dx = fG_1 - f'G_2 + f''G_3 - \cdots + (-1)^{n}\int f^{(n)}G_n\,dx \]
+        <p class="tf-x">\(f, f', f'', \dots\) คือคอลัมน์ D · \(g, G_1, G_2, \dots\) คือคอลัมน์ I · เครื่องหมายสลับ \(+\,-\,+\,-\) · ทุกรอบใช้ชนิดเดิม จึงไม่มีทางย้อนรอบแบบ W3</p>
+      </div>
+    </div>
+
+    <h3 id="di-build">สร้างตาราง 4 ขั้น</h3>
+    <figure class="lt-wide"><svg class="mf" viewBox="0 0 560 320" role="img" aria-label="โครงของตาราง DI: คอลัมน์เครื่องหมาย คอลัมน์ D ดิฟลง คอลัมน์ I อินทิเกรตลง ลูกศรทแยงลงคูณ D แถวบนกับ I แถวถัดไป และลูกศรแนวนอนคืออินทิกรัลที่ยังเหลือ">
+      <defs>
+        <marker id="bpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--signal)"/></marker>
+        <marker id="bpB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <rect class="mf-bg" x="10" y="10" width="540" height="300" rx="6"/>
+      <text class="mf-h" x="70" y="42" text-anchor="middle">เครื่องหมาย</text>
+      <text class="mf-h" x="200" y="42" text-anchor="middle">D (ดิฟลง)</text>
+      <text class="mf-h" x="400" y="42" text-anchor="middle">I (อินทิเกรตลง)</text>
+      <line class="mf-thin" x1="30" y1="56" x2="530" y2="56"/>
+      <text class="mf-h" x="70" y="95" text-anchor="middle">+</text>
+      <text class="mf-h" x="70" y="145" text-anchor="middle">−</text>
+      <text class="mf-h" x="70" y="195" text-anchor="middle">+</text>
+      <text class="mf-h" x="70" y="245" text-anchor="middle">−</text>
+      <text class="mf-h" x="200" y="95" text-anchor="middle">f</text>
+      <text class="mf-h" x="200" y="145" text-anchor="middle">f′</text>
+      <text class="mf-h" x="200" y="195" text-anchor="middle">f″</text>
+      <text class="mf-h" x="200" y="245" text-anchor="middle">f‴</text>
+      <text class="mf-h" x="400" y="95" text-anchor="middle">g</text>
+      <text class="mf-h" x="400" y="145" text-anchor="middle">G₁</text>
+      <text class="mf-h" x="400" y="195" text-anchor="middle">G₂</text>
+      <text class="mf-h" x="400" y="245" text-anchor="middle">G₃</text>
+      <line x1="214" y1="96" x2="384" y2="136" style="stroke:var(--signal);stroke-width:1.8" marker-end="url(#bpA)"/>
+      <line x1="214" y1="146" x2="384" y2="186" style="stroke:var(--signal);stroke-width:1.8" marker-end="url(#bpA)"/>
+      <line x1="214" y1="196" x2="384" y2="236" style="stroke:var(--signal);stroke-width:1.8" marker-end="url(#bpA)"/>
+      <line x1="216" y1="241" x2="384" y2="241" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#bpB)"/>
+      <text class="mf-lab" x="440" y="145" text-anchor="start">+ f·G₁</text>
+      <text class="mf-lab" x="440" y="195" text-anchor="start">− f′·G₂</text>
+      <text class="mf-lab" x="440" y="245" text-anchor="start">+ f″·G₃</text>
+      <text class="mf-k" x="300" y="272" text-anchor="middle">แนวนอน: − ∫ f‴·G₃ dx (ใช้เมื่อหยุดก่อน D เป็น 0)</text>
+      <text class="mf-k" x="300" y="294" text-anchor="middle">คำตอบ = ผลรวมพจน์ทแยงทุกเส้น (+ อินทิกรัลแนวนอน ถ้ามี) + C</text>
+    </svg>
+    <figcaption>ลูกศรทแยงแต่ละเส้นคือทีละส่วนหนึ่งรอบ: D แถวบน (เป็น u) คูณ I แถวถัดไป (เป็น v) ใส่เครื่องหมายของแถวบน ลูกศรแนวนอนคืออินทิกรัลที่ยังเหลืออยู่ ซึ่งใช้เมื่อหยุดตารางก่อนคอลัมน์ D เป็นศูนย์</figcaption></figure>
+    <ol>
+      <li><strong>ตั้งสามคอลัมน์</strong> เครื่องหมาย · D · I โดยคอลัมน์เครื่องหมายเริ่มที่ \(+\) แล้วสลับ \(+\,-\,+\,-\) ลงไป</li>
+      <li><strong>คอลัมน์ D</strong> ใส่ตัวที่เลือกเป็น u แล้วดิฟลงทีละแถว</li>
+      <li><strong>คอลัมน์ I</strong> ใส่ตัวที่เลือกเป็น dv (ไม่มี dx) แล้วอินทิเกรตลงทีละแถว ไม่ต้องบวก C</li>
+      <li><strong>คูณทแยงลง</strong> D แถวที่ k คูณ I แถวที่ k + 1 ใส่เครื่องหมายของแถว k แล้วรวมทุกพจน์ ถ้าหยุดก่อน D เป็นศูนย์ ให้บวกอินทิกรัลแนวนอนของแถวสุดท้ายด้วย</li>
+    </ol>
+
+    <h3 id="di-stop">หยุดตารางเมื่อไร: 3 แบบ</h3>
+    <div class="tf-grid">
+      <div class="tf wide" id="B7" data-k="stop rules tabular หยุดตาราง 3 แบบ d เป็นศูนย์ ผลคูณอินทิเกรตได้ วนกลับ">
+        <p class="tf-n"><b><span class="fid">B7</span> Three stopping rules</b> หยุดตาราง DI ได้ 3 แบบ</p>
+        <div class="table-wrap"><table class="exact">
+          <thead><tr><th>หยุดเมื่อ</th><th>เจอกับโจทย์แบบ</th><th>คำตอบคือ</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>แบบ 1</b> D เป็น 0</td><td>พหุนาม × \(e^{ax}\), \(\sin bx\), \(\cos bx\), \((ax+b)^n\)</td><td>ผลรวมพจน์ทแยง</td><td><a href="#ex-d1">D1</a>–<a href="#ex-d4">D4</a></td></tr>
+            <tr><td><b>แบบ 2</b> ผลคูณ D·I ในแถวเดียวกันอินทิเกรตได้</td><td>\(\ln x\), \(\arctan x\), \(\arcsin x\) × พหุนาม หรือตัวเดียว</td><td>พจน์ทแยง + อินทิกรัลแนวนอน</td><td><a href="#ex-d5">D5</a>, <a href="#ex-d6">D6</a>, <a href="#ex-d8">D8</a></td></tr>
+            <tr><td><b>แบบ 3</b> ผลคูณในแถววนกลับเป็นโจทย์เดิม</td><td>\(e^{ax}\) × \(\sin bx\) หรือ \(\cos bx\), \(\sec^3 x\)</td><td>พจน์ทแยง + แนวนอน \(= -kI\) แล้วย้ายข้าง</td><td><a href="#ex-d7">D7</a>, <a href="#ex-c1">C1</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="tf wide" id="B8" data-k="cyclic solve for integral วนกลับ ย้ายข้าง แก้สมการหา I">
+        <p class="tf-n"><b><span class="fid">B8</span> Solving for the integral (cyclic case)</b> วนกลับแล้วย้ายข้าง</p>
+        \[ I = R - kI \;\Longrightarrow\; I = \frac{R}{1+k} + C, \qquad k \ne -1 \]
+        <p class="tf-x">R = ผลรวมพจน์ทแยง · ถ้า \(k = -1\) จะได้ \(I = R + I\) หรือ \(0 = R\) แปลว่ารอบหลังย้อนรอบแรก (W3)</p>
+      </div>
+    </div>
+
+    <h3 id="di-columns">อะไรใส่คอลัมน์ D อะไรใส่คอลัมน์ I</h3>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>คอลัมน์</th><th>ใส่ตัวที่…</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td><b>D</b> (ดิฟ = u ทุกรอบ)</td><td>ดิฟแล้วง่ายลง หรือหมดไปเป็น 0</td><td>พหุนาม \(x^n\) (ดิฟ n + 1 ครั้งเป็น 0), \(\ln x\), \(\arctan x\), \(\arcsin x\)</td></tr>
+        <tr><td><b>I</b> (อินทิเกรต = dv ทุกรอบ)</td><td>อินทิเกรตซ้ำได้เรื่อย ๆ โดยไม่ยากขึ้น</td><td>\(e^{ax}\), \(\sin bx\), \(\cos bx\), \((ax+b)^n\), \(\sinh x\), \(\cosh x\), \(\sec^2 x\)</td></tr>
+      </tbody>
+    </table></div>
+    <p>เทียบกับ LIATE <a class="tag tf" href="#B5">B5</a>: ตัวที่อยู่ซ้ายกว่าไปคอลัมน์ D ตัวที่อยู่ขวากว่าไปคอลัมน์ I เป็นกติกาเดียวกับการเลือก u กับ dv เพราะคอลัมน์ D ทำหน้าที่ u และคอลัมน์ I ทำหน้าที่ dv ทุกรอบ</p>
+
+    <h3 id="di-examples">ตัวอย่างวิธีตาราง: จากง่ายไปซับซ้อน</h3>
+    <p>คอลัมน์สุดท้ายของทุกตารางคือพจน์ที่ได้จากลูกศรทแยงของแถวนั้น (D แถวนี้ × I แถวถัดไป × เครื่องหมายแถวนี้) อ่านลงมาแล้วบวกกันก็คือคำตอบ</p>
+
+    <div class="wx" id="ex-d1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D1 · หยุดแบบ 1 · ตารางสองแถว</span><h3>หา \(\displaystyle\int x e^{3x}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>\(x\) ดิฟสองครั้งเป็น 0 ใส่คอลัมน์ D · \(e^{3x}\) อินทิเกรตได้เรื่อย ๆ ใส่คอลัมน์ I <a class="tag tf" href="#B5">B5</a></p></li>
+        <li><p>สร้างตาราง ทุกครั้งที่อินทิเกรต \(e^{3x}\) ได้ตัวหาร 3 เพิ่ม (<a href="/learn/integral-calculus/#G3">G3</a>)</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(x\)</td><td>\(e^{3x}\)</td><td>\(+\,x\cdot\tfrac13 e^{3x}\)</td></tr>
+          <tr><td>−</td><td>\(1\)</td><td>\(\tfrac13 e^{3x}\)</td><td>\(-\,1\cdot\tfrac19 e^{3x}\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(\tfrac19 e^{3x}\)</td><td>หยุด: D = 0</td></tr></tbody></table></div></li>
+        <li><p>รวมพจน์ทแยง แล้วดึงตัวร่วม</p>
+          \[ \frac{x}{3}e^{3x} - \frac{1}{9}e^{3x} + C = \frac{e^{3x}}{9}(3x - 1) + C \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x e^{3x}\,dx = \frac{e^{3x}}{9}(3x-1) + C\) ตรงกับสูตร <a href="/learn/integral-calculus/integral-table/#R41">R41</a> ที่ \(a = 3\) · ตรวจ: \(\tfrac{d}{dx}\tfrac{e^{3x}(3x-1)}{9} = \tfrac{3e^{3x}(3x-1) + 3e^{3x}}{9} = x e^{3x}\) ✓</p>
+    </div>
+
+    <div class="wx" id="ex-d2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D2 · หยุดแบบ 1 · เครื่องหมายสองชั้น</span><h3>หา \(\displaystyle\int x^3 e^{-x}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>\(x^3\) ไปคอลัมน์ D (ดิฟ 4 ครั้งเป็น 0) · \(e^{-x}\) ไปคอลัมน์ I ซึ่งอินทิเกรตแล้วเครื่องหมายสลับเองทุกแถว \(e^{-x} \to -e^{-x} \to e^{-x} \to \cdots\)</p></li>
+        <li><p>สร้างตาราง ระวังเครื่องหมายสองชั้น: เครื่องหมายของคอลัมน์ซ้ายสุด × เครื่องหมายที่ติดมากับ I ใส่วงเล็บทุกครั้ง</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(x^3\)</td><td>\(e^{-x}\)</td><td>\(+\,x^3\,(-e^{-x}) = -x^3e^{-x}\)</td></tr>
+          <tr><td>−</td><td>\(3x^2\)</td><td>\(-e^{-x}\)</td><td>\(-\,3x^2\,(e^{-x}) = -3x^2e^{-x}\)</td></tr>
+          <tr><td>+</td><td>\(6x\)</td><td>\(e^{-x}\)</td><td>\(+\,6x\,(-e^{-x}) = -6xe^{-x}\)</td></tr>
+          <tr><td>−</td><td>\(6\)</td><td>\(-e^{-x}\)</td><td>\(-\,6\,(e^{-x}) = -6e^{-x}\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(e^{-x}\)</td><td>หยุด: D = 0</td></tr></tbody></table></div></li>
+        <li><p>ทุกพจน์ออกมาเป็นลบ ดึง \(-e^{-x}\) ออก</p>
+          \[ \int x^3 e^{-x}\,dx = -e^{-x}\left(x^3 + 3x^2 + 6x + 6\right) + C \]</li>
+        <li><p>ใช้ต่อแบบจำกัดเขต <a class="tag tf" href="#B4">B4</a>: ที่ \(x \to \infty\) พจน์ \(x^3e^{-x} \to 0\) ที่ \(x = 0\) เหลือ \(-6\)</p>
+          \[ \int_0^\infty x^3e^{-x}\,dx = 0 - (-6) = 6 = 3! \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x^3 e^{-x}\,dx = -e^{-x}(x^3+3x^2+6x+6) + C\) และ \(\int_0^\infty x^3e^{-x}dx = 3!\) ซึ่งเป็นกรณีหนึ่งของฟังก์ชันแกมมาในตัวอย่าง <a href="#ex-c6">C6</a></p>
+    </div>
+
+    <div class="wx" id="ex-d3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D3 · หยุดแบบ 1 · ตรีโกณที่มีตัวคูณในมุม</span><h3>หา \(\displaystyle\int x^2\cos 3x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>\(x^2\) ไปคอลัมน์ D · \(\cos 3x\) ไปคอลัมน์ I ทุกครั้งที่อินทิเกรตได้ตัวหาร 3 เพิ่ม และ sin/cos สลับกันพร้อมเครื่องหมาย (<a href="/learn/integral-calculus/#G4">G4</a>)</p></li>
+        <li><p>สร้างตาราง</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(x^2\)</td><td>\(\cos 3x\)</td><td>\(+\,x^2\cdot\tfrac13\sin 3x\)</td></tr>
+          <tr><td>−</td><td>\(2x\)</td><td>\(\tfrac13\sin 3x\)</td><td>\(-\,2x\cdot\left(-\tfrac19\cos 3x\right) = +\tfrac{2x}{9}\cos 3x\)</td></tr>
+          <tr><td>+</td><td>\(2\)</td><td>\(-\tfrac19\cos 3x\)</td><td>\(+\,2\cdot\left(-\tfrac{1}{27}\sin 3x\right) = -\tfrac{2}{27}\sin 3x\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(-\tfrac{1}{27}\sin 3x\)</td><td>หยุด: D = 0</td></tr></tbody></table></div></li>
+        <li><p>รวมพจน์ทแยง</p>
+          \[ \int x^2\cos 3x\,dx = \frac{x^2}{3}\sin 3x + \frac{2x}{9}\cos 3x - \frac{2}{27}\sin 3x + C \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x^2\cos 3x\,dx = \frac{x^2}{3}\sin 3x + \frac{2x}{9}\cos 3x - \frac{2}{27}\sin 3x + C\) · ถ้าเขียนสูตรทีละส่วนเองต้องทำสองรอบ และมีเครื่องหมายลบซ้อนสองชั้นในรอบที่สอง</p>
+    </div>
+
+    <div class="wx" id="ex-d4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D4 · หยุดแบบ 1 · ไม่ใช่แค่ eˣ กับ sin</span><h3>หา \(\displaystyle\int x^2(x-3)^4\,dx\) โดยไม่กระจายวงเล็บ</h3></div>
+      <ol class="steps">
+        <li><p>\((x-3)^4\) อินทิเกรตซ้ำได้ด้วยสูตร \(\int (ax+b)^n dx = \tfrac{(ax+b)^{n+1}}{a(n+1)}\) (<a href="/learn/integral-calculus/#G1">G1</a>) จึงไปคอลัมน์ I ส่วน \(x^2\) ไปคอลัมน์ D</p></li>
+        <li><p>สร้างตาราง คอลัมน์ I หารด้วย 5, 6, 7 ไปเรื่อย ๆ</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(x^2\)</td><td>\((x-3)^4\)</td><td>\(+\,\tfrac{x^2(x-3)^5}{5}\)</td></tr>
+          <tr><td>−</td><td>\(2x\)</td><td>\(\tfrac{(x-3)^5}{5}\)</td><td>\(-\,\tfrac{2x(x-3)^6}{30} = -\tfrac{x(x-3)^6}{15}\)</td></tr>
+          <tr><td>+</td><td>\(2\)</td><td>\(\tfrac{(x-3)^6}{30}\)</td><td>\(+\,\tfrac{2(x-3)^7}{210} = \tfrac{(x-3)^7}{105}\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(\tfrac{(x-3)^7}{210}\)</td><td>หยุด: D = 0</td></tr></tbody></table></div></li>
+        <li><p>รวมพจน์ทแยง</p>
+          \[ \int x^2(x-3)^4\,dx = \frac{x^2(x-3)^5}{5} - \frac{x(x-3)^6}{15} + \frac{(x-3)^7}{105} + C \]</li>
+      </ol>
+      <p class="answer">ไม่ต้องกระจาย \((x-3)^4\) ซึ่งมี 5 พจน์ · ถ้าใช้การเปลี่ยนตัวแปร \(w = x - 3\) แล้วกระจาย \((w+3)^2w^4\) ก็ได้ แต่คำตอบจะอยู่ในรูปต่างกัน (ต่างกันแค่ค่าคงที่ ตรวจได้ด้วยการดิฟ)</p>
+    </div>
+
+    <div class="wx" id="ex-d5">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D5 · หยุดแบบ 2 · ln x คูณพหุนาม</span><h3>หา \(\displaystyle\int x^3\ln x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>L มาก่อน A: \(\ln x\) ไปคอลัมน์ D · \(x^3\) ไปคอลัมน์ I <a class="tag tf" href="#B5">B5</a></p></li>
+        <li><p>สร้างตารางสองแถว แล้วสังเกตผลคูณในแถวที่ 2</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>พจน์ที่ได้</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(\ln x\)</td><td>\(x^3\)</td><td>↘ \(+\,\ln x\cdot\tfrac{x^4}{4}\)</td></tr>
+          <tr><td>−</td><td>\(\tfrac1x\)</td><td>\(\tfrac{x^4}{4}\)</td><td>→ \(-\displaystyle\int \tfrac1x\cdot\tfrac{x^4}{4}\,dx\)</td></tr></tbody></table></div></li>
+        <li><p>ถ้าดิฟ \(\tfrac1x\) ต่อจะได้ \(-\tfrac{1}{x^2}, \tfrac{2}{x^3}, \dots\) ไม่มีวันเป็น 0 จึงต้องหยุดที่แถวที่ผลคูณ D·I อินทิเกรตได้ <a class="tag tf" href="#B7">B7</a> แถวนี้ \(\tfrac1x\cdot\tfrac{x^4}{4} = \tfrac{x^3}{4}\)</p>
+          \[ \frac{x^4}{4}\ln x - \int \frac{x^4}{4x}\,dx = \frac{x^4}{4}\ln x - \int \frac{x^3}{4}\,dx = \frac{x^4}{4}\ln x - \hlF{\frac{x^4}{16}} + C \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x^3\ln x\,dx = \frac{x^4}{4}\ln x - \frac{x^4}{16} + C\) · ลืมอินทิกรัลแนวนอนเป็นข้อผิดพลาดอันดับหนึ่งของหยุดแบบ 2 (ดูโจทย์ <a href="#m3">M3</a>)</p>
+    </div>
+
+    <div class="wx" id="ex-d6">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D6 · หยุดแบบ 2 · arctan x พร้อมเคล็ดลับเลือก K</span><h3>หา \(\displaystyle\int x\arctan x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>I มาก่อน A: \(\arctan x\) ไปคอลัมน์ D · \(x\) ไปคอลัมน์ I</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>พจน์ที่ได้</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(\arctan x\)</td><td>\(x\)</td><td>↘ \(+\,\tfrac{x^2}{2}\arctan x\)</td></tr>
+          <tr><td>−</td><td>\(\tfrac{1}{1+x^2}\)</td><td>\(\tfrac{x^2}{2}\)</td><td>→ \(-\displaystyle\int \tfrac{x^2}{2(1+x^2)}\,dx\)</td></tr></tbody></table></div></li>
+        <li><p>ผลคูณแถวที่ 2 เป็นเศษส่วนที่ดีกรีบนเท่าดีกรีล่าง <a href="/learn/integral-calculus/#long-division">หารยาว</a>ก่อน: \(\tfrac{x^2}{1+x^2} = 1 - \tfrac{1}{1+x^2}\)</p>
+          \[ -\frac12\int\left(1 - \frac{1}{1+x^2}\right)dx = -\frac{x}{2} + \frac12\arctan x \]</li>
+        <li><p>รวมทั้งหมด แล้วจัดรูป</p>
+          \[ \frac{x^2}{2}\arctan x - \frac{x}{2} + \frac12\arctan x + C = \frac{x^2+1}{2}\arctan x - \frac{x}{2} + C \]</li>
+        <li><p><b>เคล็ดลับ:</b> ในคอลัมน์ I เลือก \(v = \tfrac{x^2}{2} + \tfrac12 = \tfrac{x^2+1}{2}\) แทน (เติม \(K = \tfrac12\) ซึ่งทำได้เพราะ K หักล้างกันเอง ดู<a href="#no-c-in-v">หัวข้อนี้</a>) แถวที่ 2 จะตัดกันหมดทันที</p>
+          \[ \frac{x^2+1}{2}\arctan x - \int \frac{\rc{x^2+1}}{2}\cdot\frac{1}{\rc{1+x^2}}\,dx = \frac{x^2+1}{2}\arctan x - \frac{x}{2} + C \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x\arctan x\,dx = \frac{x^2+1}{2}\arctan x - \frac{x}{2} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-d7">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D7 · หยุดแบบ 3 · วนกลับแล้วย้ายข้าง</span><h3>หา \(\displaystyle\int e^{2x}\sin 3x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>T กับ E เลือกได้ทั้งคู่ ขอเลือก \(\sin 3x\) ไว้คอลัมน์ D และ \(e^{2x}\) ไว้คอลัมน์ I ตารางจะล็อกชนิดให้เองทุกแถว จึงไม่พลาดแบบ W3</p></li>
+        <li><p>สร้างตารางสามแถว แถวที่ 3 ผลคูณเป็นโจทย์เดิมคูณค่าคงที่ จึงหยุด <a class="tag tf" href="#B7">B7</a></p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>พจน์ที่ได้</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(\sin 3x\)</td><td>\(e^{2x}\)</td><td>↘ \(+\,\tfrac12 e^{2x}\sin 3x\)</td></tr>
+          <tr><td>−</td><td>\(3\cos 3x\)</td><td>\(\tfrac12 e^{2x}\)</td><td>↘ \(-\,\tfrac34 e^{2x}\cos 3x\)</td></tr>
+          <tr><td>+</td><td>\(-9\sin 3x\)</td><td>\(\tfrac14 e^{2x}\)</td><td>→ \(+\displaystyle\int (-9\sin 3x)\tfrac14 e^{2x}\,dx = -\tfrac94\,\hlF{I}\)</td></tr></tbody></table></div></li>
+        <li><p>ให้ \(I\) เป็นโจทย์ แล้วเขียนสมการ</p>
+          \[ I = \frac12 e^{2x}\sin 3x - \frac34 e^{2x}\cos 3x - \frac94\,I \]</li>
+        <li><p>ย้ายข้าง <a class="tag tf" href="#B8">B8</a> ด้วย \(k = \tfrac94\) จึง \(1 + k = \tfrac{13}{4}\)</p>
+          \[ \frac{13}{4}I = e^{2x}\left(\frac12\sin 3x - \frac34\cos 3x\right) \;\Rightarrow\; I = \frac{e^{2x}}{13}\left(2\sin 3x - 3\cos 3x\right) + C \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int e^{2x}\sin 3x\,dx = \frac{e^{2x}}{13}(2\sin 3x - 3\cos 3x) + C\) ตรงกับสูตร <a href="/learn/integral-calculus/#S11">S11</a> ที่ \(a = 2,\ b = 3\) (ตัวหาร \(a^2 + b^2 = 13\)) · ห้ามทำตารางต่อเกินแถวที่ 3 เพราะจะวนไปเรื่อย ๆ โดยไม่ได้อะไรเพิ่ม</p>
+    </div>
+
+    <div class="wx" id="ex-d8">
+      <div class="wx-head"><span class="mono">ตัวอย่าง D8 · หยุดแบบ 2 · ฟังก์ชันตัวเดียว ใส่ 1 ในคอลัมน์ I</span><h3>หา \(\displaystyle\int \arcsin x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>มองเป็น \(\arcsin x\cdot 1\) ให้ \(\arcsin x\) อยู่คอลัมน์ D และ 1 อยู่คอลัมน์ I (วิธีเดียวกับ \(\int\ln x\,dx\) และ \(\int\arctan x\,dx\))</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>พจน์ที่ได้</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(\arcsin x\)</td><td>\(1\)</td><td>↘ \(+\,x\arcsin x\)</td></tr>
+          <tr><td>−</td><td>\(\tfrac{1}{\sqrt{1-x^2}}\)</td><td>\(x\)</td><td>→ \(-\displaystyle\int \tfrac{x}{\sqrt{1-x^2}}\,dx\)</td></tr></tbody></table></div></li>
+        <li><p>อินทิกรัลแนวนอนใช้การเปลี่ยนตัวแปร \(w = 1 - x^2,\ dw = -2x\,dx\) (รูป <a href="/learn/integral-calculus/#H4">H4</a>)</p>
+          \[ -\int \frac{x}{\sqrt{1-x^2}}\,dx = \frac12\int \frac{dw}{\sqrt{w}} = \sqrt{w} = \sqrt{1-x^2} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \arcsin x\,dx = x\arcsin x + \sqrt{1-x^2} + C\) · ตรวจ: \(\tfrac{d}{dx}\big(x\arcsin x + \sqrt{1-x^2}\big) = \arcsin x + \tfrac{x}{\sqrt{1-x^2}} - \tfrac{x}{\sqrt{1-x^2}} = \arcsin x\) ✓</p>
+    </div>
+
+    <h3 id="di-wrong">ใส่คอลัมน์สลับ: ตารางไม่จบ หรือยากขึ้นทุกแถว</h3>
+    <p>สองตารางนี้คือข้อ \(\int x^2e^x\,dx\) และ D5 ที่ตั้งใจใส่สลับคอลัมน์ ให้เห็นว่าตารางบอกเราเองตั้งแต่สองสามแถวแรกว่าเลือกผิด</p>
+    <div class="two-col">
+      <div>
+        <p><b>\(\int x^2 e^x\,dx\) ใส่ \(e^x\) ใน D และ \(x^2\) ใน I</b></p>
+        <div class="table-wrap di"><table class="exact"><thead><tr><th>±</th><th>D</th><th>I</th></tr></thead>
+        <tbody><tr><td>+</td><td>\(e^x\)</td><td>\(x^2\)</td></tr><tr><td>−</td><td>\(e^x\)</td><td>\(\tfrac{x^3}{3}\)</td></tr><tr><td>+</td><td>\(e^x\)</td><td>\(\tfrac{x^4}{12}\)</td></tr><tr><td>−</td><td>\(e^x\)</td><td>\(\tfrac{x^5}{60}\)</td></tr><tr><td></td><td>⋮</td><td>⋮</td></tr></tbody></table></div>
+        <p>D ไม่มีวันเป็น 0 ส่วน I กำลังเพิ่มทุกแถว ผลคูณแต่ละแถว \(e^x\cdot\tfrac{x^{k}}{\cdots}\) ไม่เคยง่ายกว่าโจทย์ <b>ตารางไม่สิ้นสุด</b> (แบบเดียวกับ W1)</p>
+      </div>
+      <div>
+        <p><b>\(\int x^3\ln x\,dx\) ใส่ \(x^3\) ใน D และ \(\ln x\) ใน I</b></p>
+        <div class="table-wrap di"><table class="exact"><thead><tr><th>±</th><th>D</th><th>I</th></tr></thead>
+        <tbody><tr><td>+</td><td>\(x^3\)</td><td>\(\ln x\)</td></tr><tr><td>−</td><td>\(3x^2\)</td><td>\(x\ln x - x\)</td></tr><tr><td>+</td><td>\(6x\)</td><td>\(\tfrac{x^2}{2}\ln x - \tfrac34x^2\)</td></tr><tr><td>−</td><td>\(6\)</td><td>\(\tfrac{x^3}{6}\ln x - \tfrac{11}{36}x^3\)</td></tr><tr><td></td><td>\(0\)</td><td>\(\tfrac{x^4}{24}\ln x - \tfrac{25}{288}x^4\)</td></tr></tbody></table></div>
+        <p>D เป็น 0 ได้จริง และรวมพจน์ทแยงแล้วได้คำตอบเดียวกับ D5 (ตรวจด้วย sympy แล้ว) แต่ต้องอินทิเกรต \(\ln x\) ซ้ำสี่ครั้ง ตัวเลขยุ่งขึ้นทุกแถว เทียบกับ D5 ที่จบในสองแถว</p>
+      </div>
+    </div>
+    <div class="note warn"><b>สัญญาณว่าใส่คอลัมน์ผิด:</b> คอลัมน์ I ยาวหรือยุ่งขึ้นทุกแถว หรือคอลัมน์ D ไม่มีทีท่าจะเป็น 0 และผลคูณในแถวก็ไม่ง่ายลง ให้หยุดแล้วสลับคอลัมน์ทันที</div>
+    </section>
+
+    <!-- ============ 6. SELECTION SUMMARY ============ -->
+    <section class="tsec" aria-labelledby="selection-summary">
+    <h2 id="selection-summary">สรุปหลักการเลือกที่มีประสิทธิภาพ <span class="lv lv-i">กลาง</span></h2>
+    <p>ตารางนี้รวมทุกแบบที่เจอบ่อยในข้อสอบและงานวิศวกรรม ดูหน้าตาโจทย์ทางซ้าย แล้วรู้ทันทีว่าอะไรไปคอลัมน์ไหนและจะหยุดแบบไหน</p>
+    <div class="table-wrap"><table class="exact">
+      <thead><tr><th>หน้าตาโจทย์</th><th>D (= u)</th><th>I (= dv)</th><th>หยุดแบบ</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td>พหุนาม × \(e^{ax}\), \(\sin bx\), \(\cos bx\), \((ax+b)^n\)</td><td>พหุนาม</td><td>ตัวที่เหลือ</td><td>1 · D = 0</td><td><a href="#ex-d1">D1</a>–<a href="#ex-d4">D4</a></td></tr>
+        <tr><td>\(\ln x\), \(\arctan x\), \(\arcsin x\) × พหุนาม</td><td>ln, arctan, arcsin</td><td>พหุนาม</td><td>2 · แถวที่ 2</td><td><a href="#ex-d5">D5</a>, <a href="#ex-d6">D6</a></td></tr>
+        <tr><td>\(\ln x\), \(\arctan x\), \(\arcsin x\), \((\ln x)^n\) ตัวเดียว</td><td>ตัวนั้น</td><td>\(1\)</td><td>2</td><td><a href="#ex-d8">D8</a>, <a href="#ex-c5">C5</a></td></tr>
+        <tr><td>\(e^{ax}\) × \(\sin bx\) หรือ \(\cos bx\)</td><td>ตัวใดก็ได้</td><td>ตัวที่เหลือ</td><td>3 · แถวที่ 3</td><td><a href="#ex-d7">D7</a>, <a href="#p6">P6</a></td></tr>
+        <tr><td>\(x^{\text{คี่}}\) × ฟังก์ชันของ \(x^2\) เช่น \(x^3e^{x^2}\), \(x^3\sqrt{x^2+1}\)</td><td>\(x^{\text{คี่}-1}\)</td><td>\(x\cdot f(x^2)\) (อินทิเกรตด้วยเปลี่ยนตัวแปร)</td><td>2</td><td><a href="#ex-c3">C3</a>, <a href="#p9">P9</a></td></tr>
+        <tr><td>\(\sec^n x\) ที่ n คี่ ≥ 3</td><td>\(\sec^{n-2}x\)</td><td>\(\sec^2 x\)</td><td>3 + เอกลักษณ์ \(\tan^2 x = \sec^2 x - 1\)</td><td><a href="#ex-c1">C1</a></td></tr>
+        <tr><td>ฟังก์ชันซ้อน เช่น \(e^{\sqrt x}\), \(\sin(\ln x)\)</td><td colspan="2">เปลี่ยนตัวแปรก่อน แล้วค่อยทีละส่วน (หรือให้ dv = dx)</td><td>แล้วแต่ข้อ</td><td><a href="#ex-c2">C2</a>, <a href="#ex-c4">C4</a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>เช็กลิสต์ 5 ข้อก่อนลงมือ</b>
+      <ol>
+        <li>เป็นการเปลี่ยนตัวแปร u ได้ไหม (มีอนุพันธ์ของก้อนข้างในคูณอยู่) ถ้าได้ ทำแบบนั้นก่อน</li>
+        <li>ตัวที่จะไปเป็น dv (คอลัมน์ I) อินทิเกรตได้จริงไหม</li>
+        <li>\(\int v\,du\) ง่ายกว่าเดิมไหม: กำลังลด หรือ ln, arctan หายไป</li>
+        <li>ต้องทำมากกว่า 1 รอบไหม ถ้าใช่ ใช้ตาราง และรู้ล่วงหน้าว่าจะหยุดแบบไหน</li>
+        <li>ตรวจคำตอบด้วยการดิฟทุกครั้ง หรือใช้<a href="/tools/integral-calculator/">เครื่องคิดอินทิกรัล</a>เทียบ</li>
+      </ol>
+    </div>
+    </section>
+
+    <!-- ============ 7. APPLICATIONS ============ -->
+    <section class="tsec" aria-labelledby="applications">
+    <h2 id="applications">โจทย์ประยุกต์ทางวิศวกรรม <span class="lv lv-i">กลาง</span></h2>
+    <p>ทีละส่วนโผล่ทุกครั้งที่มีเวลาหรือระยะคูณกับเอกซ์โพเนนเชียลหรือไซน์ ซึ่งเป็นหน้าตาปกติของสัญญาณในงานไฟฟ้า ห้าข้อนี้ครอบคลุมประจุ การแปลงลาปลาซ อนุกรมฟูเรียร์ พลังงาน และจุดศูนย์มวล</p>
+
+    <div class="wx" id="ex-a1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A1 · ไฟฟ้า: ประจุจากกระแสพัลส์</span><h3>กระแส \(i(t) = 2t\,e^{-3t}\) A ไหลเข้าตัวเก็บประจุ หาประจุใน \(0 \le t \le 1\) s และประจุทั้งหมด</h3></div>
+      <ol class="steps">
+        <li><p>ประจุคืออินทิกรัลของกระแส \(q(t) = \int_0^t i(\tau)\,d\tau\) หาปฏิยานุพันธ์ด้วยตาราง</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(2t\)</td><td>\(e^{-3t}\)</td><td>\(+\,2t\left(-\tfrac13e^{-3t}\right)\)</td></tr>
+          <tr><td>−</td><td>\(2\)</td><td>\(-\tfrac13e^{-3t}\)</td><td>\(-\,2\left(\tfrac19e^{-3t}\right)\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(\tfrac19e^{-3t}\)</td><td>หยุด</td></tr></tbody></table></div>
+          \[ \int 2t\,e^{-3t}\,dt = -\frac{2t}{3}e^{-3t} - \frac{2}{9}e^{-3t} \]</li>
+        <li><p>แทนขอบเขต 0 ถึง t ที่ \(t = 0\) ได้ \(-\tfrac29\)</p>
+          \[ q(t) = \frac29 - e^{-3t}\left(\frac{2t}{3} + \frac29\right) \]</li>
+        <li><p>ที่ \(t = 1\) s: \(\tfrac23 + \tfrac29 = \tfrac89\) และ \(e^{-3} \approx 0.0498\)</p>
+          \[ q(1) = \frac29 - \frac{8}{9e^{3}} \approx 0.2222 - 0.0443 = 0.178\ \text{C} \]</li>
+        <li><p>เมื่อ \(t \to \infty\) พจน์ \(t\,e^{-3t} \to 0\) เหลือ</p>
+          \[ q(\infty) = \frac29 \approx 0.222\ \text{C} \]</li>
+      </ol>
+      <p class="answer">ประจุในวินาทีแรก ≈ 0.178 C และประจุทั้งหมด \(\tfrac29\) C ≈ 0.222 C · วินาทีแรกเก็บประจุได้ราว 80% ของทั้งหมด · ดูงานประจุและพลังงานเพิ่มที่<a href="/learn/integral-calculus/engineering-applications/">การประยุกต์อินทิกรัล</a></p>
+    </div>
+
+    <div class="wx" id="ex-a2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A2 · การแปลงลาปลาซของ t และ t²</span><h3>พิสูจน์ \(\mathcal{L}\{t\} = \dfrac{1}{s^2}\) และ \(\mathcal{L}\{t^2\} = \dfrac{2}{s^3}\) เมื่อ \(s \gt 0\)</h3></div>
+      <ol class="steps">
+        <li><p>นิยาม \(\mathcal{L}\{f\} = \int_0^\infty f(t)\,e^{-st}\,dt\) สำหรับ \(f = t\) ทำตารางโดย s เป็นค่าคงที่</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(t\)</td><td>\(e^{-st}\)</td><td>\(-\tfrac{t}{s}e^{-st}\)</td></tr>
+          <tr><td>−</td><td>\(1\)</td><td>\(-\tfrac1se^{-st}\)</td><td>\(-\tfrac{1}{s^2}e^{-st}\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(\tfrac{1}{s^2}e^{-st}\)</td><td>หยุด</td></tr></tbody></table></div></li>
+        <li><p>แทนขอบเขต: เมื่อ \(t \to \infty\) ทุกพจน์เป็น 0 เพราะ \(s \gt 0\) (ดู<a href="/learn/laplace-transform/why-re-s-positive/">ทำไมต้อง s > 0</a>)</p>
+          \[ \mathcal{L}\{t\} = \Big[-\tfrac{t}{s}e^{-st} - \tfrac{1}{s^2}e^{-st}\Big]_0^\infty = 0 - \left(-\frac{1}{s^2}\right) = \frac{1}{s^2} \]</li>
+        <li><p>สำหรับ \(t^2\) ตารางยาวขึ้นหนึ่งแถว พจน์ทแยงคือ \(-\tfrac{t^2}{s}e^{-st} - \tfrac{2t}{s^2}e^{-st} - \tfrac{2}{s^3}e^{-st}\) ที่ \(t = 0\) เหลือแค่ \(-\tfrac{2}{s^3}\)</p>
+          \[ \mathcal{L}\{t^2\} = 0 - \left(-\frac{2}{s^3}\right) = \frac{2}{s^3} \]</li>
+      </ol>
+      <p class="answer">\(\mathcal{L}\{t\} = \tfrac{1}{s^2}\), \(\mathcal{L}\{t^2\} = \tfrac{2}{s^3}\) และทั่วไป \(\mathcal{L}\{t^n\} = \tfrac{n!}{s^{n+1}}\) (มาจากสูตรลดทอนใน <a href="#ex-c6">C6</a>) · ตารางคู่การแปลงครบอยู่ที่<a href="/learn/laplace-transform/">การแปลงลาปลาซ</a></p>
+    </div>
+
+    <div class="wx" id="ex-a3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A3 · อนุกรมฟูเรียร์ของคลื่นฟันเลื่อย</span><h3>หาสัมประสิทธิ์ \(b_n\) ของ \(f(t) = t\) บนช่วง \(-\pi \lt t \lt \pi\)</h3></div>
+      <ol class="steps">
+        <li><p>\(f(t) = t\) เป็นฟังก์ชันคี่ จึงมีแต่พจน์ไซน์ \(b_n = \tfrac{1}{\pi}\int_{-\pi}^{\pi} t\sin nt\,dt\) ทำตาราง (n เป็นจำนวนเต็มบวก)</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(t\)</td><td>\(\sin nt\)</td><td>\(-\tfrac{t}{n}\cos nt\)</td></tr>
+          <tr><td>−</td><td>\(1\)</td><td>\(-\tfrac1n\cos nt\)</td><td>\(+\tfrac{1}{n^2}\sin nt\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(-\tfrac{1}{n^2}\sin nt\)</td><td>หยุด</td></tr></tbody></table></div></li>
+        <li><p>แทนขอบเขต ใช้ \(\sin(\pm n\pi) = 0\) และ \(\cos(\pm n\pi) = (-1)^n\)</p>
+          \[ \Big[-\tfrac{t}{n}\cos nt + \tfrac{1}{n^2}\sin nt\Big]_{-\pi}^{\pi} = -\frac{\pi}{n}(-1)^n - \frac{\pi}{n}(-1)^n = -\frac{2\pi(-1)^n}{n} \]</li>
+        <li><p>หารด้วย \(\pi\)</p>
+          \[ b_n = \frac{2(-1)^{n+1}}{n} \]</li>
+      </ol>
+      <p class="answer">\(t = 2\left(\sin t - \tfrac{\sin 2t}{2} + \tfrac{\sin 3t}{3} - \cdots\right)\) บนช่วง \((-\pi, \pi)\) · อินทิกรัล \(\int t\sin nt\,dt\) และ \(\int t\cos nt\,dt\) เป็นเครื่องมือหลักของ<a href="/learn/fourier-series/coefficients/#integrals">การหาสัมประสิทธิ์ฟูเรียร์</a></p>
+    </div>
+
+    <div class="wx" id="ex-a4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A4 · ไฟฟ้า: พลังงานที่ตัวต้านทานใช้</span><h3>กระแส \(i(t) = t\,e^{-t}\) A ไหลผ่าน \(R = 10\ \Omega\) หาพลังงานทั้งหมด</h3></div>
+      <ol class="steps">
+        <li><p>พลังงาน \(W = \int_0^\infty R\,i^2\,dt = 10\int_0^\infty t^2e^{-2t}\,dt\) ทำตาราง</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>↘ พจน์ทแยง</th></tr></thead>
+          <tbody><tr><td>+</td><td>\(t^2\)</td><td>\(e^{-2t}\)</td><td>\(-\tfrac12t^2e^{-2t}\)</td></tr>
+          <tr><td>−</td><td>\(2t\)</td><td>\(-\tfrac12e^{-2t}\)</td><td>\(-\tfrac12t\,e^{-2t}\)</td></tr>
+          <tr><td>+</td><td>\(2\)</td><td>\(\tfrac14e^{-2t}\)</td><td>\(-\tfrac14e^{-2t}\)</td></tr>
+          <tr><td></td><td>\(0\)</td><td>\(-\tfrac18e^{-2t}\)</td><td>หยุด</td></tr></tbody></table></div></li>
+        <li><p>แทนขอบเขต ที่ \(\infty\) เป็น 0 ที่ 0 เหลือ \(-\tfrac14\)</p>
+          \[ \int_0^\infty t^2e^{-2t}\,dt = 0 - \left(-\frac14\right) = \frac14 \]</li>
+      </ol>
+      <p class="answer">\(W = 10 \times \tfrac14 = 2.5\) J</p>
+    </div>
+
+    <div class="wx" id="ex-a5">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A5 · เครื่องกล: จุดศูนย์มวลของแท่งที่ความหนาแน่นไม่คงที่</span><h3>แท่งยาว 1 m ความหนาแน่น \(\rho(x) = e^{x}\) kg/m หาตำแหน่งจุดศูนย์มวล \(\bar x\)</h3></div>
+      <ol class="steps">
+        <li><p>\(\bar x = \dfrac{\int_0^1 x\,\rho\,dx}{\int_0^1 \rho\,dx}\) ตัวเศษใช้ผล \(\int xe^x\,dx = (x-1)e^x\)</p>
+          \[ \int_0^1 xe^x\,dx = \Big[(x-1)e^x\Big]_0^1 = 0 - (-1) = 1 \]</li>
+        <li><p>ตัวส่วนคือมวลทั้งหมด</p>
+          \[ \int_0^1 e^x\,dx = e - 1 \]</li>
+      </ol>
+      <p class="answer">\(\bar x = \dfrac{1}{e-1} \approx 0.582\) m เลยกึ่งกลาง 0.5 m ไปทางปลายที่หนักกว่า · งานจุดศูนย์ถ่วงอื่น ๆ ดูที่<a href="/learn/integral-calculus/engineering-applications/">การประยุกต์อินทิกรัล</a></p>
+    </div>
+    </section>
+
+    <!-- ============ 8. ADVANCED ============ -->
+    <section class="tsec" aria-labelledby="advanced">
+    <h2 id="advanced">โจทย์ซับซ้อน <span class="lv lv-a">ขั้นสูง</span></h2>
+    <p>ข้อในหัวข้อนี้ต้องใช้ทีละส่วนร่วมกับเทคนิคอื่น หรือต้องแบ่ง u กับ dv แบบที่ LIATE ไม่ได้บอกตรง ๆ</p>
+
+    <div class="wx" id="ex-c1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C1 · วนกลับร่วมกับเอกลักษณ์ตรีโกณ</span><h3>หา \(\displaystyle\int \sec^3 x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>แบ่ง \(\sec^3 x = \sec x\cdot\sec^2 x\) ให้ส่วนที่อินทิเกรตได้ \(\sec^2 x\) เป็น dv</p>
+          \[ \begin{gathered} \hlU{u = \sec x} \Rightarrow \hlU{du = \sec x\tan x\,dx} \\ \hlP{dv = \sec^2 x\,dx} \Rightarrow \hlP{v = \tan x} \end{gathered} \]</li>
+        <li><p>แทนในสูตร <a class="tag tf" href="#B3">B3</a></p>
+          \[ I = \sec x\tan x - \int \tan x\cdot\sec x\tan x\,dx = \sec x\tan x - \int \sec x\tan^2 x\,dx \]</li>
+        <li><p>ใช้ \(\tan^2 x = \sec^2 x - 1\) <a class="tag tp" href="/learn/trigonometry/#pythagorean">เอกลักษณ์พีทาโกรัส</a> แล้วโจทย์เดิมจะโผล่กลับมา</p>
+          \[ \int \sec x(\sec^2 x - 1)\,dx = \hlF{I} - \int \sec x\,dx \]</li>
+        <li><p>แทนกลับ แล้วใช้ \(\int\sec x\,dx = \ln|\sec x + \tan x|\) (<a href="/solutions/integral-sec-x/">เฉลย ∫sec x dx</a>)</p>
+          \[ I = \sec x\tan x - I + \ln|\sec x + \tan x| \]</li>
+        <li><p>ย้ายข้าง <a class="tag tf" href="#B8">B8</a></p>
+          \[ 2I = \sec x\tan x + \ln|\sec x + \tan x| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \sec^3 x\,dx = \frac12\Big(\sec x\tan x + \ln|\sec x + \tan x|\Big) + C\) · อินทิกรัลนี้โผล่ในความยาวส่วนโค้งของพาราโบลา และใน \(\int\sqrt{x^2+1}\,dx\) หลังแทนค่าด้วย \(x = \tan\theta\)</p>
+    </div>
+
+    <div class="wx" id="ex-c2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C2 · เปลี่ยนตัวแปรก่อน แล้วค่อยทีละส่วน</span><h3>หา \(\displaystyle\int e^{\sqrt{x}}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ยังไม่เห็นผลคูณ ให้ \(t = \sqrt{x}\) ก่อน จะได้ \(x = t^2\) และ \(dx = 2t\,dt\)</p>
+          \[ \int e^{\sqrt x}\,dx = \int e^{t}\cdot 2t\,dt \]</li>
+        <li><p>ตอนนี้เป็นพหุนามคูณ \(e^t\) แล้ว ใช้ตารางสองแถว (D: \(2t, 2, 0\) · I: \(e^t, e^t, e^t\))</p>
+          \[ \int 2t\,e^t\,dt = 2te^t - 2e^t = 2(t-1)e^t \]</li>
+        <li><p>แทนกลับ \(t = \sqrt x\)</p></li>
+      </ol>
+      <p class="answer">\(\displaystyle\int e^{\sqrt{x}}\,dx = 2(\sqrt{x} - 1)\,e^{\sqrt{x}} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-c3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C3 · ข้อยกเว้นของ LIATE</span><h3>หา \(\displaystyle\int x^3 e^{x^2}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ถ้าอ่าน LIATE ตามตัวอักษรจะได้ \(u = x^3,\ dv = e^{x^2}dx\) แต่ \(\int e^{x^2}dx\) เป็น nonelementary หา v ไม่ได้ จึงแบ่งใหม่ \(x^3 = x^2\cdot x\) ให้ \(x\) ไปอยู่กับ \(e^{x^2}\)</p>
+          \[ \begin{gathered} \hlU{u = x^2} \Rightarrow \hlU{du = 2x\,dx} \\ \hlP{dv = x e^{x^2}\,dx} \Rightarrow \hlP{v = \tfrac12 e^{x^2}} \end{gathered} \]
+          <p>(หา v ด้วยการเปลี่ยนตัวแปร \(w = x^2\))</p></li>
+        <li><p>แทนในสูตร อินทิกรัลที่เหลือเป็นรูปเปลี่ยนตัวแปรอีกครั้ง</p>
+          \[ \frac{x^2}{2}e^{x^2} - \int \frac12 e^{x^2}\cdot 2x\,dx = \frac{x^2}{2}e^{x^2} - \frac12 e^{x^2} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int x^3 e^{x^2}\,dx = \frac{e^{x^2}}{2}\left(x^2 - 1\right) + C\) · กติกาที่ใหญ่กว่า LIATE คือเงื่อนไขสองข้อ: dv ต้องอินทิเกรตได้ และ \(\int v\,du\) ต้องง่ายลง</p>
+    </div>
+
+    <div class="wx" id="ex-c4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C4 · ฟังก์ชันซ้อนที่วนกลับ</span><h3>หา \(\displaystyle\int \sin(\ln x)\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ให้ \(u = \sin(\ln x)\) และ \(dv = dx\) จะได้ \(du = \cos(\ln x)\cdot\tfrac1x\,dx\) และ \(v = x\)</p>
+          \[ I = x\sin(\ln x) - \int \rc{x}\cdot\frac{\cos(\ln x)}{\rc{x}}\,dx = x\sin(\ln x) - \int\cos(\ln x)\,dx \]</li>
+        <li><p>ทำแบบเดียวกันกับ \(\cos(\ln x)\) (ชนิดเดิม: u เป็นฟังก์ชันตรีโกณของ ln x, dv = dx)</p>
+          \[ \int \cos(\ln x)\,dx = x\cos(\ln x) + \int \sin(\ln x)\,dx = x\cos(\ln x) + \hlF{I} \]</li>
+        <li><p>แทนกลับแล้วย้ายข้าง</p>
+          \[ I = x\sin(\ln x) - x\cos(\ln x) - I \;\Rightarrow\; 2I = x\big(\sin(\ln x) - \cos(\ln x)\big) \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \sin(\ln x)\,dx = \frac{x}{2}\big(\sin(\ln x) - \cos(\ln x)\big) + C\) · อีกทาง: แทน \(x = e^{t}\) จะกลายเป็น \(\int e^{t}\sin t\,dt\) ข้อเดียวกับ W3</p>
+    </div>
+
+    <div class="wx" id="ex-c5">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C5 · ln ยกกำลัง</span><h3>หา \(\displaystyle\int (\ln x)^2\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ตัวเดียว ใส่ 1 ในคอลัมน์ I</p>
+          <div class="table-wrap di"><table class="exact"><thead><tr><th>เครื่องหมาย</th><th>D</th><th>I</th><th>พจน์ที่ได้</th></tr></thead>
+          <tbody><tr><td>+</td><td>\((\ln x)^2\)</td><td>\(1\)</td><td>↘ \(+\,x(\ln x)^2\)</td></tr>
+          <tr><td>−</td><td>\(\tfrac{2\ln x}{x}\)</td><td>\(x\)</td><td>→ \(-\displaystyle\int 2\ln x\,dx\)</td></tr></tbody></table></div></li>
+        <li><p>ผลคูณแถวที่ 2 คือ \(\tfrac{2\ln x}{\rc{x}}\cdot\rc{x} = 2\ln x\) อินทิเกรตได้ด้วยผลที่รู้แล้ว \(\int\ln x\,dx = x\ln x - x\)</p>
+          \[ x(\ln x)^2 - 2(x\ln x - x) \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int (\ln x)^2\,dx = x(\ln x)^2 - 2x\ln x + 2x + C\) · ทำซ้ำแบบนี้กับ \((\ln x)^n\) จะได้สูตรลดทอนใน <a class="tag tf" href="#B9">B9</a></p>
+    </div>
+
+    <div class="tf-grid">
+      <div class="tf wide" id="B9" data-k="reduction formula สูตรลดทอน gamma function แกมมา x^n e^x ln x ยกกำลัง n!">
+        <p class="tf-n"><b><span class="fid">B9</span> Reduction formulas</b> สูตรลดทอนที่ได้จากทีละส่วน</p>
+        \[ \begin{gathered} \int x^n e^{ax}\,dx = \frac{x^n e^{ax}}{a} - \frac{n}{a}\int x^{n-1}e^{ax}\,dx \\ \int (\ln x)^n\,dx = x(\ln x)^n - n\int(\ln x)^{n-1}\,dx \\ \int_0^\infty x^n e^{-x}\,dx = n! \end{gathered} \]
+        <p class="tf-x">ทุกบรรทัดคือทีละส่วนหนึ่งรอบที่ลดกำลัง n ลงหนึ่ง · สูตรลดทอนของ \(\sin^n x\), \(\cos^n x\) อยู่ที่ <a href="/learn/integral-calculus/#S14">S14</a></p>
+      </div>
+    </div>
+
+    <div class="wx" id="ex-c6">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C6 · สูตรลดทอนและฟังก์ชันแกมมา</span><h3>ให้ \(I_n = \displaystyle\int_0^\infty x^n e^{-x}\,dx\) พิสูจน์ว่า \(I_n = n!\)</h3></div>
+      <ol class="steps">
+        <li><p>ทีละส่วนแบบจำกัดเขต <a class="tag tf" href="#B4">B4</a> โดย \(u = x^n,\ dv = e^{-x}dx\) (n ≥ 1)</p>
+          \[ I_n = \Big[-x^n e^{-x}\Big]_0^\infty + n\int_0^\infty x^{n-1}e^{-x}\,dx \]</li>
+        <li><p>พจน์ขอบเป็นศูนย์ทั้งสองปลาย: ที่ \(\infty\) เพราะ \(e^{-x}\) ลดเร็วกว่าพหุนามโตทุกตัว ที่ 0 เพราะ \(0^n = 0\)</p>
+          \[ I_n = n\,I_{n-1} \]</li>
+        <li><p>เริ่มจาก \(I_0 = \int_0^\infty e^{-x}dx = 1\) แล้วไล่ขึ้น</p>
+          \[ I_n = n(n-1)(n-2)\cdots 1\cdot I_0 = n! \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int_0^\infty x^n e^{-x}\,dx = n!\) นี่คือ<strong>ฟังก์ชันแกมมา</strong> \(\Gamma(n+1) = n!\) และแทน \(x = st\) จะได้ \(\mathcal{L}\{t^n\} = \tfrac{n!}{s^{n+1}}\) ใน A2 · ค่า \(3! = 6\) ตรงกับ D2</p>
+    </div>
+
+    <div class="wx" id="ex-c7">
+      <div class="wx-head"><span class="mono">ตัวอย่าง C7 · จำกัดเขตกับลอการิทึม</span><h3>หา \(\displaystyle\int_1^e x^2\ln x\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>\(u = \ln x,\ dv = x^2dx\) แล้วใช้ B4 แทนขอบเขตกับ \(uv\) ทันที (\(\ln e = 1,\ \ln 1 = 0\))</p>
+          \[ \Big[\frac{x^3}{3}\ln x\Big]_1^e - \int_1^e \frac{x^3}{3}\cdot\frac1x\,dx = \frac{e^3}{3} - \Big[\frac{x^3}{9}\Big]_1^e \]</li>
+        <li><p>คำนวณ</p>
+          \[ \frac{e^3}{3} - \frac{e^3 - 1}{9} = \frac{3e^3 - e^3 + 1}{9} = \frac{2e^3 + 1}{9} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int_1^e x^2\ln x\,dx = \frac{2e^3+1}{9} \approx 4.575\)</p>
+    </div>
+    </section>
+
+    <!-- ============ 9. REVERSE QUESTIONS ============ -->
+    <section class="tsec" aria-labelledby="reverse">
+    <h2 id="reverse">โจทย์ถามย้อนกลับ <span class="lv lv-i">กลาง</span></h2>
+    <p>ข้อสอบชอบให้ “เดินย้อน”: ให้ขั้นกลางหรือคำตอบมา แล้วถามว่าโจทย์คืออะไร เลือก u กับ dv แบบไหน หรือหาค่าคงที่ เครื่องมือหลักมีสองอย่าง คือจับคู่กับสูตร B3 และดิฟคำตอบกลับ ลองทำก่อนแล้วค่อยกดดูเฉลย</p>
+    <details class="sr-q" id="r1"><summary><span class="mono">R1</span><span class="sr-qt">ขั้นหนึ่งของวิธีทำเขียนว่า \(\int f(x)\,dx = x^2\sin x - \int 2x\sin x\,dx\) จงหา \(f(x)\) และบอกว่าเลือก u, dv เป็นอะไร</span></summary><div><p>เทียบกับ \(uv - \int v\,du\): \(v\,du = 2x\sin x\,dx\) และ \(uv = x^2\sin x\) จึง \(u = x^2\) (\(du = 2x\,dx\)) และ \(v = \sin x\)</p><p>\(v = \sin x\) แปลว่า \(dv = \cos x\,dx\) ดังนั้นโจทย์คือ \(u\,dv = x^2\cos x\,dx\)</p><p class="answer">\(f(x) = x^2\cos x\) โดย \(u = x^2,\ dv = \cos x\,dx\)</p></div></details>
+    <details class="sr-q" id="r2"><summary><span class="mono">R2</span><span class="sr-qt">ถ้า \(\int x e^{ax}\,dx = e^{ax}(Ax + B) + C\) เมื่อ \(a \ne 0\) จงหา A และ B</span></summary><div><p>ดิฟขวามือ: \(\tfrac{d}{dx}\big[e^{ax}(Ax+B)\big] = e^{ax}\big(aAx + aB + A\big)\)</p><p>ต้องเท่ากับ \(xe^{ax}\): เทียบสัมประสิทธิ์ \(aA = 1\) และ \(aB + A = 0\)</p><p class="answer">\(A = \tfrac1a,\ B = -\tfrac{1}{a^2}\) ตรงกับสูตร <a href="/learn/integral-calculus/integral-table/#R41">R41</a></p></div></details>
+    <details class="sr-q" id="r3"><summary><span class="mono">R3</span><span class="sr-qt">ถ้า \(\int x^2e^{x}\,dx = e^{x}(x^2 + bx + c) + C\) จงหา b และ c โดยไม่ต้องอินทิเกรต</span></summary><div><p>ดิฟขวามือ: \(e^x(x^2 + bx + c) + e^x(2x + b) = e^x\big(x^2 + (b+2)x + (b+c)\big)\)</p><p>ต้องเท่ากับ \(x^2e^x\): \(b + 2 = 0\) และ \(b + c = 0\)</p><p class="answer">\(b = -2,\ c = 2\) จึงได้ \(e^x(x^2 - 2x + 2) + C\)</p></div></details>
+    <details class="sr-q" id="r4"><summary><span class="mono">R4</span><span class="sr-qt">\(F(x) = -e^{-x}(x^2 + 2x + 2)\) เป็นคำตอบจากตาราง DI ของโจทย์ใด เขียนตารางย้อนกลับ</span></summary><div><p>ดิฟ: \(F'(x) = e^{-x}(x^2+2x+2) - e^{-x}(2x+2) = x^2e^{-x}\) โจทย์คือ \(\int x^2e^{-x}\,dx\)</p><p>ตาราง: D = \(x^2, 2x, 2, 0\) · I = \(e^{-x}, -e^{-x}, e^{-x}, -e^{-x}\) · พจน์ทแยง \(-x^2e^{-x} - 2xe^{-x} - 2e^{-x}\)</p><p class="answer">\(\int x^2e^{-x}\,dx\) หยุดแบบ 1 ที่แถวที่ 4</p></div></details>
+    <details class="sr-q" id="r5"><summary><span class="mono">R5</span><span class="sr-qt">ถ้า \(f(1) = 4\) และ \(\int_0^1 f(x)\,dx = 3\) จงหา \(\int_0^1 x\,f'(x)\,dx\)</span></summary><div><p>ไม่รู้ f แต่ใช้ B4 ได้: \(u = x,\ dv = f'(x)\,dx\) จะได้ \(v = f(x)\)</p><p>\(\int_0^1 xf'(x)\,dx = \big[xf(x)\big]_0^1 - \int_0^1 f(x)\,dx = 1\cdot f(1) - 0 - 3\)</p><p class="answer">\(4 - 3 = 1\)</p></div></details>
+    <details class="sr-q" id="r6"><summary><span class="mono">R6</span><span class="sr-qt">ถ้า \(f(0) = 1,\ f(1) = 3,\ f'(1) = 5\) จงหา \(\int_0^1 x\,f''(x)\,dx\)</span></summary><div><p>\(u = x,\ dv = f''(x)\,dx \Rightarrow v = f'(x)\)</p><p>\(\big[xf'(x)\big]_0^1 - \int_0^1 f'(x)\,dx = 1\cdot 5 - 0 - \big(f(1) - f(0)\big) = 5 - (3 - 1)\)</p><p class="answer">\(3\) (ไม่ต้องรู้ \(f'(0)\) เพราะคูณด้วย 0)</p></div></details>
+    <details class="sr-q" id="r7"><summary><span class="mono">R7</span><span class="sr-qt">คำตอบ \(x\arctan x - \tfrac12\ln(1+x^2) + C\) ได้จากการอินทิเกรตอะไร ด้วย u และ dv แบบไหน</span></summary><div><p>ดิฟ: \(\arctan x + \tfrac{x}{1+x^2} - \tfrac12\cdot\tfrac{2x}{1+x^2} = \arctan x\)</p><p>พจน์ \(x\arctan x\) คือ \(uv\) แบบ \(u = \arctan x,\ v = x\)</p><p class="answer">\(\int\arctan x\,dx\) โดย \(u = \arctan x,\ dv = dx\) (แบบเดียวกับ D8)</p></div></details>
+    <details class="sr-q" id="r8"><summary><span class="mono">R8</span><span class="sr-qt">หา \(g(x)\) ที่ทำให้ \(\int x\,g(x)\,dx = x\sin x + \cos x + C\)</span></summary><div><p>ดิฟขวามือ: \(\sin x + x\cos x - \sin x = x\cos x\) ซึ่งต้องเท่ากับ \(x\,g(x)\)</p><p class="answer">\(g(x) = \cos x\)</p></div></details>
+    </section>
+
+    <!-- ============ 10. FIND THE ERROR ============ -->
+    <section class="tsec" aria-labelledby="find-error">
+    <h2 id="find-error">โจทย์ขาด ๆ เกิน ๆ: หาจุดผิด เติมช่องว่าง และย้อนวิธีการ <span class="lv lv-i">กลาง</span></h2>
+    <p>แต่ละข้อมีวิธีทำของนักศึกษาที่ “ขาด” อะไรบางอย่าง หรือ “เกิน” มาบางอย่าง ให้หาว่าตรงไหน และบอกว่าผิดจริงหรือไม่ บางข้อเกินมาแต่ไม่ผิด</p>
+    <details class="sr-q" id="m1"><summary><span class="mono">M1 · ขาด</span><span class="sr-qt">นักศึกษาเขียน \(\int x^2\sin x\,dx = -x^2\cos x - 2x\sin x + 2\cos x + C\) ผิดตรงไหน</span></summary><div><p>ตรวจด้วยการดิฟ: ได้ \(x^2\sin x - 4x\cos x - 4\sin x \ne x^2\sin x\) จึงผิดแน่นอน</p><p>ตารางที่ถูก: D = \(x^2, 2x, 2, 0\) · I = \(\sin x, -\cos x, -\sin x, \cos x\) · พจน์ทแยง \(+x^2(-\cos x)\), \(-\,2x(-\sin x)\), \(+\,2(\cos x)\)</p><p>นักศึกษาขาดเครื่องหมายลบของแถวที่ 2 (คอลัมน์เครื่องหมาย) เลยได้ \(-2x\sin x\) แทน \(+2x\sin x\)</p><p class="answer">\(-x^2\cos x + 2x\sin x + 2\cos x + C\)</p></div></details>
+    <details class="sr-q" id="m2"><summary><span class="mono">M2 · เติมช่องว่าง</span><span class="sr-qt">เติมช่อง ? ในตาราง DI ของ \(\int x^3\cos 2x\,dx\) แล้วเขียนคำตอบ: D = \(x^3,\ ?,\ 6x,\ ?,\ 0\) · I = \(\cos 2x,\ \tfrac12\sin 2x,\ ?,\ -\tfrac18\sin 2x,\ ?\)</span></summary><div><p>D: \(x^3 \to 3x^2 \to 6x \to 6 \to 0\) · I: \(\cos 2x \to \tfrac12\sin 2x \to -\tfrac14\cos 2x \to -\tfrac18\sin 2x \to \tfrac1{16}\cos 2x\)</p><p>พจน์ทแยง: \(+\tfrac{x^3}{2}\sin 2x\), \(-\,3x^2\left(-\tfrac14\cos 2x\right)\), \(+\,6x\left(-\tfrac18\sin 2x\right)\), \(-\,6\left(\tfrac1{16}\cos 2x\right)\)</p><p class="answer">\(\tfrac{x^3}{2}\sin 2x + \tfrac{3x^2}{4}\cos 2x - \tfrac{3x}{4}\sin 2x - \tfrac38\cos 2x + C\)</p></div></details>
+    <details class="sr-q" id="m3"><summary><span class="mono">M3 · ขาด</span><span class="sr-qt">\(\int x^2\ln x\,dx = \tfrac{x^3}{3}\ln x + C\) ขาดอะไร</span></summary><div><p>นี่คือหยุดแบบ 2 แถวที่ 2 มี D = \(\tfrac1x\), I = \(\tfrac{x^3}{3}\) ต้องมีอินทิกรัลแนวนอน \(-\int \tfrac1x\cdot\tfrac{x^3}{3}\,dx = -\tfrac{x^3}{9}\)</p><p>ดิฟคำตอบของนักศึกษาได้ \(x^2\ln x + \tfrac{x^2}{3}\) เกินมา \(\tfrac{x^2}{3}\)</p><p class="answer">\(\tfrac{x^3}{3}\ln x - \tfrac{x^3}{9} + C\)</p></div></details>
+    <details class="sr-q" id="m4"><summary><span class="mono">M4 · เกิน (แต่ไม่ผิด)</span><span class="sr-qt">นักศึกษาทำ \(\int xe^x\,dx\) โดยใช้ \(v = e^x + 5\) แทน \(v = e^x\) ผิดไหม</span></summary><div><p>\(x(e^x + 5) - \int (e^x + 5)\,dx = xe^x + \rc{5x} - e^x - \rc{5x}\)</p><p>ค่าคงที่ที่เติมให้ v หักล้างกันเองเสมอ (ดู<a href="#no-c-in-v">ตอนหา v ไม่ต้องบวก C</a>)</p><p class="answer">ไม่ผิด ได้ \((x-1)e^x + C\) เหมือนเดิม แค่เขียนยาวขึ้น</p></div></details>
+    <details class="sr-q" id="m5"><summary><span class="mono">M5 · เกิน</span><span class="sr-qt">ในตารางของ \(\int e^{2x}\sin 3x\,dx\) (D7) นักศึกษาไม่หยุดที่แถว 3 แต่ทำต่อแถว 4, 5, 6 … จะเกิดอะไร</span></summary><div><p>คอลัมน์ D เป็น sin กับ cos สลับกันไปตลอด ไม่มีวันเป็น 0 ทุกสองแถว ผลคูณจะวนกลับเป็นโจทย์เดิมคูณค่าคงที่ใหม่</p><p>ทำต่อได้สมการที่ถูกเหมือนกัน แต่ยาวขึ้นโดยไม่ได้ข้อมูลเพิ่ม และเสี่ยงเครื่องหมายผิด</p><p class="answer">ต้องหยุดที่แถวแรกที่โจทย์เดิมโผล่ (หยุดแบบ 3) แล้วย้ายข้างทันที</p></div></details>
+    <details class="sr-q" id="m6"><summary><span class="mono">M6 · ขาด</span><span class="sr-qt">\(\int_0^1 xe^x\,dx = xe^x - \int_0^1 e^x\,dx = xe^x - (e - 1)\) ผิดตรงไหน</span></summary><div><p>คำตอบของอินทิกรัลจำกัดเขตต้องเป็นตัวเลข แต่ยังเหลือ x อยู่ แปลว่าลืมแทนขอบเขตกับ \(uv\) <a class="tag tf" href="#B4">B4</a></p><p>\(\big[xe^x\big]_0^1 - \big[e^x\big]_0^1 = (e - 0) - (e - 1)\)</p><p class="answer">\(1\)</p></div></details>
+    <details class="sr-q" id="m7"><summary><span class="mono">M7 · ย้อนวิธีการ</span><span class="sr-qt">นักศึกษาแก้ \(\int e^x\cos x\,dx\) ด้วยทีละส่วนสองรอบแล้วได้ \(0 = 0\) เขาทำอะไรผิด และต้องแก้อย่างไร</span></summary><div><p>รอบสองเลือก u สลับชนิดกับรอบแรก (แบบ W3) ขั้นที่สองจึงย้อนขั้นแรก</p><p>แก้: ล็อกชนิด เช่น ให้ u เป็นตรีโกณทั้งสองรอบ: \(I = e^x\cos x + \int e^x\sin x\,dx = e^x\cos x + e^x\sin x - I\)</p><p class="answer">\(I = \tfrac{e^x}{2}(\sin x + \cos x) + C\)</p></div></details>
+    </section>
+
+    <!-- ============ 11. PRACTICE ============ -->
+    <section class="tsec" aria-labelledby="practice">
+    <h2 id="practice">แบบฝึกหัดรวม 10 ข้อ <span class="lv lv-b">พื้นฐาน → กลาง</span></h2>
+    <p>ก่อนเปิดเฉลย ให้บอกตัวเองก่อนว่าอะไรไปคอลัมน์ D อะไรไปคอลัมน์ I และจะหยุดแบบไหน ฝึกเพิ่มได้ที่<a href="/learn/integral-calculus/exam-practice/#set-b">โจทย์อินทิเกรตพร้อมเฉลย ชุด B</a></p>
+    <details class="sr-q" id="p1"><summary><span class="mono">P1</span><span class="sr-qt">\(\displaystyle\int x e^{-2x}\,dx\)</span></summary><div><p>D = \(x, 1, 0\) · I = \(e^{-2x}, -\tfrac12e^{-2x}, \tfrac14e^{-2x}\) · หยุดแบบ 1</p><p>\(-\tfrac{x}{2}e^{-2x} - \tfrac14e^{-2x}\)</p><p class="answer">\(-\tfrac{e^{-2x}}{4}(2x + 1) + C\)</p></div></details>
+    <details class="sr-q" id="p2"><summary><span class="mono">P2</span><span class="sr-qt">\(\displaystyle\int x^2 e^{3x}\,dx\)</span></summary><div><p>D = \(x^2, 2x, 2, 0\) · I = \(e^{3x}, \tfrac13e^{3x}, \tfrac19e^{3x}, \tfrac1{27}e^{3x}\)</p><p>\(\tfrac{x^2}{3}e^{3x} - \tfrac{2x}{9}e^{3x} + \tfrac{2}{27}e^{3x}\)</p><p class="answer">\(e^{3x}\left(\tfrac{x^2}{3} - \tfrac{2x}{9} + \tfrac{2}{27}\right) + C\)</p></div></details>
+    <details class="sr-q" id="p3"><summary><span class="mono">P3</span><span class="sr-qt">\(\displaystyle\int x\sin 2x\,dx\)</span></summary><div><p>D = \(x, 1, 0\) · I = \(\sin 2x, -\tfrac12\cos 2x, -\tfrac14\sin 2x\)</p><p>\(+x\left(-\tfrac12\cos 2x\right) - 1\left(-\tfrac14\sin 2x\right)\)</p><p class="answer">\(-\tfrac{x}{2}\cos 2x + \tfrac14\sin 2x + C\)</p></div></details>
+    <details class="sr-q" id="p4"><summary><span class="mono">P4</span><span class="sr-qt">\(\displaystyle\int x^5\ln x\,dx\)</span></summary><div><p>L ก่อน A: D = \(\ln x, \tfrac1x\) · I = \(x^5, \tfrac{x^6}{6}\) · หยุดแบบ 2</p><p>\(\tfrac{x^6}{6}\ln x - \int\tfrac{x^5}{6}\,dx\)</p><p class="answer">\(\tfrac{x^6}{6}\ln x - \tfrac{x^6}{36} + C\)</p></div></details>
+    <details class="sr-q" id="p5"><summary><span class="mono">P5</span><span class="sr-qt">\(\displaystyle\int_0^1 x\arctan x\,dx\)</span></summary><div><p>ใช้ผลของ D6: \(\Big[\tfrac{x^2+1}{2}\arctan x - \tfrac{x}{2}\Big]_0^1 = \tfrac22\cdot\tfrac{\pi}{4} - \tfrac12 - 0\)</p><p class="answer">\(\tfrac{\pi}{4} - \tfrac12 \approx 0.285\)</p></div></details>
+    <details class="sr-q" id="p6"><summary><span class="mono">P6</span><span class="sr-qt">\(\displaystyle\int e^{x}\cos 2x\,dx\)</span></summary><div><p>D = \(\cos 2x, -2\sin 2x, -4\cos 2x\) · I = \(e^x, e^x, e^x\) · หยุดแบบ 3 ที่แถว 3</p><p>\(I = e^x\cos 2x + 2e^x\sin 2x - 4I \Rightarrow 5I = e^x(\cos 2x + 2\sin 2x)\)</p><p class="answer">\(\tfrac{e^x}{5}(\cos 2x + 2\sin 2x) + C\)</p></div></details>
+    <details class="sr-q" id="p7"><summary><span class="mono">P7</span><span class="sr-qt">\(\displaystyle\int x\sec^2 x\,dx\)</span></summary><div><p>\(u = x,\ dv = \sec^2x\,dx \Rightarrow v = \tan x\)</p><p>\(x\tan x - \int\tan x\,dx = x\tan x - \ln|\sec x|\)</p><p class="answer">\(x\tan x + \ln|\cos x| + C\)</p></div></details>
+    <details class="sr-q" id="p8"><summary><span class="mono">P8</span><span class="sr-qt">\(\displaystyle\int_0^{\pi} x^2\sin x\,dx\)</span></summary><div><p>ปฏิยานุพันธ์จาก M1: \(-x^2\cos x + 2x\sin x + 2\cos x\)</p><p>\((\pi^2 + 0 - 2) - (0 + 0 + 2)\)</p><p class="answer">\(\pi^2 - 4 \approx 5.870\)</p></div></details>
+    <details class="sr-q" id="p9"><summary><span class="mono">P9</span><span class="sr-qt">\(\displaystyle\int x^3\sqrt{x^2+1}\,dx\)</span></summary><div><p>แบบ C3: \(u = x^2,\ dv = x\sqrt{x^2+1}\,dx \Rightarrow v = \tfrac13(x^2+1)^{3/2}\)</p><p>\(\tfrac{x^2}{3}(x^2+1)^{3/2} - \int\tfrac23x(x^2+1)^{3/2}\,dx\)</p><p class="answer">\(\tfrac{x^2}{3}(x^2+1)^{3/2} - \tfrac{2}{15}(x^2+1)^{5/2} + C\)</p></div></details>
+    <details class="sr-q" id="p10"><summary><span class="mono">P10</span><span class="sr-qt">\(\displaystyle\int x(\ln x)^2\,dx\)</span></summary><div><p>D = \((\ln x)^2, \tfrac{2\ln x}{x}\) · I = \(x, \tfrac{x^2}{2}\) · แถว 2 ผลคูณคือ \(x\ln x\) ซึ่งรู้แล้วจาก W2</p><p>\(\tfrac{x^2}{2}(\ln x)^2 - \int x\ln x\,dx = \tfrac{x^2}{2}(\ln x)^2 - \tfrac{x^2}{2}\ln x + \tfrac{x^2}{4}\)</p><p class="answer">\(\tfrac{x^2}{2}(\ln x)^2 - \tfrac{x^2}{2}\ln x + \tfrac{x^2}{4} + C\)</p></div></details>
+    </section>
+
+    <!-- ============ 12. MISTAKES ============ -->
+    <section class="tsec" aria-labelledby="mistakes">
+    <h2 id="mistakes">ข้อผิดพลาดที่พบบ่อย (Common Mistakes)</h2>
+    <div class="table-wrap">
+      <table class="exact mistakes">
+        <thead><tr><th>เขียนผิด</th><th>ที่ถูก</th><th>เหตุผล</th></tr></thead>
+        <tbody>
+          <tr><td>\(\int xe^x\,dx = \tfrac{x^2}{2}e^x\)</td><td>\((x-1)e^x + C\)</td><td>ไม่มีกฎผลคูณสำหรับอินทิกรัล (B2)</td></tr>
+          <tr><td>\(\int u\,dv = uv + \int v\,du\)</td><td>\(uv - \int v\,du\)</td><td>เครื่องหมายลบมาจากการย้ายข้าง (ที่มาของสูตร)</td></tr>
+          <tr><td>ให้ \(u = e^x\) ใน \(\int xe^x\,dx\)</td><td>\(u = x\)</td><td>x ดิฟแล้วหมด แต่ eˣ ไม่หาย (W1)</td></tr>
+          <tr><td>รอบสองสลับชนิดใน \(\int e^x\sin x\,dx\)</td><td>ล็อกชนิดเดิม</td><td>ได้ I = I (W3)</td></tr>
+          <tr><td>ตาราง DI ลืมสลับเครื่องหมาย</td><td>\(+\,-\,+\,-\)</td><td>ดู M1</td></tr>
+          <tr><td>หยุดแบบ 2 แต่ไม่เขียนอินทิกรัลแนวนอน</td><td>เติม \(\int(\pm)(D\cdot I)\,dx\)</td><td>ดู M3</td></tr>
+          <tr><td>แบบจำกัดเขต แทนขอบเขตเฉพาะอินทิกรัลที่เหลือ</td><td>แทนกับ \(uv\) ด้วย</td><td>B4 · ดู M6</td></tr>
+          <tr><td>ลบ \(\int\tfrac{dx}{x}\) ทั้งสองข้างได้ \(0 = 1\)</td><td>คิดค่าคงที่</td><td>อินทิกรัลไม่จำกัดเขตเป็นกลุ่มฟังก์ชัน (W4)</td></tr>
+          <tr><td>ใช้ทีละส่วนกับ \(\int xe^{x^2}dx\)</td><td>เปลี่ยนตัวแปร \(u = x^2\)</td><td>มีอนุพันธ์ของก้อนข้างในอยู่แล้ว</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </section>
+
+    <!-- ============ 13. RELATED ============ -->
+    <section class="tsec" aria-labelledby="related">
+    <h2 id="related">อ่านต่อและฝึกต่อ</h2>
+    <ul>
+      <li><a href="/learn/integral-calculus/#by-parts">อินทิเกรตทีละส่วนแบบย่อในหน้าหลัก</a> (T3, T4 และตัวอย่าง B1–B4) และ<a href="/learn/integral-calculus/#strategy">วิธีเลือกเทคนิคการอินทิเกรต</a></li>
+      <li><a href="/learn/integral-calculus/integral-table/#explog">ตารางสูตรอินทิเกรตกลุ่มผลคูณ</a> สูตร R38–R41 ที่ได้จากทีละส่วน</li>
+      <li>เฉลยละเอียดทีละขั้น: <a href="/solutions/integral-by-parts-x-ex/">∫x eˣ dx</a> · <a href="/solutions/integral-ln-x-by-parts/">∫ln x dx</a> · <a href="/solutions/integral-ex-sin-x-cyclic-by-parts/">∫eˣ sin x dx แบบวนกลับ</a> · <a href="/solutions/integral-sec-x/">∫sec x dx</a></li>
+      <li><a href="/learn/integral-calculus/exam-practice/">โจทย์อินทิเกรตพร้อมเฉลย 32 ข้อ</a> ชุด B มีข้อทีละส่วนและวนกลับ</li>
+      <li>ที่ใช้ทีละส่วนต่อ: <a href="/learn/laplace-transform/">การแปลงลาปลาซ</a> · <a href="/learn/fourier-series/coefficients/">สัมประสิทธิ์ฟูเรียร์</a> · <a href="/learn/differential-equations/">สมการเชิงอนุพันธ์</a> (ตัวประกอบอินทิเกรต)</li>
+      <li>ตรวจคำตอบเอง: <a href="/tools/integral-calculator/">เครื่องคิดอินทิกรัล</a> แสดงวิธีทีละส่วนและตรวจคำตอบด้วยการดิฟกลับ</li>
+    </ul>
+    </section>
+
+    <!--faq-->
+    <!--pager-->
+  </article>
+</div>
