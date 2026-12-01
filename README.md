@@ -129,6 +129,14 @@ The new page appears in the library, on the home page, in the prev/next links, s
 ## SEO and AI visibility (added 2026-10-09)
 - `node build.mjs` also writes `llms.txt`, `llms-full.txt` (plain text of every page for AI assistants), `feed.xml` (RSS from `data/updates.json`), `sitemap.xml` and `404.html`.
 - It also writes `search-index.json` for the search button in the header (`assets/site.js`, opens with the magnifier, `/` or Ctrl/⌘+K): title, description, keywords, FAQ questions and `h2`/`h3` headings with their `id` (results deep-link to the section) of every indexable page, plus the other English terms in the body. Give headings an `id` so they show up as section results. Pages with `noindex` are left out.
+- **Header search, typo/synonym/full-text (2026-12-01):** besides `search-index.json`, the build writes `search-synonyms.json` from
+  `data/search-synonyms.json` (groups of spellings and Thai⇄English terms: ลาปลาส=ลาปลาซ=laplace, ตัวประกอบกำลัง=เพาเวอร์แฟกเตอร์=power factor …;
+  **add a group there when a reader's spelling finds nothing**) and `search-body.json` (Thai phrases of each page's body, grouped by the h2/h3 id they
+  first appear under; loaded only when the index finds fewer than 8 pages, results then deep-link to that section). `assets/site.js` tries, in order:
+  the words as typed + synonyms (Latin words match at the start of a word, so "op" no longer hits "properties") → Thai words typed without spaces split
+  into known terms (บักคอนเวอร์เตอร์ → บัก + คอนเวอร์เตอร์) → Thai without tone marks; "close matches" is shown when a fallback was used, and a
+  "search on Google (site:)" link when nothing is found. `?search=<words>` on any URL opens the dialog with that query (home page JSON-LD has the
+  matching `SearchAction`). `/mcp` still uses only `mcp-index.json`.
 - Social share images: `python3 scripts/og.py && node build.mjs` renders `images/og/<page>.jpg` (1200×630) from `src/og-manifest.json`. Run it after adding a page or changing a title. A page can set `"og": {"title","sub","eyebrow","sym"}` in its meta block.
 - `robots.txt` explicitly allows AI crawlers and carries a `Content-Signal: search=yes, ai-input=yes, ai-train=yes` line (contentsignals.org); `_headers` sets UTF-8 for text files and `noindex` on source files.
 - **`_headers` limit:** Cloudflare Pages applies only the first **100** rules in `_headers` and ignores the rest. Keep per-file rules out of it; the build throws if the file goes over 100 rules. Markdown copies share three splat rules (see below).

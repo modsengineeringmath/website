@@ -1425,7 +1425,26 @@ function searchEntry(meta, route, lang, body, topic, sub, isPost) {
   const w = [...new Set(htmlToText(body).replace(/\$\$?[\s\S]*?\$\$?/g, " ").toLowerCase().match(/[a-z][a-z0-9-]*[a-z0-9]/g) || [])]
     .filter((x) => x.length > 2 && !SEARCH_STOP.has(x) && !seen.includes(x));
   if (w.length) e.w = w.join(" ");
+  searchBody.push(bodyEntry(route, body, seen));
   return e;
+}
+
+// search-body.json — the Thai body text of every indexable page, for the "found in the text" results of the header search.
+// Loaded only when the title/heading index finds few pages. Per page: "headingId\u0001thai phrases\u0002headingId\u0001…"
+// (phrases = runs of Thai letters, each kept once per page, under the h2/h3 it first appears in; "" = before the first heading).
+// Phrases already in the title, description, keywords or headings are left out (the main index has them).
+const searchBody = [];
+function bodyEntry(route, body, seen) {
+  const parts = body.split(/(?=<h[23] id="[^"]+")/);
+  const kept = new Set();
+  const out = [];
+  for (const part of parts) {
+    const id = (part.match(/^<h[23] id="([^"]+)"/) || [, ""])[1];
+    const runs = (htmlToText(part).replace(/\$\$?[\s\S]*?\$\$?/g, " ").match(/[\u0E00-\u0E7F]{3,}/g) || [])
+      .filter((r) => !kept.has(r) && !seen.includes(r) && kept.add(r));
+    if (runs.length) out.push(id + "\u0001" + runs.join(" "));
+  }
+  return [route, out.join("\u0002")];
 }
 
 function htmlToText(html) {
@@ -2701,6 +2720,14 @@ fs.writeFileSync(
 searchIndex.sort((a, b) => order(SITE + a.u) - order(SITE + b.u) || a.u.localeCompare(b.u));
 fs.writeFileSync(path.join(ROOT, "search-index.json"), JSON.stringify(searchIndex) + "\n");
 console.log(`built search-index.json (${searchIndex.length} pages)`);
+fs.writeFileSync(path.join(ROOT, "search-body.json"), JSON.stringify(searchBody.filter(([, b]) => b).sort((a, b) => a[0].localeCompare(b[0]))) + "\n");
+// search-synonyms.json — spelling variants and Thai⇄English terms for the header search (source: data/search-synonyms.json)
+{
+  const syn = JSON.parse(fs.readFileSync(path.join(ROOT, "data/search-synonyms.json"), "utf8")).groups
+    .map((g) => [...new Set(g.map((x) => x.normalize("NFKC").toLowerCase().trim()).filter(Boolean))]).filter((g) => g.length > 1);
+  fs.writeFileSync(path.join(ROOT, "search-synonyms.json"), JSON.stringify(syn) + "\n");
+  console.log(`built search-body.json, search-synonyms.json (${syn.length} groups)`);
+}
 // mcp-index.json — the same entries, flattened for the /mcp Pages Function (functions/mcp.js): one array per page
 // [route, lang, title, description, category, keywords (lower case), body terms, "id\u0001heading\u0002id\u0001heading…"].
 // Few objects to allocate, so a cold Worker parses it in ~1–2 ms (Workers Free allows 10 ms CPU per request).

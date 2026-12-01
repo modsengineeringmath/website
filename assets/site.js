@@ -72,55 +72,130 @@
     });
   }
 
-  // site search: header button, "/" or Ctrl/⌘+K opens a dialog over /search-index.json (written by build.mjs, loaded on first open)
+  // site search: header button, "/" or Ctrl/⌘+K opens a dialog over /search-index.json (written by build.mjs, loaded on first open).
+  // Also: /search-synonyms.json (spelling variants, Thai⇄English terms), /search-body.json (Thai body text, loaded only when the
+  // index finds few pages), ?search=<words> on any URL opens the dialog with that query.
+  // Order of attempts: words as typed (+ synonyms) → Thai compounds split into known terms → Thai without tone marks.
   var dlg = document.getElementById("searchDlg"), sBtn = document.getElementById("searchBtn");
   if (dlg && sBtn && dlg.showModal) {
     var sIn = document.getElementById("searchInput"), sList = document.getElementById("searchResults"), sStat = document.getElementById("searchStatus");
     var EN = root.lang === "en", pages = null, loading = null, hits = [], act = -1, timer;
+    var syn = [], synOf = {}, body = null, bodyLoading = null;
     var T = EN
-      ? { hint: sStat.textContent, load: "Loading the index…", fail: "Could not load the search index. Please try again.", none: function (q) { return "No results for “" + q + "”"; }, n: function (n) { return n + " results"; }, th: "Thai", en: "English" }
-      : { hint: sStat.textContent, load: "กำลังโหลดดัชนี…", fail: "โหลดดัชนีค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง", none: function (q) { return "ไม่พบผลลัพธ์สำหรับ “" + q + "”"; }, n: function (n) { return "พบ " + n + " หน้า"; }, th: "ไทย", en: "English" };
+      ? { hint: sStat.textContent, load: "Loading the index…", fail: "Could not load the search index. Please try again.", none: function (q) { return "No results for “" + q + "”"; }, n: function (n) { return n + " results"; }, th: "Thai", en: "English",
+          near: "No exact match — showing close matches", deep: "Searching the full text of every page…", inText: "found in the text", google: "Search this site on Google" }
+      : { hint: sStat.textContent, load: "กำลังโหลดดัชนี…", fail: "โหลดดัชนีค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง", none: function (q) { return "ไม่พบผลลัพธ์สำหรับ “" + q + "”"; }, n: function (n) { return "พบ " + n + " หน้า"; }, th: "ไทย", en: "English",
+          near: "ไม่พบคำนี้ตรงตัว แสดงผลที่ใกล้เคียง", deep: "กำลังค้นในเนื้อหาทุกหน้า…", inText: "พบในเนื้อหา", google: "ลองค้นเว็บนี้ด้วย Google" };
     var norm = function (x) { return (x || "").normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, ""); };
+    var fold = function (x) { return x.replace(/[็-๎]/g, ""); }; // Thai without tone marks / ์ / ็ (typo-tolerant pass)
+    var hasThai = function (x) { return /[ก-๛]/.test(x); };
     var escH = function (x) { return x.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var escR = function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+    var getJSON = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
     var load = function () {
       if (!loading) {
         sStat.textContent = T.load;
-        loading = fetch("/search-index.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (list) {
-          pages = list.map(function (p) {
+        loading = Promise.all([getJSON("/search-index.json"), getJSON("/search-synonyms.json").catch(function () { return []; })]).then(function (res) {
+          pages = res[0].map(function (p) {
             return { p: p, t: norm(p.t), d: norm(p.d), k: norm(p.k), c: norm(p.c), w: p.w || "", h: p.h.map(function (h) { return norm(h[1]); }) };
           });
+          syn = res[1];
+          syn.forEach(function (g, i) { g.forEach(function (v) { (synOf[v] = synOf[v] || []).push(i); }); });
           run();
         }, function () { loading = null; sStat.textContent = T.fail; });
       }
       return loading;
     };
-    var score = function (x, toks, phrase) {
-      var s = 0;
-      for (var i = 0; i < toks.length; i++) {
-        var w = toks[i], v = 0;
-        if (x.t.indexOf(w) >= 0) v += x.t.indexOf(w) === 0 ? 14 : 10;
-        var nh = x.h.filter(function (h) { return h.indexOf(w) >= 0; }).length;
+    var loadBody = function () {
+      if (!bodyLoading) {
+        bodyLoading = getJSON("/search-body.json").then(function (list) {
+          body = {};
+          list.forEach(function (e) {
+            body[e[0]] = e[1].split("\u0002").map(function (sct) { var i = sct.indexOf("\u0001"); return { id: sct.slice(0, i), x: sct.slice(i + 1) }; });
+          });
+          run();
+        }, function () { body = {}; });
+      }
+      return bodyLoading;
+    };
+    // one query word → its spellings (synonym group) and a finder; Latin words match at the start of a word only ("op" ≠ "properties")
+    var matcher = function (w, folded) {
+      var alts = [w];
+      (synOf[w] || []).forEach(function (i) { syn[i].forEach(function (v) { if (alts.indexOf(v) < 0) alts.push(v); }); });
+      if (folded) alts = alts.map(fold);
+      var res = alts.map(function (v) { return /^[a-z0-9][a-z0-9 .+\-]*$/.test(v) ? new RegExp("(^|[^a-z0-9])" + escR(v)) : null; });
+      return {
+        alts: alts,
+        find: function (x) {
+          var best = -1;
+          for (var i = 0; i < alts.length; i++) {
+            var at;
+            if (res[i]) { var m = res[i].exec(x); at = m ? m.index + m[1].length : -1; } else at = x.indexOf(alts[i]);
+            if (at >= 0 && (best < 0 || at < best)) best = at;
+          }
+          return best;
+        }
+      };
+    };
+    // a Thai word typed without spaces ("บักคอนเวอร์เตอร์") → known terms in it ("บัก" + "คอนเวอร์เตอร์"); leftovers of 3+ letters stay as words
+    var splitWord = function (w) {
+      if (!hasThai(w) || synOf[w]) return [w];
+      var out = [], rest = "", i = 0;
+      while (i < w.length) {
+        var best = "";
+        for (var v in synOf) if (v.length > best.length && v.length >= 2 && hasThai(v) && w.substr(i, v.length) === v) best = v;
+        if (best) { if (rest.length >= 3) out.push(rest); rest = ""; out.push(best); i += best.length; } else rest += w.charAt(i++);
+      }
+      if (rest.length >= 3) out.push(rest);
+      return out.length > 1 ? out : [w];
+    };
+    var F = function (x, key, folded) {
+      if (!folded) return x[key];
+      if (!x.f) x.f = { t: fold(x.t), d: fold(x.d), k: fold(x.k), c: fold(x.c), w: x.w, h: x.h.map(fold) };
+      return x.f[key];
+    };
+    var score = function (x, ms, phrase, folded) {
+      var s = 0, inBody = null;
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], v = 0, t = F(x, "t", folded), at = m.find(t);
+        if (at >= 0) v += at === 0 ? 14 : 10;
+        var nh = F(x, "h", folded).filter(function (h) { return m.find(h) >= 0; }).length;
         if (nh) v += 2 + Math.min(nh, 4);
-        if (x.k.indexOf(w) >= 0) v += 3;
-        if (x.d.indexOf(w) >= 0) v += 2;
-        if (!v && x.w.indexOf(w) >= 0) v = 1;
-        if (!v && x.c.indexOf(w) >= 0) v = 1; // series name only counts when nothing on the page itself matches
-        if (!v) return 0;
+        if (m.find(F(x, "k", folded)) >= 0) v += 3;
+        if (m.find(F(x, "d", folded)) >= 0) v += 2;
+        if (!v && m.find(x.w) >= 0) v = 1;
+        if (!v && m.find(F(x, "c", folded)) >= 0) v = 1; // series name only counts when nothing on the page itself matches
+        if (!v && body && body[x.p.u]) {
+          var secs = body[x.p.u];
+          for (var j = 0; j < secs.length; j++) {
+            var bx = folded ? (secs[j].f || (secs[j].f = fold(secs[j].x))) : secs[j].x, b = m.find(bx);
+            if (b >= 0) { v = 1; if (!inBody) inBody = { id: secs[j].id, x: secs[j].x, at: b }; break; }
+          }
+        }
+        if (!v) return { s: 0 };
         s += v;
       }
-      if (toks.length > 1 && x.t.indexOf(phrase) >= 0) s += 10;
-      else if (toks.length > 1 && (x.k.indexOf(phrase) >= 0 || x.d.indexOf(phrase) >= 0 || x.h.some(function (h) { return h.indexOf(phrase) >= 0; }))) s += 8;
-      return s + (x.p.l === (root.lang || "th") ? 3 : 0) - x.p.u.split("/").length * 0.1;
+      if (ms.length > 1 && t.indexOf(phrase) >= 0) s += 10;
+      else if (ms.length > 1 && (F(x, "k", folded).indexOf(phrase) >= 0 || F(x, "d", folded).indexOf(phrase) >= 0 || F(x, "h", folded).some(function (h) { return h.indexOf(phrase) >= 0; }))) s += 8;
+      return { s: s + (x.p.l === (root.lang || "th") ? 3 : 0) - x.p.u.split("/").length * 0.1, body: inBody };
+    };
+    var search = function (words, folded) {
+      var ms = words.map(function (w) { return matcher(w, folded); }), phrase = folded ? fold(words.join(" ")) : words.join(" ");
+      var list = [];
+      pages.forEach(function (x) { var r = score(x, ms, phrase, folded); if (r.s > 0) list.push({ x: x, s: r.s, b: r.body }); });
+      list.sort(function (a, b) { return b.s - a.s; });
+      return { list: list, ms: ms };
     };
     var mark = function (text, re) {
+      if (!re) return escH(text);
       var out = "", last = 0;
       text.replace(re, function (m, at) { out += escH(text.slice(last, at)) + "<mark>" + escH(m) + "</mark>"; last = at + m.length; return m; });
       return out + escH(text.slice(last));
     };
-    var snip = function (text, toks) {
+    var snip = function (text, ms) {
       if (text.length <= 170) return text;
       var n = norm(text), at = -1;
-      toks.forEach(function (w) { var i = n.indexOf(w); if (i >= 0 && (at < 0 || i < at)) at = i; });
+      ms.forEach(function (m) { var i = m.find(n); if (i >= 0 && (at < 0 || i < at)) at = i; });
       var from = at < 90 ? 0 : at - 60;
       return (from ? "…" : "") + text.slice(from, from + 170).trim() + "…";
     };
@@ -136,24 +211,39 @@
       var q = sIn.value.trim();
       if (!q) { sList.innerHTML = ""; sStat.textContent = T.hint; act = -1; return; }
       if (!pages) { load(); return; }
-      var phrase = norm(q), toks = phrase.split(/\s+/).filter(Boolean);
-      var re = new RegExp(toks.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).sort(function (a, b) { return b.length - a.length; }).join("|"), "gi");
-      hits = pages.map(function (x) { return { x: x, s: score(x, toks, phrase) }; }).filter(function (r) { return r.s > 0; })
-        .sort(function (a, b) { return b.s - a.s; });
-      var n = 0, total = hits.length;
-      hits = hits.slice(0, 25);
-      sList.innerHTML = hits.map(function (r) {
-        var p = r.x.p, subs = r.x.h.map(function (h, i) { return { i: i, m: toks.filter(function (w) { return h.indexOf(w) >= 0; }).length }; })
-          .filter(function (h) { return h.m; }).sort(function (a, b) { return b.m - a.m || a.i - b.i; }).slice(0, 3);
-        var meta = [p.c ? escH(p.c) : "", p.l !== (root.lang || "th") ? (p.l === "en" ? T.en : T.th) : ""].filter(Boolean).join(" · ");
-        return '<li><a id="sr' + n++ + '" role="option" href="' + escH(p.u) + '"><b>' + mark(p.t, re) + "</b>" +
-          (meta ? "<small>" + meta + "</small>" : "") + "<span>" + mark(snip(p.d, toks), re) + "</span></a>" +
-          (subs.length ? '<ul class="search-subs">' + subs.map(function (h) {
-            var hh = p.h[h.i];
+      var words = norm(q).split(/\s+/).filter(Boolean), folded = false, near = false;
+      // a whole query that is one synonym ("op amp", "power factor") counts as one word
+      if (words.length > 1 && synOf[words.join(" ")]) words = [words.join(" ")];
+      var r = search(words, false);
+      if (!r.list.length) {
+        var split = [].concat.apply([], words.map(splitWord));
+        if (split.length > words.length) { r = search(split, false); near = r.list.length > 0; }
+      }
+      if (!r.list.length && hasThai(q)) { r = search([].concat.apply([], words.map(splitWord)), true); folded = near = r.list.length > 0; }
+      if (r.list.length < 8 && !body) loadBody();
+      var alts = [];
+      r.ms.forEach(function (m) { m.alts.forEach(function (v) { if (v && alts.indexOf(v) < 0) alts.push(v); }); });
+      var re = folded ? null : new RegExp(alts.map(escR).sort(function (a, b) { return b.length - a.length; }).join("|"), "gi");
+      var n = 0, total = r.list.length;
+      hits = r.list.slice(0, 25);
+      sList.innerHTML = hits.map(function (h) {
+        var p = h.x.p, subs = h.x.h.map(function (hh, i) { return { i: i, m: r.ms.filter(function (m) { return m.find(folded ? fold(hh) : hh) >= 0; }).length }; })
+          .filter(function (hh) { return hh.m; }).sort(function (a, b) { return b.m - a.m || a.i - b.i; }).slice(0, 3);
+        var meta = [p.c ? escH(p.c) : "", p.l !== (root.lang || "th") ? (p.l === "en" ? T.en : T.th) : "", h.b && !subs.length ? T.inText : ""].filter(Boolean).join(" · ");
+        var text = p.d;
+        if (h.b && !subs.length) { var bx = h.b.x, from = Math.max(0, h.b.at - 60); text = (from ? "…" : "") + bx.slice(from, from + 170).trim() + (bx.length > from + 170 ? "…" : ""); }
+        var href = h.b && !subs.length && h.b.id ? p.u + "#" + h.b.id : p.u;
+        return '<li><a id="sr' + n++ + '" role="option" href="' + escH(href) + '"><b>' + mark(p.t, re) + "</b>" +
+          (meta ? "<small>" + meta + "</small>" : "") + "<span>" + mark(snip(text, r.ms), re) + "</span></a>" +
+          (subs.length ? '<ul class="search-subs">' + subs.map(function (s2) {
+            var hh = p.h[s2.i];
             return '<li><a id="sr' + n++ + '" role="option" href="' + escH(p.u + "#" + hh[0]) + '">' + mark(hh[1], re) + "</a></li>";
           }).join("") + "</ul>" : "") + "</li>";
       }).join("");
-      sStat.textContent = total ? T.n(total) : T.none(q);
+      var g = '<a href="https://www.google.com/search?q=' + encodeURIComponent("site:modsengineeringmath.com " + q) + '" target="_blank" rel="noopener">' + T.google + "</a>";
+      if (total) sStat.textContent = (near ? T.near + " · " : "") + T.n(total) + (bodyLoading && !body ? " · " + T.deep : "");
+      else if (bodyLoading && !body) sStat.textContent = T.deep;
+      else sStat.innerHTML = escH(T.none(q)) + " · " + g;
       setAct(0);
     };
     var openS = function () {
@@ -186,6 +276,11 @@
         openS();
       }
     });
+    // ?search=<words> (shared links, WebSite SearchAction in the home page JSON-LD) opens the dialog with the query
+    try {
+      var q0 = new URLSearchParams(location.search).get("search");
+      if (q0) { sIn.value = q0; openS(); run(); }
+    } catch (e) {}
   }
 
   // footer year
