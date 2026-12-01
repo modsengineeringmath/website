@@ -142,28 +142,28 @@ $$A(h) = \int_{-R}^{-R+h} 2\sqrt{R^2-y^2}\,dy = R^2\cos^{-1}\frac{R-h}{R} - (R-h
 
 ## ลองทำโจทย์ข้ออื่นต่อ
 
+อินทิเกรต #009●○○ พื้นฐาน
+
+$$\int \tan x\,dx$$
+
+∫tan x dx ด้วย u = cos x
+u-substitution
+1 ธ.ค. 2569ดูเฉลยทีละขั้น →
+
+อินทิเกรต #008●○○ พื้นฐาน
+
+$$\int \sin^2 x\,dx$$
+
+∫sin²x dx ด้วยสูตรลดกำลัง
+Power-reduction identity
+1 ธ.ค. 2569ดูเฉลยทีละขั้น →
+
 อินทิเกรต #007●●○ ปานกลาง
 
 $$\int e^{x}\sin x\,dx$$
 
 ∫eˣ sin x dx ด้วยทีละส่วนแบบวนกลับ
 Cyclic integration by parts
-14 พ.ย. 2569ดูเฉลยทีละขั้น →
-
-อินทิเกรต #005●●○ ปานกลาง
-
-$$\int \sec x\,dx$$
-
-∫sec x dx สองวิธี
-Multiply by a clever one / u-substitution
-14 พ.ย. 2569ดูเฉลยทีละขั้น →
-
-อินทิเกรต #004●●○ ปานกลาง
-
-$$\int \frac{5x-1}{x^2-x-2}\,dx$$
-
-∫(5x − 1)/(x² − x − 2) dx ด้วยเศษส่วนย่อย
-Partial fraction decomposition
 14 พ.ย. 2569ดูเฉลยทีละขั้น →
 
 ## คำถามที่พบบ่อย (FAQ)

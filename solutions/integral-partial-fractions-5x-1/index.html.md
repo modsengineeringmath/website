@@ -138,28 +138,28 @@ $$F(s) = \frac{3}{s-2} + \frac{2}{s+1} \quad\Longrightarrow\quad f(t) = 3e^{2t} 
 
 ## ลองทำโจทย์ข้ออื่นต่อ
 
+อินทิเกรต #009●○○ พื้นฐาน
+
+$$\int \tan x\,dx$$
+
+∫tan x dx ด้วย u = cos x
+u-substitution
+1 ธ.ค. 2569ดูเฉลยทีละขั้น →
+
+อินทิเกรต #008●○○ พื้นฐาน
+
+$$\int \sin^2 x\,dx$$
+
+∫sin²x dx ด้วยสูตรลดกำลัง
+Power-reduction identity
+1 ธ.ค. 2569ดูเฉลยทีละขั้น →
+
 อินทิเกรต #007●●○ ปานกลาง
 
 $$\int e^{x}\sin x\,dx$$
 
 ∫eˣ sin x dx ด้วยทีละส่วนแบบวนกลับ
 Cyclic integration by parts
-14 พ.ย. 2569ดูเฉลยทีละขั้น →
-
-อินทิเกรต #006●●○ ปานกลาง
-
-$$\int \sqrt{a^2-x^2}\,dx$$
-
-∫√(a² − x²) dx ด้วยการแทนค่าตรีโกณ
-Trigonometric substitution
-14 พ.ย. 2569ดูเฉลยทีละขั้น →
-
-อินทิเกรต #005●●○ ปานกลาง
-
-$$\int \sec x\,dx$$
-
-∫sec x dx สองวิธี
-Multiply by a clever one / u-substitution
 14 พ.ย. 2569ดูเฉลยทีละขั้น →
 
 ## คำถามที่พบบ่อย (FAQ)

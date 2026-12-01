@@ -3,7 +3,7 @@ title: "English lessons"
 url: https://modsengineeringmath.com/learn/en/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-01
 ---
 
 > English editions of Ajarn Mod's courses: a 16-page precalculus course built around functions and graphs, with a 0°–360° trig table and z, t, chi-square and F tables, plus industrial electrical courses on AC motor control with magnetic contactors, star–delta starters, soft starters and VFDs, and PLC automation with ladder logic, timers, sequential control, analog PID and VFD control — written for the 230/400 V 50 Hz systems of Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore.
@@ -23,6 +23,12 @@ Chapter 27 · 16 pages
 ### Precalculus: Functions, Graphs, Trigonometry, Probability and Statistics
 Algebra review, functions and graph transformations, polynomial, rational and inverse functions, exponential and logarithmic functions, the unit circle and sinusoids, the laws of sines and cosines, sequences and series, counting and probability, and descriptive statistics, with a searchable 0°–360° trig table, z, t, chi-square and F tables, and 21 interactive labs.
 Open the course Trig table z · t · χ² · F tables Unit circle
+
+Lesson 1 · Fourier series
+
+### What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
+Periodic signals, the fundamental and its harmonics, the line spectrum, a square wave built from sine waves, reading coefficients without integrating, and why 50 Hz mains carries 150 Hz and 250 Hz, with worked examples.
+Open the lesson Fourier series calculator
 
 Lesson 8.6 · Laplace transform
 

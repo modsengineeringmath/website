@@ -642,6 +642,13 @@ newest date) is pre-rendered into `src/pages/index.html` and `assets/home.js` re
 Short URLs `/whats-new` `/changelog` `/news` → `/updates/`.
 
 
+## Fourier series lesson in English (added 2026-12-01)
+`src/pages/en/learn/fourier-series/introduction.html` → `/en/learn/fourier-series/introduction/`, a full translation of 14.1, paired with the
+Thai page by `"alt"` in both meta blocks (same pattern as the Laplace 8.6 English edition: JSON-LD written in the meta block, keep the FAQPage
+in step with `"faq"`). Added because Search Console showed "fourier series" with ~950 impressions and no clicks. The two figures are static
+SVG copies with English labels (no `<!--FIG-->` markers, so `fs_figs.py` never overwrites them); the Thai-only synthesis lab is linked "(Thai interface)"
+and the English calculator `/en/tools/fourier-series-calculator/` is linked instead. Card on `/learn/en/`.
+
 ## Solutions / เฉลยโจทย์ (added 2026-10-24)
 ส่วนเฉลยโจทย์ทีละขั้น ข้อละหน้า สำหรับโพสต์โจทย์บนเพจ Facebook แล้วส่งลิงก์มาที่เว็บ
 - หน้ารวม `/solutions/` (`src/pages/solutions/index.html`) จัดกลุ่มตามหมวด (`/solutions/#integral`) มีชิปหมวดและจำนวนข้อ
