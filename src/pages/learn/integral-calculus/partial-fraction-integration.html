@@ -1,0 +1,426 @@
+<!--meta
+{
+  "title": "อินทิเกรตด้วยเศษส่วนย่อย (Integration by Partial Fractions): ln และ arctan ทุกรูปแบบ พร้อมโจทย์ | อาจารย์มด",
+  "h1": "อินทิเกรตด้วยเศษส่วนย่อย (Integration by Partial Fractions): ทุกรูปแบบพจน์ พร้อมโจทย์จากง่ายไปซับซ้อน",
+  "description": "อินทิเกรตเศษส่วนพหุนามทุกแบบด้วยเศษส่วนย่อย: สูตรของแต่ละพจน์ A/(ax+b), A/(x−a)ⁿ, (Bx+C)/(x²+px+q) แยกตัวเศษเป็นอนุพันธ์ของตัวส่วนบวกค่าคงที่ ทำกำลังสองสมบูรณ์ได้ ln กับ arctan กำลังสองซ้ำ ตัวอย่าง 15 ข้อจากง่ายถึง x⁴ + 4 การเปลี่ยนตัวแปรให้เป็นเศษส่วนพหุนาม งานประยุกต์ลอจิสติก แรงต้านอากาศ วงจร RL โจทย์ย้อนกลับ และโจทย์หาจุดผิด",
+  "ogTitle": "อินทิเกรตด้วยเศษส่วนย่อย ทุกรูปแบบ พร้อมโจทย์",
+  "lesson": "integral-calculus",
+  "sub": "partial-fraction-integration",
+  "nav": "int",
+  "katex": true,
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "level": ["High school", "Undergraduate"],
+  "keywords": ["อินทิเกรตเศษส่วนย่อย", "อินทิเกรตด้วยเศษส่วนย่อย", "integration by partial fractions", "อินทิเกรตเศษส่วนพหุนาม", "อินทิเกรต rational function", "อินทิเกรต 1/(x^2-1)", "อินทิเกรต 1/(x^3+1)", "อินทิเกรต ln arctan", "กำลังสองสมบูรณ์ อินทิเกรต", "โจทย์เศษส่วนย่อย"],
+  "about": ["Integration by partial fractions", "Rational function", "Natural logarithm", "Inverse tangent", "Completing the square", "Logistic function", "Laplace transform"],
+  "scripts": ["/assets/integral.js"],
+  "og": {"title": "อินทิเกรตด้วยเศษส่วนย่อย", "sub": "ln · arctan · กำลังสองสมบูรณ์ · 15 ตัวอย่างจากง่ายถึง x⁴ + 4 · ลอจิสติก · วงจร RL · โจทย์ย้อนกลับ", "eyebrow": "บทที่ 5.8 · Integration by Partial Fractions", "sym": "∫N/D"},
+  "faq": [
+    {"q": "อินทิเกรตเศษส่วนพหุนามได้ทุกข้อไหม?", "a": "ได้ทุกข้อในทางทฤษฎี หลังแยกเศษส่วนย่อยแล้ว ทุกพจน์อินทิเกรตได้เป็นพหุนาม เศษส่วนพหุนาม ln และ arctan เท่านั้น ข้อจำกัดในทางปฏิบัติคือต้องแยกตัวประกอบตัวส่วนให้ได้ก่อน"},
+    {"q": "∫(Bx + C)/(x² + px + q) dx ทำอย่างไร?", "a": "แยกตัวเศษเป็นอนุพันธ์ของตัวส่วนคูณค่าคงที่ บวกค่าคงที่ที่เหลือ: \\(Bx + C = \\tfrac{B}{2}(2x + p) + (C - \\tfrac{Bp}{2})\\) ส่วนแรกได้ \\(\\tfrac{B}{2}\\ln(x^2+px+q)\\) ส่วนที่สองทำกำลังสองสมบูรณ์ \\((x + \\tfrac p2)^2 + k^2\\) แล้วได้ arctan"},
+    {"q": "ทำไม ∫1/(2x−1) dx ได้ ½ ln|2x−1| ไม่ใช่ ln|2x−1|?", "a": "เพราะอนุพันธ์ของ \\(\\ln|2x-1|\\) คือ \\(\\tfrac{2}{2x-1}\\) มี 2 เกินมา ต้องหารด้วยสัมประสิทธิ์ของ x ทุกครั้ง: \\(\\int \\tfrac{dx}{ax+b} = \\tfrac1a\\ln|ax+b| + C\\)"},
+    {"q": "อินทิกรัลจำกัดเขตของเศษส่วนพหุนามต้องระวังอะไร?", "a": "ต้องตรวจว่าช่วงอินทิเกรตไม่ผ่านรากของตัวส่วน ถ้าผ่าน ฟังก์ชันมีเส้นกำกับแนวตั้งในช่วงนั้น อินทิกรัลเป็นอินทิกรัลไม่ตรงแบบและมักลู่ออก แทนขอบเขตเข้าไปใน ln ตรง ๆ จะได้คำตอบผิด"}
+  ]
+}
+-->
+<div class="wrap lesson-wrap lesson-layout">
+  <aside class="lesson-side"><!--toc--></aside>
+  <article class="lesson int-page la-page" id="intArticle">
+    <header>
+      <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/learn/">คลังความรู้</a></li><li><a href="/learn/integral-calculus/">อินทิกรัล</a></li><li>อินทิเกรตด้วยเศษส่วนย่อย</li></ol>
+      <!--series-nav-->
+      <p class="eyebrow">// บทที่ 5.8 · อินทิกรัล · Integration by Partial Fractions</p>
+      <h1>อินทิเกรตด้วยเศษส่วนย่อย (Integration by Partial Fractions): ทุกรูปแบบพจน์ พร้อมโจทย์จากง่ายไปซับซ้อน</h1>
+      <p class="lede">ขั้นสุดท้ายของเส้นทาง: <a href="/learn/integral-calculus/factoring-denominators/">แยกตัวส่วน (5.6)</a> → <a href="/learn/integral-calculus/partial-fractions/">แยกเศษส่วนย่อย (5.7)</a> → <strong>อินทิเกรตทีละพจน์ (หน้านี้)</strong> หลังแยกแล้วจะเหลือพจน์แค่สี่หน้าตา หน้านี้ให้สูตรและที่มาของทั้งสี่แบบ แล้วไล่ตัวอย่างจากข้อง่ายจนถึง \(\int\tfrac{dx}{x^4+4}\) พร้อมงานประยุกต์และโจทย์ฝึก ทุกคำตอบตรวจด้วยการดิฟกลับและ sympy แล้ว</p>
+      <div class="lesson-meta"><span>เขียนโดย <a href="/about/">อาจารย์มด</a></span><span>อัปเดต <!--updated--></span></div>
+      <div class="trig-quick">
+        <a class="btn btn-primary btn-sm" href="#building-blocks">สูตร 4 แบบ</a>
+        <a class="btn btn-ghost btn-sm" href="#quadratic-term">ก้อนกำลังสอง</a>
+        <a class="btn btn-ghost btn-sm" href="#examples">ตัวอย่าง</a>
+        <a class="btn btn-ghost btn-sm" href="#substitution">เปลี่ยนตัวแปรก่อน</a>
+        <a class="btn btn-ghost btn-sm" href="#applications">ประยุกต์</a>
+        <a class="btn btn-ghost btn-sm" href="#practice">แบบฝึก</a>
+      </div>
+      <div class="tldr">
+        <b>สรุปใน 30 วินาที</b>
+        <ul>
+          <li>\(\int\tfrac{A}{ax+b}dx = \tfrac{A}{a}\ln|ax+b|\) · \(\int\tfrac{A}{(x-a)^n}dx = -\tfrac{A}{(n-1)(x-a)^{n-1}}\) สำหรับ \(n \ge 2\)</li>
+          <li>ก้อน \(\tfrac{Bx+C}{x^2+px+q}\): แยกตัวเศษเป็น “อนุพันธ์ของตัวส่วน” + “ค่าคงที่” ได้ ln + arctan</li>
+          <li>เศษส่วนพหุนามทุกตัวอินทิเกรตได้ คำตอบประกอบด้วยแค่พหุนาม เศษส่วน ln และ arctan</li>
+        </ul>
+      </div>
+      <div class="int-legend" aria-label="ความหมายของสีในวิธีทำ">
+        <b class="mono">อ่านวิธีทำ</b>
+        <span><i class="lg-f"></i>สูตรที่ใช้ (N1–N6)</span>
+        <span><i class="lg-u"></i>ตัวแปร u ของการเปลี่ยนตัวแปร</span>
+        <span><i class="lg-x"></i>เส้นแดง = ตัดกัน</span>
+      </div>
+      <div class="toc-inline"><!--toc--></div>
+    </header>
+
+    <div class="tf-filter" role="group" aria-label="โหมดฝึกทำ">
+      <span class="mono">ลองทำเองก่อน: ซ่อนวิธีทำทุกตัวอย่าง แล้วกดดูทีละขั้น</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="practiceBtn" aria-pressed="false">โหมดฝึกทำ: ซ่อนวิธีทำ</button>
+    </div>
+
+    <!-- ============ 1. IDEA ============ -->
+    <section class="tsec" aria-labelledby="idea">
+    <h2 id="idea">ทำไมเศษส่วนพหุนามอินทิเกรตได้ทุกตัว <span class="lv lv-b">พื้นฐาน</span></h2>
+    <div class="tf-grid">
+      <div class="tf wide" id="N1" data-k="rational function always integrable ln arctan theorem เศษส่วนพหุนาม อินทิเกรตได้เสมอ">
+        <p class="tf-n"><b><span class="fid">N1</span> Integrability of rational functions</b> เศษส่วนพหุนามอินทิเกรตได้เสมอ</p>
+        \[ \begin{aligned} \int \frac{N(x)}{D(x)}\,dx &= \text{พหุนาม} + \text{เศษส่วนพหุนาม} \\ &\quad + \sum c_i\ln|\cdot| + \sum d_j\arctan(\cdot) + C \end{aligned} \]
+        <p class="tf-x">เหตุผล: หารยาวได้พหุนาม (อินทิเกรตง่าย) ส่วนเศษส่วนแท้แยกได้เป็นพจน์สี่แบบ (<a href="/learn/integral-calculus/partial-fractions/#M1">M1</a>) และทั้งสี่แบบมีสูตรปิด N2–N6 ด้านล่าง</p>
+      </div>
+    </div>
+    <div class="note"><b>สามขั้นที่ทำทุกข้อ:</b> (1) แยกตัวส่วน (<a href="/learn/integral-calculus/factoring-denominators/">5.6</a>) (2) แยกเศษส่วนย่อยและหาค่าคงที่ (<a href="/learn/integral-calculus/partial-fractions/">5.7</a>) (3) อินทิเกรตทีละพจน์ด้วยสูตร N2–N6 แล้วบวก C ครั้งเดียว</div>
+    </section>
+
+    <!-- ============ 2. BUILDING BLOCKS ============ -->
+    <section class="tsec" aria-labelledby="building-blocks">
+    <h2 id="building-blocks">สูตรของพจน์ทั้ง 4 แบบ <span class="lv lv-b">พื้นฐาน</span></h2>
+    <div class="tf-grid">
+      <div class="tf" id="N2" data-k="integral A over ax+b linear ln เชิงเส้น ลอการิทึม">
+        <p class="tf-n"><b><span class="fid">N2</span> Linear factor</b> ตัวประกอบเชิงเส้น</p>
+        \[ \int \frac{A}{ax+b}\,dx = \frac{A}{a}\ln|ax+b| + C \]
+        <p class="tf-x">ต้องหารด้วย a เสมอ (ที่มา: ให้ \(u = ax + b,\ du = a\,dx\))</p>
+      </div>
+      <div class="tf" id="N3" data-k="repeated linear power rule (x-a)^n ตัวประกอบซ้ำ กฎยกกำลัง">
+        <p class="tf-n"><b><span class="fid">N3</span> Repeated linear factor</b> ตัวประกอบเชิงเส้นซ้ำ</p>
+        \[ \int \frac{A}{(x-a)^n}\,dx = -\frac{A}{(n-1)(x-a)^{n-1}} + C,\quad n \ge 2 \]
+        <p class="tf-x">กฎยกกำลังกับ \((x-a)^{-n}\) ไม่ได้ ln</p>
+      </div>
+      <div class="tf wide" id="N4" data-k="irreducible quadratic Bx+C ln arctan split numerator กำลังสองที่แยกไม่ได้ แยกตัวเศษ">
+        <p class="tf-n"><b><span class="fid">N4</span> Irreducible quadratic factor</b> ก้อนกำลังสองที่แยกไม่ได้</p>
+        \[ \begin{aligned} \int \frac{Bx + C}{x^2+px+q}\,dx &= \frac{B}{2}\ln\!\left(x^2+px+q\right) \\ &\quad + \left(C - \frac{Bp}{2}\right)\frac{1}{k}\arctan\frac{x + \frac p2}{k} + C_0 \end{aligned} \]
+        <p class="tf-x">\(k = \sqrt{q - \tfrac{p^2}{4}}\) · อย่าท่องสูตรนี้ ให้ทำตามสองขั้นในหัวข้อ<a href="#quadratic-term">ถัดไป</a> · ไม่ต้องใส่ค่าสัมบูรณ์ใน ln เพราะ \(x^2+px+q \gt 0\) เสมอเมื่อ Δ &lt; 0</p>
+      </div>
+      <div class="tf" id="N5" data-k="arctan completed square 1/((x-h)^2+k^2) arctan กำลังสองสมบูรณ์">
+        <p class="tf-n"><b><span class="fid">N5</span> Completed square</b> รูป arctan</p>
+        \[ \int \frac{dx}{(x-h)^2 + k^2} = \frac1k\arctan\frac{x-h}{k} + C \]
+      </div>
+      <div class="tf" id="N6" data-k="repeated quadratic (x^2+a^2)^2 reduction trig substitution กำลังสองซ้ำ">
+        <p class="tf-n"><b><span class="fid">N6</span> Repeated quadratic</b> กำลังสองซ้ำ</p>
+        \[ \int \frac{dx}{(x^2+a^2)^2} = \frac{x}{2a^2(x^2+a^2)} + \frac{1}{2a^3}\arctan\frac{x}{a} + C \]
+        <p class="tf-x">ได้จาก \(x = a\tan\theta\) · ส่วน \(\int\tfrac{x\,dx}{(x^2+a^2)^n}\) ใช้ \(u = x^2+a^2\) ตรง ๆ</p>
+      </div>
+    </div>
+
+    <h3 id="quadratic-term">ก้อนกำลังสอง ทำสองขั้น: แยกตัวเศษ แล้วทำกำลังสองสมบูรณ์</h3>
+    <div class="wx" id="ex-l7">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L7 · ที่มาของ N4 ทีละขั้น</span><h3>หา \(\displaystyle\int \frac{x + 5}{x^2 + 2x + 5}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ตรวจก่อนว่าแยกไม่ได้: \(\Delta = 4 - 20 = -16 \lt 0\) และอนุพันธ์ของตัวส่วนคือ \(2x + 2\)</p></li>
+        <li><p><b>แยกตัวเศษ</b>ให้มี \(2x + 2\) อยู่: ต้องการ x หนึ่งตัว จึงใช้ \(\tfrac12(2x + 2) = x + 1\) แล้วดูว่าเหลือค่าคงที่เท่าไร</p>
+          \[ x + 5 = \tfrac12(2x + 2) + (5 - 1) = \tfrac12(2x+2) + 4 \]</li>
+        <li><p>แยกอินทิกรัลเป็นสองก้อน</p>
+          \[ \int \frac{x + 5}{x^2 + 2x + 5}\,dx = \frac12\int \frac{2x + 2}{x^2 + 2x + 5}\,dx + 4\int \frac{dx}{x^2 + 2x + 5} \]</li>
+        <li><p>ก้อนแรก ตัวเศษเป็นอนุพันธ์ของตัวส่วนพอดี ได้ ln (ให้ \(\hlU{u = x^2 + 2x + 5}\), \(du = (2x+2)dx\))</p>
+          \[ \frac12\int \frac{du}{u} = \frac12\hlF{\ln\left(x^2 + 2x + 5\right)} \]</li>
+        <li><p>ก้อนที่สอง <b>ทำกำลังสองสมบูรณ์</b>: \(x^2 + 2x + 5 = (x+1)^2 + 4 = (x+1)^2 + 2^2\) (<a href="/learn/integral-calculus/factoring-denominators/#ex-k4">ตัวอย่าง K-4</a>) แล้วใช้ <a class="tag tf" href="#N5">N5</a> ที่ \(h = -1,\ k = 2\)</p>
+          \[ 4\int \frac{dx}{(x+1)^2 + 2^2} = 4\cdot\frac12\hlF{\arctan\frac{x+1}{2}} = 2\arctan\frac{x+1}{2} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{x + 5}{x^2 + 2x + 5}\,dx = \frac12\ln(x^2 + 2x + 5) + 2\arctan\frac{x+1}{2} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l8">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L8 · ค่าคงที่ที่เหลือเป็นลบ</span><h3>หา \(\displaystyle\int \frac{3x + 1}{x^2 + 4x + 13}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>\(\Delta = 16 - 52 = -36 \lt 0\) อนุพันธ์ตัวส่วนคือ \(2x + 4\) ต้องการ \(3x\) จึงคูณ \(\tfrac32\)</p>
+          \[ 3x + 1 = \tfrac32(2x + 4) - 6 + 1 = \tfrac32(2x + 4) - 5 \]</li>
+        <li><p>ก้อน ln และก้อน arctan (\(x^2 + 4x + 13 = (x+2)^2 + 3^2\))</p>
+          \[ \begin{aligned} &\frac32\int\frac{2x+4}{x^2+4x+13}\,dx - 5\int\frac{dx}{(x+2)^2 + 3^2} \\ &= \frac32\ln(x^2+4x+13) - \frac53\arctan\frac{x+2}{3} \end{aligned} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{3x+1}{x^2+4x+13}\,dx = \frac32\ln(x^2+4x+13) - \frac53\arctan\frac{x+2}{3} + C\)</p>
+    </div>
+    </section>
+
+    <!-- ============ 3. EXAMPLES ============ -->
+    <section class="tsec" aria-labelledby="examples">
+    <h2 id="examples">ตัวอย่างจากง่ายไปซับซ้อน <span class="lv lv-b">พื้นฐาน → ขั้นสูง</span></h2>
+    <p>ทุกข้อใช้ผลการแยกจาก<a href="/learn/integral-calculus/partial-fractions/">หน้า 5.7</a> (ลิงก์ไปที่ตัวอย่างนั้น) จึงเน้นขั้นอินทิเกรตและการรวม ln</p>
+
+    <div class="wx" id="ex-l1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L1 · ข้อพื้นฐานที่สุด</span><h3>หา \(\displaystyle\int \frac{dx}{x^2 - 1}\)</h3></div>
+      <ol class="steps">
+        <li><p>แยก \(\tfrac{1}{(x-1)(x+1)} = \tfrac{1/2}{x-1} - \tfrac{1/2}{x+1}\) (ปิดตัวประกอบ: \(\tfrac{1}{1+1}\) และ \(\tfrac{1}{-1-1}\))</p></li>
+        <li><p>อินทิเกรตทีละพจน์ <a class="tag tf" href="#N2">N2</a> แล้วรวม ln ด้วย \(\ln a - \ln b = \ln\tfrac ab\)</p>
+          \[ \frac12\ln|x-1| - \frac12\ln|x+1| = \frac12\ln\left|\frac{x-1}{x+1}\right| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{dx}{x^2-1} = \frac12\ln\left|\frac{x-1}{x+1}\right| + C\) · ทั่วไป \(\int\tfrac{dx}{x^2-a^2} = \tfrac{1}{2a}\ln\left|\tfrac{x-a}{x+a}\right| + C\) คือสูตร <a href="/learn/integral-calculus/#S2">S2</a></p>
+    </div>
+
+    <div class="wx" id="ex-l2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L2 · เชิงเส้นไม่ซ้ำสองตัว</span><h3>หา \(\displaystyle\int \frac{x + 7}{x^2 - x - 6}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>แยกได้ \(\tfrac{2}{x-3} - \tfrac{1}{x+2}\) (<a href="/learn/integral-calculus/partial-fractions/#idea">หัวข้อหลักการ</a>) แล้วใช้ N2</p>
+          \[ \int\left(\frac{2}{x-3} - \frac{1}{x+2}\right)dx = 2\ln|x-3| - \ln|x+2| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{x+7}{x^2-x-6}\,dx = 2\ln|x-3| - \ln|x+2| + C = \ln\frac{(x-3)^2}{|x+2|} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L3 · ระวังตัวประกอบ 2x − 1</span><h3>หา \(\displaystyle\int \frac{x^2 + 2x - 1}{2x^3 + 3x^2 - 2x}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>ใช้ผลจาก<a href="/learn/integral-calculus/partial-fractions/#ex-e2c">ตัวอย่าง E2</a></p>
+          \[ \frac{x^2+2x-1}{x(2x-1)(x+2)} = \frac{1/2}{x} + \frac{1/5}{2x-1} - \frac{1/10}{x+2} \]</li>
+        <li><p>พจน์กลางมี \(a = 2\) ต้องหารด้วย 2 ตาม <a class="tag tf" href="#N2">N2</a>: \(\tfrac15\cdot\tfrac12 = \tfrac{1}{10}\)</p>
+          \[ \frac12\ln|x| + \frac{1}{5}\cdot\hlF{\frac12\ln|2x-1|} - \frac{1}{10}\ln|x+2| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{x^2+2x-1}{2x^3+3x^2-2x}\,dx = \frac12\ln|x| + \frac{1}{10}\ln|2x-1| - \frac{1}{10}\ln|x+2| + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L4 · รวม ln หลายตัวเป็นก้อนเดียว</span><h3>หา \(\displaystyle\int \frac{x + 3}{x^3 - x}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e9">ตัวอย่าง E9</a>: \(-\tfrac3x + \tfrac{2}{x-1} + \tfrac{1}{x+1}\)</p>
+          \[ -3\ln|x| + 2\ln|x-1| + \ln|x+1| \]</li>
+        <li><p>ใช้ \(c\ln a = \ln a^c\) แล้วรวม: บวกไปอยู่ตัวเศษ ลบไปอยู่ตัวส่วน</p>
+          \[ = \ln\left|\frac{(x-1)^2(x+1)}{x^3}\right| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{x+3}{x^3-x}\,dx = \ln\left|\frac{(x-1)^2(x+1)}{x^3}\right| + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l5">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L5 · ตัวประกอบซ้ำ: ln + เศษส่วน</span><h3>หา \(\displaystyle\int \frac{4x}{(x-1)^2(x+1)}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e3">ตัวอย่าง E3</a>: \(\tfrac{1}{x-1} + \tfrac{2}{(x-1)^2} - \tfrac{1}{x+1}\)</p></li>
+        <li><p>พจน์ที่ 2 ใช้ <a class="tag tf" href="#N3">N3</a> ที่ \(n = 2\): \(\int 2(x-1)^{-2}dx = 2\cdot\tfrac{(x-1)^{-1}}{-1}\)</p>
+          \[ \ln|x-1| - \hlF{\frac{2}{x-1}} - \ln|x+1| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{4x}{(x-1)^2(x+1)}\,dx = \ln\left|\frac{x-1}{x+1}\right| - \frac{2}{x-1} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l6">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L6 · ตัวซ้ำสามชั้น</span><h3>หา \(\displaystyle\int \frac{x^2 + 3x + 5}{(x+1)^3}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e5">ตัวอย่าง E5</a> (เลื่อนตัวแปร): \(\tfrac{1}{x+1} + \tfrac{1}{(x+1)^2} + \tfrac{3}{(x+1)^3}\)</p></li>
+        <li><p>N2 กับพจน์แรก และ N3 ที่ \(n = 2, 3\)</p>
+          \[ \ln|x+1| - \frac{1}{x+1} - \frac{3}{2(x+1)^2} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{x^2+3x+5}{(x+1)^3}\,dx = \ln|x+1| - \frac{1}{x+1} - \frac{3}{2(x+1)^2} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l9">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L9 · เชิงเส้น + กำลังสอง</span><h3>หา \(\displaystyle\int \frac{2x^2 - x + 4}{x^3 + 4x}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e6">ตัวอย่าง E6</a>: \(\tfrac1x + \tfrac{x - 1}{x^2+4}\) แยกพจน์ที่สองเป็นสองก้อน</p>
+          \[ \int \frac{dx}{x} + \int \frac{x}{x^2+4}\,dx - \int \frac{dx}{x^2+4} \]</li>
+        <li><p>ก้อน x: ให้ \(\hlU{u = x^2 + 4},\ du = 2x\,dx\) จึง \(x\,dx = \tfrac12du\) · ก้อนค่าคงที่ใช้ N5 ที่ \(k = 2\)</p>
+          \[ \ln|x| + \frac12\ln(x^2+4) - \frac12\arctan\frac x2 \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{2x^2-x+4}{x^3+4x}\,dx = \ln|x| + \frac12\ln(x^2+4) - \frac12\arctan\frac{x}{2} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l10">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L10 · กำลังสองที่ตัวเศษเป็นลบ</span><h3>หา \(\displaystyle\int \frac{10}{(x-1)(x^2+9)}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e7">ตัวอย่าง E7</a>: \(\tfrac{1}{x-1} - \tfrac{x + 1}{x^2+9}\) ระวังเครื่องหมายลบคลุมทั้งสองก้อน</p>
+          \[ \int\frac{dx}{x-1} - \int\frac{x\,dx}{x^2+9} - \int\frac{dx}{x^2+9} \]</li>
+        <li><p>\(\int\tfrac{x\,dx}{x^2+9} = \tfrac12\ln(x^2+9)\) และ \(\int\tfrac{dx}{x^2+3^2} = \tfrac13\arctan\tfrac x3\)</p></li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{10}{(x-1)(x^2+9)}\,dx = \ln|x-1| - \frac12\ln(x^2+9) - \frac13\arctan\frac x3 + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l11">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L11 · เศษส่วนไม่แท้: หารยาวก่อน</span><h3>หา \(\displaystyle\int \frac{2x^3 - 4x^2 - x - 3}{x^2 - 2x - 3}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e10">ตัวอย่าง E10</a>: \(2x + \tfrac{3}{x-3} + \tfrac{2}{x+1}\)</p>
+          \[ \int\left(2x + \frac{3}{x-3} + \frac{2}{x+1}\right)dx = x^2 + 3\ln|x-3| + 2\ln|x+1| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{2x^3-4x^2-x-3}{x^2-2x-3}\,dx = x^2 + 3\ln|x-3| + 2\ln|x+1| + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l12">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L12 · กำลังสองซ้ำ</span><h3>หา \(\displaystyle\int \frac{1 - x + 2x^2 - x^3}{x(x^2+1)^2}\,dx\)</h3></div>
+      <ol class="steps">
+        <li><p>จาก<a href="/learn/integral-calculus/partial-fractions/#ex-e8">ตัวอย่าง E8</a>: \(\tfrac1x - \tfrac{x+1}{x^2+1} + \tfrac{x}{(x^2+1)^2}\) แยกเป็นสี่ก้อน</p>
+          \[ \int\frac{dx}{x} - \int\frac{x\,dx}{x^2+1} - \int\frac{dx}{x^2+1} + \int\frac{x\,dx}{(x^2+1)^2} \]</li>
+        <li><p>ก้อนสุดท้ายให้ \(\hlU{u = x^2+1},\ x\,dx = \tfrac12du\): \(\tfrac12\int u^{-2}du = -\tfrac{1}{2u}\)</p>
+          \[ \ln|x| - \frac12\ln(x^2+1) - \arctan x - \frac{1}{2(x^2+1)} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{1-x+2x^2-x^3}{x(x^2+1)^2}\,dx = \ln|x| - \frac12\ln(x^2+1) - \arctan x - \frac{1}{2(x^2+1)} + C\) · ถ้าตัวเศษของก้อนซ้ำเป็นค่าคงที่ ใช้ <a class="tag tf" href="#N6">N6</a></p>
+    </div>
+
+    <div class="wx" id="ex-l13">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L13 · ผลบวกกำลังสาม: ทุกเทคนิคในข้อเดียว</span><h3>หา \(\displaystyle\int \frac{dx}{x^3 + 1}\)</h3></div>
+      <ol class="steps">
+        <li><p>แยก \(x^3 + 1 = (x+1)(x^2 - x + 1)\) (<a href="/learn/integral-calculus/factoring-denominators/#ex-k5">K-5</a>) และแยกเศษส่วนย่อย (<a href="/learn/integral-calculus/partial-fractions/#p8">P8</a>)</p>
+          \[ \frac{1}{x^3+1} = \frac{1}{3}\cdot\frac{1}{x+1} + \frac13\cdot\frac{-x + 2}{x^2 - x + 1} \]</li>
+        <li><p>อนุพันธ์ของ \(x^2 - x + 1\) คือ \(2x - 1\) แยกตัวเศษ \(-x + 2\)</p>
+          \[ -x + 2 = -\tfrac12(2x - 1) - \tfrac12 + 2 = -\tfrac12(2x-1) + \tfrac32 \]</li>
+        <li><p>ทำกำลังสองสมบูรณ์: \(x^2 - x + 1 = \left(x - \tfrac12\right)^2 + \tfrac34 = \left(x - \tfrac12\right)^2 + \left(\tfrac{\sqrt3}{2}\right)^2\)</p></li>
+        <li><p>อินทิเกรตทั้งสามก้อน (N2, ln, N5 ที่ \(k = \tfrac{\sqrt3}{2}\))</p>
+          \[ \frac13\ln|x+1| + \frac13\left[-\frac12\ln(x^2-x+1) + \frac32\cdot\frac{2}{\sqrt3}\arctan\frac{x - \frac12}{\frac{\sqrt3}{2}}\right] \]</li>
+        <li><p>จัดรูป: \(\tfrac13\cdot\tfrac32\cdot\tfrac{2}{\sqrt3} = \tfrac{1}{\sqrt3}\) และ \(\tfrac{x - 1/2}{\sqrt3/2} = \tfrac{2x - 1}{\sqrt3}\)</p></li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{dx}{x^3+1} = \frac13\ln|x+1| - \frac16\ln(x^2 - x + 1) + \frac{1}{\sqrt3}\arctan\frac{2x-1}{\sqrt3} + C\)</p>
+    </div>
+
+    <div class="wx" id="ex-l14">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L14 · อินทิกรัลจำกัดเขต</span><h3>หา \(\displaystyle\int_2^3 \frac{dx}{x^2 - 1}\)</h3></div>
+      <ol class="steps">
+        <li><p>ตรวจก่อนว่าช่วง [2, 3] ไม่ผ่านราก ±1 ของตัวส่วน (ผ่านไม่ได้ ดู<a href="#y6">Y6</a>) แล้วใช้ผลจาก L1</p>
+          \[ \frac12\Big[\ln\left|\frac{x-1}{x+1}\right|\Big]_2^3 = \frac12\left(\ln\frac24 - \ln\frac13\right) \]</li>
+        <li><p>\(\ln\tfrac12 - \ln\tfrac13 = \ln\left(\tfrac12\cdot 3\right) = \ln\tfrac32\)</p></li>
+      </ol>
+      <p class="answer">\(\displaystyle\int_2^3 \frac{dx}{x^2-1} = \frac12\ln\frac32 \approx 0.2027\)</p>
+    </div>
+
+    <div class="wx" id="ex-l15">
+      <div class="wx-head"><span class="mono">ตัวอย่าง L15 · ข้อท้าทาย: x⁴ + 4</span><h3>หา \(\displaystyle\int \frac{dx}{x^4 + 4}\)</h3></div>
+      <ol class="steps">
+        <li><p>แยกตัวส่วนด้วยเอกลักษณ์ของโซฟี แฌร์แม็ง (<a href="/learn/integral-calculus/factoring-denominators/#ex-k7">K-7</a>) แล้วตั้งรูปสองก้อน</p>
+          \[ \frac{1}{(x^2+2x+2)(x^2-2x+2)} = \frac{Ax + B}{x^2+2x+2} + \frac{Cx + D}{x^2-2x+2} \]</li>
+        <li><p>ล้างตัวส่วน กระจายแล้วเทียบสัมประสิทธิ์</p>
+          \[ 1 = (Ax+B)(x^2-2x+2) + (Cx+D)(x^2+2x+2) \]
+          \[ \begin{aligned} x^3 &: A + C = 0 \\ x^2 &: -2A + B + 2C + D = 0 \\ x &: 2A - 2B + 2C + 2D = 0 \\ \text{ค่าคงที่} &: 2B + 2D = 1 \end{aligned} \]</li>
+        <li><p>แก้ทีละขั้น: \(C = -A\) แทนในสมการ \(x^2\): \(-4A + B + D = 0\) · สมการค่าคงที่: \(B + D = \tfrac12\) จึง \(4A = \tfrac12 \Rightarrow A = \tfrac18,\ C = -\tfrac18\) · สมการ x: \(2A - 2B - 2A + 2D = 0 \Rightarrow D = B = \tfrac14\)</p>
+          \[ \frac{1}{x^4+4} = \frac18\cdot\frac{x + 2}{x^2+2x+2} + \frac18\cdot\frac{-x + 2}{x^2-2x+2} \]</li>
+        <li><p>แยกตัวเศษแต่ละก้อน: \(x + 2 = \tfrac12(2x+2) + 1\) และ \(-x + 2 = -\tfrac12(2x - 2) + 1\) · กำลังสองสมบูรณ์ \((x+1)^2 + 1\) และ \((x-1)^2 + 1\)</p>
+          \[ \begin{aligned} &\frac18\left[\frac12\ln(x^2+2x+2) + \arctan(x+1)\right] \\ &+ \frac18\left[-\frac12\ln(x^2-2x+2) + \arctan(x-1)\right] \end{aligned} \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{dx}{x^4+4} = \frac{1}{16}\ln\frac{x^2+2x+2}{x^2-2x+2} + \frac18\Big(\arctan(x+1) + \arctan(x-1)\Big) + C\)</p>
+    </div>
+    </section>
+
+    <!-- ============ 4. SUBSTITUTION ============ -->
+    <section class="tsec" aria-labelledby="substitution">
+    <h2 id="substitution">เปลี่ยนตัวแปรก่อน แล้วกลายเป็นเศษส่วนพหุนาม <span class="lv lv-i">กลาง</span></h2>
+    <p>โจทย์หลายข้อไม่ใช่เศษส่วนพหุนามตั้งแต่แรก แต่เปลี่ยนตัวแปรแล้วกลายเป็น เทคนิคนี้ทำให้เศษส่วนย่อยใช้ได้กว้างกว่าที่เห็น</p>
+    <div class="wx" id="ex-s1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง S1 · เลขชี้กำลัง</span><h3>หา \(\displaystyle\int \frac{dx}{e^x + 1}\)</h3></div>
+      <ol class="steps">
+        <li><p>ให้ \(\hlU{u = e^x}\) จึง \(du = e^x\,dx = u\,dx\) หรือ \(dx = \tfrac{du}{u}\)</p>
+          \[ \int \frac{dx}{e^x+1} = \int \frac{du}{u(u+1)} \]</li>
+        <li><p>แยก \(\tfrac{1}{u(u+1)} = \tfrac1u - \tfrac{1}{u+1}\) (ปิดตัวประกอบ: \(\tfrac{1}{0+1}\) และ \(\tfrac{1}{-1}\))</p>
+          \[ \ln|u| - \ln|u+1| = \ln e^x - \ln(e^x + 1) = x - \ln(e^x+1) \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{dx}{e^x+1} = x - \ln(e^x + 1) + C\)</p>
+    </div>
+    <div class="wx" id="ex-s2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง S2 · ตรีโกณ: ที่มาของ ∫sec x dx</span><h3>หา \(\displaystyle\int \sec x\,dx\) ด้วยเศษส่วนย่อย</h3></div>
+      <ol class="steps">
+        <li><p>คูณบนล่างด้วย \(\cos x\) แล้วใช้ \(\cos^2 x = 1 - \sin^2 x\)</p>
+          \[ \int \frac{dx}{\cos x} = \int \frac{\cos x}{\cos^2 x}\,dx = \int \frac{\cos x}{1 - \sin^2 x}\,dx \]</li>
+        <li><p>ให้ \(\hlU{u = \sin x},\ du = \cos x\,dx\) แล้วแยก \(\tfrac{1}{(1-u)(1+u)} = \tfrac{1/2}{1-u} + \tfrac{1/2}{1+u}\)</p>
+          \[ \int\frac{du}{1-u^2} = -\frac12\ln|1-u| + \frac12\ln|1+u| = \frac12\ln\left|\frac{1+u}{1-u}\right| \]
+          <p>(พจน์แรกมี \(a = -1\) ตาม N2 จึงได้เครื่องหมายลบ)</p></li>
+        <li><p>คูณในวงเล็บด้วย \(\tfrac{1 + \sin x}{1 + \sin x}\): \(\tfrac{(1+\sin x)^2}{1 - \sin^2 x} = \tfrac{(1 + \sin x)^2}{\cos^2 x}\) แล้วรากที่สองหักล้างกับ \(\tfrac12\)</p>
+          \[ \frac12\ln\frac{(1+\sin x)^2}{\cos^2 x} = \ln\left|\frac{1 + \sin x}{\cos x}\right| = \ln|\sec x + \tan x| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \sec x\,dx = \ln|\sec x + \tan x| + C\) · อีกวิธีอยู่ที่<a href="/solutions/integral-sec-x/">เฉลย ∫sec x dx</a></p>
+    </div>
+    <div class="wx" id="ex-s3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง S3 · รากที่สอง: ได้เศษส่วนไม่แท้</span><h3>หา \(\displaystyle\int \frac{dx}{1 + \sqrt{x}}\)</h3></div>
+      <ol class="steps">
+        <li><p>ให้ \(\hlU{t = \sqrt x}\) จึง \(x = t^2,\ dx = 2t\,dt\)</p>
+          \[ \int \frac{2t\,dt}{1 + t} \]</li>
+        <li><p>ดีกรีบนเท่ากับล่าง หารก่อน: \(\tfrac{2t}{1+t} = \tfrac{2(1 + t) - 2}{1 + t} = 2 - \tfrac{2}{1+t}\)</p>
+          \[ \int\left(2 - \frac{2}{1+t}\right)dt = 2t - 2\ln|1+t| \]</li>
+      </ol>
+      <p class="answer">\(\displaystyle\int \frac{dx}{1+\sqrt x} = 2\sqrt x - 2\ln\left(1 + \sqrt x\right) + C\)</p>
+    </div>
+    </section>
+
+    <!-- ============ 5. APPLICATIONS ============ -->
+    <section class="tsec" aria-labelledby="applications">
+    <h2 id="applications">โจทย์ประยุกต์ <span class="lv lv-i">กลาง</span></h2>
+    <div class="wx" id="ex-a1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A1 · การเติบโตแบบลอจิสติก</span><h3>ประชากรโตตาม \(\dfrac{dP}{dt} = kP\left(1 - \dfrac{P}{M}\right)\) ให้ \(M = 1000,\ k = 0.5\) ต่อปี และ \(P(0) = 100\) หา \(P(t)\) และเวลาที่ถึง 500</h3></div>
+      <ol class="steps">
+        <li><p>แยกตัวแปร: \(\tfrac{dP}{P(1 - P/M)} = k\,dt\) คูณบนล่างด้วย M ได้ \(\tfrac{M}{P(M - P)}\)</p></li>
+        <li><p>แยกเศษส่วนย่อย ปิด P ได้ \(\tfrac{M}{M} = 1\) ปิด \((M - P)\) ได้ \(\tfrac{M}{M} = 1\)</p>
+          \[ \frac{M}{P(M-P)} = \frac1P + \frac{1}{M - P} \]</li>
+        <li><p>อินทิเกรตทั้งสองข้าง (พจน์ \(\tfrac{1}{M-P}\) มี \(a = -1\) จึงได้ลบ)</p>
+          \[ \ln|P| - \ln|M - P| = kt + c \;\Rightarrow\; \frac{P}{M - P} = Ae^{kt} \]</li>
+        <li><p>จาก \(P(0) = 100\): \(A = \tfrac{100}{900} = \tfrac19\) แก้หา P: \(P = (M - P)\tfrac{e^{kt}}{9} \Rightarrow P\left(1 + \tfrac{e^{kt}}{9}\right) = \tfrac{M e^{kt}}{9}\)</p>
+          \[ P(t) = \frac{1000}{1 + 9e^{-0.5t}} \]</li>
+        <li><p>ถึง 500 เมื่อ \(1 + 9e^{-0.5t} = 2\) ได้ \(e^{-0.5t} = \tfrac19\)</p>
+          \[ t = 2\ln 9 \approx 4.39\ \text{ปี} \]</li>
+      </ol>
+      <p class="answer">\(P(t) = \dfrac{1000}{1 + 9e^{-0.5t}}\) ถึงครึ่งหนึ่งของขีดจำกัดเมื่อ \(t \approx 4.39\) ปี · สมการเชิงอนุพันธ์แบบนี้อยู่ใน<a href="/learn/differential-equations/">บทสมการเชิงอนุพันธ์</a></p>
+    </div>
+    <div class="wx" id="ex-a2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A2 · เครื่องกล: วัตถุตกที่มีแรงต้านอากาศ</span><h3>\(\dfrac{dv}{dt} = g - cv^2\) ที่ \(g = 9.81\) m/s², ความเร็วปลาย \(a = \sqrt{g/c} = 10\) m/s หาเวลาที่ความเร็วถึง 5 m/s จากหยุดนิ่ง</h3></div>
+      <ol class="steps">
+        <li><p>\(c = g/a^2 = 0.0981\) ต่อเมตร แยกตัวแปร</p>
+          \[ t = \int_0^5 \frac{dv}{g - cv^2} = \frac1c\int_0^5 \frac{dv}{a^2 - v^2} \]</li>
+        <li><p>แยก \(\tfrac{1}{(a - v)(a + v)} = \tfrac{1}{2a}\left(\tfrac{1}{a-v} + \tfrac{1}{a+v}\right)\) แล้วอินทิเกรต</p>
+          \[ \frac{1}{c}\cdot\frac{1}{2a}\Big[-\ln(a - v) + \ln(a + v)\Big]_0^5 = \frac{1}{2ac}\ln\frac{a + 5}{a - 5} \]</li>
+        <li><p>แทนค่า: \(2ac = 2(10)(0.0981) = 1.962\) และ \(\ln\tfrac{15}{5} = \ln 3\)</p>
+          \[ t = \frac{\ln 3}{1.962} \approx 0.560\ \text{s} \]</li>
+      </ol>
+      <p class="answer">ใช้เวลาราว 0.56 วินาที (ถ้าไม่มีแรงต้านจะใช้ \(5/9.81 \approx 0.51\) วินาที)</p>
+    </div>
+    <div class="wx" id="ex-a3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง A3 · ไฟฟ้า: วงจร RL เมื่อจ่ายแรงดันขั้นบันได</span><h3>วงจร RL อนุกรม \(L = 1\) H, \(R = 5\ \Omega\), จ่าย 10 V ที่ \(t = 0\) ได้ \(I(s) = \dfrac{10}{s(s+5)}\) หา \(i(t)\)</h3></div>
+      <ol class="steps">
+        <li><p>แยกเศษส่วนย่อยในตัวแปร s ด้วยการปิดตัวประกอบเหมือนเดิมทุกอย่าง</p>
+          \[ \frac{10}{s(s+5)} = \frac{10/5}{s} + \frac{10/(-5)}{s+5} = \frac{2}{s} - \frac{2}{s+5} \]</li>
+        <li><p>แปลงกลับทีละพจน์: \(\mathcal L^{-1}\{\tfrac1s\} = 1\) และ \(\mathcal L^{-1}\{\tfrac{1}{s+5}\} = e^{-5t}\)</p></li>
+      </ol>
+      <p class="answer">\(i(t) = 2\left(1 - e^{-5t}\right)\) A กระแสสุดท้าย \(V/R = 2\) A · ดูทุกกรณีของโพลที่<a href="/learn/laplace-transform/inverse-laplace-transform/">การแปลงลาปลาซผกผัน</a></p>
+    </div>
+    </section>
+
+    <!-- ============ 6. REVERSE ============ -->
+    <section class="tsec" aria-labelledby="reverse">
+    <h2 id="reverse">โจทย์ถามย้อนกลับ <span class="lv lv-i">กลาง</span></h2>
+    <details class="sr-q" id="v1"><summary><span class="mono">V1</span><span class="sr-qt">ถ้า \(\int \dfrac{ax+b}{(x-1)(x+2)}\,dx = 2\ln|x-1| + 3\ln|x+2| + C\) จงหา a, b</span></summary><div><p>ดิฟคำตอบได้ \(\tfrac{2}{x-1} + \tfrac{3}{x+2}\) รวมกลับ: \(2(x+2) + 3(x-1) = 5x + 1\)</p><p class="answer">\(a = 5,\ b = 1\)</p></div></details>
+    <details class="sr-q" id="v2"><summary><span class="mono">V2</span><span class="sr-qt">ถ้า \(\int \dfrac{dx}{x^2 + kx} = \dfrac14\ln\left|\dfrac{x}{x+4}\right| + C\) จงหา k</span></summary><div><p>\(\tfrac{1}{x(x+k)} = \tfrac1k\left(\tfrac1x - \tfrac{1}{x+k}\right)\) อินทิเกรตได้ \(\tfrac1k\ln\left|\tfrac{x}{x+k}\right|\)</p><p class="answer">\(k = 4\)</p></div></details>
+    <details class="sr-q" id="v3"><summary><span class="mono">V3</span><span class="sr-qt">\(\int_0^1 \dfrac{dx}{(x+1)(x+2)} = \ln\dfrac{m}{n}\) จงหา \(\dfrac mn\)</span></summary><div><p>\(\tfrac{1}{x+1} - \tfrac{1}{x+2}\) อินทิเกรตได้ \(\ln\tfrac{x+1}{x+2}\) แทนขอบเขต: \(\ln\tfrac23 - \ln\tfrac12 = \ln\tfrac43\)</p><p class="answer">\(\tfrac mn = \tfrac43\)</p></div></details>
+    <details class="sr-q" id="v4"><summary><span class="mono">V4</span><span class="sr-qt">หาค่า A ที่ทำให้ \(\int \dfrac{x + A}{x^2 + 2x + 5}\,dx\) ไม่มีพจน์ arctan</span></summary><div><p>แยกตัวเศษ: \(x + A = \tfrac12(2x + 2) + (A - 1)\) พจน์ arctan มาจากค่าคงที่ที่เหลือ \(A - 1\)</p><p class="answer">\(A = 1\) คำตอบเหลือ \(\tfrac12\ln(x^2 + 2x + 5) + C\)</p></div></details>
+    <details class="sr-q" id="v5"><summary><span class="mono">V5</span><span class="sr-qt">\(F(x) = \ln\left|\dfrac{x-1}{x+1}\right| - \dfrac{2}{x-1}\) เป็นปฏิยานุพันธ์ของฟังก์ชันใด เขียนเป็นเศษส่วนเดียว</span></summary><div><p>ดิฟ: \(\tfrac{1}{x-1} - \tfrac{1}{x+1} + \tfrac{2}{(x-1)^2}\) ตัวส่วนร่วม \((x-1)^2(x+1)\)</p><p>ตัวเศษ: \((x-1)(x+1) - (x-1)^2 + 2(x+1) = x^2 - 1 - x^2 + 2x - 1 + 2x + 2 = 4x\)</p><p class="answer">\(\tfrac{4x}{(x-1)^2(x+1)}\) (ตัวอย่าง L5)</p></div></details>
+    </section>
+
+    <!-- ============ 7. FIND THE ERROR ============ -->
+    <section class="tsec" aria-labelledby="find-error">
+    <h2 id="find-error">โจทย์ขาด ๆ เกิน ๆ: หาจุดผิดตอนอินทิเกรต <span class="lv lv-i">กลาง</span></h2>
+    <details class="sr-q" id="y1"><summary><span class="mono">Y1 · ขาด</span><span class="sr-qt">\(\int \dfrac{dx}{5(2x-1)} = \dfrac15\ln|2x-1| + C\) ผิดตรงไหน</span></summary><div><p>ดิฟคำตอบได้ \(\tfrac15\cdot\tfrac{2}{2x-1}\) เกิน 2 เท่า ต้องหารด้วยสัมประสิทธิ์ของ x (N2)</p><p class="answer">\(\tfrac{1}{10}\ln|2x-1| + C\)</p></div></details>
+    <details class="sr-q" id="y2"><summary><span class="mono">Y2 · ผิดสูตร</span><span class="sr-qt">\(\int \dfrac{2}{(x-1)^2}\,dx = 2\ln(x-1)^2 + C\) ผิดตรงไหน</span></summary><div><p>ln ใช้ได้เฉพาะกำลังหนึ่ง กำลัง 2 ขึ้นไปใช้กฎยกกำลัง (N3): \(2\cdot\tfrac{(x-1)^{-1}}{-1}\)</p><p class="answer">\(-\tfrac{2}{x-1} + C\)</p></div></details>
+    <details class="sr-q" id="y3"><summary><span class="mono">Y3 · ขาด</span><span class="sr-qt">\(\int \dfrac{x - 1}{x^2+4}\,dx = \ln(x^2+4) - \arctan\dfrac x2 + C\) ขาดอะไร</span></summary><div><p>ก้อน x: \(u = x^2 + 4\) ได้ \(du = 2x\,dx\) จึงต้องมี \(\tfrac12\) · ก้อนค่าคงที่: \(\int\tfrac{dx}{x^2+2^2} = \tfrac12\arctan\tfrac x2\) ต้องมี \(\tfrac1k = \tfrac12\)</p><p class="answer">\(\tfrac12\ln(x^2+4) - \tfrac12\arctan\tfrac x2 + C\)</p></div></details>
+    <details class="sr-q" id="y4"><summary><span class="mono">Y4 · ผิดรูป</span><span class="sr-qt">\(\int \dfrac{dx}{x^2 + 2x + 5} = \ln(x^2 + 2x + 5) + C\) ผิดตรงไหน</span></summary><div><p>รูป ln ต้องมีอนุพันธ์ของตัวส่วน \((2x + 2)\) อยู่ข้างบน แต่ข้างบนเป็นแค่ 1 ต้องทำกำลังสองสมบูรณ์ \((x+1)^2 + 2^2\)</p><p class="answer">\(\tfrac12\arctan\tfrac{x+1}{2} + C\)</p></div></details>
+    <details class="sr-q" id="y5"><summary><span class="mono">Y5 · สลับรูป</span><span class="sr-qt">\(\int \dfrac{x}{x^2+4}\,dx = \dfrac12\arctan\dfrac x2 + C\) ผิดตรงไหน</span></summary><div><p>มี x ข้างบนซึ่งเป็นอนุพันธ์ของตัวส่วน (ครึ่งหนึ่ง) จึงเป็นรูป ln ไม่ใช่ arctan</p><p class="answer">\(\tfrac12\ln(x^2+4) + C\) · จำ: ตัวเศษมี x → ln, ตัวเศษเป็นค่าคงที่ → arctan</p></div></details>
+    <details class="sr-q" id="y6"><summary><span class="mono">Y6 · ข้ามโพล</span><span class="sr-qt">\(\int_0^2 \dfrac{dx}{x-1} = \Big[\ln|x-1|\Big]_0^2 = \ln 1 - \ln 1 = 0\) ถูกไหม</span></summary><div><p>ช่วง [0, 2] ผ่าน \(x = 1\) ซึ่งตัวส่วนเป็นศูนย์ ฟังก์ชันมีเส้นกำกับแนวตั้งในช่วง ทฤษฎีบทหลักมูลใช้ไม่ได้</p><p>ต้องแยกเป็นอินทิกรัลไม่ตรงแบบสองก้อน \(\int_0^1 + \int_1^2\) และ \(\int_1^2\tfrac{dx}{x-1} = \lim_{\varepsilon\to0^+}\big[\ln|x-1|\big]_{1+\varepsilon}^2 = +\infty\)</p><p class="answer">ไม่ถูก อินทิกรัลนี้<b>ลู่ออก</b> · ตรวจรากของตัวส่วนเทียบกับช่วงทุกครั้งก่อนแทนขอบเขต</p></div></details>
+    </section>
+
+    <!-- ============ 8. PRACTICE ============ -->
+    <section class="tsec" aria-labelledby="practice">
+    <h2 id="practice">แบบฝึก 10 ข้อ <span class="lv lv-b">พื้นฐาน → กลาง</span></h2>
+    <details class="sr-q" id="q1"><summary><span class="mono">Q1</span><span class="sr-qt">\(\displaystyle\int\frac{dx}{x^2-4}\)</span></summary><div><p>\(\tfrac14\left(\tfrac{1}{x-2} - \tfrac{1}{x+2}\right)\)</p><p class="answer">\(\tfrac14\ln\left|\tfrac{x-2}{x+2}\right| + C\)</p></div></details>
+    <details class="sr-q" id="q2"><summary><span class="mono">Q2</span><span class="sr-qt">\(\displaystyle\int\frac{5x^2+3x-2}{x^3+2x^2}\,dx\)</span></summary><div><p>จาก <a href="/learn/integral-calculus/partial-fractions/#p3">5.7 ข้อ P3</a>: \(\tfrac2x - \tfrac{1}{x^2} + \tfrac{3}{x+2}\)</p><p class="answer">\(2\ln|x| + \tfrac1x + 3\ln|x+2| + C\)</p></div></details>
+    <details class="sr-q" id="q3"><summary><span class="mono">Q3</span><span class="sr-qt">\(\displaystyle\int\frac{3x+2}{x(x+1)^2}\,dx\)</span></summary><div><p>จาก <a href="/learn/integral-calculus/partial-fractions/#p4">5.7 ข้อ P4</a>: \(\tfrac2x - \tfrac{2}{x+1} + \tfrac{1}{(x+1)^2}\)</p><p class="answer">\(2\ln|x| - 2\ln|x+1| - \tfrac{1}{x+1} + C\)</p></div></details>
+    <details class="sr-q" id="q4"><summary><span class="mono">Q4</span><span class="sr-qt">\(\displaystyle\int\frac{9}{(x-1)^2(x+2)}\,dx\)</span></summary><div><p>จาก <a href="/learn/integral-calculus/partial-fractions/#p5">5.7 ข้อ P5</a>: \(-\tfrac{1}{x-1} + \tfrac{3}{(x-1)^2} + \tfrac{1}{x+2}\)</p><p class="answer">\(-\ln|x-1| - \tfrac{3}{x-1} + \ln|x+2| + C\)</p></div></details>
+    <details class="sr-q" id="q5"><summary><span class="mono">Q5</span><span class="sr-qt">\(\displaystyle\int\frac{dx}{x^2+4x+13}\)</span></summary><div><p>\((x+2)^2 + 3^2\) แล้วใช้ N5</p><p class="answer">\(\tfrac13\arctan\tfrac{x+2}{3} + C\)</p></div></details>
+    <details class="sr-q" id="q6"><summary><span class="mono">Q6</span><span class="sr-qt">\(\displaystyle\int\frac{x^2}{x^4-1}\,dx\)</span></summary><div><p>จาก <a href="/learn/integral-calculus/partial-fractions/#p7">5.7 ข้อ P7</a>: \(\tfrac{1}{4(x-1)} - \tfrac{1}{4(x+1)} + \tfrac{1}{2(x^2+1)}\)</p><p class="answer">\(\tfrac14\ln\left|\tfrac{x-1}{x+1}\right| + \tfrac12\arctan x + C\)</p></div></details>
+    <details class="sr-q" id="q7"><summary><span class="mono">Q7</span><span class="sr-qt">\(\displaystyle\int\frac{x^3+x}{x-1}\,dx\)</span></summary><div><p>ไม่แท้ หารสังเคราะห์ (1, 0, 1, 0) ด้วย c = 1 ได้ 1, 1, 2 เศษ 2: \(x^2 + x + 2 + \tfrac{2}{x-1}\)</p><p class="answer">\(\tfrac{x^3}{3} + \tfrac{x^2}{2} + 2x + 2\ln|x-1| + C\)</p></div></details>
+    <details class="sr-q" id="q8"><summary><span class="mono">Q8</span><span class="sr-qt">\(\displaystyle\int\frac{x^2+2}{x^2(x-1)}\,dx\)</span></summary><div><p>จาก <a href="/learn/integral-calculus/partial-fractions/#ex-e4">5.7 ตัวอย่าง E4</a>: \(-\tfrac2x - \tfrac{2}{x^2} + \tfrac{3}{x-1}\)</p><p class="answer">\(-2\ln|x| + \tfrac2x + 3\ln|x-1| + C\)</p></div></details>
+    <details class="sr-q" id="q9"><summary><span class="mono">Q9</span><span class="sr-qt">\(\displaystyle\int\frac{x^3}{x^2+1}\,dx\)</span></summary><div><p>ไม่แท้: \(x^3 = x(x^2 + 1) - x\) จึงได้ \(x - \tfrac{x}{x^2+1}\)</p><p class="answer">\(\tfrac{x^2}{2} - \tfrac12\ln(x^2+1) + C\)</p></div></details>
+    <details class="sr-q" id="q10"><summary><span class="mono">Q10</span><span class="sr-qt">\(\displaystyle\int_0^1\frac{x+5}{x^2+2x+5}\,dx\)</span></summary><div><p>ใช้ L7: \(\Big[\tfrac12\ln(x^2+2x+5) + 2\arctan\tfrac{x+1}{2}\Big]_0^1\)</p><p>\(= \tfrac12\ln\tfrac85 + 2\left(\arctan 1 - \arctan\tfrac12\right)\)</p><p class="answer">\(\approx 0.8785\)</p></div></details>
+    </section>
+
+    <!-- ============ 9. MISTAKES ============ -->
+    <section class="tsec" aria-labelledby="mistakes">
+    <h2 id="mistakes">ข้อผิดพลาดที่พบบ่อย (Common Mistakes)</h2>
+    <div class="table-wrap">
+      <table class="exact mistakes">
+        <thead><tr><th>เขียนผิด</th><th>ที่ถูก</th><th>เหตุผล</th></tr></thead>
+        <tbody>
+          <tr><td>\(\int\tfrac{dx}{2x-1} = \ln|2x-1|\)</td><td>\(\tfrac12\ln|2x-1|\)</td><td>หารด้วยสัมประสิทธิ์ของ x (N2)</td></tr>
+          <tr><td>\(\int\tfrac{dx}{(x-1)^2} = \ln(x-1)^2\)</td><td>\(-\tfrac{1}{x-1}\)</td><td>กำลัง ≥ 2 ใช้กฎยกกำลัง (N3)</td></tr>
+          <tr><td>\(\int\tfrac{dx}{x^2+4} = \ln(x^2+4)\)</td><td>\(\tfrac12\arctan\tfrac x2\)</td><td>ตัวเศษไม่ใช่อนุพันธ์ของตัวส่วน (N5)</td></tr>
+          <tr><td>\(\int\tfrac{x\,dx}{x^2+4} = \tfrac12\arctan\tfrac x2\)</td><td>\(\tfrac12\ln(x^2+4)\)</td><td>มี x ข้างบน เป็นรูป ln</td></tr>
+          <tr><td>\(\int\tfrac{dx}{1-u} = \ln|1-u|\)</td><td>\(-\ln|1-u|\)</td><td>สัมประสิทธิ์ของ u เป็น −1</td></tr>
+          <tr><td>แทนขอบเขตข้ามรากของตัวส่วน</td><td>ตรวจโพลในช่วงก่อน</td><td>อินทิกรัลไม่ตรงแบบ (Y6)</td></tr>
+          <tr><td>ลืมหารยาวก่อนแยก</td><td>แยกส่วนพหุนามออกก่อน</td><td>L11, Q7, Q9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">ทวนทั้งเส้นทาง: <a href="/learn/integral-calculus/factoring-denominators/">แยกตัวส่วน (5.6)</a> → <a href="/learn/integral-calculus/partial-fractions/">แยกเศษส่วนย่อย (5.7)</a> → อินทิเกรต (หน้านี้) · ฝึกเพิ่มที่<a href="/learn/integral-calculus/exam-practice/#set-b">โจทย์อินทิเกรตพร้อมเฉลย ชุด B</a> และ<a href="/solutions/integral-partial-fractions-5x-1/">เฉลย ∫(5x−1)/(x²−x−2) dx</a> · ตรวจคำตอบด้วย<a href="/tools/integral-calculator/">เครื่องคิดอินทิกรัล</a></p>
+    </section>
+
+    <!--faq-->
+    <!--pager-->
+  </article>
+</div>

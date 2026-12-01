@@ -117,6 +117,13 @@ export const TOPICS = [
       // 5.5 (added 2026-12-01): integration by parts deep-dive, formula cards B1–B9; appended so 5.1–5.4 keep their numbers
       { slug: "integration-by-parts", short: "อินทิเกรตทีละส่วน", title: "อินทิเกรตทีละส่วน (Integration by Parts): ที่มาของสูตร การเลือก u กับ dv และวิธีตาราง DI", en: "Integration by Parts & the Tabular (DI) Method", sym: "∫u dv", prefix: "B",
         summary: "ทำไมอินทิกรัลไม่มีกฎผลคูณ พิสูจน์สูตรจากกฎผลคูณของอนุพันธ์ หลักเลือก u กับ dv (LIATE) เลือกผิดแล้วเกิดอะไรพร้อมชื่อเรียกสากล วิธีตาราง DI หยุดได้ 3 แบบ โจทย์ประยุกต์ โจทย์ซับซ้อน โจทย์ย้อนกลับ และโจทย์หาจุดผิด" },
+      // 5.6–5.8 (added 2026-12-02): partial fractions as a three-step path — factor the denominator (K), decompose (M), integrate (N)
+      { slug: "factoring-denominators", short: "แยกตัวประกอบตัวส่วน", title: "แยกตัวประกอบตัวส่วน: ขั้นแรกของเศษส่วนย่อย", en: "Factoring Denominators for Partial Fractions", sym: "(x−a)", prefix: "K",
+        summary: "แยกตัวส่วนให้เหลือตัวประกอบเชิงเส้นกับกำลังสองที่แยกไม่ได้: ดึงตัวร่วม ดิสคริมิแนนต์ วิธี AC รูปพิเศษ a³ ± b³ และ x⁴ + 4 จัดกลุ่ม รากตรรกยะ หารสังเคราะห์ ตรวจรากซ้ำ และตารางแปลงเป็นรูปเศษส่วนย่อย" },
+      { slug: "partial-fractions", short: "แยกเศษส่วนย่อย", title: "แยกเศษส่วนย่อย (Partial Fractions): รูปแบบพจน์และวิธีหาค่าคงที่ทุกวิธี", en: "Partial Fraction Decomposition", sym: "A/(x−a)", prefix: "M",
+        summary: "ตั้งรูปตามตัวประกอบเชิงเส้น ซ้ำ กำลังสอง กำลังสองซ้ำ ล้างตัวส่วนแล้วกระจายทีละพจน์ หาค่าคงที่ด้วยเทียบสัมประสิทธิ์ แทนค่า x ปิดตัวประกอบ (แทนค่าเข้าใกล้โพล) เรซิดิว N(a)/D′(a) อนุพันธ์ รากเชิงซ้อน และ x → ∞ พร้อมโจทย์ย้อนกลับและโจทย์หาจุดผิด" },
+      { slug: "partial-fraction-integration", short: "อินทิเกรตด้วยเศษส่วนย่อย", title: "อินทิเกรตด้วยเศษส่วนย่อย: ทุกรูปแบบพจน์ พร้อมโจทย์จากง่ายไปซับซ้อน", en: "Integration by Partial Fractions", sym: "∫N/D", prefix: "N",
+        summary: "สูตรอินทิเกรตพจน์ทั้ง 4 แบบ แยกตัวเศษแล้วทำกำลังสองสมบูรณ์ได้ ln กับ arctan ตัวอย่าง 15 ข้อจนถึง x⁴ + 4 เปลี่ยนตัวแปรให้เป็นเศษส่วนพหุนาม งานลอจิสติก แรงต้านอากาศ วงจร RL โจทย์ย้อนกลับ และโจทย์หาจุดผิด" },
     ],
   },
   {
