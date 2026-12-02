@@ -205,6 +205,12 @@ def main():
                 doc = TEMPLATE.format(fonts=fonts, sym=html.escape(e["sym"]), eyebrow=html.escape(e["eyebrow"]),
                                       title=html.escape(t), sub=html.escape(e["sub"]), size=size,
                                       foot="Ajarn Mod · English edition" if e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
+                # any card can carry an illustration: images/og-art/<key>.svg replaces the big symbol (added 2026-12-02, first used by the integral hub)
+                art_file = ROOT / "images/og-art" / f"{e['key']}.svg"
+                if art_file.is_file() and not e["key"].startswith("learn-vector-algebra"):
+                    doc = doc.replace('<div class="sym">', '<div class="sym" style="display:none">')
+                    doc = doc.replace('</head>', '<style>.wrap{right:570px}.eyebrow{font-size:20px;margin-top:34px}h1{font-size:46px}.sub{font-size:24px;-webkit-line-clamp:3}.foot{font-size:20px;flex-wrap:wrap;gap:6px}.art{position:absolute;right:28px;top:150px;width:540px;height:330px;object-fit:contain}</style></head>')
+                    doc = doc.replace('<div class="bar">', f'<img class="art" src="{origin}/images/og-art/{e["key"]}.svg" alt=""><div class="bar">')
                 if e["key"].startswith("learn-vector-algebra"):
                     slug = e["key"].removeprefix("learn-vector-algebra").lstrip("-") or "overview"
                     artwork = ROOT / "images/vector-algebra" / f"{slug}.svg"

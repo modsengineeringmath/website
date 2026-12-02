@@ -143,6 +143,17 @@ The new page appears in the library, on the home page, in the prev/next links, s
 - Lesson pages get a share bar (LINE, Facebook, X, copy link) automatically.
 - New pages are picked up by `sitemap.xml`, `llms.txt`, `llms-full.txt`, `search-index.json`, the Markdown copies and the RSS feed on the next `node build.mjs`; nothing is edited by hand. Latest additions (2026-10-19): `/learn/motor-control/star-delta-analysis/`, `/learn/en/motor-control/star-delta-analysis/`, `/blog/star-delta-timer-setting/`, `/en/blog/star-delta-timer-setting/` (short URLs `/star-delta-timer`, `/star-delta-research`, `/closed-transition`, `/wye-delta` … in `_redirects`).
 
+## Integral calculus hub (reworked 2026-12-02)
+`/learn/integral-calculus/` is the main page (หน้าหลัก) of chapter 5. Top of the page: intent shortcuts `nav.ic-intent` → `#roadmap`, a
+7-step map in textbook order (Thomas/Stewart: review → antiderivatives → definite integral & FTC → substitution → techniques → applications →
+practice) built from `ol.ic-road > li.ic-step` with link badges `.ic-t.ic-here` (anchor on this page), `.ic-pg` (sub-page 5.x), `.ic-ext`
+(other chapter, solution, tool); styles "INTEGRAL HUB" in site.css. The page body sections follow the same order (definite integral moved
+before substitution; strategy is the summary at the end). Sub-pages were reordered to textbook order and renumbered: 5.1 calculus-basics,
+5.2 integral-table, 5.3 integration-by-parts, 5.4 factoring-denominators, 5.5 partial-fractions, 5.6 partial-fraction-integration,
+5.7 engineering-applications, 5.8 exam-practice (URLs unchanged). `hubLabel` on a topic renames the "0 ภาพรวม" pill (here "หน้าหลัก").
+When a page is added to the chapter: add it to `sub`, to the right roadmap step and to the `navint` menu group in `src/layout.html`.
+OG artwork: `images/og-art/<og key>.svg` replaces the big symbol on any share image (scripts/og.py); the hub uses `learn-integral-calculus.svg`.
+
 ## Lecture-style math markup (integral page and future lessons)
 Inside `\( \)` / `\[ \]` you can use: `\hlF{..}` formula used (amber), `\hlP{..}` property used (blue), `\hlU{..}` u-substitution (green), `\hlC{..}` constant C (purple), `\rc{..}` red strike-through, `\carry{2}{6}` strike 6 and write 2 above in red. Worked examples use `<div class="wx">` with `<ol class="steps">`; formula cards use ids (F2, P1, Q11…) so `<a class="tag tf" href="#F2">` links back to them. Polynomial long division uses the `.ldiv` grid (see `src/pages/learn/integral-calculus.html`).
 

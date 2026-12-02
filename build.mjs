@@ -99,31 +99,29 @@ export const TOPICS = [
   {
     // A series: hub = the integral formulas page; calculus-basics moved in here as 5.1 (old URL /learn/calculus-basics/ redirects)
     slug: "integral-calculus",
-    hubFx: true, hubShort: "สูตรอินทิกรัล (หน้าหลัก)", hubPrefix: "",
+    hubFx: true, hubShort: "สูตรในหน้าหลัก", hubPrefix: "", hubLabel: "หน้าหลัก",
     title: "อินทิกรัล: สูตรและวิธีทำ",
     en: "Integral Calculus",
     sym: "∫",
     summary: "สูตรอินทิเกรตพร้อมชื่อสากล คุณสมบัติ สูตรสำเร็จ และวิธีทำทีละขั้น: เปลี่ยนตัวแปร u หารยาว เศษส่วนย่อย ทีละส่วน อินทิกรัลจำกัดเขต พร้อมแคลคูลัสเบื้องต้นและการประยุกต์ในงานไฟฟ้า เครื่องกล โยธา",
     sub: [
+      // 2026-12-02: reordered to textbook order (Thomas/Stewart): review → formulas → techniques → applications → practice; eyebrows 5.N renumbered to match
       { slug: "calculus-basics", short: "แคลคูลัสเบื้องต้น", title: "แคลคูลัสเบื้องต้นสำหรับวิศวกรรมไฟฟ้า", en: "Basic Calculus", sym: "f′", tag: "ทบทวนก่อนอินทิกรัล",
         summary: "ลิมิต อนุพันธ์ และปริพันธ์ในหน้าเดียว พร้อมตัวอย่างกระแสในตัวเก็บประจุ พลังงานที่สะสม และค่า RMS ของไฟบ้าน 220 V" },
-      { slug: "engineering-applications", short: "การประยุกต์ ไฟฟ้า · เครื่องกล · โยธา", title: "การประยุกต์อินทิกรัลทางวิศวกรรมไฟฟ้า เครื่องกล และโยธา", en: "Applications of Integrals in Electrical, Mechanical & Civil Engineering", sym: "∫dx", prefix: "A",
-        summary: "ประจุ พลังงาน ค่าเฉลี่ยและ RMS งานของแรง จุดศูนย์ถ่วง โมเมนต์ความเฉื่อย แรงดันน้ำบนเขื่อน ปริมาตรดินขุด-ถม และแล็บคาน น้ำหนัก → แรงเฉือน → โมเมนต์ → ความชัน → การโก่ง" },
-      // 5.3–5.4 (added 2026-11-14): table of integrals (rows R1–R64, checked with sympy) and exam practice (32 problems)
       { slug: "integral-table", short: "ตารางสูตรอินทิเกรต", title: "ตารางสูตรอินทิเกรต (Table of Integrals): 64 สูตรที่ใช้บ่อย พร้อมชื่อสากล", en: "Table of Integrals", sym: "∫=", tag: "64 สูตร · พิมพ์ได้",
         summary: "สูตรอินทิเกรตที่ใช้บ่อยในหน้าเดียว: ยกกำลัง เลขชี้กำลัง ลอการิทึม ตรีโกณ sec csc รูปอาร์กแทนเจนต์ อาร์กไซน์ รากที่สอง ผลคูณแบบทีละส่วน ไฮเพอร์โบลิก สูตรลดกำลัง และอินทิกรัลจำกัดเขตที่ใช้ในงานวิศวกรรม" },
-      { slug: "exam-practice", short: "โจทย์อินทิเกรตพร้อมเฉลย", title: "โจทย์อินทิเกรตพร้อมเฉลย 32 ข้อ: พื้นฐาน เทคนิค และอินทิกรัลจำกัดเขต", en: "Integration Exam Practice", sym: "✓", tag: "32 ข้อ 3 ระดับ",
-        summary: "โจทย์แบ่งสามชุด: สูตรพื้นฐาน เทคนิค (เปลี่ยนตัวแปร ทีละส่วน หารยาว เศษส่วนย่อย แทนค่าตรีโกณ) และอินทิกรัลจำกัดเขตกับงานวิศวกรรม (พื้นที่ ค่าเฉลี่ย RMS ประจุ งาน) ทุกข้อซ่อนเฉลยทีละขั้นไว้ให้ลองทำก่อน" },
-      // 5.5 (added 2026-12-01): integration by parts deep-dive, formula cards B1–B9; appended so 5.1–5.4 keep their numbers
       { slug: "integration-by-parts", short: "อินทิเกรตทีละส่วน", title: "อินทิเกรตทีละส่วน (Integration by Parts): ที่มาของสูตร การเลือก u กับ dv และวิธีตาราง DI", en: "Integration by Parts & the Tabular (DI) Method", sym: "∫u dv", prefix: "B",
         summary: "ทำไมอินทิกรัลไม่มีกฎผลคูณ พิสูจน์สูตรจากกฎผลคูณของอนุพันธ์ หลักเลือก u กับ dv (LIATE) เลือกผิดแล้วเกิดอะไรพร้อมชื่อเรียกสากล วิธีตาราง DI หยุดได้ 3 แบบ โจทย์ประยุกต์ โจทย์ซับซ้อน โจทย์ย้อนกลับ และโจทย์หาจุดผิด" },
-      // 5.6–5.8 (added 2026-12-02): partial fractions as a three-step path — factor the denominator (K), decompose (M), integrate (N)
       { slug: "factoring-denominators", short: "แยกตัวประกอบตัวส่วน", title: "แยกตัวประกอบตัวส่วน: ขั้นแรกของเศษส่วนย่อย", en: "Factoring Denominators for Partial Fractions", sym: "(x−a)", prefix: "K",
         summary: "แยกตัวส่วนให้เหลือตัวประกอบเชิงเส้นกับกำลังสองที่แยกไม่ได้: ดึงตัวร่วม ดิสคริมิแนนต์ วิธี AC รูปพิเศษ a³ ± b³ และ x⁴ + 4 จัดกลุ่ม รากตรรกยะ หารสังเคราะห์ ตรวจรากซ้ำ และตารางแปลงเป็นรูปเศษส่วนย่อย" },
       { slug: "partial-fractions", short: "แยกเศษส่วนย่อย", title: "แยกเศษส่วนย่อย (Partial Fractions): รูปแบบพจน์และวิธีหาค่าคงที่ทุกวิธี", en: "Partial Fraction Decomposition", sym: "A/(x−a)", prefix: "M",
         summary: "ตั้งรูปตามตัวประกอบเชิงเส้น ซ้ำ กำลังสอง กำลังสองซ้ำ ล้างตัวส่วนแล้วกระจายทีละพจน์ หาค่าคงที่ด้วยเทียบสัมประสิทธิ์ แทนค่า x ปิดตัวประกอบ (แทนค่าเข้าใกล้โพล) เรซิดิว N(a)/D′(a) อนุพันธ์ รากเชิงซ้อน และ x → ∞ พร้อมโจทย์ย้อนกลับและโจทย์หาจุดผิด" },
       { slug: "partial-fraction-integration", short: "อินทิเกรตด้วยเศษส่วนย่อย", title: "อินทิเกรตด้วยเศษส่วนย่อย: ทุกรูปแบบพจน์ พร้อมโจทย์จากง่ายไปซับซ้อน", en: "Integration by Partial Fractions", sym: "∫N/D", prefix: "N",
         summary: "สูตรอินทิเกรตพจน์ทั้ง 4 แบบ แยกตัวเศษแล้วทำกำลังสองสมบูรณ์ได้ ln กับ arctan ตัวอย่าง 15 ข้อจนถึง x⁴ + 4 เปลี่ยนตัวแปรให้เป็นเศษส่วนพหุนาม งานลอจิสติก แรงต้านอากาศ วงจร RL โจทย์ย้อนกลับ และโจทย์หาจุดผิด" },
+      { slug: "engineering-applications", short: "การประยุกต์ ไฟฟ้า · เครื่องกล · โยธา", title: "การประยุกต์อินทิกรัลทางวิศวกรรมไฟฟ้า เครื่องกล และโยธา", en: "Applications of Integrals in Electrical, Mechanical & Civil Engineering", sym: "∫dx", prefix: "A",
+        summary: "ประจุ พลังงาน ค่าเฉลี่ยและ RMS งานของแรง จุดศูนย์ถ่วง โมเมนต์ความเฉื่อย แรงดันน้ำบนเขื่อน ปริมาตรดินขุด-ถม และแล็บคาน น้ำหนัก → แรงเฉือน → โมเมนต์ → ความชัน → การโก่ง" },
+      { slug: "exam-practice", short: "โจทย์อินทิเกรตพร้อมเฉลย", title: "โจทย์อินทิเกรตพร้อมเฉลย 32 ข้อ: พื้นฐาน เทคนิค และอินทิกรัลจำกัดเขต", en: "Integration Exam Practice", sym: "✓", tag: "32 ข้อ 3 ระดับ",
+        summary: "โจทย์แบ่งสามชุด: สูตรพื้นฐาน เทคนิค (เปลี่ยนตัวแปร ทีละส่วน หารยาว เศษส่วนย่อย แทนค่าตรีโกณ) และอินทิกรัลจำกัดเขตกับงานวิศวกรรม (พื้นที่ ค่าเฉลี่ย RMS ประจุ งาน) ทุกข้อซ่อนเฉลยทีละขั้นไว้ให้ลองทำก่อน" },
     ],
   },
   {
@@ -1110,7 +1108,7 @@ function seriesNav(t, cur) {
   const pill = (s) => {
     const sub = s && s.slug ? s : null;
     const here = (cur ? cur.slug : null) === (sub ? sub.slug : null);
-    return `<a href="${seriesUrl(t, sub)}"${here ? ' aria-current="page"' : ""}><span class="sn-n">${sub ? subNo(t, sub) : 0}</span>${esc(sub ? sub.short : U.overview)}</a>`;
+    return `<a href="${seriesUrl(t, sub)}"${here ? ' aria-current="page"' : ""}><span class="sn-n">${sub ? subNo(t, sub) : 0}</span>${esc(sub ? sub.short : t.hubLabel || U.overview)}</a>`;
   };
   const head = `<span class="sn-title mono">${esc(t.en)}</span>`;
   if (!t.parts) {
