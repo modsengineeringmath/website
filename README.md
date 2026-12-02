@@ -849,6 +849,11 @@ the hub list (`<!--video-list-->`, `<!--video-count-->`) and CollectionPage + It
 `node scripts/test-videos.mjs` checks one iframe per page, no facade/lazy, player before the text, required VideoObject fields,
 time zone on uploadDate, sitemap thumbnail/title/player = JSON-LD, canonical, no noindex, hub and reverse links.
 
+**Shorts page `/videos/shorts/`** (added 2026-12-02): `src/pages/videos/shorts/index.html` is a *list* page (in a subfolder, so the
+watch-page loader skips it), a grid of 9:16 click-to-load `.screen.short` facades (swipe row on phones, grid from 720 px; styles at
+the end of `assets/videos.css`). Add a Short by copying one `<article class="short-item">` (id, YouTube title in `data-yt-title`,
+facade text, lesson link). The `/videos/` hub links to it in its "คลิปสั้น" section.
+
 **Search Console (owner, once):** Sitemaps → add `video-sitemap.xml`; URL Inspection → each `/videos/…/` URL → Request indexing;
 then watch Indexing → Videos (takes days to weeks). "Video isn't on a watch page" on lesson/post URLs is expected and harmless.
 

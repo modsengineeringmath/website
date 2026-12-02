@@ -3,7 +3,7 @@ title: "วิดีโอสอนคณิตศาสตร์วิศวก
 url: https://modsengineeringmath.com/videos/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-24
+updated: 2026-12-02
 ---
 
 > รวมคลิปสอนยอดนิยมจากช่อง YouTube Mod's Engineering Mathematics ภาษาไทย คลิปละหน้า พร้อมสรุปสูตรและลิงก์บทเรียน: กฎของคราเมอร์ อินเวอร์สของเมทริกซ์ ไมเนอร์ โคแฟกเตอร์ และบั๊กคอนเวอร์เตอร์
@@ -28,6 +28,14 @@ Introduction to control systems อาจารย์มดแนะนำกา
 ไมเนอร์ โคแฟกเตอร์ Minor cofactorMod's Engineering Mathematicsเผยแพร่ 22 ก.ย. 2565 · เมทริกซ์ · ดีเทอร์มิแนนต์
 
 Dc to dc converter Buck converter วงจรบั๊กคอนเวอร์เตอร์ การคำนวณหาค่าดิวตี้ไซเคิ้ล duty cycleMod's Engineering Mathematicsเผยแพร่ 30 ส.ค. 2566 · อิเล็กทรอนิกส์กำลัง
+
+// Shorts
+
+## คลิปสั้น 15–20 วินาที
+
+สรุปหนึ่งสูตรหรือหนึ่งวิธีต่อวงจรในคลิปแนวตั้ง ดูจบในไม่ถึงนาที
+
+ดูคลิปสั้นทั้งหมด →
 
 // ดูต่อ
 
