@@ -152,6 +152,15 @@ before substitution; strategy is the summary at the end). Sub-pages were reorder
 5.2 integral-table, 5.3 integration-by-parts, 5.4 factoring-denominators, 5.5 partial-fractions, 5.6 partial-fraction-integration,
 5.7 engineering-applications, 5.8 exam-practice (URLs unchanged). `hubLabel` on a topic renames the "0 ภาพรวม" pill (here "หน้าหลัก").
 When a page is added to the chapter: add it to `sub`, to the right roadmap step and to the `navint` menu group in `src/layout.html`.
+**Parts and advanced pages (2026-12-02, later the same day):** the chapter now has `parts` (base · tech · adv · use) and 12 sub-pages:
+5.1 calculus-basics, 5.2 integral-table (part base) · 5.3 integration-by-parts, 5.4–5.6 partial fractions (tech) · 5.7 indeterminate-forms (J),
+5.8 improper-integrals (I), 5.9 nonelementary-integrals (X), 5.10 numerical-integration (W) (adv) · 5.11 engineering-applications (A),
+5.12 exam-practice (use). Hub roadmap has 8 steps (0–7), step 5 = advanced. Labs: `assets/int-adv.js` (needs mathkit.js + KaTeX):
+`<div class="ia-lh" data-preset="sin2x|cos|exp|xsin|log|trap">` L'Hôpital zoom · `<div class="ia-imp" data-preset="p1|exp|xexp|atan|sin|p2|ln">`
+improper integral (slide b → ∞ / ε → 0) · `<div class="ia-ser" data-fn="gauss|sinc|fs|fc">` series of erf/Si/Fresnel vs exact ·
+`<div class="ia-num" data-fn="inv|gauss|sinc|circle|cubic">` every quadrature rule with shapes and a log–log error plot (`rule()` is exported for Node).
+Figures: `python3 scripts/int_adv_figs.py` fills `<!--FIG:ia-…-->` blocks (`--all` redraws; reuses `S` from math_figs.py). Every number on the
+four pages was checked with sympy/mpmath/numpy.
 OG artwork: `images/og-art/<og key>.svg` replaces the big symbol on any share image (scripts/og.py); the hub uses `learn-integral-calculus.svg`.
 
 ## Lecture-style math markup (integral page and future lessons)
