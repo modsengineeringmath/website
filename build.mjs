@@ -2615,6 +2615,83 @@ const LABS = [
   ["ISO 5167 orifice, magmeter, ultrasonic & vortex calculators", "sensors-transducers/flow-measurement", "Reader-Harris/Gallagher discharge coefficient with iteration, expansibility, permanent pressure loss, square-root rangeability"],
   ["Sensors & transducers formula index", "sensors-transducers#formulas", "every formula with a citable ID (S overview, H history, T temperature, P pressure, Q flow, L level, R force/position, V current/voltage, A conditioning/ADC, I 4–20 mA, D Modbus, B fieldbus, N IIoT, K calibration)"],
 ];
+// llms-full.txt — the readable text of every indexable page, plus the same text split by section in /llms-full/<part>.txt.
+// Cloudflare Pages refuses any single file over 25 MiB (no plan raises it), so the build never writes one: each part is one
+// lesson series / article set (well under 1 MiB each in 2026-12) and is cut into numbered pieces if it ever passes PART_MAX;
+// /llms-full.txt keeps the whole text at the same URL while it fits under FULL_MAX, and turns into the list of parts above that.
+// The parts are listed in llms.txt ("Full text by section"). Checked by scripts/test-llms-full.mjs.
+const PAGES_FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
+const FULL_MAX = 20 * 1024 * 1024, PART_MAX = 5 * 1024 * 1024;
+const order = (u) => (u === SITE + "/" ? 0 : u.includes("/learn/") && u !== SITE + "/learn/" ? 2 : 1);
+fullText.sort((a, b) => order(a.url) - order(b.url) || a.url.localeCompare(b.url));
+const fullPage = (p) => {
+  let t = p.text.replace(/^#[^#].*\n?/, "");
+  if (p.url.endsWith("/trigonometry/")) t += `\n\n(The full 1,801-row sin/cos/tan table, 0°–90° every 0.05°, is on the page: ${p.url}#table — it can also be downloaded there as CSV.)`;
+  const faq = p.faq.length ? "\n\n## FAQ\n" + p.faq.map((f) => `\n**${f.q}**\n${f.a.replace(/\\\(([\s\S]+?)\\\)/g, (_, x) => "$" + x.trim() + "$").replace(/<[^>]+>/g, "")}`).join("\n") : "";
+  return `---\n\n# ${p.title}\n\nURL: ${p.url}\n${p.updated ? `Updated: ${p.updated}\n` : ""}Summary: ${p.description}\n\n${t}${faq}\n`;
+};
+// which part a page goes in: learn-<topic>, learn-en-<topic>, blog, en-blog, history, en-history, solutions, tools, en-tools, videos, site, en-site
+const FULL_SECTIONS = new Set(["blog", "history", "solutions", "tools", "videos"]);
+const fullPartKey = (url) => {
+  const seg = url.slice(SITE.length).split("/").filter(Boolean);
+  if (seg[0] === "learn" && seg[1] === "en") return seg[2] ? "learn-en-" + seg[2] : "site";
+  if (seg[0] === "learn") return seg[1] ? "learn-" + seg[1] : "site";
+  if (seg[0] === "en") return FULL_SECTIONS.has(seg[1]) ? "en-" + seg[1] : "en-site";
+  return FULL_SECTIONS.has(seg[0]) ? seg[0] : "site";
+};
+const FULL_LABELS = {
+  site: "Home, about, updates and library pages (Thai)", "en-site": "Home and library pages (English)",
+  blog: "Articles (Thai)", "en-blog": "Articles (English)", history: "History of mathematics and engineering (Thai)",
+  "en-history": "History of mathematics and engineering (English)", solutions: "Worked solutions (Thai)",
+  tools: "Calculators (Thai)", "en-tools": "Calculators (English)", videos: "Video watch pages (Thai)",
+};
+const fullParts = []; // { key, file, label, pages, text }
+{
+  const byKey = new Map();
+  for (const p of fullText) {
+    const k = fullPartKey(p.url);
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(p);
+  }
+  for (const [key, pages] of byKey) {
+    // a lesson series is named by its English topic name in TOPICS (else by its hub page, the first URL of the group)
+    const topic = key.startsWith("learn-") && TOPICS.find((t) => t.slug === key.slice(6).replace(/^en-/, "en/"));
+    const label = FULL_LABELS[key] || `${topic ? topic.en : pages[0].title} — lessons (${key.startsWith("learn-en-") ? "English" : "Thai"})`;
+    const chunks = [[]];
+    let size = 0;
+    for (const p of pages) {
+      const b = Buffer.byteLength(fullPage(p));
+      if (size + b > PART_MAX && chunks.at(-1).length) chunks.push([]), (size = 0);
+      chunks.at(-1).push(p), (size += b);
+    }
+    chunks.forEach((c, i) => {
+      const k = chunks.length > 1 ? `${key}-${i + 1}` : key;
+      const l = chunks.length > 1 ? `${label}, part ${i + 1} of ${chunks.length}` : label;
+      fullParts.push({ key: k, file: `llms-full/${k}.txt`, label: l, pages: c });
+    });
+  }
+}
+const fullHead = (what) => `# Mod's Engineering Mathematics — ${what}\n\n> Thai engineering mathematics lessons by อาจารย์มด (Teerawut Savangboon). Source: ${SITE}/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated ${TODAY}.\n\n`;
+const fullPartList = () => fullParts.map((f) => `- [${f.label}](${SITE}/${f.file}): ${f.pages.length} page${f.pages.length > 1 ? "s" : ""}`).join("\n");
+const writeLimited = (rel, text) => {
+  const bytes = Buffer.byteLength(text);
+  if (bytes >= PAGES_FILE_LIMIT) throw new Error(`${rel} is ${(bytes / 1048576).toFixed(1)} MiB; Cloudflare Pages refuses files of 25 MiB or more`);
+  fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, rel), text);
+  return bytes;
+};
+fs.rmSync(path.join(ROOT, "llms-full"), { recursive: true, force: true }); // no stale parts after a series is renamed or removed
+for (const f of fullParts)
+  writeLimited(f.file, fullHead(`full text: ${f.label}`) + `Part of ${SITE}/llms-full.txt (all parts are listed in ${SITE}/llms.txt under "Full text by section").\n\n` + f.pages.map(fullPage).join("\n"));
+{
+  const whole = fullHead("full text") + `The same text, split by section: ${SITE}/llms.txt ("Full text by section").\n\n` + fullText.map(fullPage).join("\n");
+  const fits = Buffer.byteLength(whole) <= FULL_MAX;
+  if (!fits) console.warn(`llms-full.txt would be ${(Buffer.byteLength(whole) / 1048576).toFixed(1)} MiB (> ${FULL_MAX / 1048576} MiB): writing the list of parts instead of the whole text`);
+  const bytes = writeLimited("llms-full.txt", fits ? whole
+    : fullHead("full text, split by section") + `The whole text is too large for one file, so it is published in ${fullParts.length} parts (${fullText.length} pages). Each part is plain text in the same format.\n\n${fullPartList()}\n`);
+  console.log(`built llms-full.txt (${(bytes / 1048576).toFixed(1)} MiB, ${fits ? "whole text" : "list of parts"}) + ${fullParts.length} parts in llms-full/`);
+}
+
 fs.writeFileSync(
   path.join(ROOT, "llms.txt"),
   `# Mod's Engineering Mathematics
@@ -2676,6 +2753,9 @@ ${MD_GUIDES.map((g) => `- [${g.title}](${SITE}/${g.out}): ${g.desc}`).join("\n")
 - [Knowledge library](${SITE}/learn/): index of all lessons, books in progress and video series
 - [Updates feed (RSS)](${SITE}/feed.xml)
 
+## Full text by section (plain text, math as LaTeX; the same content as llms-full.txt, one file per lesson series or page group)
+${fullPartList()}
+
 ## Video playlists (YouTube, Thai)
 - [Matrix and Determinant](https://www.youtube.com/playlist?list=PLAJhR5azwWpJkUHNvACZSpBG2C7l7VJTO)
 - [Laplace Transforms](https://www.youtube.com/playlist?list=PLAJhR5azwWpLgWalcHsCEE8q_bPJv0Eaa)
@@ -2683,7 +2763,7 @@ ${MD_GUIDES.map((g) => `- [${g.title}](${SITE}/${g.out}): ${g.desc}`).join("\n")
 - [Power Electronics: Buck Converter](https://www.youtube.com/playlist?list=PLAJhR5azwWpJEprWclikULegqCgddv0PF)
 
 ## Optional
-- [Full text of every lesson](${SITE}/llms-full.txt): all lesson and lab theory text in one file, math as LaTeX
+- [Full text of every lesson](${SITE}/llms-full.txt): all lesson and lab theory text in one file, math as LaTeX (the same text split by section is listed under "Full text by section")
 - [YouTube channel](https://www.youtube.com/@modsengineeringmath)
 - [Facebook page](https://www.facebook.com/modsengineeringmath)
 - [University profile](https://sci.dru.ac.th/electrical-engineering/teerawutsavangboon.html)
@@ -2721,22 +2801,6 @@ for (const g of MD_GUIDES) {
   if (rules > 100) throw new Error(`_headers has ${rules} rules; Cloudflare Pages applies only the first 100`);
   fs.writeFileSync(hp, out);
 }
-
-// llms-full.txt — the readable text of every indexable page
-const order = (u) => (u === SITE + "/" ? 0 : u.includes("/learn/") && u !== SITE + "/learn/" ? 2 : 1);
-fullText.sort((a, b) => order(a.url) - order(b.url) || a.url.localeCompare(b.url));
-fs.writeFileSync(
-  path.join(ROOT, "llms-full.txt"),
-  `# Mod's Engineering Mathematics — full text\n\n> Thai engineering mathematics lessons by อาจารย์มด (Teerawut Savangboon). Source: ${SITE}/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated ${TODAY}.\n\n` +
-    fullText
-      .map((p) => {
-        let t = p.text.replace(/^#[^#].*\n?/, "");
-        if (p.url.endsWith("/trigonometry/")) t += `\n\n(The full 1,801-row sin/cos/tan table, 0°–90° every 0.05°, is on the page: ${p.url}#table — it can also be downloaded there as CSV.)`;
-        const faq = p.faq.length ? "\n\n## FAQ\n" + p.faq.map((f) => `\n**${f.q}**\n${f.a.replace(/\\\(([\s\S]+?)\\\)/g, (_, x) => "$" + x.trim() + "$").replace(/<[^>]+>/g, "")}`).join("\n") : "";
-        return `---\n\n# ${p.title}\n\nURL: ${p.url}\n${p.updated ? `Updated: ${p.updated}\n` : ""}Summary: ${p.description}\n\n${t}${faq}\n`;
-      })
-      .join("\n")
-);
 
 // search-index.json — titles, descriptions, keywords and h2/h3 headings of every indexable page, fetched by the header search
 searchIndex.sort((a, b) => order(SITE + a.u) - order(SITE + b.u) || a.u.localeCompare(b.u));

@@ -1,0 +1,1558 @@
+# Mod's Engineering Mathematics — full text: PLC Automation — lessons (English)
+
+> Thai engineering mathematics lessons by อาจารย์มด (Teerawut Savangboon). Source: https://modsengineeringmath.com/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated 2026-12-02.
+
+Part of https://modsengineeringmath.com/llms-full.txt (all parts are listed in https://modsengineeringmath.com/llms.txt under "Full text by section").
+
+---
+
+# PLC Automation
+
+URL: https://modsengineeringmath.com/learn/en/plc/
+Updated: 2026-10-14
+Summary: A complete PLC course: what a PLC is, the scan cycle, input and output wiring with PNP, NPN, sinking and sourcing, ladder diagrams, timers, counters, the IEC 61131-3 languages (LD, FBD, ST, SFC), DOL, reversing and star–delta motor control, sequential control, 4–20 mA analog and PID, commanding VFDs over Modbus, commissioning and machine safety, with an in-browser ladder simulator.
+
+THภาษาไทยENEnglish
+
+// Chapter 22 · PLC Automation · electrician → student → engineer
+
+# PLC Automation
+
+A PLC (Programmable Logic Controller) replaces panels of hundreds of relays with a program you can edit. This course runs from how a PLC scans, through wiring PNP/NPN sensors correctly, writing ladder logic, timers and counters, to motor control, star–delta, sequential systems, analog and PID, and commanding VFDs. Every example can be tried straight away in the simulator on the page. There are formulas with citable IDs and worked examples.
+
+In 30 seconds
+
+- A PLC repeats three things every few milliseconds: read inputs → run the program → write outputs
+
+- Ladder: series = AND · parallel = OR · NC = NOT · a self-holding rung works like a contactor
+
+- A PNP sensor pairs with a sinking input (COM to 0 V) · NPN pairs with sourcing
+
+- STOP and emergency-stop buttons are wired NC, and critical interlocks must stay in hardware
+
+- IEC 61131-3 timers TON, TOF, TP and counters CTU, CTD work on every brand
+
+## Learning path by level
+
+Level 1 · electrician · vocational
+
+### Wire it and write ladder logic
+What a PLC is, I/O wiring, ladder, self-holding, timers, counters
+Fundamentals → I/O wiring → Ladder → Timers
+
+Level 2 · technician · programmer
+
+### Real factory work
+Motor control, sequential control, analog, commanding VFDs, commissioning
+Motor control → Sequential control → Analog · PID
+
+Level 3 · engineering student · engineer
+
+### System-level design
+Boolean algebra, state machines, SFC, ST, response time, discrete PID, functional safety
+IEC 61131-3 → SFC → Safety
+
+## Try it: a star–delta PLC in your browser
+
+Press START (I0.1) and watch the green power flow through the ladder. Timer T1 counts 6 seconds, K2 (star) drops out, there is an 80 ms dead time, then K3 (delta) pulls in. Choose another example from the menu, or open “Edit the program” to write your own. The full simulator with worksheets is at Ladder simulator.
+
+JavaScript is needed for the simulator
+
+## Key equations used throughout
+
+H1 Worst-case response
+
+$$t_{resp,max} \approx t_{in} + 2\,t_{scan} + t_{out}$$
+
+H2 Latch rung
+
+$$Q = \overline{\text{STOP}}\cdot(\text{START} + Q) \;\;\equiv\;\; \text{STOP wired NC → NO contact in the program}$$
+
+H3 On-delay timer
+
+$$Q_{TON} = IN \wedge (ET \ge PT) \qquad ET \le PT$$
+
+H4 Analog scaling
+
+$$y = y_{min} + (x - x_{min})\,\frac{y_{max} - y_{min}}{x_{max} - x_{min}}$$
+
+## PLCs found in the region and their address notation
+
+| Brand (example models) | Input | Output | Memory | Software |
+
+| IEC 61131-3 (standard) | %IX0.0 | %QX0.0 | %MX0.0 | CODESYS and others |
+
+| Siemens (S7-1200/1500) | I0.0 | Q0.0 | M0.0 | TIA Portal |
+
+| Mitsubishi (FX5U, iQ-R) | X0 | Y0 | M0 | GX Works3 |
+
+| Omron (CP1, NX/NJ) | 0.00 | 100.00 | W0.00 | CX-Programmer / Sysmac Studio |
+
+| Delta (DVP, AS) | X0 | Y0 | M0 | ISPSoft |
+
+| Rockwell (Micro800, CompactLogix) | _IO_EM_DI_00 / tag | _IO_EM_DO_00 / tag | tag | CCW / Studio 5000 |
+
+This course uses Siemens-style I0.0 / Q0.0 / M0.0 addresses because they are easy to read and translate directly to other brands.
+
+## Every page in this course
+
+Part 1
+
+### PLC Basics & Hardware
+What a PLC is, its architecture, the scan cycle, IEC 61131 and PNP/NPN input-output wiring
+
+CPU22.1
+What a PLC is: CPU, memory and I/O architecture, the scan cycle, scan time, IEC 61131 and choosing a PLC
+What a PLC is
+From relays to PLCs, architecture, the input–program–output scan, scan and response time, compact, modular and safety PLCs, PLC vs relays vs microcontrollers, and brands used in the region
+Open →Formulas F1, F2, …
+
+24V22.2
+Wiring PLC inputs and outputs: sinking and sourcing, PNP/NPN sensors, relay vs transistor outputs, inductive loads and the 24 VDC supply
+Wiring PLC inputs and outputs
+24 VDC inputs per IEC 61131-2, sink vs source, 3-wire PNP/NPN and 2-wire sensors, relay, transistor and triac outputs, diodes and RC snubbers, interposing relays, 4–20 mA analog and power-supply sizing
+Open →Formulas W1, W2, …
+
+Part 2
+
+### Programming
+Ladder logic, timers, counters and the five IEC 61131-3 languages, with the same program in several languages
+
+┤├22.3
+Ladder diagram basics: NO and NC contacts, coils, AND, OR, self-holding, SET/RESET, edges and Boolean algebra
+Ladder diagram basics
+Reading ladder like a relay circuit, truth tables, why a STOP button wired NC is programmed with an NO contact, double coils, rising and falling edges, and Mitsubishi, Omron, Siemens and IEC addressing
+Open →Formulas B1, B2, …
+
+TON22.4
+IEC 61131-3 timers and counters: TON, TOF, TP, CTU, CTD and CTUD with timing diagrams and real examples
+IEC 61131-3 timers and counters
+On-delay, off-delay, pulse, flasher circuits, part counting, reset, high-speed counters and scan-time pitfalls
+Open →Formulas T1, T2, …
+
+ST22.5
+PLC programming languages in IEC 61131-3: LD, FBD, ST, SFC and IL — one program in several languages, data types and when to use which
+PLC programming languages in IEC 61131-3
+Ladder, function block diagram, Structured Text and Sequential Function Chart, data types BOOL INT REAL TIME, user function blocks, and choosing a language
+Open →Formulas L1, L2, …
+
+Part 3
+
+### Industrial Applications
+Motor control with a PLC, sequential control, analog and PID, and commanding a VFD
+
+M22.6
+Motor control with a PLC: DOL, reversing, star–delta, I/O lists, wiring, hard-wired interlocks and contactor feedback monitoring
+Motor control with a PLC
+Translating contactor circuits into ladder and ST, what must stay in hardware, overload inputs, detecting welded contactors, and a complete PLC star–delta drawing
+Open →Formulas M1, M2, …
+
+SFC22.7
+Sequential control: state machines, SFC/GRAFCET, traffic lights, sorting conveyors and batch mixing tanks
+Sequential control
+Designing with state diagrams, steps and transitions, implementing in ladder with SET/RESET and in ST with CASE, auto/manual modes, emergency stop and homing
+Open →Formulas S1, S2, …
+
+PID22.8
+Analog, PID and commanding VFDs from a PLC: 4–20 mA scaling, the PID block, constant-pressure pumping and Modbus RTU
+Analog, PID and commanding VFDs from a PLC
+Scaling raw counts to engineering units, wire-break detection, positional PID and tuning, commanding a VFD by digital, analog and Modbus RTU, with a sample register map
+Open →Formulas P1, P2, …
+
+Part 4
+
+### Commissioning, Safety & Lab
+Commissioning procedure, machine safety, troubleshooting and an in-browser ladder simulator
+
+⚠22.9
+PLC commissioning, machine safety and troubleshooting: loop checks, forcing, emergency stop, IEC 60204-1, ISO 13849 and documentation
+PLC commissioning, machine safety and troubleshooting
+Pre-power checks, point-by-point I/O tests, the dangers of forcing, stop categories 0/1/2, safety relays, PL and SIL, program backups and a troubleshooting flow
+Open →Formulas K1, K2, …
+
+▶22.10
+In-browser PLC ladder simulator: write a program, watch power flow, timers and counters, with ready-made examples
+In-browser PLC ladder simulator
+Edit the program as text, see it drawn as ladder automatically, toggle inputs and watch the scan, TON TOF CTU SET RESET and edges, with DOL, reversing, star–delta, traffic light and tank examples and worksheets
+Open →Simulator + worksheets
+
+## Search every formula in one place
+
+Prefixes: H overview · F fundamentals · W I/O wiring · B ladder · T timers/counters · L languages · M motors · S sequential · P analog/PID · K commissioning/safety
+
+## Related on this site
+
+- AC Motor Control — every contactor circuit that this course rewrites as ladder logic
+
+- 4–20 mA signals and HART (Thai) · Modbus RTU/TCP (Thai) · Virtual instrumentation lab with a PLC (Thai)
+
+- Control systems: PID (Thai) — the theory behind the PLC's PID block
+
+## Standards and references
+
+- IEC 61131-1 (overview) · IEC 61131-2 (hardware, 24 VDC input types) · IEC 61131-3 (programming languages)
+
+- IEC 60204-1 (electrical equipment of machines, stop categories) · ISO 13849-1 / IEC 62061 (functional safety of machinery)
+
+- IEC 60848 (GRAFCET) · Modbus Application Protocol Specification (Modbus Organization)
+
+- F. D. Petruzella, Programmable Logic Controllers · W. Bolton, Programmable Logic Controllers · PLC manufacturers' manuals
+
+## Frequently asked questions
+
+What should I know before learning PLCs?
+You should understand contactor control circuits (self-holding, interlocks, timers), because ladder logic is designed to read like a relay circuit, and basic 24 VDC and 230 VAC electrics so you can wire I/O correctly. All of this is covered in the motor-control course on this site.
+
+Which PLC brand should I start with?
+The principles are the same for every brand because they follow IEC 61131. Choose a brand used in the factories or schools near you, and one with free software and a simulator. In this region Mitsubishi, Omron, Siemens, Delta, Schneider, Rockwell and Keyence are common.
+
+How is a PLC different from an Arduino or a microcontroller?
+A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardised languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**What should I know before learning PLCs?**
+You should understand contactor control circuits (self-holding, interlocks, timers), because ladder logic is designed to read like a relay circuit, and basic 24 VDC and 230 VAC electrics so you can wire I/O correctly. All of this is covered in the motor-control course on this site.
+
+**Which PLC brand should I start with?**
+The principles are the same for every brand because they follow IEC 61131. Choose a brand used in the factories or schools near you, and one with free software and a simulator. In this region Mitsubishi, Omron, Siemens, Delta, Schneider, Rockwell and Keyence are common.
+
+**How is a PLC different from an Arduino or a microcontroller?**
+A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardised languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.
+
+---
+
+# Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU
+
+URL: https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/
+Updated: 2026-10-14
+Summary: Analog work in a PLC from start to finish: ADC resolution, scaling raw counts to engineering units (Siemens 0–27648, Mitsubishi, Omron), wire-break detection per NAMUR NE 43, the positional and discrete PID block, Kp Ti Td settings, basic tuning, a constant-pressure pump example, and commanding a VFD by digital, analog and Modbus RTU signals with an example register map, control and status words, and frequency in 0.01 Hz units.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.8 · PLC · Analog, PID & VFD
+
+# Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU
+
+The real world is not just 0 and 1: pressure, level, temperature and motor speed are continuous quantities. This page goes from the raw number in an analog module to a pressure-control loop that commands a drive — the most common job in buildings and factories.
+
+In 30 seconds
+
+- Scaling: $y = y_{min} + (x - x_{min})(y_{max} - y_{min})/(x_{max} - x_{min})$, computed in REAL
+
+- Below 3.6 mA or above 21 mA is a fault, not a measurement
+
+- PID: $u = K_p\left(e + \frac{1}{T_i}\int e\,dt + T_d\frac{de}{dt}\right)$ · start tuning with PI
+
+- Commanding a VFD: DI + AI is simplest · Modbus returns data (current, faults) over a single pair
+
+## From raw counts to engineering units Basic
+
+Figure 1 · A 0–10 bar, 4–20 mA pressure transmitter into an analog module that returns raw counts of 0–27648
+
+P1 Linear scaling
+
+$$y = y_{min} + (x - x_{min})\,\frac{y_{max} - y_{min}}{x_{max} - x_{min}}$$
+
+P2 Resolution per raw count
+
+$$\Delta y = \frac{y_{max} - y_{min}}{x_{max} - x_{min}} \qquad \text{e.g. } \frac{10\ \text{bar}}{27648} = 0.36\ \text{mbar}$$
+
+P3 Signal validity (NAMUR NE 43)
+
+$$3.8 \le I \le 20.5\ \text{mA: valid measurement} \qquad I \le 3.6 \text{ or } I \ge 21\ \text{mA → fault}$$
+
+Example P-1
+
+### Scaling a raw value of 13824 with INT gives zero
+
+- Wrong: Bar := Raw / 27648 * 10; in INT → 13824/27648 = 0 (truncated) → 0 bar
+
+- Also wrong: Raw * 10 / 27648 in INT → 27648 × 10 = 276480 overflows INT
+
+- Right: Bar := INT_TO_REAL(Raw) * 10.0 / 27648.0; → 5.0 bar
+
+- Check P3: Siemens modules return negative raw values when the current is below 4 mA (down to −4864 ≈ 1.185 mA), and with wire-break diagnostics enabled they report a special value (32767) — check both the raw range per P3 and the module's status bits.
+
+## The PID block in a PLC Intermediate
+
+Figure 2 · Constant-pressure loop: SP − PV = e → PID → frequency → VFD → pump → pressure → transmitter
+
+P4 PID (standard form)
+
+$$u(t) = K_p\left(e + \frac{1}{T_i}\int_0^t e\,d\tau + T_d\,\frac{de}{dt}\right) \qquad e = SP - PV$$
+
+P5 Discrete PID (sample time $T_s$)
+
+$$u_k = K_p\left(e_k + \frac{T_s}{T_i}\sum_{j=0}^{k} e_j - \frac{T_d}{T_s}(PV_k - PV_{k-1})\right)$$
+
+The derivative term uses PV instead of e (derivative on measurement) so the output does not kick when SP changes, and anti-windup is needed: when the output hits its limit (e.g. 50 Hz), stop accumulating the integral. Most pump and fan loops use PI only (Td = 0) because pressure signals are noisy.
+
+### Initial tuning for a constant-pressure pump
+
+- Start with a small Kp (e.g. 0.5 of full scale), a long Ti (e.g. 5 s) and Td = 0
+
+- Increase Kp until it starts to oscillate, then halve it
+
+- Reduce Ti gradually until the value returns to setpoint quickly enough without oscillating (typically 1–5 s for water pressure)
+
+- Test by actually opening and closing taps, watching both the dip and the overshoot
+
+Try the effect of Kp, Ti and Td in the PID lab (Thai), and a pressure loop with a VFD pump in the virtual instrumentation lab (Thai).
+
+## Commanding a drive from the PLC Intermediate
+
+| Method | Wiring | Advantages | Limitations |
+
+| Digital + preset speeds | Several DO → DI wires | Simple, noise-immune | Only a few speeds |
+
+| Digital + analog | DO → RUN · AO → AI (4–20 mA) | Continuous adjustment, easy to understand | Feedback limited to what is wired (AO, relays) |
+
+| Modbus RTU (RS-485) | One twisted pair, several drives | Read current, frequency and faults; set parameters | Communication settings needed; slower response with many stations |
+
+| Industrial Ethernet | PROFINET, EtherNet/IP, Modbus TCP, EtherCAT | Fast, lots of data, full diagnostics | Needs a module and network configuration |
+
+P6 Frequency setpoint over Modbus
+
+$$\text{Reg} = \frac{f}{0.01\ \text{Hz}} \quad (35.5\ \text{Hz} \to 3550) \qquad \text{or} \quad \text{Reg} = \frac{f}{f_{max}}\times \text{Scale}_{100\%}$$
+
+Example register map (hypothetical, for learning — every brand differs; use the real manual)
+
+| Register | Name | Read/write | Value |
+
+| 40001 | Control word | W | Bit 0 = RUN · bit 1 = REV · bit 2 = RESET |
+
+| 40002 | Frequency reference | W | 0.01 Hz |
+
+| 40011 | Status word | R | Bit 0 = Ready · bit 1 = Running · bit 3 = Fault |
+
+| 40012 | Output frequency | R | 0.01 Hz |
+
+| 40013 | Output current | R | 0.1 A |
+
+| 40014 | Fault code | R | Code per the manual |
+
+RS-485 wiring, CRC-16 calculation and a frame builder are in Modbus RTU · TCP (Thai). Remember: set the “communication timeout” in the drive so it stops if the PLC is silent for longer than the set time — otherwise, if the communication cable breaks, the drive keeps running at the last frequency.
+
+Example P-2
+
+### The PLC sends 4–20 mA to a VFD ranged 20–50 Hz; 42 Hz is wanted
+
+- Invert P1: $I = 4 + 16\,(42 - 20)/(50 - 20) = 4 + 11.73 = 15.73$ mA
+
+- If the analog output is 0–27648 = 4–20 mA: raw value $= 27648 \times 11.73/16 = 20275$
+
+- Set the drive to treat AI below 2 mA as a broken wire and choose the response (stop / fallback speed)
+
+## Frequently asked questions
+
+Is it better to run PID in the PLC or in the VFD?
+For a single loop where the transmitter can be wired straight into the VFD, the drive's own PID is simple, responds quickly and keeps working even if the PLC fails. If several pumps must be coordinated, there are many conditions, or the loop must be logged and adjusted from SCADA, PID in the PLC is more flexible.
+
+What value do I send over Modbus to command 35.5 Hz?
+It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100 %. Always read the manual and test with a low value first.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Is it better to run PID in the PLC or in the VFD?**
+For a single loop where the transmitter can be wired straight into the VFD, the drive's own PID is simple, responds quickly and keeps working even if the PLC fails. If several pumps must be coordinated, there are many conditions, or the loop must be logged and adjusted from SCADA, PID in the PLC is more flexible.
+
+**What value do I send over Modbus to command 35.5 Hz?**
+It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100 %. Always read the manual and test with a low value first.
+
+---
+
+# PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation
+
+URL: https://modsengineeringmath.com/learn/en/plc/commissioning-safety/
+Updated: 2026-10-14
+Summary: The steps for testing and commissioning a PLC system: pre-energisation checks, point-by-point I/O testing, analog loop checks, the dangers of forcing bits, program backup and version control, stop categories 0, 1 and 2 per IEC 60204-1, emergency stop with a dual-channel safety relay, Performance Level (PL) per ISO 13849-1 and SIL per IEC 62061, light-curtain safety distances per ISO 13855, and a troubleshooting flow for when a machine will not run.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.9 · PLC · Commissioning & Safety
+
+# PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation
+
+A program that passes in the simulator is not yet a machine ready for use. Commissioning is when accidents happen most often, because the wiring is incomplete, people are not yet familiar with the machine and the program is being edited live. This page gives a systematic procedure, the safety principles the standards require, and a disciplined way to find faults.
+
+In 30 seconds
+
+- Test in layers: wiring → supplies → I/O point by point → logic without power → live run
+
+- Emergency stop = stop category 0 or 1 through safety devices, not through a standard PLC program
+
+- The required level (PLr) comes from the risk assessment · light-curtain distance $S = K\,T + C$
+
+- Every force needs a procedure, and none may remain at handover
+
+## Testing and commissioning procedure Basic
+
+- Before power-up: check the wiring against the drawings, PE continuity, power-cable insulation resistance (with electronics disconnected) and that terminals are tight
+
+- Energise section by section: 24 VDC control power first, measure the voltage at every I/O group · power circuit still isolated
+
+- Test inputs one at a time: press the real button / trigger the real sensor in the field, watch the bit change in the software, record it on the I/O check sheet
+
+- Test outputs one at a time: with the power circuit still isolated, command each output (using test mode or a force under procedure) and check the right contactor, valve or lamp operates
+
+- Analog loop check: inject 4 · 12 · 20 mA with a calibrator and read the engineering value in the PLC and on the HMI
+
+- Safety tests: every emergency stop, safety gate and light curtain — check that power is really removed and that reset must be done manually
+
+- Dry logic test: run the whole sequence with the power circuit isolated, simulating sensors
+
+- Live run: one motor at a time, checking direction and current, then the whole sequence, both normal and abnormal cases (pull a sensor, trip an overload)
+
+- Handover: no forces left, program backed up with comments, documentation: I/O list, as-built drawings, drive parameters
+
+Forcing: before forcing an output that makes the machine move, warn everyone in the area, have someone standing at the emergency stop, and log it. Most software shows a warning symbol while a force is active — check it every time before leaving site.
+
+## Stop categories and emergency stop (IEC 60204-1) Intermediate
+
+K1 Stop categories
+
+$$\text{Cat 0: remove power immediately} \qquad \text{Cat 1: controlled stop, then remove power} \qquad \text{Cat 2: controlled stop, power kept on}$$
+
+An emergency stop must be category 0 or 1 only. Category 1 is used when cutting power immediately is more dangerous, e.g. a large centrifuge that must be braked by the drive before power is removed (using a time-delayed safety relay). The emergency-stop button is a red mushroom head on a yellow background, latches when pressed, has positively driven (direct-opening) contacts, and releasing it must not restart the machine by itself.
+
+Figure 1 · The safety relay monitors both channels and cross-channel shorts; its safety contacts are in series with the PLC output, so it can always cut the coil — the PLC only reads the status
+
+## Safety levels: PL and SIL Advanced
+
+ISO 13849-1 assesses risk from three factors: severity of injury (S1 slight / S2 serious), frequency of exposure to the hazard (F1 seldom / F2 frequent) and possibility of avoiding it (P1 possible / P2 scarcely possible). This gives the required level PLr from a to e. The safety function is then designed (category structure B, 1, 2, 3, 4; component lifetime MTTFd; diagnostic coverage DC) so that PL ≥ PLr.
+
+K2 PL / SIL by dangerous failure rate
+
+$$\text{PL d} \approx \text{SIL 2}: 10^{-7} \le PFH_D
+
+| Example function | Typical PLr | Common implementation |
+
+| Emergency stop on a general machine | c–d | Dual-channel button + safety relay + two contactors in series with feedback |
+
+| Safety gate on a cutting machine / press | d–e | Two gate switches or a coded switch + safety PLC |
+
+| Light curtain in front of a press | d–e | Type 4 light curtain + mounting distance per K3 |
+
+K3 Minimum safety distance (ISO 13855)
+
+$$S = K\,T + C \qquad K = 2000\ \text{mm/s (if } S \le 500\ \text{mm)},\ 1600\ \text{mm/s (otherwise)} \qquad C = 8(d - 14)\ \text{mm},\ d \le 40\ \text{mm}$$
+
+Example K-1
+
+### A 14 mm resolution light curtain with a total stopping time of 120 ms
+
+- Total time T = light-curtain response + safety relay + machine stopping time (measured) = 0.12 s
+
+- $C = 8(14 - 14) = 0$ · $S = 2000(0.12) + 0 = 240$ mm ≤ 500 ✓ so K = 2000 applies
+
+- Mount the light curtain at least 240 mm from the hazard point (the standard's minimum is 100 mm) and prevent reaching over the top or around the sides
+
+## Troubleshooting when the machine will not run Intermediate
+
+- Check the PLC status: RUN/STOP, ERR lamp, battery lamp, event log (diagnostic buffer)
+
+- Check the HMI: alarm messages, the step it is stuck in (if written as a state machine)
+
+- Work back from the output: an output that should be on but is not → open that rung online → find the contact that is “not green” → is it an input or an internal bit?
+
+- If it is an input: look at the module LED → if off, measure the voltage at the terminal → check the sensor / wiring / sensor supply
+
+- If the output bit is 1 but the device does not operate: output LED → output fuse → interposing relay → coil → hard-wired interlocks (auxiliary NC, 95-96, safety relay)
+
+Golden rule: “change one thing at a time and record every change”, especially when editing the program online. Keep a copy before every edit and name the file with the date and the reason.
+
+## Documentation to hand over
+
+- As-built electrical drawings with the bill of materials
+
+- I/O list (address, tag name, description, signal type, scaling range)
+
+- Commented PLC and HMI programs as source files (not just an upload from the PLC), with passwords handed to the owner
+
+- Parameter settings of every drive and smart device
+
+- Signed I/O check sheets, loop checks and safety-function test results
+
+- Operating manual and recovery procedure after an emergency stop
+
+## Frequently asked questions
+
+Why is forcing bits in a PLC dangerous?
+A force sets a bit regardless of the program conditions or the real state of the input. The machine may move when nobody expects it, software interlocks are bypassed, and if the force is forgotten it stays in place until an accident happens. There should be a procedure: get permission, warn everyone in the area, log it, and check that no forces remain before handing over the machine.
+
+Can I wire the emergency-stop button into the PLC and let the program cut the outputs?
+Not with a standard PLC. An emergency stop needs a reliability level assessed to ISO 13849-1 or IEC 62061, which general-purpose PLCs are not certified for. Use a safety relay or a safety PLC that removes power from the actuators directly, and bring its status into the PLC for display and for sequencing the restart.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Why is forcing bits in a PLC dangerous?**
+A force sets a bit regardless of the program conditions or the real state of the input. The machine may move when nobody expects it, software interlocks are bypassed, and if the force is forgotten it stays in place until an accident happens. There should be a procedure: get permission, warn everyone in the area, log it, and check that no forces remain before handing over the machine.
+
+**Can I wire the emergency-stop button into the PLC and let the program cut the outputs?**
+Not with a standard PLC. An emergency stop needs a reliability level assessed to ISO 13849-1 or IEC 62061, which general-purpose PLCs are not certified for. Use a safety relay or a safety PLC that removes power from the actuators directly, and bring its status into the PLC for display and for sequencing the restart.
+
+---
+
+# PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language
+
+URL: https://modsengineeringmath.com/learn/en/plc/iec-languages/
+Updated: 2026-10-14
+Summary: The standard languages of every PLC brand under IEC 61131-3: Ladder Diagram (LD), Function Block Diagram (FBD), Structured Text (ST), Sequential Function Chart (SFC) and the withdrawn Instruction List (IL). The same motor-control program written in every language, the BOOL, INT, DINT, REAL and TIME data types, literals such as T#5s, functions versus function blocks, building a reusable motor FB, and when to use which language.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.5 · PLC · IEC 61131-3 Languages
+
+# PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language
+
+IEC 61131-3 defines five languages for every PLC brand, so that someone who learned on one brand can read another. This page writes the same task — a self-holding motor with a 5-second warning horn — in every language, so you can see what each one is good at.
+
+In 30 seconds
+
+- LD: bit logic that reads like a relay circuit · FBD: wired blocks, suits process control
+
+- ST: a Pascal-like text language, suits calculations, loops, data and state machines
+
+- SFC: steps and transitions, suits sequences · IL: withdrawn in the 2013 edition
+
+- FUNCTION has no memory · FUNCTION_BLOCK has memory (timers, PID)
+
+## One task, five languages Basic
+
+Inputs: STOP (NC), START · outputs: Horn, Conveyor · press START and the horn sounds for 5 s, then the conveyor runs; press STOP and everything stops.
+
+### Ladder Diagram (LD)
+
+I0.0(STOP) I0.1(START) M0.0
+──┤ ├────────┬──┤ ├──────┬───────────────────────( )── run command (seal-in)
+│ M0.0 │
+└──┤ ├──────┘
+M0.0 ┌─TON T1──┐
+──┤ ├────────────────────────┤IN Q├─────────── time 5 s
+T#5s ──┤PT ET├
+M0.0 T1 Q0.1
+──┤ ├────────┤/├────────────────────────────────( )── horn
+T1 Q0.0
+──┤ ├───────────────────────────────────────────( )── conveyor
+
+### Function Block Diagram (FBD)
+
+┌──────┐
+START ───┤ ≥1 │ ┌──────┐
+Run ─────┤ ├──────┤ & ├──── Run
+└──────┘ STOP─┤ │
+└──────┘
+┌─TON───┐ ┌──────┐
+Run ─────┤IN Q├──── T1.Q ───────┤ & │
+T#5s ───┤PT ET├ Run ─────────┤ ├──── Horn
+└───────┘ T1.Q ──o─────┤ │ (o = inverted)
+└──────┘
+T1.Q ───────────────────────────────────────── Conveyor
+
+### Structured Text (ST)
+
+VAR
+Run : BOOL;
+T1 : TON;
+END_VAR
+
+Run := (PB_Start OR Run) AND PB_Stop_NC; // seal-in
+T1(IN := Run, PT := T#5S); // call the timer instance every scan
+Horn := Run AND NOT T1.Q;
+Conveyor := T1.Q;
+
+### Sequential Function Chart (SFC)
+
+╔════════╗
+║ 0 Wait ║
+╚═══╤════╝
+──┼── START
+┌───┴────┐ ┌────────────┐
+│ 1 Warn ├───┤ N Horn │
+└───┬────┘ └────────────┘
+──┼── Step1.T >= T#5s
+┌───┴────┐ ┌────────────┐
+│ 2 Run ├───┤ N Conveyor │
+└───┬────┘ └────────────┘
+──┼── NOT PB_Stop_NC
+└──────► back to step 0
+
+### Instruction List (IL) — a withdrawn language
+
+LD PB_Start
+OR Run
+AND PB_Stop_NC
+ST Run
+IL resembles assembly language. It was removed from the third edition of IEC 61131-3 (2013) but is still found in older programs (Siemens STL, Mitsubishi List).
+
+## Data types and literals Intermediate
+
+| Type | Size | Range | Used for |
+
+| BOOL | 1 bit | FALSE / TRUE | Digital I/O, status |
+
+| INT | 16 bits | −32 768 … 32 767 | Raw analog values, counters |
+
+| DINT | 32 bits | −2 147 483 648 … 2 147 483 647 | Large counters, encoder positions |
+
+| REAL | 32-bit IEEE 754 | ~7 significant digits | Engineering values, PID |
+
+| TIME | 32 bits (ms) | T#0ms … T#24d20h… | Timer presets |
+
+| WORD / DWORD | 16 / 32 bits | Bit patterns | Multi-bit status, Modbus registers |
+
+L1 Signed integer range
+
+$$-2^{n-1} \le x \le 2^{n-1} - 1 \qquad n = 16 \Rightarrow -32768 \ldots 32767$$
+
+L2 Integer pitfalls in scaling
+
+$$\frac{27648 \times 10}{27648} \;\text{(INT overflows at the multiplication)} \qquad \frac{13824}{27648}\times 10 = 0 \;\text{(division truncates before the multiplication)}$$
+
+How to avoid them: convert to REAL before calculating (INT_TO_REAL), or use DINT and multiply before dividing — a scaling example is in Analog · PID.
+
+## Building a reusable motor function block Advanced
+
+A plant with 50 motors should not write the seal-in circuit, feedback check and hour counter 50 times. Build one FB and call 50 instances of it.
+
+FUNCTION_BLOCK FB_Motor
+VAR_INPUT Start, Stop_NC, OL_NC, Feedback : BOOL; FbTime : TIME := T#2S; END_VAR
+VAR_OUTPUT Run, Fault : BOOL; Hours : REAL; END_VAR
+VAR Cmd : BOOL; TFb : TON; THr : TON; END_VAR
+
+Cmd := (Start OR Cmd) AND Stop_NC AND OL_NC AND NOT Fault;
+TFb(IN := Cmd XOR Feedback, PT := FbTime); // commanded but no feedback, or feedback without a command
+IF TFb.Q THEN Fault := TRUE; END_IF // Fault is reset from the HMI
+Run := Cmd;
+THr(IN := Feedback AND NOT THr.Q, PT := T#36S); // pulse every 0.01 h
+IF THr.Q THEN Hours := Hours + 0.01; END_IF
+END_FUNCTION_BLOCK
+
+## Choosing the right language for the job
+
+| Task | Best language | Reason |
+
+| Interlocks, seal-in circuits, safety-related logic | LD | Site technicians can monitor it online and diagnose it at once |
+
+| Process control loops, PID blocks | FBD | Shows the signal flow |
+
+| Calculations, recipes, arrays, strings, communications | ST | Concise, with loops and conditions |
+
+| Machines that work in steps, batch processes | SFC (or ST with CASE) | Shows the active step, so you can see at once which step it is stuck in |
+
+## Frequently asked questions
+
+Should I program a PLC in ladder or Structured Text?
+Choose by the job: for on/off logic and interlocks that technicians must read and diagnose on site, ladder is best. For calculations, data handling, recipes, loops and complex state machines, ST is shorter and clearer. Sequences suit SFC. Real projects usually mix languages, wrapping the complex parts in function blocks that are called from ladder.
+
+What is the difference between a function (FUNCTION) and a function block (FUNCTION_BLOCK)?
+A function has no memory and always gives the same result for the same inputs, e.g. scaling a value. A function block has internal variables that keep their values from scan to scan and must be instantiated, e.g. timers, counters, PID or a motor-control block.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Should I program a PLC in ladder or Structured Text?**
+Choose by the job: for on/off logic and interlocks that technicians must read and diagnose on site, ladder is best. For calculations, data handling, recipes, loops and complex state machines, ST is shorter and clearer. Sequences suit SFC. Real projects usually mix languages, wrapping the complex parts in function blocks that are called from ladder.
+
+**What is the difference between a function (FUNCTION) and a function block (FUNCTION_BLOCK)?**
+A function has no memory and always gives the same result for the same inputs, e.g. scaling a value. A function block has internal variables that keep their values from scan to scan and must be instantiated, e.g. timers, counters, PID or a motor-control block.
+
+---
+
+# PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply
+
+URL: https://modsengineeringmath.com/learn/en/plc/io-wiring/
+Updated: 2026-10-14
+Summary: Wire PLC I/O correctly every time: 24 VDC Type 1, 2 and 3 inputs to IEC 61131-2, sinking and sourcing inputs, 3-wire PNP and NPN sensors with brown, black and blue wire colours, 2-wire sensors and leakage current, relay, transistor and triac outputs, flyback diodes, RC snubbers, interposing relays, 4–20 mA analog signals, shielding, earthing the 0 V, and sizing the power supply.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.2 · PLC · I/O Wiring
+
+# PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply
+
+A correct program is worthless if the inputs read wrong or the outputs burn out. This page explains wiring by the direction of current, not by memorising rules. Once you understand “who supplies and who receives”, sinking versus sourcing and PNP versus NPN will never confuse you again.
+
+In 30 seconds
+
+- PNP supplies +24 V → use a sinking input (COM → 0 V) · NPN pulls down to 0 V → use a sourcing input (COM → +24 V)
+
+- 3-wire sensor: brown +24 V · blue 0 V · black signal
+
+- Relay output: AC or DC, slow, wears out · transistor: DC only, fast, no wear
+
+- DC coils get a diode · AC coils get an RC snubber or varistor · large loads go through an interposing relay
+
+## 24 VDC inputs: sinking and sourcing Basic
+
+Inside a digital input is an optocoupler in series with a resistor; current can flow through its LED in one direction only. The names sinking and sourcing describe the direction of current at the input terminal: a sinking input “receives” current (an external device must supply +24 V to it), while a sourcing input “supplies” current out (the external device must pull it down to 0 V). Many modern PLCs can be wired either way, depending on which supply terminal the group's COM is connected to.
+
+Figure 1 · The arrows show the current direction: a PNP sensor “pushes” current from +24 V into the input · an NPN sensor “pulls” current from the input down to 0 V
+
+W1 Input current
+
+$$I_{in} \approx \frac{V - V_{LED}}{R_{in}} \approx \frac{24 - 1.2}{4.7\ \text{k}\Omega} \approx 5\ \text{mA}$$
+
+24 VDC input types to IEC 61131-2 (approximate values — check the PLC manual)
+
+| Type | ON | OFF | Used for |
+
+| Type 1 | ≥ 15 V and ≥ 2 mA | ≤ 5 V or ≤ 0.5 mA | Contacts, switches, 3-wire sensors |
+
+| Type 2 | ≥ 11 V and ≥ 6 mA | ≤ 5 V or ≤ 2 mA | High-current devices (rare) |
+
+| Type 3 | ≥ 11 V and ≥ 2 mA | ≤ 5 V or ≤ 1.5 mA | 2-wire sensors (high leakage) and general use |
+
+W2 Two-wire sensor compatibility
+
+$$I_{leak,sensor} \le I_{OFF,max} \qquad V_{drop,sensor} \le 24 - V_{ON,min}$$
+
+## 3-wire sensors and wire colours Basic
+
+| Wire (IEC 60947-5-2) | Function | PNP | NPN |
+
+| Brown (BN) | +24 V | +24 V | +24 V |
+
+| Blue (BU) | 0 V | 0 V | 0 V |
+
+| Black (BK) | NO signal | Active = +24 V | Active = 0 V |
+
+| White (WH) | NC signal (4-wire models) | Inverted | Inverted |
+
+In Asia you will meet both PNP (common on European machines) and NPN (common on older Japanese machines). Spare parts must match the type. Connecting the wrong sensor type does not cause immediate damage, but the input will not work or will read inverted.
+
+Example W-1
+
+### Replacing an NPN sensor with a PNP one on a machine whose input COM is wired to +24 V
+
+- The input group is currently sourcing (COM → +24 V), so it works only with NPN sensors.
+
+- If the whole group is changed to PNP: move the group COM to 0 V and check that no NPN devices remain in that group.
+
+- If only one sensor is changed and the COM cannot be moved: buy an NPN sensor as before, or use a relay or signal-converter module.
+
+## Outputs: relay, transistor, triac Intermediate
+
+Figure 2 · A 230 VAC contactor coil driven from a relay output with an RC snubber · a 24 VDC relay driven from a PNP transistor output with a diode
+
+| Type | Load | Speed | Life | Cautions |
+
+| Relay | AC/DC ≤ 2 A per point | ~10 ms | 10⁵–10⁶ operations (less with inductive loads) | Unsuitable for frequent switching (PWM, fast-flashing lamps) |
+
+| Transistor (PNP/NPN) | DC 0.3–0.5 A per point | < 1 ms (µs on fast models) | No wear | DC only; can fail on a short circuit (some models are self-protected) |
+
+| Triac (SSR) | AC 0.5–1 A | Half a cycle | No wear | Off-state leakage may stop a small coil from dropping out |
+
+W3 Inductive kick
+
+$$v_L = L\frac{di}{dt} \qquad \text{no suppressor: several hundred volts} \qquad \text{with a diode: } V_{clamp} \approx V_{supply} + 0.7\ \text{V}$$
+
+A diode clamps the voltage best but makes the coil drop out more slowly (the current circulates for longer). If a fast release is needed, use a Zener diode or a varistor. AC coils use an RC snubber or a varistor; modern contactors accept plug-in surge-suppressor modules on A1–A2.
+
+### Interposing relays
+
+When a load exceeds the output rating, needs a different voltage, or the PLC circuit must be isolated from the field, use a small 24 VDC DIN-rail relay as an intermediary. If it fails you replace a relay costing a few dollars instead of an output module.
+
+## Analog signal wiring Intermediate
+
+- Use shielded twisted-pair cable and earth the shield at the panel end only (unless the manual specifies both ends with an equipotential bonding conductor).
+
+- 4–20 mA tolerates noise and long cable runs better than 0–10 V and can detect a broken wire (below 3.6 mA) — details in 4–20 mA · NE 43 (Thai).
+
+- A 2-wire transmitter is wired as a loop: +24 V → transmitter → current input → 0 V. Check the loop voltage budget as well.
+
+## The 24 VDC power supply and earthing Intermediate
+
+W4 24 VDC supply sizing
+
+$$I_{PSU} \ge 1.25\left(I_{CPU} + \sum I_{in} + \sum I_{sensor} + \sum I_{out\,(\text{simultaneous})}\right)$$
+
+Example W-2
+
+### CPU 0.4 A · 24 inputs × 5 mA · 10 sensors × 20 mA · 8 interposing relays × 25 mA · 4 solenoids × 0.3 A
+
+- Total $0.4 + 0.12 + 0.2 + 0.2 + 1.2 = 2.12$ A
+
+- W4: $1.25 \times 2.12 = 2.65$ A → a 24 V 5 A power supply (or put the solenoids on a separate supply so their inrush current does not disturb the CPU)
+
+IEC 60204-1 recommends that the 24 VDC circuit be a PELV system with the 0 V terminal earthed at a single point in the panel, so that an earth fault on a control wire blows a fuse instead of making a device operate unintentionally. Fit separate 24 V fuses or circuit-breakers for the input group, the output group and the CPU.
+
+Emergency stop: never rely on an ordinary PLC input alone for an emergency stop. It must be wired through a safety relay or a safety PLC that removes power directly, with the PLC only reading its status (see Safety).
+
+## Frequently asked questions
+
+Which type of input does a PNP sensor connect to?
+A PNP sensor puts +24 V out on its signal wire (it is a source, i.e. sourcing), so it must connect to an input that takes current in and returns it to 0 V (a sinking input). In practice, on a PLC with a common COM terminal, connect the COM of that input group to 0 V. An NPN sensor pulls the signal down to 0 V, so its group COM must go to +24 V.
+
+Why does a 2-wire sensor make an input stay on?
+A 2-wire sensor needs current to power itself even in the OFF state (a leakage current of 0.5–1.5 mA). If this current exceeds the maximum OFF current the input accepts, the PLC reads the input as permanently ON. Use a Type 3 input, or fit a bleeder resistor in parallel with the input as the manual specifies.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Which type of input does a PNP sensor connect to?**
+A PNP sensor puts +24 V out on its signal wire (it is a source, i.e. sourcing), so it must connect to an input that takes current in and returns it to 0 V (a sinking input). In practice, on a PLC with a common COM terminal, connect the COM of that input group to 0 V. An NPN sensor pulls the signal down to 0 V, so its group COM must go to +24 V.
+
+**Why does a 2-wire sensor make an input stay on?**
+A 2-wire sensor needs current to power itself even in the OFF state (a leakage current of 0.5–1.5 mA). If this current exceeds the maximum OFF current the input accepts, the PLC reads the input as permanently ON. Use a Type 3 input, or fit a bleeder resistor in parallel with the input as the manual specifies.
+
+---
+
+# Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra
+
+URL: https://modsengineeringmath.com/learn/en/plc/ladder-basics/
+Updated: 2026-10-14
+Summary: Learn to write ladder diagrams (Ladder Diagram) for PLCs from scratch: read ladder like a relay circuit, NO and NC contacts, coils, AND, OR and NOT circuits, truth tables, seal-in (latching) circuits, why a STOP button wired NC needs an NO contact in the program, SET and RESET, rising and falling edges, double coils, De Morgan's theorem and the address formats of Siemens, Mitsubishi, Omron and IEC, with a simulator.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.3 · PLC · Ladder Basics
+
+# Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra
+
+Ladder logic was designed so that an electrician who can read relay circuits can read a program straight away. The left rail is the “positive supply”, the right rail is “zero”, and each rung is a path along which power can reach the coil if all its contacts are closed. The one thing you must rethink is that a contact in the program tests a bit value, not a button.
+
+In 30 seconds
+
+- ─┤ ├─ NO: conducts when bit = 1 · ─┤/├─ NC: conducts when bit = 0 · ─( )─ coil: writes the result to a bit
+
+- Series = AND · parallel = OR · NC = NOT · every rung is one Boolean equation
+
+- STOP button wired NC → use NO in the program (broken wire = stop)
+
+- Each coil is written in one place only · P/N edge contacts conduct for one scan
+
+## The elements of ladder logic Basic
+
+Figure 1 · Four basic rungs: AND, OR, NOT and a motor seal-in circuit (compare with the contactor circuit in DOL)
+
+B1 AND (series)
+
+$$Y = A \cdot B \qquad \text{ST: } Y := A \text{ AND } B;$$
+
+B2 OR (parallel)
+
+$$Y = A + B \qquad \text{ST: } Y := A \text{ OR } B;$$
+
+B3 NOT (NC contact)
+
+$$Y = \overline{A} \qquad \text{ST: } Y := \text{NOT } A;$$
+
+| A | B | A·B | A+B | Ā | A⊕B |
+
+| 0 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
+
+B4 De Morgan
+
+$$\overline{A\cdot B} = \overline{A} + \overline{B} \qquad \overline{A + B} = \overline{A}\cdot\overline{B}$$
+
+B4 is needed whenever you want “not both” in ladder, because basic ladder has no NOT in front of a bracket. The simulator on this page uses this rule to convert equations into NO/NC contacts automatically.
+
+B5 XOR (exclusive OR, two-way switch)
+
+$$Y = A\overline{B} + \overline{A}B$$
+
+## A STOP button wired NC and the contact in the program Basic
+
+Figure 2 · The most common beginner's mistake: “the STOP button is NC, so I'll program an NC contact” — the result is that the motor never runs, because bit I0.0 = 1 keeps the NC contact in the program open all the time
+
+B6 Motor latch in a PLC
+
+$$Q0.0 = I0.0_{(\text{STOP, NC})}\cdot(I0.1_{(\text{START})} + Q0.0)\cdot I0.2_{(\text{OL 95-96, NC})}$$
+
+JavaScript is needed for the simulator
+
+In the simulator, inputs with a dashed border are NC buttons: the green light on I0.0 is already lit without pressing anything. Try pressing START, then STOP, and press the overload button to simulate a trip.
+
+## SET, RESET and edge detection Intermediate
+
+A SET coil (─(S)─) makes its bit 1 when the rung is true and holds that value even after the rung goes false. A RESET coil (─(R)─) makes it 0. Used as a pair, they replace a seal-in circuit. A rising-edge contact P conducts for just one scan when its bit changes 0→1; a falling-edge contact N conducts for one scan on 1→0. Use them for counting, toggling a state or issuing a command once per press.
+
+B7 Set/Reset with reset priority (R rung below)
+
+$$Q_{k+1} = (S + Q_k)\cdot\overline{R}$$
+
+B8 Rising edge (one-shot)
+
+$$P(A)_k = A_k\cdot\overline{A_{k-1}} \qquad N(A)_k = \overline{A_k}\cdot A_{k-1}$$
+
+Example B-1
+
+### One button: press for on, press again for off (toggle / flip-flop)
+
+- Create a one-scan pulse: $M0.1 = P(I0.0)$
+
+- If it is off, turn it on: $S\ M0.2 = M0.1\cdot\overline{Q0.1}$ · if it is on, turn it off: $R\ M0.2 = M0.1\cdot Q0.1$
+
+- $Q0.1 = M0.2$ — note that both conditions read the old value of Q0.1 from the previous scan, so it does not switch on and off in the same scan. Try it with the “SET/RESET and edges” example in the simulator.
+
+## Programming rules that prevent bugs Intermediate
+
+- Write each coil in one place only — if it is written on two rungs, the lower rung overwrites the upper one (double coil)
+
+- Use internal memory (M) as an intermediary and write the real outputs (Q) at the end of the program; this makes maintenance easier
+
+- Give every bit a symbolic name (tag), e.g. M1_Run PB_Stop_NC, instead of a bare address
+
+- Comment every rung with “why”, not “what” (the ladder already shows what it does)
+
+- Put safety conditions (STOP, OL, E-stop status) at the far left of the rung, where they are read first
+
+## Frequently asked questions
+
+Is an NC contact in the program the same as an NC button wired in the field?
+No. A contact in the program tests a “bit value”, not the state of the button. An NO contact in the program conducts when the bit is 1; an NC contact conducts when the bit is 0. A STOP button wired NC makes its bit 1 in the normal state, so the program must use an NO contact for the rung to work normally and stop when the button is pressed.
+
+Should I use SET/RESET instead of a seal-in circuit?
+You can, and it reads well in sequential logic, but watch two things: if SET and RESET are both true at once, whichever is on the lower rung wins; and a SET bit may keep its value through a power failure if it is retentive memory, so the machine restarts by itself when power returns. For ordinary motor control the classic seal-in circuit is safer because it drops out by itself on STOP.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Is an NC contact in the program the same as an NC button wired in the field?**
+No. A contact in the program tests a “bit value”, not the state of the button. An NO contact in the program conducts when the bit is 1; an NC contact conducts when the bit is 0. A STOP button wired NC makes its bit 1 in the normal state, so the program must use an NO contact for the rung to work normally and stop when the button is pressed.
+
+**Should I use SET/RESET instead of a seal-in circuit?**
+You can, and it reads well in sequential logic, but watch two things: if SET and RESET are both true at once, whichever is on the lower rung wins; and a SET bit may keep its value through a power failure if it is retentive memory, so the machine restarts by itself when power returns. For ordinary motor control the classic seal-in circuit is safer because it drops out by itself on STOP.
+
+---
+
+# What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 61131 Standard and Choosing a PLC
+
+URL: https://modsengineeringmath.com/learn/en/plc/plc-fundamentals/
+Updated: 2026-10-14
+Summary: PLC (Programmable Logic Controller) fundamentals for industry: the history from relay panels to PLCs, the architecture — power supply, CPU, memory, input and output modules — the read-inputs, run-program, write-outputs scan cycle, the I/O image, scan time and response time, the shortest pulse a PLC can catch, compact, modular and safety PLCs, comparison with relays and microcontrollers, and how to choose a PLC.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.1 · PLC · What Is a PLC
+
+# What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 61131 Standard and Choosing a PLC
+
+In 1968 General Motors' Hydra-Matic transmission plant wanted to stop rewiring relay panels every time the car models changed. That brief produced the first PLC (the Modicon 084). The core idea is unchanged today: a computer built to survive the factory floor, which reads inputs from switches and sensors, decides with a program an electrician can read, and drives outputs — repeating predictably, without end.
+
+In 30 seconds
+
+- PLC = power supply + CPU + memory + I/O modules + communication ports
+
+- One scan: read inputs into the image → run the program top to bottom → write outputs → system tasks
+
+- Typical scan time 1–20 ms · worst-case response ≈ input delay + 2 scans + output delay
+
+- Its strength is robustness and deterministic behaviour, not speed
+
+## PLC architecture Basic
+
+Figure 1 · The PLC sits between two groups of field devices: those that “tell” (buttons, sensors) and those that “do” (contactors, valves, lamps)
+
+| Part | Function | What to know |
+
+| Power supply | Converts 230 VAC to 24 VDC for the CPU and I/O | Use a separate supply for high-current field loads (solenoids) |
+
+| CPU | Runs the program, manages I/O and communication | Look at speed per instruction, memory size and special functions (PID, fast counters) |
+
+| Memory | Stores the program, data and settings | Retentive data keeps its value through a power failure (battery/flash) |
+
+| Digital I/O | 0/1 signals from switches and to coils | 24 VDC sinking/sourcing, relay/transistor outputs |
+
+| Analog I/O | Continuous 4–20 mA, 0–10 V signals | 12–16-bit resolution, must be scaled to engineering units |
+
+| Communication | Talks to HMIs, SCADA, drives and other PLCs | Ethernet (PROFINET, EtherNet/IP, Modbus TCP), RS-485 (Modbus RTU) |
+
+## The scan cycle Intermediate
+
+A PLC does not “watch” its inputs continuously. At the start of each scan it takes a snapshot of every input terminal into the input image table, then runs the program rung by rung from top to bottom, reading from that snapshot. Coil results are written to the output image, which is sent to the output terminals all at once at the end of the scan. Working this way means input values cannot change part-way through a scan, so the result is predictable.
+
+Figure 2 · Right: button I0.0 changes in the middle of scan 0, is read into the image at the start of scan 1, and output Q0.0 changes at the end of scan 1 (seen at the terminal in scan 2)
+
+F1 Scan time
+
+$$t_{scan} = t_{read\,I} + t_{program} + t_{write\,Q} + t_{comm/diag}$$
+
+F2 Program execution estimate
+
+$$t_{program} \approx N_{bit}\,t_{bit} + N_{word}\,t_{word} + N_{real}\,t_{real}$$
+
+F3 System response time
+
+$$t_{in} + t_{scan} + t_{out} \;\le\; t_{resp} \;\le\; t_{in} + 2\,t_{scan} + t_{out}$$
+
+F4 Shortest pulse surely seen
+
+$$t_{pulse} > t_{scan} + t_{in}$$
+
+Example F-1
+
+### A conveyor runs at 1.2 m/s; 30 mm parts pass a photoelectric sensor; PLC scan 10 ms, input filter 3 ms
+
+- Time the part blocks the sensor: $t = 0.030/1.2 = 25$ ms
+
+- F4: must exceed $10 + 3 = 13$ ms → 25 ms is caught ✓ (almost a 2× margin)
+
+- If the conveyor speeds up to 3 m/s: $t = 10$ ms < 13 ms → parts may be missed; use a high-speed input or a hardware counter
+
+- F3: the time from a part reaching the sensor to the air-jet reject (transistor output 0.1 ms + solenoid 15 ms) is at worst ≈ 3 + 20 + 0.1 + 15 = 38 ms → the part travels 46 mm in that time, so mount the air nozzle this far beyond the sensor
+
+## Types of PLC Basic
+
+| Type | Characteristics | Good for |
+
+| Nano/Compact (all-in-one) | CPU and I/O in one housing, 10–60 points, limited expansion | Single machines, pumps, building services |
+
+| Modular (rack) | Choose the CPU, I/O and communication modules as needed, hundreds to thousands of points | Production lines, process plants |
+
+| Safety PLC | Dual CPUs, self-checking, SIL/PL certified | Emergency stops, light curtains, safety gates, burner management |
+
+| PAC / IPC (soft PLC) | An industrial computer running an IEC 61131-3 runtime | Heavy computation, multi-axis motion, large data volumes |
+
+| Smart relay | Programmable relay with a small display and function blocks | Very small jobs, replacing a few relays |
+
+### PLC compared with relays and microcontrollers
+
+| Criterion | Relay panel | PLC | Microcontroller |
+
+| Changing the logic | Rewire | Edit the program | Edit the program (written in C) |
+
+| Industrial robustness | High | High (IEC 61131-2 tests for EMC, temperature, vibration) | User must design it in |
+
+| Diagnostics | Measure point by point | Online status view, event logs | Depends on the programmer |
+
+| Predictability | High | High (fixed scan, watchdog) | Depends on the design |
+
+| Cost per point | Low for very small jobs | Moderate | Very low |
+
+## The IEC 61131 standard Intermediate
+
+IEC 61131 makes PLC knowledge transferable across brands. The parts electricians and engineers use most:
+
+- Part 2 (equipment): 24 VDC input Types 1/2/3, ON/OFF voltage ranges, EMC tests — details in I/O wiring
+
+- Part 3 (languages): LD, FBD, ST, SFC (and IL, deprecated in the 2013 edition), data types, standard timers and counters — see IEC 61131-3 languages
+
+## How to choose a PLC Intermediate
+
+F5 I/O count with spare
+
+$$N_{I/O} = \left\lceil 1.2\,N_{required} \right\rceil \quad (\text{15–25 \% spare})$$
+
+- Make an I/O list: count digital and analog inputs and outputs and high-speed inputs, with their types (PNP/NPN, 4–20 mA)
+
+- The required response time (F3) and special functions (PID, counters, motion)
+
+- Communication with the HMIs, drives and SCADA systems already in the plant
+
+- Safety: is a safety PLC or safety relay needed?
+
+- Environment: panel temperature, humidity, vibration
+
+- Plant standards and spares on hand — a brand the maintenance staff already know is often better value than a cheaper one
+
+## Frequently asked questions
+
+If a button is pressed for less than the scan time, will the PLC see it?
+Possibly not. Inputs are read once at the start of each scan, so a pulse shorter than the scan time plus the input filter time can appear and disappear between two reads. Fast signals (encoders, high-speed part-counting sensors) need high-speed inputs, hardware counters or interrupts.
+
+Why does writing the same coil in two places make the program misbehave?
+Because the PLC executes from top to bottom, the value written by the lower coil overwrites the value from the upper one before the outputs are sent at the end of the scan. The upper coil appears not to work (double-coil syndrome). Combine the conditions into a single rung, or use SET/RESET deliberately.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**If a button is pressed for less than the scan time, will the PLC see it?**
+Possibly not. Inputs are read once at the start of each scan, so a pulse shorter than the scan time plus the input filter time can appear and disappear between two reads. Fast signals (encoders, high-speed part-counting sensors) need high-speed inputs, hardware counters or interrupts.
+
+**Why does writing the same coil in two places make the program misbehave?**
+Because the PLC executes from top to bottom, the value written by the lower coil overwrites the value from the upper one before the outputs are sent at the end of the scan. The upper coil appears not to work (double-coil syndrome). Combine the conditions into a single rung, or use SET/RESET deliberately.
+
+---
+
+# PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples
+
+URL: https://modsengineeringmath.com/learn/en/plc/plc-lab/
+Updated: 2026-10-14
+Summary: A free PLC simulator with nothing to install: write programs as text (Boolean/ST) and see them drawn as ladder automatically, operate NO and NC push-button and switch inputs, watch power flow through each rung, TON TOF TP timers, CTU counters, SET/RESET, edge detection, adjustable scan time, examples for DOL, reversing, star–delta, a flasher, traffic lights, tank filling with a simulated plant, a parts-counting conveyor, and 8 worksheets.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.10 · PLC · Ladder Simulator
+
+# PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples
+
+Open this page and start programming a PLC straight away. Pick an example from the menu, press the inputs on the left, watch the green lines showing how far power flows, then open “Edit the program” to write your own rungs. The program is drawn as ladder for you automatically.
+
+## Simulator
+
+JavaScript is required to use the simulator
+
+## Program syntax
+
+One line is one rung, written as a Boolean equation similar to Structured Text. Text after # or // is a comment (shown beside the rung).
+
+| Write | Meaning | In ladder |
+
+| Q0.0 = I0.1 & I0.2 | AND | Contacts in series → coil |
+
+| Q0.0 = I0.1 | Q0.0 | OR | Contacts in parallel |
+
+| !I0.2 | NOT | NC contact |
+
+| S Q0.0 = … / R Q0.0 = … | SET / RESET | Coil (S) / (R) |
+
+| P(I0.1) / N(I0.1) | Rising / falling edge | Contact marked P / N |
+
+| T1 = TON(I0.0, 5s) | TON, TOF, TP timers; time in s or ms | TON block T1 · use T1 as its Q contact |
+
+| C1 = CTU(I0.2, I0.3, 6) | Up-counter (count, reset, PV) | CTU block C1 · use C1 as its Q contact |
+
+Variables: I0.0–I1.7 inputs (read-only) · Q0.0–Q1.7 outputs · M0.0–M9.7 memory · T1… C1… · TRUE FALSE · AND OR NOT may be used instead of & | ! · a NOT in front of brackets is distributed with De Morgan's theorem before drawing.
+
+Buttons with a dashed border are NC-wired devices: the input is 1 when not pressed · inputs from the “simulated plant” (water level, part-counting sensor) cannot be pressed; they change with the simulated process.
+
+## 8 worksheets
+
+### 1 · Self-holding
+DOL example: delete | Q0.0 and load. Explain the result. Then change I0.0 to !I0.0 and explain why the motor will not run at all.
+
+### 2 · Two-location control
+Add STOP2 (I0.3) and START2 (I0.4) buttons to the DOL circuit following the rule STOPs in series, STARTs in parallel (new inputs in the simulator are NO buttons, so write STOP2 as !I0.3).
+
+### 3 · Interlock
+Reversing example: press FWD and REV at the same time (two fingers). Which Q turns on? Delete & !Q0.1 and try again. Explain the risk.
+
+### 4 · Dead time
+Star–delta example: change T2 to 0ms and watch the simulated plant at the changeover. Then delete & !Q0.1 in the Q0.2 rung.
+
+### 5 · Scan time
+Parts-counter example: increase the scan time to 200 ms. Does the counter still count every part? Compare with formula F4.
+
+### 6 · Flasher
+Change it to on 0.2 s, off 0.8 s, then make two lamps flash alternately (Q0.0 and Q0.1).
+
+### 7 · Night-mode traffic light
+Add a switch I0.1 “night mode” that makes the amber lamps in both directions flash and turns all other lamps off.
+
+### 8 · Tank filling with an alarm
+Add a watchdog timer: if the pump runs for more than 20 s without reaching LH, stop the pump and light alarm lamp Q0.3 until RESET (I0.5) is pressed.
+
+## Frequently asked questions
+
+Can this simulator replace a real PLC?
+It is good for practising logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Can this simulator replace a real PLC?**
+It is good for practising logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.
+
+---
+
+# Motor Control with a PLC: DOL, Reversing, Star–Delta, I/O Lists, Wiring, Hard-Wired Interlocks and Contactor Feedback Monitoring
+
+URL: https://modsengineeringmath.com/learn/en/plc/plc-motor-control/
+Updated: 2026-10-14
+Summary: Convert contactor circuits into PLC programs correctly and safely: what must stay in hardware (emergency stop, overload, K2/K3 interlocks), I/O lists, wiring the PLC to contactor coils, ladder and Structured Text for DOL, reversing and star–delta with a dead time, detecting welded contactors with feedback contacts, and a simulator to try it.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.6 · PLC · Motor Control with a PLC
+
+# Motor Control with a PLC: DOL, Reversing, Star–Delta, I/O Lists, Wiring, Hard-Wired Interlocks and Contactor Feedback Monitoring
+
+Moving the logic from a relay panel into a PLC gains flexibility, status display and fault detection — but the safety of the original circuit must not be lost. This page draws a clear line between what lives in software and what must stay in hardware, and gives working programs for all three motor circuits.
+
+In 30 seconds
+
+- Keep in hardware: emergency stop via a safety relay · overload 95-96 · NC + mechanical interlocks
+
+- The PLC does: self-holding, sequencing, timers, feedback checks, alarms, run-hour counting
+
+- Feedback: $\text{Fault} = \text{TON}(\text{Cmd} \oplus \text{FB},\ 0.5\text{–}2\ \text{s})$
+
+- Star–delta: Y first → K1 → time elapsed → Y drops out → dead time → Δ
+
+## Dividing the jobs: hardware vs software Basic
+
+| Function | Where | Why |
+
+| Emergency stop | Safety relay / safety PLC cuts coil power + PLC reads the status | Must work even if the standard PLC fails or its program is edited |
+
+| Overload | 95-96 in series with the coil + 97-98 into the PLC | Trips even if the PLC hangs, and the cause can be displayed |
+
+| Short-circuit interlock | Auxiliary NC + mechanical + in the program | A shorted transistor output or a forced bit must not cause a short circuit |
+
+| Self-holding, sequencing, timers | Program | Easy to change, settable from the HMI |
+
+| Detecting a welded / non-pulling contactor | Program + feedback contacts | Only possible when there is a controller with logic |
+
+## DOL with a PLC and feedback checking Basic
+
+| Address | Device | Type |
+
+| I0.0 | -S0 STOP | NC (1 = healthy) |
+
+| I0.1 | -S1 START | NO |
+
+| I0.2 | -F2 97-98 or auxiliary 95-96 | NC (1 = healthy) |
+
+| I0.3 | -K1 13-14 feedback | NO |
+
+| Q0.0 | -K1 coil (via 95-96) | Relay or interposing relay |
+
+| Q0.1 / Q0.2 | Run lamp / fault lamp | — |
+
+M1 Run command
+
+$$\text{Cmd} = I0.0\cdot I0.2\cdot\overline{\text{Fault}}\cdot(I0.1 + \text{Cmd})$$
+
+M2 Feedback discrepancy
+
+$$\text{Fault} \leftarrow \text{TON}(\text{Cmd} \oplus \text{FB},\ t_{fb}) \qquad t_{fb} \approx 0.5\text{–}2\ \text{s}$$
+
+What M2 catches: commanded but not pulled in (blown coil fuse, open coil, 95-96 open) and not commanded but still pulled in (welded contacts, stuck output). The second case is dangerous: raise an alarm and disconnect with the upstream device.
+
+JavaScript is required
+
+## Reversing with a PLC Intermediate
+
+M3 Software interlock
+
+$$Q_F = \overline{S0}\,\overline{OL}\,(S_F + Q_F)\,\overline{S_R}\,\overline{Q_R}\,\overline{FB_R} \qquad Q_R = \overline{S0}\,\overline{OL}\,(S_R + Q_R)\,\overline{S_F}\,\overline{Q_F}\,\overline{FB_F}$$
+
+Adding $\overline{FB}$ of the other direction (feedback from the real contactor) stops the program commanding the new direction until the old contactor has actually dropped out. A reversal delay timer of 0.5–2 s is also commonly added to let the motor slow down.
+
+JavaScript is required
+
+## Star–delta with a PLC Intermediate
+
+Figure 1 · Outputs drive the coils through NC contacts of the opposing contactor (hard-wired) · inputs read the buttons, the overload and all three feedback contacts
+
+M4 Star–delta sequence
+
+$$K_Y = \text{Run}\,\overline{T_Y}\,\overline{K_\Delta} \quad K_1 = \text{Run}\,(K_Y + K_1) \quad K_\Delta = \text{Run}\,\text{TON}(T_Y,\ t_{dead})\,\overline{K_Y}\,\overline{FB_Y}$$
+
+(* Structured Text: star–delta with feedback check *)
+Run := (PB_Start OR Run) AND PB_Stop_NC AND OL_NC AND NOT Fault;
+TY(IN := Run, PT := T#6S); // star period
+KY := Run AND NOT TY.Q AND NOT KD; // K2 star
+K1 := Run AND (FB_Y OR K1); // K1 after star has really pulled in
+TDead(IN := TY.Q AND NOT FB_Y, PT := T#80MS); // wait for K2 to really drop out, then time the dead band
+KD := Run AND TDead.Q; // K3 delta
+TChk(IN := (K1 XOR FB_1) OR (KY XOR FB_Y) OR (KD XOR FB_D), PT := T#1S);
+IF TChk.Q OR (FB_Y AND FB_D) THEN Fault := TRUE; END_IF
+Note: the dead time starts when the feedback from K2 confirms it has dropped out, not when it is commanded off — this protects against a welded K2 contact. A plain relay circuit cannot do this. The simulator below is a simplified version without feedback.
+
+JavaScript is required
+
+Example M-1
+
+### Test the sequence in the simulator and answer the questions
+
+- Press START: record the order in which Q0.1 (Y) and Q0.0 (K1) turn on — why must Q0.1 come on first? (So the star point is made before the windings are energised.)
+
+- Watch the ET bars of T1 and T2: how long is Q0.1 off while Q0.2 is not yet on? (80 ms = the PT of T2.)
+
+- Edit the Q0.1 rung to remove the !Q0.2 condition and reload. Does the system still work, and why should this interlock stay anyway?
+
+## Frequently asked questions
+
+With a PLC, do I still need auxiliary-contact interlocks in the coil circuit?
+Yes. The interlocks that prevent short circuits (K1/K2 for reversing, K2/K3 for star–delta) must work even if the PLC fails, a transistor output shorts on, or someone forces a bit. An NC contact of the opposing contactor in series with each coil, plus a mechanical interlock, is still required. The program is an additional layer, not the only one.
+
+Can I wire the overload relay only to the PLC?
+Technically yes, but good practice is to put 95-96 in series with the contactor coil directly (so it trips even if the PLC hangs) and bring 97-98 or an auxiliary contact into the PLC for status display and event logging.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**With a PLC, do I still need auxiliary-contact interlocks in the coil circuit?**
+Yes. The interlocks that prevent short circuits (K1/K2 for reversing, K2/K3 for star–delta) must work even if the PLC fails, a transistor output shorts on, or someone forces a bit. An NC contact of the opposing contactor in series with each coil, plus a mechanical interlock, is still required. The program is an additional layer, not the only one.
+
+**Can I wire the overload relay only to the PLC?**
+Technically yes, but good practice is to put 95-96 in series with the contactor coil directly (so it trips even if the PLC hangs) and bring 97-98 or an auxiliary contact into the PLC for status display and event logging.
+
+---
+
+# Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank
+
+URL: https://modsengineeringmath.com/learn/en/plc/sequential-control/
+Updated: 2026-10-14
+Summary: Design sequential PLC programs systematically: state diagrams, steps and transitions per SFC/GRAFCET (IEC 60848), writing them as ladder with SET/RESET and as Structured Text with CASE, worked examples of a two-direction traffic light, a batch mixing tank and automatic tank filling, auto/manual modes, emergency stop, homing, and diagnosing which step a machine is stuck in, with a simulator.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.7 · PLC · Sequential Control
+
+# Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank
+
+Most machines run as a sequence: wait → fill → mix → drain → wait. Writing a sequence with nested self-holding circuits works for small jobs but becomes a tangle as the machine grows. The engineer's method is to think of it as a state machine first, then translate it into any language.
+
+In 30 seconds
+
+- Design steps: list the steps (states) → the transition conditions → the outputs of each step
+
+- Exactly one step is active at a time (except parallel branches in SFC)
+
+- Ladder: SET the next step + RESET the current step in the same rung · ST: CASE State OF
+
+- Outputs are written at the end of the program as an OR of steps
+
+## State machines: steps, transitions, outputs Intermediate
+
+Figure 1 · Two-direction traffic light: six steps in a loop, each with its own timer; the transition condition is that timer elapsing
+
+S1 Transition rule
+
+$$X_{n+1} \leftarrow 1,\ X_n \leftarrow 0 \quad \text{when}\quad X_n \wedge t_{n\to n+1}$$
+
+S2 One active step
+
+$$\sum_i X_i = 1$$
+
+S3 Outputs from steps
+
+$$Q_j = \bigvee_{i \in A_j} X_i \cdot \text{(enable condition)}$$
+
+JavaScript is required
+
+The traffic-light example in the simulator uses a chain of timers (T1→T6) as a simple state machine: the current step is identified by which timers have already elapsed. This suits sequences that depend purely on time. Jobs with sensor conditions use the SFC method below.
+
+## SFC / GRAFCET: a batch mixing tank Intermediate
+
+Figure 2 · Boxes are steps, horizontal bars are transition conditions, and the boxes on the right are the actions performed while that step is active
+
+### Converting to ladder with SET/RESET
+
+// initial step at power-up (first scan)
+S X0 = FirstScan
+// each rung: current step AND condition → SET next step, RESET current step
+S X1 = X0 & START & !LL R X0 = X0 & START & !LL
+S X2 = X1 & LM R X1 = X1 & LM
+S X3 = X2 & LH R X2 = X2 & LH
+S X4 = X3 & T3.Q R X3 = X3 & T3.Q
+S X0 = X4 & !LL R X4 = X4 & !LL
+T3 = TON(X3, 60s)
+// output section (S3)
+V1 = X1 · V2 = X2 · M1 = X3 · V3 = X4
+
+### Converting to Structured Text with CASE
+
+CASE Step OF
+0: IF Start AND NOT LL THEN Step := 10; END_IF
+10: IF LM THEN Step := 20; END_IF // fill A
+20: IF LH THEN Step := 30; END_IF // fill B
+30: IF TMix.Q THEN Step := 40; END_IF // mix
+40: IF NOT LL THEN Step := 0; END_IF // drain
+END_CASE
+TMix(IN := Step = 30, PT := T#60S);
+V1 := Step = 10; V2 := Step = 20; M1 := Step = 30; V3 := Step = 40;
+Step numbers go up in tens so new steps can be inserted later without renumbering the whole program. Show Step on the HMI and the technician knows at once what the machine is waiting for.
+
+## Example: automatic tank filling (with a simulated plant)
+
+Press START: the system fills until LH, stops, and refills when the level falls below LL. Open the tap (I0.4) to draw water. Watch pump Q0.0 being SET/RESET by the level switches — this is the same two-level circuit as the float-switch pump, but written in the program.
+
+JavaScript is required
+
+## Auto/manual modes, stopping and homing Advanced
+
+- Auto / Manual: manual mode lets the operator drive outputs one at a time from the HMI, but still through the interlocks (e.g. the drain valve may not open while filling). The step sequence is frozen while in manual mode.
+
+- Cycle stop: pressing stop lets the current cycle finish before stopping at step 0 — suited to processes where stopping mid-cycle wastes material.
+
+- Immediate stop / E-stop: cut all outputs at once, remember the step where it stopped, and require a homing sequence or manual recovery before restarting.
+
+- Per-step timeout: every step that waits on a sensor should have a watchdog timer, e.g. filling for more than 5 minutes means a stuck valve or a failed sensor → raise an alarm that names the step.
+
+## Frequently asked questions
+
+Why do sequential programs built from many layers of self-holding circuits tend to be buggy?
+Because the machine's state is spread over many bits with no rule forcing exactly one of them to be active, so two steps can run at once or none at all. The state-machine approach keeps the state in a single variable (or in step bits that are SET/RESET in disciplined pairs), so exactly one step is always active and you know immediately where the machine is stuck.
+
+Should outputs be written inside each step or at the end of the program?
+It is better for the sequence section to compute only the “current step”, with a separate output section at the end of the program that writes each output once as an OR of the steps that need it, e.g. Pump = Step1 OR Step4. This prevents duplicate coils and lets you add manual-mode or emergency-stop conditions in one place.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**Why do sequential programs built from many layers of self-holding circuits tend to be buggy?**
+Because the machine's state is spread over many bits with no rule forcing exactly one of them to be active, so two steps can run at once or none at all. The state-machine approach keeps the state in a single variable (or in step bits that are SET/RESET in disciplined pairs), so exactly one step is always active and you know immediately where the machine is stuck.
+
+**Should outputs be written inside each step or at the end of the program?**
+It is better for the sequence section to compute only the “current step”, with a separate output section at the end of the program that writes each output once as an OR of the steps that need it, e.g. Pump = Step1 OR Step4. This prevents duplicate coils and lets you add manual-mode or emergency-stop conditions in one place.
+
+---
+
+# Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples
+
+URL: https://modsengineeringmath.com/learn/en/plc/timers-counters/
+Updated: 2026-10-14
+Summary: The standard timers and counters found in every PLC brand: TON on-delay, TOF off-delay and TP pulse timers, timing diagrams, ET and PT, flasher circuits, a pre-start warning, a fan that runs on after stop, CTU, CTD and CTUD counters for counting parts, resetting, times longer than the maximum preset, accuracy that depends on scan time, high-speed counters, and the equivalent names in Siemens, Mitsubishi and Omron.
+
+THภาษาไทยENEnglish
+
+// Chapter 22.4 · PLC · Timers & Counters
+
+# Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples
+
+Timers and counters are the main reason a PLC pays for itself against a relay panel. One timer in the program replaces a physical timer relay costing tens of dollars, and its time can be set precisely from the HMI. This page uses the names from IEC 61131-3, which is the template for the instructions of every brand.
+
+In 30 seconds
+
+- TON: IN must stay on for the full PT before Q = 1 · TOF: Q stays on for PT after IN goes off · TP: one pulse of length PT per rising edge
+
+- CTU counts rising edges of CU · Q = 1 when CV ≥ PV · R clears it
+
+- Accuracy ≈ ± one scan time
+
+- Very long times: use a minute timer feeding a counter
+
+## The three timer types Basic
+
+Figure 1 · The same input (top row) driving the three timer types with PT = 3 s
+
+T1 TON — on-delay
+
+$$ET = \begin{cases} \min(ET + \Delta t,\ PT) & IN = 1 \\ 0 & IN = 0 \end{cases} \qquad Q = IN \wedge (ET \ge PT)$$
+
+T2 TOF — off-delay
+
+$$Q = IN \vee (ET T3 TP — fixed-length pulse
+
+$$Q = 1 \ \text{during } [t_0,\ t_0 + PT) \text{ after a rising edge of } IN \text{ at } t_0 \ (\text{not retriggered during the pulse})$$
+
+T4 Software timer accuracy
+
+$$PT \le t_{actual} \le PT + t_{scan} + t_{base}$$
+
+Example T-1
+
+### A conveyor that sounds a horn for 5 s before starting, with a cooling fan that runs on for 2 minutes after it stops
+
+- Run command M0.0 (seal-in from START/STOP) · T1 = TON(M0.0, 5s)
+
+- Horn: Q0.1 = M0.0 & !T1 · conveyor: Q0.0 = T1 (runs once the 5 s are up)
+
+- Fan: T2 = TOF(Q0.0, 120s) · Q0.2 = T2 — runs together with the conveyor and stays on for another 2 minutes after the conveyor stops
+
+T5 Flasher from two timers
+
+$$T1 = \text{TON}(EN \wedge \overline{T2},\ t_{on}) \quad T2 = \text{TON}(T1,\ t_{off}) \quad Q = EN \wedge \overline{T1} \quad (T_{period} = t_{on} + t_{off})$$
+
+JavaScript is needed for the simulator
+
+## Counters Basic
+
+Figure 2 · CTU counts only rising edges of CU, so a part that stops in front of the sensor is counted only once
+
+T6 CTU — up counter
+
+$$CV_{k+1} = \begin{cases} 0 & R = 1 \\ CV_k + 1 & P(CU) \\ CV_k & \text{otherwise} \end{cases} \qquad Q = (CV \ge PV)$$
+
+T7 CTD — down counter
+
+$$CV = PV \text{ on LD} \qquad CV_{k+1} = CV_k - 1 \text{ at } P(CD) \qquad Q = (CV \le 0)$$
+
+CTUD combines both in one block (QU and QD). Use it to count how many items are inside an area, such as cars entering and leaving a car park, or parts in a buffer between two machines.
+
+JavaScript is needed for the simulator
+
+Example T-2
+
+### A filter change every 500 running hours, but the maximum timer PT is 24 h
+
+- Create a pulse every hour while the pump runs: T1 = TON(Q0.0 & !T1, 3600s) (resets itself when done)
+
+- Count the pulses: C1 = CTU(T1, I0.5, 500) · I0.5 = reset button pressed after changing the filter
+
+- Warning: Q0.3 = C1 · make C1 retentive so its value is not lost in a power failure
+
+## Names in each brand
+
+| IEC 61131-3 | Siemens S7-1200/1500 | Mitsubishi FX5/iQ | Omron CP/NX |
+
+| TON | TON (IEC_TIMER) | OUT T0 K50 (100 ms) / TON FB | TIM / TON |
+
+| TOF | TOF | TOF FB (or a circuit) | TOF |
+
+| TP | TP | TP FB | TP |
+
+| CTU | CTU | OUT C0 K10 / CTU FB | CNT / CTU |
+
+Older timers in some brands are set as a number of “time-base” units, e.g. K50 on a 100 ms base = 5 s. Always check the time base when moving a program between models.
+
+## High-speed counters Intermediate
+
+A CTU in the program can count at no more than about half the scan rate (it must see 0 for one scan and 1 for one scan). For example, a 10 ms scan counts no faster than ~50 Hz, and the input filter time must be subtracted too. Encoders and high-speed sensors must be wired to the CPU's high-speed counter (HSC) inputs, which count in hardware at tens or hundreds of kHz and support two-phase A/B signals.
+
+T8 Software counter limit
+
+$$f_{max} \approx \frac{1}{2\,(t_{scan} + t_{in})}$$
+
+## Frequently asked questions
+
+How accurate is a PLC timer?
+A timer is updated when it is executed in each scan, so its error is about one scan time (plus the resolution of its time base, e.g. 1 ms, 10 ms or 100 ms). That is fine for general work, but if you need millisecond accuracy use a hardware timer, a cyclic-interrupt task or the CPU's pulse outputs.
+
+A timer stops timing when it is in a part of the program that is not called. What is happening?
+A software timer only times while its instruction is being executed. If it sits inside a function or a jumped-over section that is not running, it stops timing or freezes its value. Call the timer every scan and control it through its IN input instead.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
+
+## FAQ
+
+**How accurate is a PLC timer?**
+A timer is updated when it is executed in each scan, so its error is about one scan time (plus the resolution of its time base, e.g. 1 ms, 10 ms or 100 ms). That is fine for general work, but if you need millisecond accuracy use a hardware timer, a cyclic-interrupt task or the CPU's pulse outputs.
+
+**A timer stops timing when it is in a part of the program that is not called. What is happening?**
+A software timer only times while its instruction is being executed. If it sits inside a function or a jumped-over section that is not running, it stops timing or freezes its value. Call the timer every scan and control it through its IN input instead.

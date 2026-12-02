@@ -128,6 +128,12 @@ The new page appears in the library, on the home page, in the prev/next links, s
 
 ## SEO and AI visibility (added 2026-10-09)
 - `node build.mjs` also writes `llms.txt`, `llms-full.txt` (plain text of every page for AI assistants), `feed.xml` (RSS from `data/updates.json`), `sitemap.xml` and `404.html`.
+- **llms-full.txt split by section (2026-12-02):** Cloudflare Pages refuses any single file of 25 MiB or more (no plan raises it).
+  The build also writes the same text as `llms-full/<part>.txt` — one file per lesson series (`learn-<topic>`, English `learn-en-<topic>`)
+  or page group (`blog`, `en-blog`, `history`, `en-history`, `solutions`, `tools`, `en-tools`, `videos`, `site`, `en-site`), listed in
+  llms.txt under "Full text by section". A part over 5 MiB is cut into `<part>-1.txt`, `-2` …; `/llms-full.txt` keeps the whole text while it
+  is under 20 MiB and then automatically becomes the list of parts (same URL, links stay valid). The folder is rebuilt from scratch each
+  build (no stale parts) and the build throws if any file it writes there reaches 25 MiB. Check: `node scripts/test-llms-full.mjs`.
 - It also writes `search-index.json` for the search button in the header (`assets/site.js`, opens with the magnifier, `/` or Ctrl/⌘+K): title, description, keywords, FAQ questions and `h2`/`h3` headings with their `id` (results deep-link to the section) of every indexable page, plus the other English terms in the body. Give headings an `id` so they show up as section results. Pages with `noindex` are left out.
 - **Header search, typo/synonym/full-text (2026-12-01):** besides `search-index.json`, the build writes `search-synonyms.json` from
   `data/search-synonyms.json` (groups of spellings and Thai⇄English terms: ลาปลาส=ลาปลาซ=laplace, ตัวประกอบกำลัง=เพาเวอร์แฟกเตอร์=power factor …;
