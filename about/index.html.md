@@ -70,11 +70,11 @@ Now
 
 ### ตัวระบุนักวิจัย Researcher IDs
 
-- ORCID iD0009-0007-0285-2919 ↗
+- Scopus Savangboon, Teerawut Scopus ID: 57216452293 ↗
 
-- Scopus Author ID57216452293 ↗
+- ORCID TEERAWUT SAVANGBOON ORCID iD: 0009-0007-0285-2919 ↗
 
-- Google Scholarผลงานและการอ้างอิง ↗
+- Google Scholar Teerawut Savangboon user=u3UWefIAAAAJ ↗
 
 // อัปเดต
 
@@ -93,6 +93,12 @@ Now
 ฉบับภาษาอังกฤษ 2 หน้าจากหมวดอินทิกรัลในแม่เหล็กไฟฟ้า: 5.14 เวกเตอร์ 3 มิติและระบบพิกัด (3D Vectors for Electromagnetics) และ 5.21 หม้อแปลงไฟฟ้าด้วยอินทิกรัล (Transformers Through Integrals) แล็บ 3 มิติและแล็บแกนหม้อแปลงแสดงเป็นภาษาอังกฤษในหน้าภาษาอังกฤษ สลับภาษาได้จากปุ่ม TH/EN
 3D Vectors for EM
 Transformers Through Integrals →
+
+-
+เว็บไซต์3 ธ.ค. 2569
+
+หน้าโปรไฟล์: ตัวระบุนักวิจัยแสดงโลโก้ Scopus, ORCID และ Google Scholar เป็นไอคอนลิงก์ พร้อมชื่อและเลข ID ตรงกับที่แสดงในแต่ละฐานข้อมูล
+ดูตัวระบุนักวิจัย →
 
 -
 บทเรียน2 ธ.ค. 2569
