@@ -109,6 +109,7 @@ export const TOPICS = [
       { id: "tech", n: 2, title: "เทคนิคการอินทิเกรต", en: "Techniques of Integration", blurb: "ทีละส่วนและเศษส่วนย่อยครบสามขั้น ต่อจากการเปลี่ยนตัวแปร u ในหน้าหลัก" },
       { id: "adv", n: 3, title: "อินทิกรัลขั้นสูง", en: "Advanced Integration", blurb: "รูปแบบยังไม่กำหนด ปริพันธ์ไม่ตรงแบบ ปริพันธ์ที่หาค่าไม่ได้ และการหาปริพันธ์เชิงตัวเลข" },
       { id: "use", n: 4, title: "ประยุกต์และฝึกทำ", en: "Applications & Practice", blurb: "อินทิกรัลในงานไฟฟ้า เครื่องกล โยธา และโจทย์พร้อมเฉลย" },
+      { id: "phys", n: 5, title: "หัวข้อเพิ่มเติม: ปริพันธ์ในฟิสิกส์ไฟฟ้าและแม่เหล็กไฟฟ้า", en: "Integrals in Electromagnetism", blurb: "ไล่จากฟิสิกส์ 2 สู่วิชาแม่เหล็กไฟฟ้า แล้วต่อถึงหม้อแปลงและเครื่องจักรกลไฟฟ้า ทีละขั้นจากง่ายไปยาก พร้อมแล็บ 3 มิติ" },
     ],
     sub: [
       // 2026-12-02: textbook order in 4 parts; 5.7–5.10 advanced pages inserted before applications (5.11) and practice (5.12)
@@ -136,6 +137,27 @@ export const TOPICS = [
         summary: "ประจุ พลังงาน ค่าเฉลี่ยและ RMS งานของแรง จุดศูนย์ถ่วง โมเมนต์ความเฉื่อย แรงดันน้ำบนเขื่อน ปริมาตรดินขุด-ถม และแล็บคาน น้ำหนัก → แรงเฉือน → โมเมนต์ → ความชัน → การโก่ง" },
       { slug: "exam-practice", part: "use", short: "โจทย์อินทิเกรตพร้อมเฉลย", title: "โจทย์อินทิเกรตพร้อมเฉลย 32 ข้อ: พื้นฐาน เทคนิค และอินทิกรัลจำกัดเขต", en: "Integration Exam Practice", sym: "✓", tag: "32 ข้อ 3 ระดับ",
         summary: "โจทย์แบ่งสามชุด: สูตรพื้นฐาน เทคนิค (เปลี่ยนตัวแปร ทีละส่วน หารยาว เศษส่วนย่อย แทนค่าตรีโกณ) และอินทิกรัลจำกัดเขตกับงานวิศวกรรม (พื้นที่ ค่าเฉลี่ย RMS ประจุ งาน) ทุกข้อซ่อนเฉลยทีละขั้นไว้ให้ลองทำก่อน" },
+      // 2026-12-03: supplementary part "phys" — integrals in physics 2 / engineering electromagnetics / transformers / machines (assets/em-int.js, scripts/em_figs.py)
+      { slug: "charge-current-integrals", part: "phys", short: "ประจุ กระแส · คิดแบบชิ้นเล็ก dq", title: "ปริพันธ์ในฟิสิกส์ไฟฟ้า: ประจุ กระแส ความหนาแน่นประจุ และการคิดแบบชิ้นเล็ก dq", en: "Integrals in Electricity: Charge, Current & Charge Density", sym: "dq", prefix: "C",
+        summary: "จุดเริ่มของหมวดแม่เหล็กไฟฟ้า: หั่น ประมาณ รวม ลิมิต q = ∫i dt แรงดันตัวเก็บประจุ λ σ ρ กับชิ้น dx วงแหวน 2πr dr เปลือก 4πr² dr ความหนาแน่นกระแส ความต้านทานของตัวนำเรียว และพลังงาน" },
+      { slug: "vectors-3d-em", part: "phys", short: "เวกเตอร์ 3 มิติ · พิกัดทรงกระบอก ทรงกลม", title: "เวกเตอร์ 3 มิติสำหรับแม่เหล็กไฟฟ้า: R = r − r′ พิกัดทรงกระบอก ทรงกลม และ dl dS dV", en: "3D Vectors & Coordinate Systems for Electromagnetics", sym: "R̂", prefix: "V",
+        summary: "จุดต้นเหตุกับจุดที่วัด เวกเตอร์ระยะทาง R = r − r′ และเวกเตอร์หนึ่งหน่วย พิกัดฉาก ทรงกระบอก ทรงกลม เวกเตอร์หน่วยที่เปลี่ยนทิศตามตำแหน่ง ชิ้นความยาว พื้นที่ ปริมาตร และขั้นตอน 5 ขั้นที่ใช้ตั้งอินทิกรัลสนามทุกข้อ พร้อมแล็บหมุนได้" },
+      { slug: "electric-field-integrals", part: "phys", short: "สนามไฟฟ้าจากประจุกระจาย", title: "สนามไฟฟ้าจากประจุกระจายต่อเนื่อง: แท่ง วงแหวน จาน ส่วนโค้ง ด้วยการอินทิเกรต", en: "Electric Field of Continuous Charge Distributions", sym: "∫dE", prefix: "E",
+        summary: "dE = k dq R̂/R² แท่งประจุบนแนวแกนและแนวตั้งฉาก การแทนค่า x = y tan θ วงแหวน แผ่นจาน แผ่นอนันต์ σ/2ε₀ ส่วนโค้ง เส้นประจุยาว λ/2πε₀ρ แบบตำราแม่เหล็กไฟฟ้า และแล็บหั่นชิ้นดูการหักล้าง" },
+      { slug: "gauss-law", part: "phys", short: "ฟลักซ์ไฟฟ้า · กฎของเกาส์", title: "ฟลักซ์ไฟฟ้าและกฎของเกาส์: อินทิกรัลผิวปิด ∮E·dA กับทรงกลม ทรงกระบอก แผ่นระนาบ", en: "Electric Flux & Gauss's Law", sym: "∮E·dA", prefix: "O",
+        summary: "ฟลักซ์คือผลบวกของ E·n̂ dA พิสูจน์ q/ε₀ ด้วยอินทิกรัลทรงกลม เลือกผิวเกาส์เซียน ทรงกลมตันประจุไม่สม่ำเสมอ เส้นประจุ สายโคแอก แผ่นระนาบ ฟลักซ์ผ่านแผ่นวงกลม และรูปแบบอนุพันธ์ ∇·D = ρ" },
+      { slug: "electric-potential-capacitance", part: "phys", short: "ศักย์ไฟฟ้า · ความจุ · พลังงานในสนาม", title: "ศักย์ไฟฟ้า ความจุไฟฟ้า และพลังงานในสนาม: V = −∫E·dl ความจุสายโคแอก และ ½εE²", en: "Electric Potential, Capacitance & Field Energy", sym: "−∫E·dl", prefix: "U",
+        summary: "อินทิกรัลตามเส้น V = −∫E·dl ศักย์ของวงแหวนและจานแบบสเกลาร์ ความจุแผ่นขนาน ทรงกลม สายโคแอก (RG-58, สายแรงสูง) สนามสูงสุดที่ผิวตัวนำ พลังงาน ½εE² dV และพลังงานของทรงกลมประจุ" },
+      { slug: "biot-savart-law", part: "phys", short: "สนามแม่เหล็ก · บิโอต์–ซาวาร์ต", title: "กฎของบิโอต์–ซาวาร์ต: สนามแม่เหล็กจากลวดตรง ส่วนโค้ง ขดวงกลม และโซลินอยด์", en: "Biot–Savart Law: Magnetic Field of Currents", sym: "I dl × R̂", prefix: "R",
+        summary: "dB = (μ₀/4π) I dl × R̂/R² ลวดตรงยาวจำกัดและไม่จำกัด ส่วนโค้ง ขดสี่เหลี่ยม ขดวงกลมบนแกน คอยล์เฮล์มโฮลทซ์ โซลินอยด์จากการรวมขด และสนามใต้สายส่ง พร้อมแล็บ 3 มิติ dl × R" },
+      { slug: "ampere-law-inductance", part: "phys", short: "กฎของแอมแปร์ · ฟลักซ์ · ความเหนี่ยวนำ", title: "กฎของแอมแปร์ ฟลักซ์แม่เหล็ก และความเหนี่ยวนำ: ทอรอยด์ สายโคแอก พลังงาน B²/2μ", en: "Ampère's Law, Magnetic Flux & Inductance", sym: "∮B·dl", prefix: "L",
+        summary: "∮B·dl = μ₀I ลวดหนา สายโคแอก โซลินอยด์ ทอรอยด์ ฟลักซ์ผ่านขดข้างลวด (ได้ ln) ความเหนี่ยวนำทอรอยด์และสายโคแอก ความเหนี่ยวนำภายใน μ₀/8π จากพลังงาน ความเหนี่ยวนำร่วม และวงจรแม่เหล็ก" },
+      { slug: "faraday-law", part: "phys", short: "กฎของฟาราเดย์ · แรงเคลื่อนเหนี่ยวนำ", title: "กฎของฟาราเดย์และแรงเคลื่อนไฟฟ้าเหนี่ยวนำ: ฟลักซ์เปลี่ยน ราวเลื่อน ขดหมุน เครื่องกำเนิด", en: "Faraday's Law & Induced EMF", sym: "−dΦ/dt", prefix: "FL",
+        summary: "ℰ = −dΦ/dt ฟลักซ์เปลี่ยนได้สามทาง ราวเลื่อน แท่งหมุน ขดหมุนในสนาม 4.44 fNΦ ขดเคลื่อนออกจากลวดยาว สนามไฟฟ้าเหนี่ยวนำ ∮E·dl กระแสวน และแล็บเครื่องกำเนิด" },
+      { slug: "transformer-integrals", part: "phys", short: "หม้อแปลงไฟฟ้า · Φ = (1/N)∫v dt", title: "หม้อแปลงไฟฟ้าด้วยอินทิกรัล: ฟลักซ์ Φ = (1/N)∫v dt สมการ 4.44 fNΦ กระแสพุ่งเข้า และการสูญเสียในแกน", en: "Transformers through Integrals: Flux, Inrush & Core Loss", sym: "∫v dt", prefix: "TR",
+        summary: "ทำไมหม้อแปลงใช้ไฟ DC ไม่ได้ อินทิเกรตแรงดันได้ฟลักซ์ ออกแบบจำนวนรอบ คลื่นสี่เหลี่ยม ค่าคงที่ของการอินทิเกรตกับกระแสพุ่งเข้า วงจรแม่เหล็ก กระแสกระตุ้น การสูญเสียฮิสเทอรีซิส ∮H dB และกระแสวนในแผ่นเหล็ก" },
+      { slug: "electric-machines-integrals", part: "phys", short: "เครื่องจักรกลไฟฟ้า · ฟลักซ์ต่อขั้ว · แรงบิด", title: "เครื่องจักรกลไฟฟ้าด้วยอินทิกรัล: ฟลักซ์ต่อขั้ว แรงเคลื่อนเหนี่ยวนำ ตัวประกอบขด โคเอเนอร์ยีและแรงบิด", en: "Electric Machines through Integrals: Flux per Pole, EMF & Torque", sym: "∂W′/∂θ", prefix: "MC",
+        summary: "แรงบนตัวนำ ∫I dl × B แรงบิดของขด ฟลักซ์ต่อขั้ว 2B_mℓr ตัวประกอบช่วงขดและตัวประกอบการกระจาย แรงเคลื่อนเครื่องกำเนิด DC และ AC พลังงานกับโคเอเนอร์ยี แรงบิดรีลักแตนซ์ สนามหมุน 3/2 และค่าเฉลี่ยกำลัง" },
     ],
   },
   {
@@ -1195,7 +1217,7 @@ function seriesCount(t, kind) {
     const file = path.join(ROOT, "src/pages/learn", t.slug, s.slug + ".html");
     if (!fs.existsSync(file)) return n;
     const src = fs.readFileSync(file, "utf8");
-    return n + (src.match(kind === "formula" ? /<div class="tf[^"]*" id="[A-Z]\d+[a-z]?"/g : /<div class="wx"/g) || []).length;
+    return n + (src.match(kind === "formula" ? /<div class="tf[^"]*" id="[A-Z]{1,2}\d+[a-z]?"/g : /<div class="wx"/g) || []).length;
   }, 0);
 }
 
@@ -1211,7 +1233,7 @@ function formulaIndex(t) {
     const file = s.hub ? path.join(ROOT, "src/pages/learn", t.slug, "index.html") : path.join(ROOT, "src/pages/learn", t.slug, s.slug + ".html");
     if (!fs.existsSync(file)) return;
     const src = fs.readFileSync(file, "utf8");
-    const re = /<div class="tf[^"]*" id="([A-Z]\d+[a-z]?)" data-k="([^"]*)">\s*<p class="tf-n"><b><span class="fid">[^<]*<\/span>\s*([\s\S]*?)<\/b>([\s\S]*?)<\/p>\s*(?:<div class="wtfig">[\s\S]*?<\/div>\s*)?(\\\[[\s\S]*?\\\])?/g;
+    const re = /<div class="tf[^"]*" id="([A-Z]{1,2}\d+[a-z]?)" data-k="([^"]*)">\s*<p class="tf-n"><b><span class="fid">[^<]*<\/span>\s*([\s\S]*?)<\/b>([\s\S]*?)<\/p>\s*(?:<div class="wtfig">[\s\S]*?<\/div>\s*)?(\\\[[\s\S]*?\\\])?/g;
     let m;
     while ((m = re.exec(src))) {
       const [, id, keys, en, th, tex] = m;

@@ -169,6 +169,23 @@ Figures: `python3 scripts/int_adv_figs.py` fills `<!--FIG:ia-…-->` blocks (`--
 four pages was checked with sympy/mpmath/numpy.
 OG artwork: `images/og-art/<og key>.svg` replaces the big symbol on any share image (scripts/og.py); the hub uses `learn-integral-calculus.svg`.
 
+### Integrals in electromagnetism — part `phys`, pages 5.13–5.22 (added 2026-12-03)
+Supplementary part appended after `use` (no earlier number moved): 5.13 `charge-current-integrals` (C), 5.14 `vectors-3d-em` (V), 5.15 `electric-field-integrals` (E),
+5.16 `gauss-law` (O), 5.17 `electric-potential-capacitance` (U), 5.18 `biot-savart-law` (R), 5.19 `ampere-law-inductance` (L), 5.20 `faraday-law` (FL),
+5.21 `transformer-integrals` (TR), 5.22 `electric-machines-integrals` (MC). Order follows physics 2 (Serway/Halliday/Young) → engineering EM (Hayt/Sadiku/Cheng)
+→ machines (Chapman/Fitzgerald); constants k = 8.99e9, ε₀ = 8.85e-12, μ₀ = 4π e-7. Hub roadmap step 8, intent card `.ic-new`, menu group in `navint`.
+**Formula ids may now have two capital letters** (`[A-Z]{1,2}\d+` in build.mjs) because the chapter ran out of single letters.
+- `assets/em-int.js` (`window.EMI`; copy to `.cjs` for Node): engine `SL` presets + `sliceSum` (rod/ring/disk/arc E, potentials, wire/loop/solenoid B — each checked
+  against its closed form), `gen`, `wireLoop`, `xfmr` (v → Φ = (1/N)∫v dt → B → H via B = Bs·tanh(H/H0)+μ₀H, ±Hc hysteresis), `gap`/`gapEmf`. Widgets:
+  `<div class="emi-qi" data-preset="const|ramp|exp|sine|tri">`, `<div class="emi-slice" data-only="…" data-preset="…" data-n="8">`,
+  `<div class="emi-gen" data-mode="coil|wire">`, `<div class="emi-xfmr" data-preset="sine|inrush|sat|square|dc">`, `<div class="emi-gap" data-mode="pitch|rmf">`.
+  3D scenes added to vec3d.js at load (load vec3d.js before em-int.js): `<div class="v3d" data-scene="emR|emCoord|emSrc|emGauss" data-p='{…}'>`.
+  Styles: "EM INTEGRALS" block in site.css.
+- Figures: `python3 scripts/em_figs.py` fills `<!--FIG:em-…-->` (`--all` redraws, `--preview out.html`).
+- Check: `node scripts/test-em-int.mjs` (engine vs closed forms and every lab-default number in the worked examples, no KaTeX errors, figures filled, sitemap,
+  llms.txt, Markdown copies, FAQPage, unique formula ids, every internal link and anchor). Short URLs `/gauss-law`, `/biot-savart`, `/faraday`, `/transformer`,
+  `/inrush`, `/inductance`, `/electric-machines`, `/rotating-magnetic-field` … in `_redirects`. OG: `python3 scripts/og.py --prefix learn-integral-calculus`.
+
 ## Lecture-style math markup (integral page and future lessons)
 Inside `\( \)` / `\[ \]` you can use: `\hlF{..}` formula used (amber), `\hlP{..}` property used (blue), `\hlU{..}` u-substitution (green), `\hlC{..}` constant C (purple), `\rc{..}` red strike-through, `\carry{2}{6}` strike 6 and write 2 above in red. Worked examples use `<div class="wx">` with `<ol class="steps">`; formula cards use ids (F2, P1, Q11…) so `<a class="tag tf" href="#F2">` links back to them. Polynomial long division uses the `.ldiv` grid (see `src/pages/learn/integral-calculus.html`).
 
