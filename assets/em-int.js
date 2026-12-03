@@ -10,6 +10,9 @@
    Engine (no DOM) is module.exports / window.EMI for scripts/test-em-int.mjs. */
 (function (root) {
   "use strict";
+  var EN_T = {"ไซน์ 230 V ปกติ": "Normal 230 V sine", "สับสวิตช์ตอนแรงดันผ่านศูนย์": "Switch on at a voltage zero", "แรงดันสูงเกิน / ความถี่ต่ำ": "Overvoltage / low frequency", "คลื่นสี่เหลี่ยมจากอินเวอร์เตอร์ (แกนเฟอร์ไรต์)": "Inverter square wave (ferrite core)", "จ่ายไฟ DC เข้าหม้อแปลง": "DC applied to a transformer", "แรงดัน V (rms)": "Voltage V (rms)", "แรงดัน DC": "DC voltage", "แอมพลิจูด ±V": "Amplitude ±V", "ความถี่ f": "Frequency f", "จำนวนรอบขดปฐมภูมิ N": "Primary turns N", "พื้นที่หน้าตัดแกน A": "Core cross-section A", "มุมแรงดันตอนสับสวิตช์": "Voltage angle at switch-on", "ฟลักซ์ค้าง B_r ตอนเริ่ม": "Residual flux B_r at start", "B(t) = (1/NA)∫v dt (T) · v(t) ประ (สเกลย่อ)": "B(t) = (1/NA)∫v dt (T) · v(t) dashed (scaled)", "แรงดันและความหนาแน่นฟลักซ์ในแกนเหล็ก": "Voltage and core flux density", "กระแสกระตุ้น i_m (A)": "Magnetizing current i_m (A)", "กระแสกระตุ้น": "Magnetizing current", "B (T) · วงฮิสเทอรีซิส": "B (T) · hysteresis loop", "วง B-H ของรอบสุดท้าย": "B-H loop of the last cycle", "\\\\Phi(t)=\\\\frac1N\\\\int_0^t V\\\\,dt=\\\\frac{Vt}{N}\\\\ \\\\text{โตไม่หยุด}": "\\\\Phi(t)=\\\\frac1N\\\\int_0^t V\\\\,dt=\\\\frac{Vt}{N}\\\\ \\\\text{grows without limit}", "B_m แบบสภาวะคงตัว": "Steady-state B_m", "B สูงสุดที่เกิดจริง": "Actual peak B", "กระแสกระตุ้นสูงสุด": "Peak magnetizing current", " (พุ่งสูงเพราะแกนอิ่มตัว)": " (spikes because the core saturates)", "พลังงานสูญเสียฮิสเทอรีซิสต่อรอบ": "Hysteresis energy per cycle", "เวลาที่แกนอิ่มตัว": "Time to saturation", "ค่าเฉลี่ยของ B (DC offset)": "Average B (DC offset)", "เวกเตอร์ระยะทาง R = r − r′ จากจุดประจุไปยังจุดที่วัดสนาม": "Distance vector R = r − r′ from the charge to the field point", "ประจุ q": "Charge q", "ประจุ x′": "Charge x′", "ประจุ y′": "Charge y′", "ประจุ z′": "Charge z′", "จุด P x": "Point P x", "จุด P y": "Point P y", "จุด P z": "Point P z", "แสดงองค์ประกอบ ΔX ΔY ΔZ ของ R": "Show the components ΔX ΔY ΔZ of R", "P ทับตำแหน่งประจุ R = 0 สนามไม่นิยาม": "P sits on the charge: R = 0, the field is undefined", "r′ (ตำแหน่งประจุ)": "r′ (charge position)", "r (ตำแหน่ง P)": "r (position of P)", "ลูกศร R เริ่มที่ประจุ (จุดต้นเหตุ) และชี้ไปที่ P (จุดที่ถามหาสนาม) เสมอ ลูกศร E วาดยาวคงที่เพื่อบอกทิศ": "R always starts at the charge (the source point) and points at P (the field point). The E arrow has a fixed length; it shows direction only.", "ระบบพิกัดทรงกระบอกและทรงกลม: เวกเตอร์หน่วยและชิ้นปริมาตร dV": "Cylindrical and spherical coordinates: unit vectors and the volume element dV", "ระบบพิกัด": "Coordinate system", "ทรงกระบอก (ρ, φ, z)": "Cylindrical (ρ, φ, z)", "ทรงกลม (r, θ, φ)": "Spherical (r, θ, φ)", "ρ หรือ r": "ρ or r", "มุม φ (วัดจากแกน x ในระนาบ xy)": "Angle φ (from the x axis in the xy plane)", "z (ทรงกระบอก)": "z (cylindrical)", "มุม θ (วัดจากแกน +z, ทรงกลม)": "Angle θ (from the +z axis, spherical)", "ขนาดชิ้นเล็ก (Δ)": "Element size (Δ)", "แสดงชิ้นปริมาตร dV": "Show the volume element dV", "ขอบทั้งสาม": "The three edges", "ปริมาตรจริงของชิ้นโค้ง": "True volume of the curved element", " m³ (ต่างกัน ": " m³ (difference ", " (ตั้งฉากกันทุกจุด)": " (perpendicular everywhere)", "เวกเตอร์หน่วยของพิกัดโค้งเปลี่ยนทิศตามตำแหน่ง P ลองเปลี่ยน φ แล้วดู a_ρ หมุนตาม ส่วน a_x a_y a_z ของพิกัดฉากชี้ทิศเดิมทุกจุด": "Curvilinear unit vectors change direction with the position of P. Change φ and watch a_ρ turn with it, while a_x a_y a_z of the Cartesian system point the same way everywhere.", "ชิ้นเล็กของประจุหรือกระแส → เวกเตอร์ R → สนามย่อยที่ P": "A small piece of charge or current → vector R → its field at P", "แหล่งกำเนิด": "Source", "วงแหวนประจุ → dE": "Ring of charge → dE", "เส้นประจุตรง → dE": "Straight line charge → dE", "ขดลวดวงกลม → dB": "Circular loop → dB", "ลวดตรงมีกระแส → dB": "Straight current → dB", "ตำแหน่งชิ้นที่เลือก (φ′ หรือ z′)": "Position of the chosen piece (φ′ or z′)", "ระยะจุด P (บนแกน z หรือห่างจากเส้น)": "Distance of P (on the z axis or from the line)", "จำนวนชิ้นเมื่อแสดงทั้งหมด": "Number of pieces when all are shown", "แสดงสนามย่อยจากทุกชิ้น": "Show the field of every piece", "ตามแกน": "axial", "ตั้งฉาก": "transverse", "รวม": "total", "ตำแหน่งชิ้น r′": "Piece position r′", "ทิศ dB ∝ dl × R̂": "Direction dB ∝ dl × R̂", "ทิศ dE ∝ R̂": "Direction dE ∝ R̂", "องค์ประกอบตามแกน / ตั้งฉาก": "Axial / transverse component", "รวม ": "Sum of ", " ชิ้น: ทิศของผลรวม": " pieces: direction of the total", "ส่วนที่ตั้งฉากกับแกนของชิ้นตรงข้ามกันหักล้างกันหมด เหลือแต่ส่วนตามแกน z ลองเปิด ‘แสดงสนามย่อยจากทุกชิ้น’": "The transverse parts of opposite pieces cancel; only the part along the z axis is left. Try ‘Show the field of every piece’.", "ลวดยาวสมมาตรรอบ P ส่วนประกอบตามแนวลวดของชิ้นบนกับชิ้นล่างหักล้างกัน": "The long line is symmetric about P: the components along the line from pieces above and below cancel.", "เกิน B_sat = ": "above B_sat = ", " T แกนอิ่มตัว": " T: the core saturates"};
+  var EN = typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "en";
+  function L(t) { return EN && EN_T[t] != null ? EN_T[t] : t; }
   var K = 8.99e9, EPS0 = 8.85e-12, MU0 = 4 * Math.PI * 1e-7, PI = Math.PI, D2R = PI / 180;
 
   // =========================================================================== engine (pure functions)
@@ -479,11 +482,11 @@
 
   // =========================================================================== 4. transformer core lab
   var XP = {
-    sine: { n: "ไซน์ 230 V ปกติ", wave: "sine", V: 230, f: 50, N: 350, A: 25, ang: 90, Br: 0, tau: 0 },
-    inrush: { n: "สับสวิตช์ตอนแรงดันผ่านศูนย์", wave: "sine", V: 230, f: 50, N: 350, A: 25, ang: 0, Br: 0, tau: 0 },
-    sat: { n: "แรงดันสูงเกิน / ความถี่ต่ำ", wave: "sine", V: 300, f: 40, N: 350, A: 25, ang: 90, Br: 0, tau: 0 },
-    square: { n: "คลื่นสี่เหลี่ยมจากอินเวอร์เตอร์ (แกนเฟอร์ไรต์)", wave: "square", V: 48, f: 20000, N: 20, A: 1.0, ang: 0, Br: 0, tau: 0, Bs: 0.4, Hc: 15, lc: 0.08 },
-    dc: { n: "จ่ายไฟ DC เข้าหม้อแปลง", wave: "dc", V: 12, f: 50, N: 350, A: 25, ang: 0, Br: 0, tau: 0 }
+    sine: { n: L("ไซน์ 230 V ปกติ"), wave: "sine", V: 230, f: 50, N: 350, A: 25, ang: 90, Br: 0, tau: 0 },
+    inrush: { n: L("สับสวิตช์ตอนแรงดันผ่านศูนย์"), wave: "sine", V: 230, f: 50, N: 350, A: 25, ang: 0, Br: 0, tau: 0 },
+    sat: { n: L("แรงดันสูงเกิน / ความถี่ต่ำ"), wave: "sine", V: 300, f: 40, N: 350, A: 25, ang: 90, Br: 0, tau: 0 },
+    square: { n: L("คลื่นสี่เหลี่ยมจากอินเวอร์เตอร์ (แกนเฟอร์ไรต์)"), wave: "square", V: 48, f: 20000, N: 20, A: 1.0, ang: 0, Br: 0, tau: 0, Bs: 0.4, Hc: 15, lc: 0.08 },
+    dc: { n: L("จ่ายไฟ DC เข้าหม้อแปลง"), wave: "dc", V: 12, f: 50, N: 350, A: 25, ang: 0, Br: 0, tau: 0 }
   };
   function initXfmr(box) {
     var st = { k: XP[box.dataset.preset] ? box.dataset.preset : "sine", Bs: 1.6, Hc: 40, lc: 0.4 };
@@ -491,10 +494,10 @@
     load(st.k);
     function shell() {
       box.innerHTML = chips(Object.keys(XP).map(function (k) { return [k, XP[k].n]; }), "k", st.k) +
-        slider("V", st.wave === "sine" ? "แรงดัน V (rms)" : st.wave === "dc" ? "แรงดัน DC" : "แอมพลิจูด ±V", 1, st.wave === "square" ? 400 : 400, 1, st.V, "V") +
-        (st.wave === "dc" ? "" : slider("f", "ความถี่ f", st.wave === "square" ? 1000 : 10, st.wave === "square" ? 100000 : 400, st.wave === "square" ? 1000 : 1, st.f, "Hz")) +
-        slider("N", "จำนวนรอบขดปฐมภูมิ N", 2, 1000, 1, st.N) + slider("A", "พื้นที่หน้าตัดแกน A", 0.2, 60, 0.1, st.A, "cm²") +
-        (st.wave === "sine" ? slider("ang", "มุมแรงดันตอนสับสวิตช์", 0, 180, 5, st.ang, "°") + slider("Br", "ฟลักซ์ค้าง B_r ตอนเริ่ม", -1.2, 1.2, 0.05, st.Br, "T") : "") +
+        slider("V", st.wave === "sine" ? L("แรงดัน V (rms)") : st.wave === "dc" ? L("แรงดัน DC") : L("แอมพลิจูด ±V"), 1, st.wave === "square" ? 400 : 400, 1, st.V, "V") +
+        (st.wave === "dc" ? "" : slider("f", L("ความถี่ f"), st.wave === "square" ? 1000 : 10, st.wave === "square" ? 100000 : 400, st.wave === "square" ? 1000 : 1, st.f, "Hz")) +
+        slider("N", L("จำนวนรอบขดปฐมภูมิ N"), 2, 1000, 1, st.N) + slider("A", L("พื้นที่หน้าตัดแกน A"), 0.2, 60, 0.1, st.A, "cm²") +
+        (st.wave === "sine" ? slider("ang", L("มุมแรงดันตอนสับสวิตช์"), 0, 180, 5, st.ang, "°") + slider("Br", L("ฟลักซ์ค้าง B_r ตอนเริ่ม"), -1.2, 1.2, 0.05, st.Br, "T") : "") +
         '<div class="emi-p1"></div><div class="emi-xrow"><div class="emi-p2"></div><div class="emi-p3"></div></div><div class="emi-info"></div>';
       bindSliders(box, st, draw); draw();
     }
@@ -507,21 +510,21 @@
       var vmax = Math.max.apply(null, r.v.map(Math.abs)) || 1, Bmx = Math.max(r.Bpk, st.Bs * 1.1);
       var vs = t.map(function (x, i) { return [x * ms, r.v[i] / vmax * Bmx]; }), bs = t.map(function (x, i) { return [x * ms, Math.max(-4, Math.min(4, r.B[i]))]; });
       p1.innerHTML = MK.plot({ w: W, h: 200, xmin: 0, xmax: t[t.length - 1] * ms, ymin: -Math.min(4, Bmx) * 1.15, ymax: Math.min(4, Bmx) * 1.15, series: [{ pts: vs, color: "var(--ink-3)", width: 1.4, dash: "5 4" }, { pts: bs, color: "var(--accent)", width: 2.4 }],
-        hlines: [{ y: st.Bs, color: "var(--signal)", label: "B_sat" }, { y: -st.Bs, color: "var(--signal)" }], xlabel: "t (" + tu + ")", ylabel: "B(t) = (1/NA)∫v dt (T) · v(t) ประ (สเกลย่อ)", id: MK.uid("x1"), label: "แรงดันและความหนาแน่นฟลักซ์ในแกนเหล็ก" });
+        hlines: [{ y: st.Bs, color: "var(--signal)", label: "B_sat" }, { y: -st.Bs, color: "var(--signal)" }], xlabel: "t (" + tu + ")", ylabel: L("B(t) = (1/NA)∫v dt (T) · v(t) ประ (สเกลย่อ)"), id: MK.uid("x1"), label: L("แรงดันและความหนาแน่นฟลักซ์ในแกนเหล็ก") });
       var imax = Math.min(r.ipk, 1e4), is = t.map(function (x, i) { return [x * ms, r.i[i]]; });
-      box.querySelector(".emi-p2").innerHTML = MK.plot({ w: W2, h: 200, xmin: 0, xmax: t[t.length - 1] * ms, ymin: -imax * 1.1 - 1e-6, ymax: imax * 1.1 + 1e-6, series: [{ pts: is, color: "var(--signal)" }], xlabel: "t (" + tu + ")", ylabel: "กระแสกระตุ้น i_m (A)", id: MK.uid("x2"), label: "กระแสกระตุ้น" });
+      box.querySelector(".emi-p2").innerHTML = MK.plot({ w: W2, h: 200, xmin: 0, xmax: t[t.length - 1] * ms, ymin: -imax * 1.1 - 1e-6, ymax: imax * 1.1 + 1e-6, series: [{ pts: is, color: "var(--signal)" }], xlabel: "t (" + tu + ")", ylabel: L("กระแสกระตุ้น i_m (A)"), id: MK.uid("x2"), label: L("กระแสกระตุ้น") });
       var last = Math.max(0, t.length - 361), hb = []; for (var i = last; i < t.length; i++) hb.push([r.H[i], r.B[i]]);
       var hmax = Math.max.apply(null, hb.map(function (q) { return Math.abs(q[0]); })) || 1;
-      box.querySelector(".emi-p3").innerHTML = MK.plot({ w: W2, h: 200, xmin: -hmax * 1.1, xmax: hmax * 1.1, ymin: -Math.min(4, Bmx) * 1.1, ymax: Math.min(4, Bmx) * 1.1, series: [{ pts: hb, color: "var(--ok)", width: 2.2 }], xlabel: "H (A/m)", ylabel: "B (T) · วงฮิสเทอรีซิส", xticks: 4, id: MK.uid("x3"), label: "วง B-H ของรอบสุดท้าย" });
+      box.querySelector(".emi-p3").innerHTML = MK.plot({ w: W2, h: 200, xmin: -hmax * 1.1, xmax: hmax * 1.1, ymin: -Math.min(4, Bmx) * 1.1, ymax: Math.min(4, Bmx) * 1.1, series: [{ pts: hb, color: "var(--ok)", width: 2.2 }], xlabel: "H (A/m)", ylabel: L("B (T) · วงฮิสเทอรีซิส"), xticks: 4, id: MK.uid("x3"), label: L("วง B-H ของรอบสุดท้าย") });
       var sat = r.Bpk > st.Bs, info = box.querySelector(".emi-info"), Ac = st.A * 1e-4, vol = Ac * st.lc;
       var tex = st.wave === "sine" ? "\\Phi(t)=\\frac1N\\int v\\,dt=\\frac{V_m}{N\\omega}\\big[\\cos\\alpha-\\cos(\\omega t+\\alpha)\\big]+\\Phi_r,\\qquad B_m=\\frac{V_{rms}}{4.44\\,fNA}" :
-        st.wave === "square" ? "\\Delta B=\\frac{1}{NA}\\int_0^{T/2}V\\,dt=\\frac{V}{2fNA}\\quad\\Rightarrow\\quad B_m=\\frac{V}{4fNA}" : "\\Phi(t)=\\frac1N\\int_0^t V\\,dt=\\frac{Vt}{N}\\ \\text{โตไม่หยุด}";
+        st.wave === "square" ? "\\Delta B=\\frac{1}{NA}\\int_0^{T/2}V\\,dt=\\frac{V}{2fNA}\\quad\\Rightarrow\\quad B_m=\\frac{V}{4fNA}" : (EN ? "\\Phi(t)=\\frac1N\\int_0^t V\\,dt=\\frac{Vt}{N}\\ \\text{grows without limit}" : "\\Phi(t)=\\frac1N\\int_0^t V\\,dt=\\frac{Vt}{N}\\ \\text{โตไม่หยุด}");
       info.innerHTML = '<div class="lap-eq">' + T(tex, true) + "</div>" + '<div class="emi-grid">' +
-        (isFinite(r.Bm) ? row("B_m แบบสภาวะคงตัว", sci(r.Bm, 4) + " T") : "") + row("B สูงสุดที่เกิดจริง", "<b>" + sci(r.Bpk, 4) + " T</b>" + (sat ? " · <span class=\"emi-bad\">เกิน B_sat = " + st.Bs + " T แกนอิ่มตัว</span>" : ""), "emi-key") +
-        row("กระแสกระตุ้นสูงสุด", sci(r.ipk, 4) + " A" + (sat ? " (พุ่งสูงเพราะแกนอิ่มตัว)" : "")) +
-        (st.wave !== "dc" ? row("พลังงานสูญเสียฮิสเทอรีซิสต่อรอบ", "V_core·∮H dB = " + sci(vol * r.loopE, 3) + " J → " + sci(vol * r.loopE * st.f, 3) + " W") : row("เวลาที่แกนอิ่มตัว", sci(st.Bs * st.N * Ac / st.V * 1000, 3) + " ms")) +
-        (st.wave === "sine" ? row("ค่าเฉลี่ยของ B (DC offset)", sci(Math.abs(r.offset) < 1e-6 ? 0 : r.offset, 3) + " T") : "") + "</div>" +
-        '<p class="lap-help">แกนจำลอง: เหล็กซิลิคอน B_sat ≈ ' + st.Bs + " T ความยาวเส้นทางแม่เหล็ก " + st.lc + " m แรงบังคับ H_c = " + st.Hc + " A/m ไม่คิดความต้านทานขดลวดและรีแอกแตนซ์รั่ว ค่ากระแสพุ่งในแล็บจึงสูงเกินจริง และไม่ลดลงตามเวลา (ของจริงถูกจำกัดและค่อย ๆ ลดลงในหลายสิบรอบ)</p>";
+        (isFinite(r.Bm) ? row(L("B_m แบบสภาวะคงตัว"), sci(r.Bm, 4) + " T") : "") + row(L("B สูงสุดที่เกิดจริง"), "<b>" + sci(r.Bpk, 4) + " T</b>" + (sat ? " · <span class=\"emi-bad\">" + L("เกิน B_sat = ") + st.Bs + L(" T แกนอิ่มตัว") + "</span>" : ""), "emi-key") +
+        row(L("กระแสกระตุ้นสูงสุด"), sci(r.ipk, 4) + " A" + (sat ? L(" (พุ่งสูงเพราะแกนอิ่มตัว)") : "")) +
+        (st.wave !== "dc" ? row(L("พลังงานสูญเสียฮิสเทอรีซิสต่อรอบ"), "V_core·∮H dB = " + sci(vol * r.loopE, 3) + " J → " + sci(vol * r.loopE * st.f, 3) + " W") : row(L("เวลาที่แกนอิ่มตัว"), sci(st.Bs * st.N * Ac / st.V * 1000, 3) + " ms")) +
+        (st.wave === "sine" ? row(L("ค่าเฉลี่ยของ B (DC offset)"), sci(Math.abs(r.offset) < 1e-6 ? 0 : r.offset, 3) + " T") : "") + "</div>" +
+        '<p class="lap-help">' + (EN ? "Model core: B_sat ≈ " + st.Bs + " T, magnetic path " + st.lc + " m, coercive force H_c = " + st.Hc + " A/m. Winding resistance and leakage reactance are ignored, so the inrush current here is higher than in reality and does not decay (a real one is limited and dies away over tens of cycles)." : "แกนจำลอง: เหล็กซิลิคอน B_sat ≈ " + st.Bs + " T ความยาวเส้นทางแม่เหล็ก " + st.lc + " m แรงบังคับ H_c = " + st.Hc + " A/m ไม่คิดความต้านทานขดลวดและรีแอกแตนซ์รั่ว ค่ากระแสพุ่งในแล็บจึงสูงเกินจริง และไม่ลดลงตามเวลา (ของจริงถูกจำกัดและค่อย ๆ ลดลงในหลายสิบรอบ)") + "</p>";
     }
     box.addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b && b.tagName === "BUTTON") { load(b.getAttribute("data-k")); shell(); } });
     onWidth(box, draw); shell();
@@ -588,14 +591,14 @@
     function circle(c, u, w, r, n, a0, a1) { var out = []; a0 = a0 || 0; a1 = a1 == null ? 2 * PI : a1; for (var i = 0; i <= n; i++) { var t = a0 + (a1 - a0) * i / n; out.push(m.add(c, m.add(m.sc(u, r * Math.cos(t)), m.sc(w, r * Math.sin(t))))); } return out; }
     return {
       emR: {
-        t: "เวกเตอร์ระยะทาง R = r − r′ จากจุดประจุไปยังจุดที่วัดสนาม",
-        ctl: [C("q", "ประจุ q", -10, 10, 0.5, 5, "nC"), C("sx", "ประจุ x′", -3, 3, 0.5, 1, "m"), C("sy", "ประจุ y′", -3, 3, 0.5, 2, "m"), C("sz", "ประจุ z′", -3, 3, 0.5, -1, "m"),
-          C("px", "จุด P x", -4, 4, 0.5, 3, "m"), C("py", "จุด P y", -4, 4, 0.5, -1, "m"), C("pz", "จุด P z", -4, 4, 0.5, 5, "m"), { k: "comp", l: "แสดงองค์ประกอบ ΔX ΔY ΔZ ของ R", type: "chk", v: true }],
+        t: L("เวกเตอร์ระยะทาง R = r − r′ จากจุดประจุไปยังจุดที่วัดสนาม"),
+        ctl: [C("q", L("ประจุ q"), -10, 10, 0.5, 5, "nC"), C("sx", L("ประจุ x′"), -3, 3, 0.5, 1, "m"), C("sy", L("ประจุ y′"), -3, 3, 0.5, 2, "m"), C("sz", L("ประจุ z′"), -3, 3, 0.5, -1, "m"),
+          C("px", L("จุด P x"), -4, 4, 0.5, 3, "m"), C("py", L("จุด P y"), -4, 4, 0.5, -1, "m"), C("pz", L("จุด P z"), -4, 4, 0.5, 5, "m"), { k: "comp", l: L("แสดงองค์ประกอบ ΔX ΔY ΔZ ของ R"), type: "chk", v: true }],
         f: function (p) {
           var S = [p.sx, p.sy, p.sz], P = [p.px, p.py, p.pz], R = m.sub(P, S), d = m.norm(R), items = [];
           items.push({ t: "arrow", a: [0, 0, 0], b: S, c: "c7", label: "r′", thin: 1, dash: 1 }, { t: "arrow", a: [0, 0, 0], b: P, c: "c7", label: "r", thin: 1 },
             { t: "pt", p: S, c: p.q >= 0 ? "c6" : "c1", r: 7, label: "q" + (p.q >= 0 ? "+" : "−") }, { t: "pt", p: P, c: "c2", label: "P" });
-          if (d < 1e-9) return { items: items, range: 5, out: r3("⚠", "P ทับตำแหน่งประจุ R = 0 สนามไม่นิยาม", "v3-bad") };
+          if (d < 1e-9) return { items: items, range: 5, out: r3("⚠", L("P ทับตำแหน่งประจุ R = 0 สนามไม่นิยาม"), "v3-bad") };
           items.push({ t: "arrow", a: S, b: P, c: "c1", label: "R = r − r′", w: 1.2, lpos: 0.55 });
           var u = m.unit(R), E = m.sc(u, K * p.q * 1e-9 / (d * d));
           items.push({ t: "arrow", a: P, b: m.add(P, m.sc(u, 1.4 * (p.q >= 0 ? 1 : -1))), c: "c2", label: "E", w: 1.3 });
@@ -605,17 +608,17 @@
               { t: "text", p: m.sc(m.add(S, A), 0.5), txt: "ΔX=" + num(R[0], 3), c: "c4", small: 1, dy: 14 }, { t: "text", p: m.sc(m.add(A, B), 0.5), txt: "ΔY=" + num(R[1], 3), c: "c3", small: 1, dy: 14 }, { t: "text", p: m.sc(m.add(B, P), 0.5), txt: "ΔZ=" + num(R[2], 3), c: "c5", small: 1, dx: 8 });
           }
           var range = Math.max(4, Math.abs(p.sx), Math.abs(p.sy), Math.abs(p.sz), Math.abs(p.px), Math.abs(p.py), Math.abs(p.pz)) + 0.5;
-          var out = r3("r′ (ตำแหน่งประจุ)", vec(S)) + r3("r (ตำแหน่ง P)", vec(P)) + r3("R = r − r′", "<b>" + vec(R) + " m</b>", "v3-key") +
+          var out = r3(L("r′ (ตำแหน่งประจุ)"), vec(S)) + r3(L("r (ตำแหน่ง P)"), vec(P)) + r3("R = r − r′", "<b>" + vec(R) + " m</b>", "v3-key") +
             r3("|R| = √(ΔX² + ΔY² + ΔZ²)", "√(" + num(R[0] * R[0], 4) + " + " + num(R[1] * R[1], 4) + " + " + num(R[2] * R[2], 4) + ") = " + num(d, 5) + " m") +
             r3("R̂ = R / |R|", vec(u, 4)) + r3("E = k q R̂ / |R|²", "<b>" + vec(E, 4) + " N/C</b>", "v3-key") + r3("|E|", num(m.norm(E), 4) + " N/C");
-          return { items: items, range: range, out: out, note: "ลูกศร R เริ่มที่ประจุ (จุดต้นเหตุ) และชี้ไปที่ P (จุดที่ถามหาสนาม) เสมอ ลูกศร E วาดยาวคงที่เพื่อบอกทิศ" };
+          return { items: items, range: range, out: out, note: L("ลูกศร R เริ่มที่ประจุ (จุดต้นเหตุ) และชี้ไปที่ P (จุดที่ถามหาสนาม) เสมอ ลูกศร E วาดยาวคงที่เพื่อบอกทิศ") };
         }
       },
       emCoord: {
-        t: "ระบบพิกัดทรงกระบอกและทรงกลม: เวกเตอร์หน่วยและชิ้นปริมาตร dV",
-        ctl: [{ k: "sys", l: "ระบบพิกัด", type: "sel", o: [["cyl", "ทรงกระบอก (ρ, φ, z)"], ["sph", "ทรงกลม (r, θ, φ)"]], v: "cyl" },
-          C("r", "ρ หรือ r", 0.3, 2.5, 0.05, 1.5, "m"), C("phi", "มุม φ (วัดจากแกน x ในระนาบ xy)", 0, 360, 5, 40, "°"), C("z", "z (ทรงกระบอก)", -1.5, 1.5, 0.05, 0.8, "m"), C("th", "มุม θ (วัดจากแกน +z, ทรงกลม)", 5, 175, 5, 55, "°"),
-          C("d", "ขนาดชิ้นเล็ก (Δ)", 0.05, 0.5, 0.01, 0.3), { k: "box", l: "แสดงชิ้นปริมาตร dV", type: "chk", v: true }],
+        t: L("ระบบพิกัดทรงกระบอกและทรงกลม: เวกเตอร์หน่วยและชิ้นปริมาตร dV"),
+        ctl: [{ k: "sys", l: L("ระบบพิกัด"), type: "sel", o: [["cyl", L("ทรงกระบอก (ρ, φ, z)")], ["sph", L("ทรงกลม (r, θ, φ)")]], v: "cyl" },
+          C("r", L("ρ หรือ r"), 0.3, 2.5, 0.05, 1.5, "m"), C("phi", L("มุม φ (วัดจากแกน x ในระนาบ xy)"), 0, 360, 5, 40, "°"), C("z", L("z (ทรงกระบอก)"), -1.5, 1.5, 0.05, 0.8, "m"), C("th", L("มุม θ (วัดจากแกน +z, ทรงกลม)"), 5, 175, 5, 55, "°"),
+          C("d", L("ขนาดชิ้นเล็ก (Δ)"), 0.05, 0.5, 0.01, 0.3), { k: "box", l: L("แสดงชิ้นปริมาตร dV"), type: "chk", v: true }],
         show: function (p) { return p.sys === "cyl" ? ["r", "phi", "z", "d"] : ["r", "phi", "th", "d"]; },
         f: function (p) {
           var f = p.phi * D2R, items = [], P, U, out, d = p.d, dphi = d / Math.max(p.r, 0.3), eR, eF, eZ;
@@ -636,8 +639,8 @@
             }
             var exactV = ((p.r + d) * (p.r + d) - p.r * p.r) / 2 * dphi * d, approx = p.r * d * dphi * d;
             out = r3("(x, y, z)", vec(P, 4)) + r3("x = ρ cos φ, y = ρ sin φ", num(p.r, 3) + "·cos " + p.phi + "° , " + num(p.r, 3) + "·sin " + p.phi + "°") +
-              r3("ขอบทั้งสาม", "dρ = " + num(d, 3) + " · ρ dφ = " + num(p.r * dphi, 3) + " · dz = " + num(d, 3)) + r3("dV ≈ ρ dρ dφ dz", "<b>" + num(approx, 4) + " m³</b>", "v3-key") +
-              r3("ปริมาตรจริงของชิ้นโค้ง", num(exactV, 4) + " m³ (ต่างกัน " + num((approx - exactV) / exactV * 100, 3) + " %)") + r3("a_ρ · a_φ", num(m.dot(eR, eF), 3) + " (ตั้งฉากกันทุกจุด)");
+              r3(L("ขอบทั้งสาม"), "dρ = " + num(d, 3) + " · ρ dφ = " + num(p.r * dphi, 3) + " · dz = " + num(d, 3)) + r3("dV ≈ ρ dρ dφ dz", "<b>" + num(approx, 4) + " m³</b>", "v3-key") +
+              r3(L("ปริมาตรจริงของชิ้นโค้ง"), num(exactV, 4) + L(" m³ (ต่างกัน ") + num((approx - exactV) / exactV * 100, 3) + " %)") + r3("a_ρ · a_φ", num(m.dot(eR, eF), 3) + L(" (ตั้งฉากกันทุกจุด)"));
           } else {
             var t = p.th * D2R; P = [p.r * Math.sin(t) * Math.cos(f), p.r * Math.sin(t) * Math.sin(f), p.r * Math.cos(t)];
             eR = [Math.sin(t) * Math.cos(f), Math.sin(t) * Math.sin(f), Math.cos(t)]; var eT = [Math.cos(t) * Math.cos(f), Math.cos(t) * Math.sin(f), -Math.sin(t)]; eF = [-Math.sin(f), Math.cos(f), 0];
@@ -657,18 +660,18 @@
             }
             var ex2 = (Math.pow(p.r + d, 3) - Math.pow(p.r, 3)) / 3 * (Math.cos(t) - Math.cos(t + dth)) * dph, ap2 = p.r * p.r * Math.sin(t) * d * dth * dph;
             out = r3("(x, y, z)", vec(P, 4)) + r3("x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ", "θ = " + p.th + "°, φ = " + p.phi + "°") +
-              r3("ขอบทั้งสาม", "dr = " + num(d, 3) + " · r dθ = " + num(p.r * dth, 3) + " · r sinθ dφ = " + num(p.r * Math.sin(t) * dph, 3)) + r3("dV ≈ r² sinθ dr dθ dφ", "<b>" + num(ap2, 4) + " m³</b>", "v3-key") +
-              r3("ปริมาตรจริงของชิ้นโค้ง", num(ex2, 4) + " m³ (ต่างกัน " + num((ap2 - ex2) / ex2 * 100, 3) + " %)") + r3("a_r · a_θ, a_θ · a_φ", num(m.dot(eR, eT), 3) + ", " + num(m.dot(eT, eF), 3));
+              r3(L("ขอบทั้งสาม"), "dr = " + num(d, 3) + " · r dθ = " + num(p.r * dth, 3) + " · r sinθ dφ = " + num(p.r * Math.sin(t) * dph, 3)) + r3("dV ≈ r² sinθ dr dθ dφ", "<b>" + num(ap2, 4) + " m³</b>", "v3-key") +
+              r3(L("ปริมาตรจริงของชิ้นโค้ง"), num(ex2, 4) + L(" m³ (ต่างกัน ") + num((ap2 - ex2) / ex2 * 100, 3) + " %)") + r3("a_r · a_θ, a_θ · a_φ", num(m.dot(eR, eT), 3) + ", " + num(m.dot(eT, eF), 3));
           }
           items.push({ t: "pt", p: P, c: "c2", label: "P" });
           U.forEach(function (u) { items.push({ t: "arrow", a: P, b: m.add(P, m.sc(u[1], 0.75)), c: u[2], label: u[0], w: 1.05 }); });
-          return { items: items, range: 2.6, out: out, note: "เวกเตอร์หน่วยของพิกัดโค้งเปลี่ยนทิศตามตำแหน่ง P ลองเปลี่ยน φ แล้วดู a_ρ หมุนตาม ส่วน a_x a_y a_z ของพิกัดฉากชี้ทิศเดิมทุกจุด" };
+          return { items: items, range: 2.6, out: out, note: L("เวกเตอร์หน่วยของพิกัดโค้งเปลี่ยนทิศตามตำแหน่ง P ลองเปลี่ยน φ แล้วดู a_ρ หมุนตาม ส่วน a_x a_y a_z ของพิกัดฉากชี้ทิศเดิมทุกจุด") };
         }
       },
       emSrc: {
-        t: "ชิ้นเล็กของประจุหรือกระแส → เวกเตอร์ R → สนามย่อยที่ P",
-        ctl: [{ k: "shape", l: "แหล่งกำเนิด", type: "sel", o: [["ring", "วงแหวนประจุ → dE"], ["line", "เส้นประจุตรง → dE"], ["loop", "ขดลวดวงกลม → dB"], ["wire", "ลวดตรงมีกระแส → dB"]], v: "ring" },
-          C("s", "ตำแหน่งชิ้นที่เลือก (φ′ หรือ z′)", 0, 360, 5, 30), C("h", "ระยะจุด P (บนแกน z หรือห่างจากเส้น)", 0.2, 2.5, 0.05, 1.2, "m"), C("n", "จำนวนชิ้นเมื่อแสดงทั้งหมด", 4, 36, 1, 12), { k: "all", l: "แสดงสนามย่อยจากทุกชิ้น", type: "chk", v: false }],
+        t: L("ชิ้นเล็กของประจุหรือกระแส → เวกเตอร์ R → สนามย่อยที่ P"),
+        ctl: [{ k: "shape", l: L("แหล่งกำเนิด"), type: "sel", o: [["ring", L("วงแหวนประจุ → dE")], ["line", L("เส้นประจุตรง → dE")], ["loop", L("ขดลวดวงกลม → dB")], ["wire", L("ลวดตรงมีกระแส → dB")]], v: "ring" },
+          C("s", L("ตำแหน่งชิ้นที่เลือก (φ′ หรือ z′)"), 0, 360, 5, 30), C("h", L("ระยะจุด P (บนแกน z หรือห่างจากเส้น)"), 0.2, 2.5, 0.05, 1.2, "m"), C("n", L("จำนวนชิ้นเมื่อแสดงทั้งหมด"), 4, 36, 1, 12), { k: "all", l: L("แสดงสนามย่อยจากทุกชิ้น"), type: "chk", v: false }],
         f: function (p) {
           var a = 1, items = [], P, pieces = [], isB = p.shape === "loop" || p.shape === "wire", out;
           if (p.shape === "ring" || p.shape === "loop") {
@@ -689,18 +692,18 @@
           if (isB) items.push({ t: "arrow", a: sel.s, b: m.add(sel.s, m.sc(sel.dl, 0.6)), c: "c2", label: "dl", w: 0.9 });
           var dFv = m.sc(m.unit(dF), 0.9), ax = m.sc(axis, m.dot(dFv, axis)), tr = m.sub(dFv, ax);
           items.push({ t: "arrow", a: P, b: m.add(P, dFv), c: "c4", label: isB ? "dB" : "dE", w: 1.1 });
-          if (m.norm(tr) > 1e-6) items.push({ t: "arrow", a: P, b: m.add(P, ax), c: "c3", label: "ตามแกน", thin: 1, w: 0.8 }, { t: "arrow", a: m.add(P, ax), b: m.add(P, dFv), c: "c5", label: "ตั้งฉาก", thin: 1, w: 0.7, dash: 1 });
+          if (m.norm(tr) > 1e-6) items.push({ t: "arrow", a: P, b: m.add(P, ax), c: "c3", label: L("ตามแกน"), thin: 1, w: 0.8 }, { t: "arrow", a: m.add(P, ax), b: m.add(P, dFv), c: "c5", label: L("ตั้งฉาก"), thin: 1, w: 0.7, dash: 1 });
           var sum = [0, 0, 0];
           pieces.forEach(function (pc) { sum = m.add(sum, field(pc)); });
           if (p.all) {
             var big = 0; pieces.forEach(function (pc) { big = Math.max(big, m.norm(field(pc))); });
             pieces.forEach(function (pc) { var fv = field(pc); items.push({ t: "pt", p: pc.s, c: "c7", r: 2.5 }, { t: "arrow", a: P, b: m.add(P, m.sc(fv, 0.7 / big)), c: "c7", thin: 1, w: 0.6 }); });
-            items.push({ t: "arrow", a: P, b: m.add(P, m.sc(m.unit(sum), 1.3)), c: "c2", label: "รวม", w: 1.4 });
+            items.push({ t: "arrow", a: P, b: m.add(P, m.sc(m.unit(sum), 1.3)), c: "c2", label: L("รวม"), w: 1.4 });
           }
-          out = r3("ตำแหน่งชิ้น r′", vec(sel.s, 3)) + r3("R = r − r′", vec(R, 3) + " · |R| = " + num(m.norm(R), 4)) +
-            r3(isB ? "ทิศ dB ∝ dl × R̂" : "ทิศ dE ∝ R̂", vec(m.unit(dF), 3)) + r3("องค์ประกอบตามแกน / ตั้งฉาก", num(m.dot(m.unit(dF), axis), 3) + " / " + num(m.norm(m.sub(m.unit(dF), m.sc(axis, m.dot(m.unit(dF), axis)))), 3)) +
-            r3("รวม " + p.n + " ชิ้น: ทิศของผลรวม", "<b>" + vec(m.unit(sum), 3) + "</b>", "v3-key");
-          return { items: items, range: 2.2, out: out, note: (p.shape === "ring" || p.shape === "loop") ? "ส่วนที่ตั้งฉากกับแกนของชิ้นตรงข้ามกันหักล้างกันหมด เหลือแต่ส่วนตามแกน z ลองเปิด ‘แสดงสนามย่อยจากทุกชิ้น’" : "ลวดยาวสมมาตรรอบ P ส่วนประกอบตามแนวลวดของชิ้นบนกับชิ้นล่างหักล้างกัน" };
+          out = r3(L("ตำแหน่งชิ้น r′"), vec(sel.s, 3)) + r3("R = r − r′", vec(R, 3) + " · |R| = " + num(m.norm(R), 4)) +
+            r3(isB ? L("ทิศ dB ∝ dl × R̂") : L("ทิศ dE ∝ R̂"), vec(m.unit(dF), 3)) + r3(L("องค์ประกอบตามแกน / ตั้งฉาก"), num(m.dot(m.unit(dF), axis), 3) + " / " + num(m.norm(m.sub(m.unit(dF), m.sc(axis, m.dot(m.unit(dF), axis)))), 3)) +
+            r3(L("รวม ") + p.n + L(" ชิ้น: ทิศของผลรวม"), "<b>" + vec(m.unit(sum), 3) + "</b>", "v3-key");
+          return { items: items, range: 2.2, out: out, note: (p.shape === "ring" || p.shape === "loop") ? L("ส่วนที่ตั้งฉากกับแกนของชิ้นตรงข้ามกันหักล้างกันหมด เหลือแต่ส่วนตามแกน z ลองเปิด ‘แสดงสนามย่อยจากทุกชิ้น’") : L("ลวดยาวสมมาตรรอบ P ส่วนประกอบตามแนวลวดของชิ้นบนกับชิ้นล่างหักล้างกัน") };
         }
       },
       emGauss: {

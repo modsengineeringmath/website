@@ -86,5 +86,23 @@ for (const slug of SLUGS) {
   }
   for (const m of html.matchAll(/href="#([^"]+)"/g)) ok(own.has(m[1]), `${slug}: own anchor #${m[1]}`);
 }
+// ---- English editions (stand-alone pages paired by "alt")
+for (const slug of ["vectors-3d-em", "transformer-integrals"]) {
+  const f = path.join(ROOT, `en/learn/integral-calculus/${slug}/index.html`);
+  ok(fs.existsSync(f), `en ${slug} built`);
+  const html = fs.readFileSync(f, "utf8");
+  ok(!html.includes("katex-error"), `en ${slug} has no KaTeX errors`);
+  const art = html.slice(html.indexOf("<article"), html.indexOf("</article>")).replace(/<[^>]+>/g, " ").replace("ภาษาไทย", "");
+  ok(!/[\u0E00-\u0E7F]/.test(art), `en ${slug} has no Thai text in the article`);
+  ok(html.includes(`hreflang="th" href="https://modsengineeringmath.com/learn/integral-calculus/${slug}/"`), `en ${slug} hreflang th`);
+  ok(fs.readFileSync(path.join(ROOT, `learn/integral-calculus/${slug}/index.html`), "utf8").includes(`hreflang="en" href="https://modsengineeringmath.com/en/learn/integral-calculus/${slug}/"`), `th ${slug} hreflang en`);
+  ok(sitemap.includes(`/en/learn/integral-calculus/${slug}/`) && llms.includes(`/en/learn/integral-calculus/${slug}/`), `en ${slug} in sitemap and llms.txt`);
+  ok(/"@type":\s*"FAQPage"/.test(html), `en ${slug} FAQPage`);
+  for (const m of html.matchAll(/href="(\/[^"#?]*)(#[^"]*)?"/g)) {
+    const p = m[1];
+    if (/\.(css|js|png|jpg|webp|svg|ico|xml|txt|json|md|webmanifest)$/.test(p)) continue;
+    ok(fs.existsSync(path.join(ROOT, p, "index.html")) || redirects.has(p.replace(/\/$/, "")) || fs.existsSync(path.join(ROOT, p)), `en ${slug}: link ${p}`);
+  }
+}
 console.log(fails ? `${fails} of ${checks} checks failed` : `all ${checks} checks passed`);
 process.exit(fails ? 1 : 0);

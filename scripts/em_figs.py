@@ -670,6 +670,42 @@ def machine():
     return c.svg()
 
 
+# ---------------------------------------------------------------- English editions (keys "<key>-en"): same drawing, text swapped
+EN = {
+    "จุดกำเนิด O ตำแหน่งประจุ r′ ตำแหน่งจุดที่วัด r และเวกเตอร์ระยะทาง R = r − r′ ชี้จากประจุไปหาจุดที่วัด": "Origin O, charge position r′, field point r and the distance vector R = r − r′ pointing from the charge to the field point",
+    "(จุดที่วัด)": "(field point)", "q (ต้นเหตุ)": "q (source)", "ตัวอย่าง V1": "Example V1", "ประจุที่ r′ = (1, 2, −1)": "Charge at r′ = (1, 2, −1)",
+    "จุดที่วัด r = (3, −1, 5)": "Field point r = (3, −1, 5)", "ชี้จาก q ไปหา P เสมอ": "Always points from q to P",
+    "ระบบพิกัดสามแบบ: พิกัดฉาก x y z พิกัดทรงกระบอก ρ φ z และพิกัดทรงกลม r θ φ พร้อมเวกเตอร์หน่วยที่จุด P": "Three coordinate systems: Cartesian x y z, cylindrical ρ φ z and spherical r θ φ, with the unit vectors at a point P",
+    "พิกัดฉาก (x, y, z)": "Cartesian (x, y, z)", "กล่อง · แผ่น · เส้นตรง": "boxes · sheets · straight lines", "ทรงกระบอก (ρ, φ, z)": "Cylindrical (ρ, φ, z)",
+    "ลวด · สายโคแอก · โซลินอยด์": "wires · coax · solenoids", "ทรงกลม (r, θ, φ)": "Spherical (r, θ, φ)", "ประจุจุด · ทรงกลม · เปลือก": "point charges · spheres · shells",
+    "ชิ้นปริมาตรในพิกัดทรงกระบอกมีด้าน dρ, ρ dφ และ dz ส่วนในพิกัดทรงกลมมีด้าน dr, r dθ และ r sin θ dφ": "The cylindrical volume element has edges dρ, ρ dφ and dz; the spherical one has edges dr, r dθ and r sin θ dφ",
+    "ทรงกระบอก: dV = ρ dρ dφ dz": "Cylindrical: dV = ρ dρ dφ dz", "แกน z": "z axis", "ด้านโค้งยาว ρ dφ (ความยาวส่วนโค้ง = รัศมี × มุม)": "The curved edge is ρ dφ long (arc length = radius × angle)",
+    "ทรงกลม: dV = r² sin θ dr dθ dφ": "Spherical: dV = r² sin θ dr dθ dφ", "ด้านที่สาม": "Third edge", "(วงกลมละติจูด": "(a latitude circle", "รัศมี r sin θ)": "of radius r sin θ)",
+    "ใกล้ขั้ว (θ → 0) วงละติจูดเล็กลง ชิ้นจึงแคบลงตาม sin θ": "Near the pole (θ → 0) latitude circles shrink, so the element narrows as sin θ",
+    "หม้อแปลงแกนเหล็กแบบหน้าต่าง ขดปฐมภูมิ N₁ รอบและทุติยภูมิ N₂ รอบ ฟลักซ์ Φ วิ่งวนในแกนผ่านทั้งสองขด": "Core-type transformer with an N₁-turn primary and an N₂-turn secondary; the flux Φ circulates in the core through both windings",
+    "Φ(t) ในแกน": "Φ(t) in the core", "ความยาวเส้นทางเฉลี่ย ℓ_c": "mean path length ℓ_c", "พื้นที่หน้าตัด A": "cross-section A",
+    "เปรียบเทียบการสับสวิตช์ ถ้าสับตอนแรงดันสูงสุด ฟลักซ์สมมาตรรอบศูนย์ ถ้าสับตอนแรงดันผ่านศูนย์ ฟลักซ์เลื่อนขึ้นไปถึงสองเท่า แกนอิ่มตัว เกิดกระแสพุ่งเข้า": "Switching at the voltage peak gives a flux symmetric about zero; switching at a voltage zero shifts the flux up to twice its peak, saturates the core and causes inrush current",
+    "สับที่ยอดแรงดัน (α = 90°)": "Switched at the voltage peak (α = 90°)", "Φ อิ่มตัว": "Φ saturation", "Φ สมมาตร ±Φm ไม่อิ่มตัว": "Φ symmetric ±Φm, no saturation",
+    "ประ: v(t)  ทึบ: Φ(t) = (1/N)∫v dt": "dashed: v(t)  solid: Φ(t) = (1/N)∫v dt", "สับที่แรงดันผ่านศูนย์ (α = 0°)": "Switched at a voltage zero (α = 0°)",
+    "Φ แกว่ง 0 ถึง 2Φm → แกนอิ่มตัว": "Φ swings 0 to 2Φm → core saturates",
+}
+
+
+def _english(key):
+    def fn():
+        svg = FIGS[key]()
+        for th in sorted(EN, key=len, reverse=True):
+            svg = svg.replace(">" + th + "<", ">" + EN[th] + "<").replace('aria-label="' + th + '"', 'aria-label="' + EN[th] + '"')
+        if re.search("[\u0E00-\u0E7F]", svg):
+            raise SystemExit(f"Thai text left in {key}-en")
+        return svg
+    return fn
+
+
+for _k in ["em-rvec", "em-coords", "em-dv", "em-xfmr-core", "em-inrush"]:
+    FIGS[_k + "-en"] = _english(_k)
+
+
 # ---------------------------------------------------------------- run
 def main():
     force = "--all" in sys.argv

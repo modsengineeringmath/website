@@ -185,6 +185,13 @@ Supplementary part appended after `use` (no earlier number moved): 5.13 `charge-
 - Check: `node scripts/test-em-int.mjs` (engine vs closed forms and every lab-default number in the worked examples, no KaTeX errors, figures filled, sitemap,
   llms.txt, Markdown copies, FAQPage, unique formula ids, every internal link and anchor). Short URLs `/gauss-law`, `/biot-savart`, `/faraday`, `/transformer`,
   `/inrush`, `/inductance`, `/electric-machines`, `/rotating-magnetic-field` … in `_redirects`. OG: `python3 scripts/og.py --prefix learn-integral-calculus`.
+- **English editions (2026-12-03):** `src/pages/en/learn/integral-calculus/{vectors-3d-em,transformer-integrals}.html` → `/en/learn/integral-calculus/<slug>/`,
+  stand-alone pages paired with the Thai lessons by `"alt"` (both ways) like Laplace 8.6; JSON-LD written in the meta block (keep FAQPage in step with `"faq"`).
+  Figures use the `-en` keys of em_figs.py (same drawing, text swapped from the `EN` table; the script stops if Thai is left). `em-int.js` and `vec3d.js` show English
+  labels when `<html lang="en">` (`L()` + `EN_T` in em-int.js: the transformer lab and the emR/emCoord/emSrc scenes; other labs are still Thai-only).
+  Cards on `/learn/en/`; build.mjs now lists every `/en/learn/…` page in llms.txt under "Lessons in English". OG: `--prefix en-learn-integral-calculus`.
+- **SEO note (2026-12-03):** `/llms-full.txt` and `/llms-full/*` send `X-Robots-Tag: noindex` so the plain-text copies never compete with the HTML lessons in
+  Google; AI crawlers still read them (noindex only affects search indexing).
 
 ## Lecture-style math markup (integral page and future lessons)
 Inside `\( \)` / `\[ \]` you can use: `\hlF{..}` formula used (amber), `\hlP{..}` property used (blue), `\hlU{..}` u-substitution (green), `\hlC{..}` constant C (purple), `\rc{..}` red strike-through, `\carry{2}{6}` strike 6 and write 2 above in red. Worked examples use `<div class="wx">` with `<ol class="steps">`; formula cards use ids (F2, P1, Q11…) so `<a class="tag tf" href="#F2">` links back to them. Polynomial long division uses the `.ldiv` grid (see `src/pages/learn/integral-calculus.html`).

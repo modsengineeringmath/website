@@ -7,6 +7,7 @@
    window.Vec3D exposes the math (Vec3D.m) for Node checks: require("./vec3d.cjs"). */
 (function (root) {
   "use strict";
+  var EN = typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "en";
   // =========================================================================== math
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
   var m = {
@@ -82,7 +83,7 @@
     this.svg.setAttribute("class", "v3-svg");
     this.svg.setAttribute("role", "img");
     this.svg.setAttribute("tabindex", "0");
-    this.svg.setAttribute("aria-label", o.aria || "ภาพเวกเตอร์สามมิติ ลากเพื่อหมุนมุมมอง");
+    this.svg.setAttribute("aria-label", o.aria || (EN ? "3D vector view, drag to rotate" : "ภาพเวกเตอร์สามมิติ ลากเพื่อหมุนมุมมอง"));
     host.appendChild(this.svg);
     var self = this, drag = null;
     this.svg.addEventListener("pointerdown", function (e) {
@@ -226,7 +227,7 @@
     });
     list.sort(function (a, b) { return a.z - b.z; });
     this.svg.innerHTML = '<rect class="v3-bg" x="0" y="0" width="' + W + '" height="' + H + '"/>' + bg.join("") + list.map(function (x) { return x.s; }).join("") +
-      (this.dim === 3 ? '<text class="v3-hint" x="' + (W - 8) + '" y="' + (H - 8) + '" text-anchor="end">ลากเพื่อหมุน · az ' + Math.round(((this.az % 360) + 540) % 360 - 180) + "° el " + Math.round(this.el) + "°</text>" : "");
+      (this.dim === 3 ? '<text class="v3-hint" x="' + (W - 8) + '" y="' + (H - 8) + '" text-anchor="end">' + (EN ? "drag to rotate" : "ลากเพื่อหมุน") + ' · az ' + Math.round(((this.az % 360) + 540) % 360 - 180) + "° el " + Math.round(this.el) + "°</text>" : "");
   };
   View.prototype.text = function (x, y, t, cls, anchor) {
     return '<text class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(t) + "</text>";
@@ -259,7 +260,7 @@
     var bar = document.createElement("div");
     bar.className = "v3-bar";
     var btns = view.dim === 2 ? [["+", "ขยาย", "zin"], ["−", "ย่อ", "zout"], ["⌂", "รีเซ็ต", "reset"]] :
-      [["3D", "มุมมองสามมิติ", "iso"], ["xy", "มองจากบน (ระนาบ xy)", "xy"], ["xz", "มองด้านหน้า (ระนาบ xz)", "xz"], ["yz", "มองด้านข้าง (ระนาบ yz)", "yz"], ["⟳", "หมุนอัตโนมัติ", "spin"], ["◩", "สลับ perspective / orthographic", "persp"], ["#", "สลับตาราง xy · ทุกระนาบ · ไม่มี", "grid"], ["+", "ขยาย", "zin"], ["−", "ย่อ", "zout"], ["⌂", "รีเซ็ต", "reset"]];
+      (EN ? [["3D", "3D view", "iso"], ["xy", "Top view (xy plane)", "xy"], ["xz", "Front view (xz plane)", "xz"], ["yz", "Side view (yz plane)", "yz"], ["⟳", "Auto-rotate", "spin"], ["◩", "Perspective / orthographic", "persp"], ["#", "Grid: xy · all planes · none", "grid"], ["+", "Zoom in", "zin"], ["−", "Zoom out", "zout"], ["⌂", "Reset", "reset"]] : [["3D", "มุมมองสามมิติ", "iso"], ["xy", "มองจากบน (ระนาบ xy)", "xy"], ["xz", "มองด้านหน้า (ระนาบ xz)", "xz"], ["yz", "มองด้านข้าง (ระนาบ yz)", "yz"], ["⟳", "หมุนอัตโนมัติ", "spin"], ["◩", "สลับ perspective / orthographic", "persp"], ["#", "สลับตาราง xy · ทุกระนาบ · ไม่มี", "grid"], ["+", "ขยาย", "zin"], ["−", "ย่อ", "zout"], ["⌂", "รีเซ็ต", "reset"]]);
     btns.forEach(function (b) {
       var x = document.createElement("button");
       x.type = "button"; x.textContent = b[0]; x.title = b[1]; x.setAttribute("aria-label", b[1]); x.dataset.a = b[2];
@@ -620,14 +621,14 @@
   }
   function mountScene(el) {
     var key = el.getAttribute("data-scene"), S = SCENES[key];
-    if (!S) { el.textContent = "ไม่พบฉาก " + key; return; }
+    if (!S) { el.textContent = (EN ? "Unknown scene " : "ไม่พบฉาก ") + key; return; }
     var p = {}, init = {};
     try { init = JSON.parse(el.getAttribute("data-p") || "{}"); } catch (_) {}
     S.ctl.forEach(function (c) { p[c.k] = init[c.k] != null ? init[c.k] : c.v; });
     var only = el.getAttribute("data-ctl"); only = only ? only.split(",") : null;
     el.innerHTML = "";
     el.classList.add("v3-ready");
-    var head = document.createElement("p"); head.className = "v3-t"; head.innerHTML = "<b>" + esc(el.getAttribute("data-title") || S.t) + '</b><span class="mono">แล็บ 3 มิติ · ลากภาพเพื่อหมุน</span>';
+    var head = document.createElement("p"); head.className = "v3-t"; head.innerHTML = "<b>" + esc(el.getAttribute("data-title") || S.t) + '</b><span class="mono">' + (EN ? "3D lab · drag to rotate" : "แล็บ 3 มิติ · ลากภาพเพื่อหมุน") + '</span>';
     var body = document.createElement("div"); body.className = "v3-body";
     var fig = document.createElement("div"); fig.className = "v3-fig";
     var side = document.createElement("div"); side.className = "v3-side";

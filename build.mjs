@@ -2209,6 +2209,7 @@ const MD_GUIDES = [
     desc: "spelling decision (เซนเซอร์/ทรานส์ดิวเซอร์), 20-chapter structure, verified example numbers (Pt100, thermocouple CJC, ISO 5167 orifice, magmeter, radar level, 4–20 mA loop budget, NE 43, HART, Modbus frames and CRC, fieldbus segments, SIL), standards with countries of origin, interactive tools and FAQ" },
 ];
 const toolPages = []; // calculators under /tools/ and /en/tools/ → their own section in llms.txt
+const enLessons = []; // stand-alone English lessons under /en/learn/ → own section in llms.txt
 const histPages = []; // history of mathematics & engineering (/history/, /en/history/) → own section in llms.txt
 const mdFiles = []; // [{ path, canonical }] → generated block in _headers
 const ogManifest = []; // for scripts/og.py (social share images)
@@ -2377,6 +2378,7 @@ for (const { rel, raw } of pageSources) {
       mdFiles.push({ path: "/" + mdRel, canonical: url });
     }
   }
+  if (!meta.noindex && /^\/en\/learn\//.test(route)) enLessons.push({ route, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex && /^\/(en\/)?history\//.test(route)) histPages.push({ route, lang, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex && /^\/(en\/)?tools\/[\w-]+\/$/.test(route)) toolPages.push({ route, lang, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex) searchIndex.push(searchEntry(meta, route, lang, body, topic, sub, isPost));
@@ -2734,6 +2736,9 @@ ${llmsBlog("th")}
 ## Articles in English (full translations of the Thai articles above, same formulas and worked examples; grouped by category)
 - [All English articles](${SITE}/en/blog/)
 ${llmsBlog("en")}
+
+## Lessons in English (stand-alone English editions of Thai lessons, paired by hreflang; more English lessons are listed under ${SITE}/learn/en/)
+${enLessons.sort((a, b) => a.route.localeCompare(b.route)).map((p) => `- [${p.name}](${SITE}${p.route}): ${p.description}`).join("\n")}
 
 ## Worked solutions (one problem per page, full step-by-step working in Thai, math in LaTeX)
 - [All worked solutions](${SITE}${SOL_HUB})
