@@ -2470,8 +2470,16 @@ for (const { rel, raw } of pageSources) {
       },
     );
   }
+  // Google wants full ISO 8601 DateTime (with timezone) for dateModified/datePublished/uploadDate —
+  // a bare "YYYY-MM-DD" is flagged as "Invalid DateTime value" (e.g. ProfilePage on /about/). Add midnight Bangkok time.
+  const DT_KEYS = new Set(["dateModified", "datePublished", "dateCreated", "uploadDate"]);
+  const withDateTime = (v, k) =>
+    Array.isArray(v) ? v.map((x) => withDateTime(x))
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, withDateTime(vv, kk)]))
+    : DT_KEYS.has(k) && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T00:00:00+07:00`
+    : v;
   const jsonld = graph.length
-    ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`
+    ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": withDateTime(graph) }).replace(/</g, "\\u003c")}</script>`
     : "";
 
   const headExtra = [

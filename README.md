@@ -825,6 +825,8 @@ with N equal to the number of rules in the file.
   (`"/route/": ["date", "fingerprint"]`). Changed fingerprint → today (Bangkok); unchanged → the stored date; new page → today.
   Layout, CSS, JS, menu and markup-only edits do not move it. The same date is used for the visible "อัปเดต/Updated", JSON-LD
   `dateModified`, the Markdown copy and `video-sitemap.xml`. A hand-written `"updated"` in a meta block only counts when it is newer.
+  In JSON-LD, any date-only `dateModified`/`datePublished`/`dateCreated`/`uploadDate` is written as `YYYY-MM-DDT00:00:00+07:00`
+  (since 2026-12-03): Google rejects a bare date as "Invalid DateTime value" (Search Console flagged ProfilePage on /about/).
   Commit `data/lastmod.json` with the pages (the GitHub build does). Never edit it by hand; to rebuild it from git history:
   `git fetch --unshallow; node scripts/lastmod-seed.mjs; node build.mjs`.
 - IndexNow (Bing, Yandex, Naver, Seznam, Yep): the key file `b8dd506014d1a0e9decb6b4e56fe3748.txt` sits in the repo root (keep it).
