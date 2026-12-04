@@ -127,6 +127,17 @@ It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k
 The build stops if a Thai topic is missing from the tracks or listed twice. The home section `#math` is hand-written in the same
 order with `<!--chapter:slug-->` numbers.
 
+## Home page and header (reworked 2026-12-04)
+The home page was cut from ~30,000 px to ~11,400 px (desktop). Order: hero → `#learn` "เริ่มเรียนตรงไหน" (`<!--track-map-->`: the four
+LEARN_TRACKS side by side, each topic with its chapter number, short names in `TOPIC_SHORT`; plus formula-table chips; an empty
+`<span id="math">` keeps old `/#math` links working) → `#calculators` → `#updates` → `#path` → `#watch` → `#blog` → `#solutions` →
+`#history` (compact chips) → `#about` → `#follow`. The per-subject feature blocks, the lab teasers, the second card list and the
+lesson-editor box were removed; that content lives on the topic hubs. **Do not add a section per new subject**: a new topic shows up
+in the track map by itself. Only `assets/home.js` is loaded on the home page.
+Header: `nav.nav-quick` in `src/layout.html` shows คลังความรู้ · เครื่องมือ · บทความ · เฉลยโจทย์ · มีอะไรใหม่ in the bar from 1000 px to
+1899 px wide (the full menu stays behind ☰ there; at 1900 px and up the full menu is inline and the quick links are hidden). English
+pages get Lessons · Calculators · Articles · History through `EN_CHROME`.
+
 ## Add a lesson
 1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist), and put its slug in the right
    place of `LEARN_TRACKS` (the build stops otherwise).

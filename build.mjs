@@ -928,6 +928,22 @@ const LEARN_TRACKS = [
   if (missing.length || unknown.length || twice.length)
     throw new Error(`LEARN_TRACKS (build.mjs): ${missing.length ? `add ${missing.join(", ")} to a track` : ""}${unknown.length ? ` unknown slug ${unknown.join(", ")}` : ""}${twice.length ? ` listed twice: ${twice.join(", ")}` : ""}`);
 }
+// short names for the home-page track map (<!--track-map-->); every tracked topic needs one
+const TOPIC_SHORT = {
+  precalculus: "พรีแคลคูลัส", functions: "ฟังก์ชัน", trigonometry: "ตรีโกณมิติ", limits: "ลิมิตและความต่อเนื่อง",
+  "differential-calculus": "อนุพันธ์", "integral-calculus": "อินทิกรัล", "sequences-and-series": "ลำดับและอนุกรม",
+  "vector-algebra": "เวกเตอร์", "linear-algebra": "พีชคณิตเชิงเส้น", "multivariable-calculus": "แคลคูลัสหลายตัวแปร",
+  "differential-equations": "สมการเชิงอนุพันธ์", "laplace-transform": "การแปลงลาปลาซ", "fourier-series": "อนุกรมฟูเรียร์",
+  "dc-circuits": "วงจรไฟฟ้ากระแสตรง", "first-order-system": "ระบบอันดับหนึ่ง", "second-order-system": "ระบบอันดับสอง",
+  signals: "สัญญาณและระบบ", "function-generator": "เครื่องกำเนิดสัญญาณ · สโคป", "control-systems": "ระบบควบคุม",
+  "power-electronics": "อิเล็กทรอนิกส์กำลัง", "power-systems": "ระบบไฟฟ้ากำลัง · ป้องกัน", "power-factor": "เพาเวอร์แฟกเตอร์",
+  "ac-induction-motor": "มอเตอร์เหนี่ยวนำ", "motor-control": "ควบคุมมอเตอร์", plc: "PLC",
+  "sensors-transducers": "เซนเซอร์ · ทรานส์ดิวเซอร์", "solar-pv": "โซลาร์เซลล์", "ev-charging": "ชาร์จรถ EV ที่บ้าน",
+};
+{
+  const noShort = LEARN_TRACKS.flatMap((k) => k.slugs).filter((s) => !TOPIC_SHORT[s]);
+  if (noShort.length) throw new Error(`TOPIC_SHORT (build.mjs): add a short name for ${noShort.join(", ")}`);
+}
 // topics of one language in reading order (English editions sorted by the place of their Thai twin)
 const READ_ORDER = LEARN_TRACKS.flatMap((k) => k.slugs);
 const readPos = (t) => READ_ORDER.indexOf(t.lang ? t.thSlug : t.slug);
@@ -954,6 +970,11 @@ const EN_CHROME = [
   ["Mod's Engineering Mathematics หน้าแรก", "Mod's Engineering Mathematics home"],
   ["<small>อาจารย์มด · คณิตศาสตร์วิศวกรรม</small>", "<small>Ajarn Mod · Engineering Mathematics</small>"],
   ['aria-label="เมนูหลัก"', 'aria-label="Main menu"'],
+  ['aria-label="เมนูลัด"', 'aria-label="Quick links"'],
+  ['href="/tools/" data-nav="tools">เครื่องมือ<', 'href="/en/tools/" data-nav="tools">Calculators<'],
+  ['<a class="nq" href="/learn/" data-nav="learn">คลังความรู้<', '<a class="nq" href="/learn/en/" data-nav="en">Lessons<'],
+  ['<a class="nq" href="/solutions/" data-nav="solutions">เฉลยโจทย์</a>', '<a class="nq" href="/en/history/" data-nav="history">History</a>'],
+  ['\n      <a class="nq-upd" href="/updates/" data-nav="updates">มีอะไรใหม่</a>', ""],
   ['data-nav="home">หน้าแรก<', 'data-nav="home">Home<'],
   ['href="/learn/" data-nav="learn">คลังความรู้<', 'href="/learn/" data-nav="learn">Library (Thai)<'],
   ['href="/learn/" aria-current="page">คลังความรู้<', 'href="/learn/" aria-current="page">Library (Thai)<'],
@@ -1150,6 +1171,24 @@ function topicCards() {
   <div class="topic-grid">${k.slugs.map((s, j) => card(thTopics.find((t) => t.slug === s), j)).join("")}
   </div>
 </div>`
+    ).join("") +
+    "\n</div>"
+  );
+}
+
+// <!--track-map-->: the four tracks side by side, each an ordered list of its topics (home page "เริ่มเรียนตรงไหน")
+function trackMap() {
+  const thTopics = TOPICS.filter((t) => !t.lang);
+  return (
+    '<div class="tmap">' +
+    LEARN_TRACKS.map(
+      (k, i) => `
+  <div class="tm-track">
+    <p class="tm-n mono">สายที่ ${i + 1} · ${esc(k.level)}</p>
+    <h3>${esc(k.name)}</h3>
+    <ol class="tm-list">${k.slugs.map((s) => `<li><a href="/learn/${s}/">${esc(TOPIC_SHORT[s])}<span class="tm-ch mono">บท ${thTopics.findIndex((t) => t.slug === s) + 1}</span></a></li>`).join("")}</ol>
+    <a class="tm-go" href="/learn/${k.slugs[0]}/">เริ่มที่${esc(TOPIC_SHORT[k.slugs[0]])} →</a>
+  </div>`
     ).join("") +
     "\n</div>"
   );
@@ -2342,6 +2381,7 @@ for (const { rel, raw } of pageSources) {
 
   const fragments = {
     "<!--topic-cards-->": () => topicCards(),
+    "<!--track-map-->": () => trackMap(),
     "<!--trig-table-->": () => trigTable(),
     "<!--faq-->": () => faqHtml(meta.faq, lang),
     "<!--lang-switch-->": () => langSwitch(lang, route, twRoute),
