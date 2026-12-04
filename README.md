@@ -124,8 +124,8 @@ topics are appended). The order readers follow is separate: `LEARN_TRACKS` in bu
 (คณิตศาสตร์พื้นฐาน · คณิตศาสตร์วิศวกรรม · วงจร สัญญาณ และระบบควบคุม · ไฟฟ้ากำลังและงานประยุกต์), in curriculum order.
 It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k · บทที่ n"), the hub pager and the last sub-page's
 "บทถัดไป" link (`readingList()`; English editions follow their Thai twin), and the "Lessons (reading order)" list in llms.txt.
-The build stops if a Thai topic is missing from the tracks or listed twice. The home section `#math` is hand-written in the same
-order with `<!--chapter:slug-->` numbers.
+The build stops if a Thai topic is missing from the tracks or listed twice. The home page shows the same tracks through
+`<!--track-map-->` (see "Home page and header").
 
 ## Home page and header (reworked 2026-12-04)
 The home page was cut from ~30,000 px to ~11,400 px (desktop). Order: hero → `#learn` "เริ่มเรียนตรงไหน" (`<!--track-map-->`: the four
@@ -199,12 +199,19 @@ Figures: `python3 scripts/int_adv_figs.py` fills `<!--FIG:ia-…-->` blocks (`--
 four pages was checked with sympy/mpmath/numpy.
 OG artwork: `images/og-art/<og key>.svg` replaces the big symbol on any share image (scripts/og.py); the hub uses `learn-integral-calculus.svg`.
 
-### Integrals in electromagnetism — part `phys`, pages 5.13–5.22 (added 2026-12-03)
-Supplementary part appended after `use` (no earlier number moved): 5.13 `charge-current-integrals` (C), 5.14 `vectors-3d-em` (V), 5.15 `electric-field-integrals` (E),
-5.16 `gauss-law` (O), 5.17 `electric-potential-capacitance` (U), 5.18 `biot-savart-law` (R), 5.19 `ampere-law-inductance` (L), 5.20 `faraday-law` (FL),
-5.21 `transformer-integrals` (TR), 5.22 `electric-machines-integrals` (MC). Order follows physics 2 (Serway/Halliday/Young) → engineering EM (Hayt/Sadiku/Cheng)
-→ machines (Chapman/Fitzgerald); constants k = 8.99e9, ε₀ = 8.85e-12, μ₀ = 4π e-7. Hub roadmap step 8, intent card `.ic-new`, menu group in `navint`.
-**Formula ids may now have two capital letters** (`[A-Z]{1,2}\d+` in build.mjs) because the chapter ran out of single letters.
+## Electromagnetics through integrals — chapter 29, `/learn/electromagnetics/` (split out 2026-12-04)
+The ten pages were part `phys` (5.13–5.22) of the integral chapter from 2026-12-03; on 2026-12-04 the owner approved moving them into
+their own topic `electromagnetics`, appended after differential equations so no chapter number moved. Track: คณิตศาสตร์วิศวกรรม, after
+multivariable calculus (`LEARN_TRACKS`); menu group `navem` (`data-nav="em"`) at the top of the วิศวกรรมไฟฟ้า section. Parts: `static`
+29.1 `charge-current-integrals` (C), 29.2 `vectors-3d-em` (V), 29.3 `electric-field-integrals` (E), 29.4 `gauss-law` (O),
+29.5 `electric-potential-capacitance` (U) · `mag` 29.6 `biot-savart-law` (R), 29.7 `ampere-law-inductance` (L) · `induct`
+29.8 `faraday-law` (FL), 29.9 `transformer-integrals` (TR), 29.10 `electric-machines-integrals` (MC). Formula ids and section anchors
+did not change. Every old URL `/learn/integral-calculus/<slug>` (with and without `/`) and the two English ones 301 to the new path
+(`_redirects`), and `scripts/test-em-int.mjs` checks that and that no built copy is left at the old path. Hub
+`src/pages/learn/electromagnetics/index.html`: roadmap table against Serway/Halliday/Young → Hayt/Sadiku/Cheng → Chapman/Fitzgerald,
+series cards, formula index, "งงตรงไหน" links, FAQ. The integral hub keeps the `.ic-new` card and roadmap step 8 as pointers to chapter 29.
+Order follows physics 2 → engineering EM → machines; constants k = 8.99e9, ε₀ = 8.85e-12, μ₀ = 4π e-7.
+**Formula ids may have two capital letters** (`[A-Z]{1,2}\d+` in build.mjs); they were made while the pages shared the integral chapter.
 - `assets/em-int.js` (`window.EMI`; copy to `.cjs` for Node): engine `SL` presets + `sliceSum` (rod/ring/disk/arc E, potentials, wire/loop/solenoid B — each checked
   against its closed form), `gen`, `wireLoop`, `xfmr` (v → Φ = (1/N)∫v dt → B → H via B = Bs·tanh(H/H0)+μ₀H, ±Hc hysteresis), `gap`/`gapEmf`. Widgets:
   `<div class="emi-qi" data-preset="const|ramp|exp|sine|tri">`, `<div class="emi-slice" data-only="…" data-preset="…" data-n="8">`,
@@ -214,12 +221,12 @@ Supplementary part appended after `use` (no earlier number moved): 5.13 `charge-
 - Figures: `python3 scripts/em_figs.py` fills `<!--FIG:em-…-->` (`--all` redraws, `--preview out.html`).
 - Check: `node scripts/test-em-int.mjs` (engine vs closed forms and every lab-default number in the worked examples, no KaTeX errors, figures filled, sitemap,
   llms.txt, Markdown copies, FAQPage, unique formula ids, every internal link and anchor). Short URLs `/gauss-law`, `/biot-savart`, `/faraday`, `/transformer`,
-  `/inrush`, `/inductance`, `/electric-machines`, `/rotating-magnetic-field` … in `_redirects`. OG: `python3 scripts/og.py --prefix learn-integral-calculus`.
-- **English editions (2026-12-03):** `src/pages/en/learn/integral-calculus/{vectors-3d-em,transformer-integrals}.html` → `/en/learn/integral-calculus/<slug>/`,
+  `/inrush`, `/inductance`, `/electric-machines`, `/rotating-magnetic-field`, `/electromagnetics` … in `_redirects`. OG: `python3 scripts/og.py --prefix learn-electromagnetics`.
+- **English editions (2026-12-03):** `src/pages/en/learn/electromagnetics/{vectors-3d-em,transformer-integrals}.html` → `/en/learn/electromagnetics/<slug>/`,
   stand-alone pages paired with the Thai lessons by `"alt"` (both ways) like Laplace 8.6; JSON-LD written in the meta block (keep FAQPage in step with `"faq"`).
   Figures use the `-en` keys of em_figs.py (same drawing, text swapped from the `EN` table; the script stops if Thai is left). `em-int.js` and `vec3d.js` show English
   labels when `<html lang="en">` (`L()` + `EN_T` in em-int.js: the transformer lab and the emR/emCoord/emSrc scenes; other labs are still Thai-only).
-  Cards on `/learn/en/`; build.mjs now lists every `/en/learn/…` page in llms.txt under "Lessons in English". OG: `--prefix en-learn-integral-calculus`.
+  Cards on `/learn/en/`; build.mjs now lists every `/en/learn/…` page in llms.txt under "Lessons in English". OG: `--prefix en-learn-electromagnetics`.
 - **SEO note (2026-12-03):** `/llms-full.txt` and `/llms-full/*` send `X-Robots-Tag: noindex` so the plain-text copies never compete with the HTML lessons in
   Google; AI crawlers still read them (noindex only affects search indexing).
 

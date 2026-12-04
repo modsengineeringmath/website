@@ -1,0 +1,306 @@
+<!--meta
+{
+  "title": "เวกเตอร์ 3 มิติสำหรับแม่เหล็กไฟฟ้า: R = r − r′ เวกเตอร์หนึ่งหน่วย พิกัดทรงกระบอก ทรงกลม และ dl dS dV | อาจารย์มด",
+  "h1": "ปริพันธ์ในแม่เหล็กไฟฟ้า ②: เวกเตอร์ 3 มิติและระบบพิกัด ที่ตำราไม่ค่อยอธิบาย",
+  "description": "อธิบายเวกเตอร์ 3 มิติในวิชาฟิสิกส์ 2 และแม่เหล็กไฟฟ้าวิศวกรรมแบบช้า ๆ: จุดต้นเหตุ r′ กับจุดที่วัด r เวกเตอร์ระยะทาง R = r − r′ เวกเตอร์หนึ่งหน่วย R̂ ดอตและครอสในงานสนาม พิกัดฉาก ทรงกระบอก (ρ, φ, z) ทรงกลม (r, θ, φ) การแปลงพิกัด เวกเตอร์หน่วย a_ρ a_φ ที่เปลี่ยนทิศตามตำแหน่ง ชิ้นความยาว พื้นที่ ปริมาตร dV = ρ dρ dφ dz และ r² sinθ dr dθ dφ พร้อมขั้นตอน 5 ขั้นตั้งอินทิกรัลสนาม และแล็บ 3 มิติหมุนได้",
+  "ogTitle": "เวกเตอร์ 3 มิติสำหรับแม่เหล็กไฟฟ้า: R = r − r′ และพิกัดโค้ง",
+  "lesson": "electromagnetics",
+  "sub": "vectors-3d-em",
+  "alt": "/en/learn/electromagnetics/vectors-3d-em/",
+  "nav": "em",
+  "katex": true,
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "level": ["Undergraduate"],
+  "keywords": ["เวกเตอร์ 3 มิติ แม่เหล็กไฟฟ้า", "vector analysis electromagnetics", "distance vector R = r - r'", "เวกเตอร์หนึ่งหน่วย", "unit vector", "พิกัดทรงกระบอก", "cylindrical coordinates", "พิกัดทรงกลม", "spherical coordinates", "differential volume element", "dV = r^2 sin theta", "ชิ้นปริมาตร", "source point field point", "จุดต้นเหตุ จุดสนาม", "Hayt engineering electromagnetics", "Sadiku coordinate systems"],
+  "about": ["Euclidean vector", "Unit vector", "Cylindrical coordinate system", "Spherical coordinate system", "Volume element", "Dot product", "Cross product", "Electric field"],
+  "scripts": ["/assets/integral.js", "/assets/vendor/katex.min.js", "/assets/mathkit.js", "/assets/vec3d.js", "/assets/em-int.js"],
+  "og": {"title": "เวกเตอร์ 3 มิติสำหรับแม่เหล็กไฟฟ้า", "sub": "R = r − r′ · R̂ · พิกัดทรงกระบอก ทรงกลม · dl dS dV · ขั้นตอน 5 ขั้น", "eyebrow": "บทที่ 29.2 · 3D Vectors for EM", "sym": "R̂"},
+  "faq": [
+    {"q": "r กับ r′ (r prime) ต่างกันอย่างไร?", "a": "r คือเวกเตอร์ตำแหน่งของจุดที่ต้องการหาสนาม (field point) ส่วน r′ คือเวกเตอร์ตำแหน่งของชิ้นประจุหรือชิ้นกระแสที่เป็นต้นเหตุ (source point) ขีด prime เป็นแค่ป้ายบอกว่าเป็นตำแหน่งของต้นเหตุ เวลาอินทิเกรตเราเลื่อน r′ ไปทั่วแหล่งกำเนิด ขณะที่ r อยู่กับที่"},
+    {"q": "เวกเตอร์ R = r − r′ ชี้ไปทางไหน?", "a": "ชี้จากต้นเหตุไปหาจุดที่วัดเสมอ เพราะ r′ + R = r ขนาดของ R คือระยะทางระหว่างสองจุด และ R̂ = R/|R| คือทิศของสนามไฟฟ้าจากประจุบวกที่จุดนั้น"},
+    {"q": "ทำไม dV ในพิกัดทรงกลมมี r² sin θ?", "a": "เพราะชิ้นปริมาตรมีด้านยาว dr, r dθ และ r sin θ dφ ด้านที่สองและสามเป็นความยาวส่วนโค้ง (รัศมีคูณมุม) โดยวงรอบแกน z ที่มุม θ มีรัศมี r sin θ เมื่อคูณสามด้านได้ r² sin θ dr dθ dφ"},
+    {"q": "ทำไมอินทิเกรตเวกเตอร์หน่วย a_ρ ตรง ๆ ไม่ได้?", "a": "a_ρ ไม่ใช่ค่าคงที่ ทิศของมันขึ้นกับมุม φ ของแต่ละจุด เช่น ที่ φ = 0 ชี้ +x แต่ที่ φ = 180° ชี้ −x ก่อนอินทิเกรตเวกเตอร์ต้องแปลงเป็นองค์ประกอบ x y z ของพิกัดฉาก ซึ่งเวกเตอร์หน่วยชี้ทิศเดิมทุกจุด"},
+    {"q": "ควรเลือกระบบพิกัดแบบไหน?", "a": "เลือกตามรูปทรงของปัญหา ของที่เป็นกล่องหรือแผ่นใช้พิกัดฉาก ลวด สายโคแอก โซลินอยด์ และสิ่งที่สมมาตรรอบแกนใช้ทรงกระบอก ประจุจุด ทรงกลม และเปลือกใช้ทรงกลม ระบบที่ถูกจะทำให้ขอบเขตอินทิกรัลเป็นค่าคงที่"}
+  ]
+}
+-->
+<div class="wrap lesson-wrap lesson-layout">
+  <aside class="lesson-side"><!--toc--></aside>
+  <article class="lesson int-page la-page" id="intArticle">
+    <header>
+      <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/learn/">คลังความรู้</a></li><li><a href="/learn/electromagnetics/">แม่เหล็กไฟฟ้า</a></li><li>เวกเตอร์ 3 มิติสำหรับแม่เหล็กไฟฟ้า</li></ol>
+      <!--series-nav-->
+      <!--lang-switch-->
+      <p class="eyebrow">// บทที่ 29.2 · แม่เหล็กไฟฟ้าด้วยอินทิกรัล ② · 3D Vectors &amp; Coordinates for EM</p>
+      <h1>ปริพันธ์ในแม่เหล็กไฟฟ้า ②: เวกเตอร์ 3 มิติและระบบพิกัด ที่ตำราไม่ค่อยอธิบาย</h1>
+      <p class="lede">ถ้าถามนักศึกษาว่าเรื่องไหนในวิชาแม่เหล็กไฟฟ้าทำให้งงที่สุด คำตอบส่วนใหญ่ไม่ใช่สมการแมกซ์เวลล์ แต่เป็นบรรทัดแรก ๆ ของทุกโจทย์ เช่น \(\mathbf R = \mathbf r - \mathbf r'\), \(\hat{\mathbf R}\), \(\mathbf a_\rho\), \(\rho\,d\phi\) ซึ่งตำราเขียนผ่านไปเร็วมาก หน้านี้ทำหน้าที่เดียว คือทำให้สัญลักษณ์พวกนี้อ่านออกและเห็นภาพ ใช้แล็บที่หมุนดูได้รอบทิศ แล้วสรุปเป็นขั้นตอน 5 ขั้นที่ใช้ตั้งอินทิกรัลสนามได้ทุกข้อในหน้าถัดไป</p>
+      <div class="lesson-meta"><span>เขียนโดย <a href="/about/">อาจารย์มด</a></span><span>อัปเดต <!--updated--></span></div>
+      <div class="trig-quick">
+        <a class="btn btn-primary btn-sm" href="#source-field">r กับ r′</a>
+        <a class="btn btn-ghost btn-sm" href="#lab-r">แล็บ R = r − r′</a>
+        <a class="btn btn-ghost btn-sm" href="#coordinates">พิกัดทรงกระบอก · ทรงกลม</a>
+        <a class="btn btn-ghost btn-sm" href="#elements">dl dS dV</a>
+        <a class="btn btn-ghost btn-sm" href="#five-steps">ขั้นตอน 5 ขั้น</a>
+      </div>
+      <div class="tldr">
+        <b>สรุปใน 30 วินาที</b>
+        <ul>
+          <li>\(\mathbf r'\) = ตำแหน่งต้นเหตุ (ชิ้นประจุ ชิ้นกระแส) · \(\mathbf r\) = ตำแหน่งที่ถามหาสนาม · \(\mathbf R = \mathbf r - \mathbf r'\) ชี้จากต้นเหตุไปหาจุดที่วัด</li>
+          <li>\(|\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}\) · \(\hat{\mathbf R} = \mathbf R/|\mathbf R|\) · สนามจากประจุจุด \(\mathbf E = kq\,\hat{\mathbf R}/R^2 = kq\,\mathbf R/R^3\)</li>
+          <li>ทรงกระบอก \(dV = \rho\,d\rho\,d\phi\,dz\) · ทรงกลม \(dV = r^2\sin\theta\,dr\,d\theta\,d\phi\) · ด้านโค้งยาว “รัศมี × มุม”</li>
+          <li>\(\mathbf a_\rho, \mathbf a_\phi, \mathbf a_r, \mathbf a_\theta\) เปลี่ยนทิศตามตำแหน่ง ก่อนอินทิเกรตเวกเตอร์ให้แปลงเป็น x y z เสมอ</li>
+        </ul>
+      </div>
+      <div class="toc-inline"><!--toc--></div>
+    </header>
+
+    <div class="tf-filter" role="group" aria-label="โหมดฝึกทำ">
+      <span class="mono">ลองทำเองก่อน: ซ่อนวิธีทำทุกตัวอย่าง แล้วกดดูทีละขั้น</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="practiceBtn" aria-pressed="false">โหมดฝึกทำ: ซ่อนวิธีทำ</button>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="tsec" aria-labelledby="why">
+    <h2 id="why">ทำไมแม่เหล็กไฟฟ้าต้องใช้เวกเตอร์สามมิติ <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ในหน้า <a href="/learn/electromagnetics/charge-current-integrals/">29.1</a> ทุกอย่างที่เรารวมเป็นสเกลาร์ ประจุบวกประจุได้ ความต้านทานอนุกรมบวกกันได้ แต่สนามไฟฟ้าและสนามแม่เหล็กมีทั้งขนาดและทิศ ชิ้นประจุสองชิ้นอาจให้สนามขนาดเท่ากันแต่ชี้คนละทาง ผลรวมจึงไม่ใช่ผลบวกของขนาด นี่คือเหตุผลที่ตำราฟิสิกส์ 2 ทุกเล่มมีภาคผนวกเวกเตอร์ และวิชาแม่เหล็กไฟฟ้าวิศวกรรมเปิดเทอมด้วยบท Vector Analysis กับ Coordinate Systems</p>
+    <p>ข่าวดีคือเครื่องมือที่ต้องใช้มีน้อยกว่าที่คิด: การลบเวกเตอร์ ขนาด เวกเตอร์หนึ่งหน่วย ดอต ครอส และระบบพิกัดสามแบบ ถ้ายังไม่คล่องเรื่ององค์ประกอบ ทบทวนได้ที่<a href="/learn/vector-algebra/components-projection/">องค์ประกอบและการฉายเวกเตอร์</a> และ<a href="/learn/vector-algebra/direction-cosines/">ทิศทางโคไซน์ 3 มิติ</a></p>
+    <div class="table-wrap">
+      <table class="exact">
+        <thead><tr><th>ความหมาย</th><th>ฟิสิกส์ 2 (Serway, Halliday)</th><th>Hayt &amp; Buck / Sadiku</th><th>หน้านี้ใช้</th></tr></thead>
+        <tbody>
+          <tr><td>เวกเตอร์หนึ่งหน่วยตามแนวรัศมี</td><td>\(\hat{\mathbf r}\)</td><td>\(\mathbf a_r\) หรือ \(\mathbf a_R\)</td><td>\(\hat{\mathbf R}\) (จากต้นเหตุ) · \(\mathbf a_r\) (ทรงกลม)</td></tr>
+          <tr><td>ระยะตั้งฉากจากแกน (ทรงกระบอก)</td><td>\(r\)</td><td>\(\rho\)</td><td>\(\rho\) ในหน้านี้ · \(r\) ในโจทย์ฟิสิกส์</td></tr>
+          <tr><td>ประจุต่อความยาว / พื้นที่ / ปริมาตร</td><td>\(\lambda,\ \sigma,\ \rho\)</td><td>\(\rho_L,\ \rho_S,\ \rho_v\)</td><td>\(\lambda,\ \sigma,\ \rho_v\)</td></tr>
+          <tr><td>ชิ้นพื้นที่แบบมีทิศ</td><td>\(d\mathbf A\)</td><td>\(d\mathbf S\)</td><td>ทั้งสองแบบ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>ระวังตัว ρ:</b> ในตำรา Hayt ตัว ρ ใช้ทั้งระยะจากแกน z และความหนาแน่นประจุ (ρ_v) ผู้เขียนแยกด้วยตัวห้อย เวลาอ่านให้ดูตัวห้อยเสมอ ส่วนในหน้านี้ใช้ \(\rho_v\) สำหรับความหนาแน่นเพื่อไม่ให้สับสน</div>
+    </section>
+
+    <!-- ============ SOURCE FIELD ============ -->
+    <section class="tsec" aria-labelledby="source-field">
+    <h2 id="source-field">จุดต้นเหตุกับจุดที่วัด: r′, r และ R = r − r′ <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ทุกโจทย์สนามมีจุดสองประเภท ประเภทแรกคือ<b>จุดต้นเหตุ</b> (source point) ตำแหน่งที่มีประจุหรือกระแสอยู่ เขียนเวกเตอร์ตำแหน่งเป็น \(\mathbf r'\) ประเภทที่สองคือ<b>จุดที่วัด</b> หรือจุดสนาม (field point) ตำแหน่งที่เราอยากรู้ว่าสนามเป็นเท่าไร เขียนเป็น \(\mathbf r\) ทั้งสองวัดจากจุดกำเนิด O เดียวกัน</p>
+    <p>สิ่งที่สนามต้องการรู้ไม่ใช่ตำแหน่งของใครคนใดคนหนึ่ง แต่คือ <b>ระยะและทิศจากต้นเหตุไปหาจุดที่วัด</b> ลองเดินตามลูกศร: จาก O ไปที่ประจุ (\(\mathbf r'\)) แล้วเดินต่อไปที่ P (\(\mathbf R\)) ต้องได้ผลเท่ากับเดินจาก O ไป P ตรง ๆ (\(\mathbf r\)) ดังนั้น \(\mathbf r' + \mathbf R = \mathbf r\) หรือ</p>
+    <div class="tf-grid">
+      <div class="tf wide" id="V1" data-k="distance vector R = r - r prime source point field point เวกเตอร์ระยะทาง">
+        <p class="tf-n"><b><span class="fid">V1</span> Distance vector</b> เวกเตอร์ระยะทางจากต้นเหตุไปจุดที่วัด</p>
+        \[ \mathbf R = \mathbf r - \mathbf r' = (x - x')\,\mathbf a_x + (y - y')\,\mathbf a_y + (z - z')\,\mathbf a_z \]
+      </div>
+      <div class="tf" id="V2" data-k="magnitude distance unit vector R hat ขนาด เวกเตอร์หนึ่งหน่วย">
+        <p class="tf-n"><b><span class="fid">V2</span> Magnitude and unit vector</b> ขนาดและทิศ</p>
+        \[ R = |\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2},\qquad \hat{\mathbf R} = \frac{\mathbf R}{R} \]
+      </div>
+      <div class="tf" id="V3" data-k="coulomb field vector form k q R over R cubed สนามประจุจุดแบบเวกเตอร์">
+        <p class="tf-n"><b><span class="fid">V3</span> Point-charge field, vector form</b> สนามจากประจุจุดแบบเวกเตอร์</p>
+        \[ \mathbf E = \frac{kq}{R^2}\,\hat{\mathbf R} = \frac{kq\,(\mathbf r - \mathbf r')}{|\mathbf r - \mathbf r'|^3} \]
+      </div>
+    </div>
+    <figure class="lt-wide"><!--FIG:em-rvec--><svg class="mf" viewBox="0 0 720 300" role="img" aria-label="จุดกำเนิด O ตำแหน่งประจุ r′ ตำแหน่งจุดที่วัด r และเวกเตอร์ระยะทาง R = r − r′ ชี้จากประจุไปหาจุดที่วัด"><line class="mf-line" x1="230" y1="220" x2="161" y2="267.7"/><polygon class="mf-arrowh" points="156.1,271.1 160.6,263.6 164.7,269.5"/><text class="mf-h" x="144.1" y="275.1" text-anchor="start">x</text><line class="mf-line" x1="230" y1="220" x2="442.4" y2="220"/><polygon class="mf-arrowh" points="448.4,220 440.4,223.6 440.4,216.4"/><text class="mf-h" x="454.4" y="224" text-anchor="start">y</text><line class="mf-line" x1="230" y1="220" x2="230" y2="49.6"/><polygon class="mf-arrowh" points="230,43.6 233.6,51.6 226.4,51.6"/><text class="mf-h" x="236" y="39.6" text-anchor="start">z</text><line class="mf-dash" x1="230" y1="220" x2="283.3" y2="191.8"/><line class="mf-dash" x1="230" y1="220" x2="389.2" y2="72"/><text class="mf-h" x="238.7" y="217.9" text-anchor="start">r′</text><text class="mf-h" x="295.6" y="142" text-anchor="start">r</text><line class="emf-r" x1="283.3" y1="191.8" x2="383.2" y2="78.7"/><polygon class="emf-rh" points="389.2,72 385.6,83.5 378.2,77"/><circle class="emf-q" cx="283.3" cy="191.8" r="9"/><text class="emf-qt" x="283.3" y="195.8" text-anchor="middle">+</text><circle class="mf-dot" cx="389.2" cy="72" r="5"/><text class="mf-h" x="381.2" y="60" text-anchor="end">P</text><text class="mf-l" x="381.2" y="78" text-anchor="end">(จุดที่วัด)</text><text class="mf-h" x="295.3" y="209.8" text-anchor="start">q (ต้นเหตุ)</text><text class="mf-h" x="348.3" y="141.9" text-anchor="start">R = r − r′</text><text class="mf-h" x="220" y="236" text-anchor="start">O</text><rect class="mf-bg" x="460" y="30" width="250" height="240" rx="8"/><text class="mf-h" x="474" y="58" text-anchor="start">ตัวอย่าง V1</text><text class="mf-t" x="474" y="85" text-anchor="start">ประจุที่ r′ = (1, 2, −1)</text><text class="mf-t" x="474" y="112" text-anchor="start">จุดที่วัด r = (3, −1, 5)</text><text class="mf-t" x="474" y="139" text-anchor="start">R = (3−1, −1−2, 5−(−1))</text><text class="mf-t" x="474" y="166" text-anchor="start">   = (2, −3, 6)</text><text class="mf-t" x="474" y="193" text-anchor="start">|R| = √(4 + 9 + 36) = 7</text><text class="mf-t" x="474" y="220" text-anchor="start">R̂ = (2, −3, 6)/7</text><text class="mf-t" x="474" y="247" text-anchor="start">ชี้จาก q ไปหา P เสมอ</text></svg><!--/FIG--></figure>
+    <p>สูตร V3 รูปขวาสุดมี \(R^3\) ที่ตัวส่วน หลายคนงงว่ากฎของคูลอมบ์เป็นกำลังสองไม่ใช่หรือ คำตอบคือตัวเศษ \(\mathbf R\) ยังมีขนาด R ซ่อนอยู่ เมื่อหารออกหนึ่งตัวจะเหลือ \(\hat{\mathbf R}/R^2\) เหมือนเดิม รูปแบบ \(\mathbf R/R^3\) สะดวกกว่าเวลาเขียนองค์ประกอบ เพราะไม่ต้องหาเวกเตอร์หนึ่งหน่วยแยก</p>
+
+    <div class="wx" id="ex-v1">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-1 · ทำทีละบรรทัดแบบตำราแม่เหล็กไฟฟ้า</span><h3>ประจุ 5 nC อยู่ที่ (1, 2, −1) m จงหา \(\mathbf E\) ที่ P(3, −1, 5) m</h3></div>
+      <ol class="steps">
+        <li><p>เขียนตำแหน่งทั้งสอง: \(\mathbf r' = (1, 2, -1)\), \(\mathbf r = (3, -1, 5)\)</p></li>
+        <li><p>ลบ “ปลาย − ต้น” ทีละองค์ประกอบ (V1)</p>
+          \[ \mathbf R = (3-1,\ -1-2,\ 5-(-1)) = (2,\ -3,\ 6) \]</li>
+        <li><p>ขนาด (V2): \(R = \sqrt{4 + 9 + 36} = \sqrt{49} = 7\) m · ทิศ \(\hat{\mathbf R} = \tfrac17(2, -3, 6)\)</p></li>
+        <li><p>ขนาดสนาม \(kq/R^2 = \dfrac{(8.99\times10^9)(5\times10^{-9})}{49} = 0.9173\) N/C แล้วคูณทิศ</p>
+          \[ \mathbf E = 0.9173\cdot\tfrac17(2, -3, 6) = (0.262,\ -0.393,\ 0.786)\ \mathrm{N/C} \]</li>
+      </ol>
+      <p class="answer">\(\mathbf E \approx 0.262\,\mathbf a_x - 0.393\,\mathbf a_y + 0.786\,\mathbf a_z\) N/C · ตรวจ: ขนาด \(\sqrt{0.262^2 + 0.393^2 + 0.786^2} = 0.917\) ✓</p>
+    </div>
+    <div class="note"><b>ลบกลับด้านเกิดอะไร:</b> ถ้าคิด \(\mathbf r' - \mathbf r\) จะได้ทิศตรงข้าม สนามจะชี้เข้าหาประจุบวก ซึ่งผิดฟิสิกส์ วิธีจำ: R เกิดที่ต้นเหตุ ไปจบที่จุดที่ถาม เหมือนแสงจากหลอดไฟวิ่งไปหาตา</div>
+    </section>
+
+    <!-- ============ LAB R ============ -->
+    <section class="tsec" aria-labelledby="lab-r">
+    <h2 id="lab-r">แล็บ 3 มิติ: เลื่อนประจุและจุด P แล้วดู R เปลี่ยน</h2>
+    <p>ค่าเริ่มต้นตรงกับตัวอย่าง V-1 เส้นประสามสีคือองค์ประกอบ ΔX ΔY ΔZ ที่ต่อกันจากประจุไปถึง P เหมือนเดินตามแนวแกนทีละแกน ลากภาพเพื่อหมุน กดปุ่ม xy xz yz เพื่อมองตรงจากแต่ละระนาบ แล้วสังเกตว่าองค์ประกอบไหนหายไปจากภาพ</p>
+    <div class="v3d" data-scene="emR" data-h="430"></div>
+    <p>ลองทำสามอย่าง: (1) ย้ายประจุไปที่จุดกำเนิด จะเห็นว่า \(\mathbf R = \mathbf r\) พอดี นี่คือกรณีเดียวที่สูตรมัธยมใช้ได้ตรง ๆ (2) เปลี่ยน q เป็นลบ ลูกศร E กลับทิศแต่ R ไม่เปลี่ยน เพราะ R เป็นเรขาคณิตล้วน (3) วาง P ให้ห่างประจุสองเท่า ขนาด E ลดเหลือหนึ่งในสี่</p>
+    </section>
+
+    <!-- ============ DOT CROSS ============ -->
+    <section class="tsec" aria-labelledby="dot-cross">
+    <h2 id="dot-cross">ดอตกับครอส: ทำหน้าที่อะไรในอินทิกรัลสนาม <span class="lv lv-b">พื้นฐาน</span></h2>
+    <p>ทั้งหมวดใช้ผลคูณเวกเตอร์แค่สองแบบ และแต่ละแบบมีบทบาทชัดเจน ไม่ต้องจำแยก</p>
+    <div class="tf-grid">
+      <div class="tf" id="V4" data-k="dot product projection flux work cos theta ดอต การฉาย">
+        <p class="tf-n"><b><span class="fid">V4</span> Dot product = how much is along</b> ดอต: เอาเฉพาะส่วนที่ขนานกัน</p>
+        \[ \mathbf A\cdot\mathbf B = AB\cos\theta = A_xB_x + A_yB_y + A_zB_z \]
+      </div>
+      <div class="tf" id="V5" data-k="cross product right hand rule sin theta perpendicular ครอส มือขวา">
+        <p class="tf-n"><b><span class="fid">V5</span> Cross product = perpendicular, right-hand</b> ครอส: ได้เวกเตอร์ตั้งฉากตามกฎมือขวา</p>
+        \[ |\mathbf A\times\mathbf B| = AB\sin\theta,\quad \mathbf a_x\times\mathbf a_y = \mathbf a_z \]
+      </div>
+    </div>
+    <p><b>ดอตใช้เมื่อถามว่า “ผ่าน” หรือ “ตาม” มากแค่ไหน</b> ฟลักซ์ \(\mathbf E\cdot d\mathbf A\) ถามว่าสนามพุ่งทะลุผิวเท่าไร (หน้า <a href="/learn/electromagnetics/gauss-law/">29.4</a>) งานและแรงดัน \(\mathbf E\cdot d\mathbf l\) ถามว่าสนามช่วยหรือต้านการเดินตามทางเท่าไร (หน้า <a href="/learn/electromagnetics/electric-potential-capacitance/">29.5</a>) ผลลัพธ์เป็นสเกลาร์ จึงบวกกันได้ตรง ๆ</p>
+    <p><b>ครอสใช้เมื่อเกี่ยวกับกระแสและสนามแม่เหล็ก</b> สนามจากชิ้นกระแส \(I\,d\mathbf l\times\hat{\mathbf R}\) (หน้า <a href="/learn/electromagnetics/biot-savart-law/">29.6</a>) และแรงบนลวด \(I\,d\mathbf l\times\mathbf B\) (หน้า <a href="/learn/electromagnetics/electric-machines-integrals/">29.10</a>) ผลลัพธ์ตั้งฉากกับทั้งสองตัว จึงต้องนึกภาพสามมิติ ดูแล็บกฎมือขวาได้ที่<a href="/learn/vector-algebra/cross-product/">ผลคูณไขว้</a></p>
+    </section>
+
+    <!-- ============ COORDINATES ============ -->
+    <section class="tsec" aria-labelledby="coordinates">
+    <h2 id="coordinates">พิกัดสามแบบ: ฉาก ทรงกระบอก ทรงกลม <span class="lv lv-i">กลาง</span></h2>
+    <p>จุดเดียวกันในอวกาศบอกตำแหน่งได้หลายแบบ เหมือนบอกที่อยู่บ้านได้ทั้งด้วยเลขที่ถนนหรือด้วยพิกัด GPS พิกัดที่ดีคือพิกัดที่ทำให้ <b>ขอบของวัตถุเป็นค่าคงที่</b> ผิวทรงกระบอกรัศมี a เขียนในพิกัดฉากเป็น \(x^2 + y^2 = a^2\) แต่ในพิกัดทรงกระบอกเขียนแค่ \(\rho = a\) ขอบเขตของอินทิกรัลจึงง่ายลงมาก</p>
+    <figure class="lt-wide"><!--FIG:em-coords--><svg class="mf" viewBox="0 0 720 270" role="img" aria-label="ระบบพิกัดสามแบบ: พิกัดฉาก x y z พิกัดทรงกระบอก ρ φ z และพิกัดทรงกลม r θ φ พร้อมเวกเตอร์หน่วยที่จุด P"><rect class="mf-bg" x="8" y="10" width="228" height="250" rx="8"/><text class="mf-h" x="122" y="30" text-anchor="middle">พิกัดฉาก (x, y, z)</text><text class="mf-k" x="122" y="250" text-anchor="middle">กล่อง · แผ่น · เส้นตรง</text><line class="mf-thin" x1="88" y1="190" x2="46.9" y2="218.4"/><text class="mf-k" x="42.9" y="214.4" text-anchor="start">x</text><line class="mf-thin" x1="88" y1="190" x2="210.4" y2="190"/><text class="mf-k" x="206.4" y="186" text-anchor="start">y</text><line class="mf-thin" x1="88" y1="190" x2="88" y2="60.8"/><text class="mf-k" x="84" y="56.8" text-anchor="start">z</text><line class="mf-dash" x1="65.6" y1="205.5" x2="140.4" y2="205.5"/><line class="mf-dash" x1="162.8" y1="190" x2="140.4" y2="205.5"/><line class="mf-dash" x1="140.4" y1="205.5" x2="140.4" y2="137.5"/><line class="emf-r" x1="140.4" y1="137.5" x2="127.6" y2="146.3"/><polygon class="emf-rh" points="123.5,149.1 127.5,142.6 131.1,147.7"/><text class="mf-l" x="126.5" y="146.1" text-anchor="start">a_x</text><line class="emf-e" x1="140.4" y1="137.5" x2="166" y2="137.5"/><polygon class="emf-eh" points="171,137.5 164,140.7 164,134.4"/><text class="mf-l" x="174" y="134.5" text-anchor="start">a_y</text><line class="emf-n" x1="140.4" y1="137.5" x2="140.4" y2="111.9"/><polygon class="emf-nh" points="140.4,106.9 143.5,113.9 137.2,113.9"/><text class="mf-l" x="143.4" y="103.9" text-anchor="start">a_z</text><circle class="mf-dot" cx="140.4" cy="137.5" r="4"/><rect class="mf-bg" x="246" y="10" width="228" height="250" rx="8"/><text class="mf-h" x="360" y="30" text-anchor="middle">ทรงกระบอก (ρ, φ, z)</text><text class="mf-k" x="360" y="250" text-anchor="middle">ลวด · สายโคแอก · โซลินอยด์</text><line class="mf-thin" x1="326" y1="190" x2="284.9" y2="218.4"/><text class="mf-k" x="280.9" y="214.4" text-anchor="start">x</text><line class="mf-thin" x1="326" y1="190" x2="448.4" y2="190"/><text class="mf-k" x="444.4" y="186" text-anchor="start">y</text><line class="mf-thin" x1="326" y1="190" x2="326" y2="60.8"/><text class="mf-k" x="322" y="56.8" text-anchor="start">z</text><path class="mf-dash" d="M288.6 215.8 L295.9 215.7 L303.6 215.3 L311.4 214.6 L319.5 213.6 L327.6 212.4 L335.7 210.9 L343.7 209.2 L351.5 207.3 L359 205.2 L366.2 202.9 L372.9 200.5 L379.1 198 L384.7 195.4 L389.7 192.7 L394 190 L397.5 187.3 L400.3 184.6 L402.2 182 L403.3 179.5 L403.6 177.1 L403 174.8 L401.6 172.7 L399.3 170.8 L396.2 169.1 L392.4 167.6 L387.8 166.4 L382.6 165.4 L376.7 164.7 L370.3 164.3 L363.4 164.2 L356.1 164.3 L348.4 164.7 L340.6 165.4 L332.5 166.4 L324.4 167.6 L316.3 169.1 L308.3 170.8 L300.5 172.7 L293 174.8 L285.8 177.1 L279.1 179.5 L272.9 182 L267.3 184.6 L262.3 187.3 L258 190 L254.5 192.7 L251.7 195.4 L249.8 198 L248.7 200.5 L248.4 202.9 L249 205.2 L250.4 207.3 L252.7 209.2 L255.8 210.9 L259.6 212.4 L264.2 213.6 L269.4 214.6 L275.3 215.3 L281.7 215.7 L288.6 215.8"/><line class="mf-line" x1="326" y1="190" x2="354.1" y2="206.6"/><line class="mf-dash" x1="354.1" y1="206.6" x2="354.1" y2="145.4"/><text class="mf-h" x="342" y="212.3" text-anchor="start">ρ</text><line class="emf-r" x1="354.1" y1="145.4" x2="362.4" y2="150.3"/><polygon class="emf-rh" points="366.7,152.9 359,152 362.3,146.6"/><text class="mf-l" x="369.7" y="149.9" text-anchor="start">a_ρ</text><line class="emf-e" x1="354.1" y1="145.4" x2="381.8" y2="137.8"/><polygon class="emf-eh" points="386.6,136.5 380.7,141.4 379,135.3"/><text class="mf-l" x="389.6" y="133.5" text-anchor="start">a_φ</text><line class="emf-n" x1="354.1" y1="145.4" x2="354.1" y2="119.8"/><polygon class="emf-nh" points="354.1,114.8 357.2,121.8 350.9,121.8"/><text class="mf-l" x="357.1" y="111.8" text-anchor="start">a_z</text><circle class="mf-dot" cx="354.1" cy="145.4" r="4"/><rect class="mf-bg" x="484" y="10" width="228" height="250" rx="8"/><text class="mf-h" x="598" y="30" text-anchor="middle">ทรงกลม (r, θ, φ)</text><text class="mf-k" x="598" y="250" text-anchor="middle">ประจุจุด · ทรงกลม · เปลือก</text><line class="mf-thin" x1="564" y1="190" x2="522.9" y2="218.4"/><text class="mf-k" x="518.9" y="214.4" text-anchor="start">x</text><line class="mf-thin" x1="564" y1="190" x2="686.4" y2="190"/><text class="mf-k" x="682.4" y="186" text-anchor="start">y</text><line class="mf-thin" x1="564" y1="190" x2="564" y2="60.8"/><text class="mf-k" x="560" y="56.8" text-anchor="start">z</text><line class="mf-line" x1="564" y1="190" x2="588.9" y2="145.4"/><line class="mf-dash" x1="588.9" y1="211" x2="588.9" y2="145.4"/><line class="mf-dash" x1="564" y1="190" x2="588.9" y2="211"/><text class="mf-h" x="564.4" y="167.7" text-anchor="start">r</text><text class="mf-h" x="570" y="138" text-anchor="start">θ</text><line class="emf-r" x1="588.9" y1="145.4" x2="593.9" y2="136.4"/><polygon class="emf-rh" points="596.3,132.1 595.7,139.7 590.2,136.6"/><text class="mf-l" x="599.3" y="129.1" text-anchor="start">a_r</text><line class="emf-e" x1="588.9" y1="145.4" x2="594.1" y2="169.3"/><polygon class="emf-eh" points="595.1,174.2 590.6,168 596.7,166.6"/><text class="mf-l" x="598.1" y="171.2" text-anchor="start">a_θ</text><line class="emf-n" x1="588.9" y1="145.4" x2="617.5" y2="138.4"/><polygon class="emf-nh" points="622.4,137.2 616.4,141.9 614.9,135.8"/><text class="mf-l" x="625.4" y="134.2" text-anchor="start">a_φ</text><circle class="mf-dot" cx="588.9" cy="145.4" r="4"/></svg><!--/FIG--></figure>
+    <div class="tf-grid">
+      <div class="tf" id="V6" data-k="cylindrical coordinates conversion rho phi z x = rho cos phi พิกัดทรงกระบอก แปลงพิกัด">
+        <p class="tf-n"><b><span class="fid">V6</span> Cylindrical ↔ Cartesian</b> ทรงกระบอก \((\rho, \phi, z)\): ρ = ระยะจากแกน z, φ วัดจากแกน +x</p>
+        \[ x = \rho\cos\phi,\quad y = \rho\sin\phi,\quad z = z,\qquad \rho = \sqrt{x^2+y^2} \]
+      </div>
+      <div class="tf" id="V7" data-k="spherical coordinates conversion r theta phi x = r sin theta cos phi พิกัดทรงกลม แปลงพิกัด">
+        <p class="tf-n"><b><span class="fid">V7</span> Spherical ↔ Cartesian</b> ทรงกลม \((r, \theta, \phi)\): θ วัดจากแกน +z (0 ถึง π)</p>
+        \[ x = r\sin\theta\cos\phi,\ \ y = r\sin\theta\sin\phi,\ \ z = r\cos\theta,\qquad r = \sqrt{x^2+y^2+z^2} \]
+      </div>
+      <div class="tf wide" id="V8" data-k="unit vectors cylindrical a rho a phi in terms of a x a y เวกเตอร์หน่วยทรงกระบอก">
+        <p class="tf-n"><b><span class="fid">V8</span> Cylindrical unit vectors</b> เวกเตอร์หน่วยทรงกระบอกเขียนด้วย \(\mathbf a_x, \mathbf a_y\) (ขึ้นกับ φ ของจุดนั้น)</p>
+        \[ \mathbf a_\rho = \cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y,\qquad \mathbf a_\phi = -\sin\phi\,\mathbf a_x + \cos\phi\,\mathbf a_y,\qquad \mathbf a_z = \mathbf a_z \]
+      </div>
+      <div class="tf wide" id="V9" data-k="unit vectors spherical a r a theta a phi เวกเตอร์หน่วยทรงกลม">
+        <p class="tf-n"><b><span class="fid">V9</span> Spherical unit vectors</b> เวกเตอร์หน่วยทรงกลม</p>
+        \[ \mathbf a_r = (\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta),\quad \mathbf a_\theta = (\cos\theta\cos\phi,\ \cos\theta\sin\phi,\ -\sin\theta),\quad \mathbf a_\phi = (-\sin\phi,\ \cos\phi,\ 0) \]
+      </div>
+    </div>
+    <p>ระวังเรื่องมุม θ: ในพิกัดทรงกลมทางคณิตศาสตร์และฟิสิกส์ θ วัดจาก <b>แกน z ลงมา</b> (เส้นศูนย์สูตรคือ θ = 90°) ไม่ใช่วัดจากพื้นขึ้นไปแบบมุมเงยในภูมิศาสตร์ ถ้าใช้ผิด sin กับ cos จะสลับกันทั้งโจทย์</p>
+    <div class="wx" id="ex-v2">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-2 · แปลงพิกัดไปกลับ</span><h3>(ก) จุด \(\rho = 4,\ \phi = 120^\circ,\ z = 3\) อยู่ที่ไหนในพิกัดฉาก (ข) จุด (2, 2, 1) ในพิกัดทรงกลม</h3></div>
+      <ol class="steps">
+        <li><p>(ก) V6: \(x = 4\cos120^\circ = -2\), \(y = 4\sin120^\circ = 2\sqrt3 \approx 3.464\), \(z = 3\)</p></li>
+        <li><p>(ข) V7: \(r = \sqrt{4+4+1} = 3\) · \(\theta = \cos^{-1}(z/r) = \cos^{-1}(1/3) \approx 70.53^\circ\) · \(\phi = \tan^{-1}(2/2) = 45^\circ\)</p></li>
+        <li><p>ตรวจ (ข): \(3\sin70.53^\circ\cos45^\circ = 3(0.9428)(0.7071) = 2.000\) ✓</p></li>
+      </ol>
+      <p class="answer">(ก) \((-2,\ 3.464,\ 3)\) · (ข) \((3,\ 70.53^\circ,\ 45^\circ)\) · ใช้ atan2 กับ φ เสมอ เพราะ \(\tan^{-1}\) ธรรมดาแยกจตุภาคที่ 1 กับ 3 ไม่ออก</p>
+    </div>
+
+    <h3 id="moving-unit-vectors">กับดักใหญ่ที่สุด: เวกเตอร์หน่วยของพิกัดโค้งไม่คงที่</h3>
+    <p>\(\mathbf a_x\) ชี้ไปทางเดิมไม่ว่าจะยืนอยู่ตรงไหน แต่ \(\mathbf a_\rho\) ชี้ “ออกจากแกน z” ซึ่งขึ้นกับว่ายืนอยู่ที่มุม φ เท่าไร ที่ φ = 0 มันชี้ +x ที่ φ = 180° มันชี้ −x ถ้ารวมสนามจากทุกชิ้นของวงแหวนโดยเขียนทุกชิ้นเป็น “ขนาด × \(\mathbf a_\rho\)” แล้วดึง \(\mathbf a_\rho\) ออกนอกอินทิกรัล จะได้คำตอบผิดทันที</p>
+    <div class="wx" id="ex-v3">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-3 · ทำไมต้องแปลงเป็น x y z ก่อน</span><h3>หา \(\displaystyle\int_0^{2\pi}\mathbf a_\rho\,d\phi\)</h3></div>
+      <ol class="steps">
+        <li><p>คำตอบผิดที่พบบ่อย: “\(\mathbf a_\rho\) เป็นเวกเตอร์หนึ่งหน่วย ดึงออกมาได้” → \(2\pi\,\mathbf a_\rho\) ✗</p></li>
+        <li><p>ทางถูก ใช้ V8 แปลงก่อน</p>
+          \[ \int_0^{2\pi}\big(\cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y\big)d\phi = \big[\sin\phi\big]_0^{2\pi}\mathbf a_x + \big[-\cos\phi\big]_0^{2\pi}\mathbf a_y = \mathbf 0 \]</li>
+      </ol>
+      <p class="answer">\(\mathbf 0\) · ลูกศรที่ชี้ออกรอบวงทุกทิศหักล้างกันหมด ผลนี้คือเหตุผลเชิงคณิตศาสตร์ที่สนามของวงแหวนบนแกนไม่มีส่วนตั้งฉากกับแกน (หน้า 29.3)</p>
+    </div>
+    <p>ลองดูในแล็บ: เลือกพิกัดทรงกระบอก แล้วลากมุม φ ลูกศร \(\mathbf a_\rho\) (สีน้ำเงิน) และ \(\mathbf a_\phi\) (สีเขียว) หมุนตามจุด P ตลอด แต่ทั้งสองยังตั้งฉากกันทุกตำแหน่ง ส่วน \(\mathbf a_z\) ไม่ขยับเลย</p>
+    <div class="v3d" data-scene="emCoord" data-h="430"></div>
+    </section>
+
+    <!-- ============ ELEMENTS ============ -->
+    <section class="tsec" aria-labelledby="elements">
+    <h2 id="elements">ชิ้นความยาว พื้นที่ และปริมาตร: ทำไมมี ρ และ r² sin θ <span class="lv lv-i">กลาง</span></h2>
+    <p>ในพิกัดฉาก ถ้าขยับ x ไป dx ระยะที่เดินคือ dx ตรง ๆ แต่ในพิกัดโค้ง การขยับ <b>มุม</b> dφ ไม่ได้ให้ระยะทาง dφ เพราะมุมไม่มีหน่วยความยาว ระยะทางจริงคือ <b>ความยาวส่วนโค้ง = รัศมี × มุม</b> ซึ่งเป็นความรู้ระดับ<a href="/learn/trigonometry/">ตรีโกณมิติ</a> (นิยามเรเดียน) ไม่มีอะไรมากกว่านั้น</p>
+    <ul>
+      <li>ทรงกระบอก: ขยับ φ ไป dφ ที่ระยะ ρ จากแกน ได้ส่วนโค้งยาว \(\rho\,d\phi\)</li>
+      <li>ทรงกลม: ขยับ θ ไป dθ บนวงกลมรัศมี r ได้ \(r\,d\theta\) · ขยับ φ ไป dφ บนวงละติจูดซึ่งมีรัศมีแค่ \(r\sin\theta\) ได้ \(r\sin\theta\,d\phi\)</li>
+    </ul>
+    <figure class="lt-wide"><!--FIG:em-dv--><svg class="mf" viewBox="0 0 720 250" role="img" aria-label="ชิ้นปริมาตรในพิกัดทรงกระบอกมีด้าน dρ, ρ dφ และ dz ส่วนในพิกัดทรงกลมมีด้าน dr, r dθ และ r sin θ dφ"><rect class="mf-bg" x="10" y="10" width="340" height="230" rx="8"/><text class="mf-h" x="180" y="32" text-anchor="middle">ทรงกระบอก: dV = ρ dρ dφ dz</text><path class="mf-sig" d="M214.6 161.1 L213.7 160.2 L212.8 159.2 L211.9 158.2 L210.9 157.2 L209.8 156.3 L208.7 155.4 L207.5 154.4 L206.3 153.5 L205 152.6 L203.7 151.8 L202.3 150.9 L200.9 150.1 L199.4 149.2 L197.9 148.4 L196.4 147.6 L194.7 146.9 L193.1 146.1 L191.4 145.4 L189.6 144.7 L187.9 144"/><path class="mf-sig" d="M252.2 155 L251 153.6 L249.7 152.1 L248.3 150.7 L246.8 149.4 L245.3 148 L243.7 146.6 L242 145.3 L240.2 144 L238.4 142.7 L236.5 141.4 L234.5 140.2 L232.4 139 L230.3 137.8 L228.1 136.6 L225.8 135.5 L223.5 134.4 L221.1 133.3 L218.7 132.2 L216.1 131.2 L213.6 130.2"/><line class="mf-sig" x1="214.6" y1="161.1" x2="252.2" y2="155"/><line class="mf-sig" x1="187.9" y1="144" x2="213.6" y2="130.2"/><path class="mf-sig" d="M214.6 101.1 L213.7 100.2 L212.8 99.2 L211.9 98.2 L210.9 97.2 L209.8 96.3 L208.7 95.4 L207.5 94.4 L206.3 93.5 L205 92.6 L203.7 91.8 L202.3 90.9 L200.9 90.1 L199.4 89.2 L197.9 88.4 L196.4 87.6 L194.7 86.9 L193.1 86.1 L191.4 85.4 L189.6 84.7 L187.9 84"/><path class="mf-sig" d="M252.2 95 L251 93.6 L249.7 92.1 L248.3 90.7 L246.8 89.4 L245.3 88 L243.7 86.6 L242 85.3 L240.2 84 L238.4 82.7 L236.5 81.4 L234.5 80.2 L232.4 79 L230.3 77.8 L228.1 76.6 L225.8 75.5 L223.5 74.4 L221.1 73.3 L218.7 72.2 L216.1 71.2 L213.6 70.2"/><line class="mf-sig" x1="214.6" y1="101.1" x2="252.2" y2="95"/><line class="mf-sig" x1="187.9" y1="84" x2="213.6" y2="70.2"/><line class="mf-sig" x1="214.6" y1="161.1" x2="214.6" y2="101.1"/><line class="mf-sig" x1="187.9" y1="144" x2="187.9" y2="84"/><line class="mf-sig" x1="252.2" y1="155" x2="252.2" y2="95"/><line class="mf-sig" x1="213.6" y1="130.2" x2="213.6" y2="70.2"/><line class="mf-dash" x1="130" y1="175" x2="214.6" y2="161.1"/><line class="mf-dash" x1="130" y1="175" x2="187.9" y2="144"/><text class="mf-h" x="233.4" y="174.1" text-anchor="middle">dρ</text><text class="mf-h" x="244.5" y="153.4" text-anchor="start">ρ dφ</text><text class="mf-h" x="258.2" y="125" text-anchor="start">dz</text><text class="mf-k" x="124" y="191" text-anchor="middle">แกน z</text><text class="mf-l" x="180" y="228" text-anchor="middle">ด้านโค้งยาว ρ dφ (ความยาวส่วนโค้ง = รัศมี × มุม)</text><rect class="mf-bg" x="370" y="10" width="340" height="230" rx="8"/><text class="mf-h" x="540" y="32" text-anchor="middle">ทรงกลม: dV = r² sin θ dr dθ dφ</text><path class="mf-dash" d="M460 80 A120 120 0 0 1 580 200"/><path class="mf-sig" d="M514.5 122.2 L515.8 123.1 L517.2 124.1 L518.5 125.1 L519.8 126.2 L521.1 127.2 L522.3 128.3 L523.6 129.4 L524.8 130.5 L526 131.7 L527.2 132.8 L528.3 134 L529.5 135.2 L530.6 136.4 L531.7 137.7 L532.8 138.9 L533.8 140.2 L534.9 141.5 L535.9 142.8 L536.9 144.2 L537.8 145.5"/><path class="mf-sig" d="M531.7 97.6 L533.5 98.9 L535.2 100.2 L537 101.5 L538.7 102.9 L540.3 104.2 L542 105.7 L543.6 107.1 L545.2 108.6 L546.8 110.1 L548.4 111.6 L549.9 113.2 L551.4 114.8 L552.9 116.4 L554.3 118 L555.8 119.7 L557.1 121.3 L558.5 123 L559.8 124.8 L561.1 126.5 L562.4 128.3"/><line class="mf-sig" x1="514.5" y1="122.2" x2="531.7" y2="97.6"/><line class="mf-dash" x1="460" y1="200" x2="514.5" y2="122.2"/><line class="mf-sig" x1="537.8" y1="145.5" x2="562.4" y2="128.3"/><line class="mf-dash" x1="460" y1="200" x2="537.8" y2="145.5"/><text class="mf-h" x="505.1" y="107.9" text-anchor="start">dr</text><text class="mf-h" x="556.4" y="111.6" text-anchor="start">r dθ</text><text class="mf-t" x="625" y="90" text-anchor="middle">ด้านที่สาม</text><text class="mf-h" x="625" y="110" text-anchor="middle">r sin θ dφ</text><text class="mf-l" x="625" y="132" text-anchor="middle">(วงกลมละติจูด</text><text class="mf-l" x="625" y="150" text-anchor="middle">รัศมี r sin θ)</text><text class="mf-h" x="472" y="114" text-anchor="start">θ</text><text class="mf-l" x="540" y="228" text-anchor="middle">ใกล้ขั้ว (θ → 0) วงละติจูดเล็กลง ชิ้นจึงแคบลงตาม sin θ</text></svg><!--/FIG--></figure>
+    <div class="tf-grid">
+      <div class="tf" id="V10" data-k="differential length cartesian cylindrical spherical dl ชิ้นความยาว">
+        <p class="tf-n"><b><span class="fid">V10</span> Differential length</b> ชิ้นความยาวในสามพิกัด</p>
+        \[ d\mathbf l = dx\,\mathbf a_x + dy\,\mathbf a_y + dz\,\mathbf a_z = d\rho\,\mathbf a_\rho + \rho\,d\phi\,\mathbf a_\phi + dz\,\mathbf a_z = dr\,\mathbf a_r + r\,d\theta\,\mathbf a_\theta + r\sin\theta\,d\phi\,\mathbf a_\phi \]
+      </div>
+      <div class="tf" id="V11" data-k="differential volume cylindrical rho d rho d phi dz ปริมาตรทรงกระบอก">
+        <p class="tf-n"><b><span class="fid">V11</span> Volume element, cylindrical</b> ชิ้นปริมาตรทรงกระบอก</p>
+        \[ dV = \rho\,d\rho\,d\phi\,dz \]
+      </div>
+      <div class="tf" id="V12" data-k="differential volume spherical r squared sin theta dr dtheta dphi ปริมาตรทรงกลม">
+        <p class="tf-n"><b><span class="fid">V12</span> Volume element, spherical</b> ชิ้นปริมาตรทรงกลม</p>
+        \[ dV = r^2\sin\theta\,dr\,d\theta\,d\phi \]
+      </div>
+      <div class="tf" id="V13" data-k="surface element cylinder side rho dphi dz sphere r squared sin theta ชิ้นพื้นที่ผิว">
+        <p class="tf-n"><b><span class="fid">V13</span> Surface elements</b> ชิ้นพื้นที่ผิวที่ใช้บ่อย (ทิศตั้งฉากผิว)</p>
+        \[ d\mathbf S_{\text{ผนังทรงกระบอก}} = \rho\,d\phi\,dz\,\mathbf a_\rho,\qquad d\mathbf S_{\text{ทรงกลม}} = r^2\sin\theta\,d\theta\,d\phi\,\mathbf a_r \]
+      </div>
+    </div>
+    <p>แล็บด้านบนเปิดตัวเลือก “แสดงชิ้นปริมาตร dV” ไว้แล้ว มันวาดชิ้นโค้งจริงและเทียบปริมาตรจริงกับสูตร \(\rho\,d\rho\,d\phi\,dz\) ลองลดขนาด Δ จะเห็นความต่างเป็นเปอร์เซ็นต์ลดลงเรื่อย ๆ นี่คือขั้น “ลิมิต” ของสูตรหั่น-ประมาณ-รวม-ลิมิตอีกครั้ง</p>
+    <div class="wx" id="ex-v4">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-4 · ตรวจสูตรด้วยรูปทรงที่รู้คำตอบ</span><h3>ใช้ V12 และ V13 หาปริมาตรและพื้นที่ผิวทรงกลมรัศมี R</h3></div>
+      <ol class="steps">
+        <li><p>ปริมาตร: ทั้งสามตัวแปรมีขอบเขตคงที่ แยกเป็นผลคูณสามอินทิกรัลได้</p>
+          \[ V = \int_0^{2\pi}\!d\phi\int_0^{\pi}\!\sin\theta\,d\theta\int_0^R\! r^2dr = (2\pi)(2)\Big(\frac{R^3}{3}\Big) = \frac43\pi R^3 \]</li>
+        <li><p>พื้นที่ผิวที่ r = R: \(S = \int_0^{2\pi}\int_0^\pi R^2\sin\theta\,d\theta\,d\phi = R^2(2)(2\pi) = 4\pi R^2\)</p></li>
+        <li><p>สังเกต \(\int_0^\pi\sin\theta\,d\theta = 2\) ถ้าลืม sin θ จะได้ π แทน 2 คำตอบผิดทันที</p></li>
+      </ol>
+      <p class="answer">\(\tfrac43\pi R^3\) และ \(4\pi R^2\) ✓ · เปลือกบาง \(4\pi r^2dr\) ที่ใช้ในหน้า 29.1 คือ V12 ที่อินทิเกรตมุมทั้งสองเสร็จแล้ว</p>
+    </div>
+    <div class="wx" id="ex-v5">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-5 · ความหนาแน่นขึ้นกับมุม</span><h3>ทรงกลมรัศมี R มี \(\rho_v = \rho_0\cos^2\theta\) หาประจุรวม</h3></div>
+      <ol class="steps">
+        <li><p>ρ_v ขึ้นกับ θ ใช้เปลือก \(4\pi r^2dr\) ไม่ได้แล้ว ต้องใช้ V12 เต็มรูป</p>
+          \[ Q = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^R \rho_0\cos^2\theta\; r^2\sin\theta\,dr\,d\theta\,d\phi \]</li>
+        <li><p>แยกอินทิกรัล: \(\int_0^R r^2dr = \tfrac{R^3}{3}\) · \(\int_0^{2\pi}d\phi = 2\pi\) · มุม θ ใช้ \(\hlU{u = \cos\theta,\ du = -\sin\theta\,d\theta}\)</p>
+          \[ \int_0^\pi\cos^2\theta\sin\theta\,d\theta = \int_{-1}^{1}u^2\,du = \frac23 \]</li>
+        <li><p>คูณกัน: \(Q = \rho_0\cdot\tfrac{R^3}{3}\cdot\tfrac23\cdot2\pi = \tfrac{4\pi\rho_0R^3}{9}\)</p></li>
+      </ol>
+      <p class="answer">\(Q = \tfrac{4\pi}{9}\rho_0R^3\) · หนึ่งในสามของกรณี ρ_v = ρ₀ คงที่ (ค่าเฉลี่ยของ cos²θ บนทรงกลมคือ 1/3)</p>
+    </div>
+    </section>
+
+    <!-- ============ FIVE STEPS ============ -->
+    <section class="tsec" aria-labelledby="five-steps">
+    <h2 id="five-steps">ขั้นตอน 5 ขั้น ตั้งอินทิกรัลสนามได้ทุกข้อ <span class="lv lv-a">ใช้จริง</span></h2>
+    <p>นี่คือวิธีที่ตำราแม่เหล็กไฟฟ้าใช้ทุกครั้งแม้จะไม่ได้เขียนเป็นข้อ ๆ ถ้าทำตามนี้ โจทย์สนามจากวงแหวน แผ่นจาน ขดลวด หรือลวดตรง จะมีหน้าตาเหมือนกันหมด</p>
+    <ol class="strategy">
+      <li><b>วาดรูปและวางแกน</b> ให้สมมาตรมากที่สุด เช่น วงแหวนวางบนระนาบ xy ศูนย์กลางที่ O แกนผ่านจุดที่ถาม</li>
+      <li><b>เขียน r ของจุดที่ถาม และ r′ ของชิ้นทั่วไป</b> ในพิกัดฉาก ชิ้นทั่วไปมีตัวแปรอินทิเกรต (x′, φ′, z′) อยู่ข้างใน</li>
+      <li><b>หา R = r − r′ และ |R|</b> ตามสูตร V1, V2</li>
+      <li><b>เขียนชิ้นต้นเหตุ</b> \(dq = \lambda\,dl'\) หรือ \(I\,d\mathbf l'\) ด้วยตัวแปรเดียวกัน (วงแหวน \(dl' = a\,d\phi'\))</li>
+      <li><b>เขียนองค์ประกอบ x y z แล้วอินทิเกรต</b> ดูก่อนว่าองค์ประกอบไหนหายด้วยความสมมาตร (เช่น \(\int\cos\phi' = 0\)) อินทิเกรตเฉพาะที่เหลือ</li>
+    </ol>
+    <div class="wx" id="ex-v6">
+      <div class="wx-head"><span class="mono">ตัวอย่าง V-6 · ใช้ 5 ขั้นกับวงแหวนประจุ</span><h3>วงแหวนรัศมี a ประจุ Q กระจายสม่ำเสมอ วางบนระนาบ xy หา \(\mathbf E\) ที่ (0, 0, z)</h3></div>
+      <ol class="steps">
+        <li><p>ขั้น 1–2: \(\mathbf r = (0, 0, z)\) · ชิ้นที่มุม φ′: \(\mathbf r' = (a\cos\phi',\ a\sin\phi',\ 0)\)</p></li>
+        <li><p>ขั้น 3: \(\mathbf R = (-a\cos\phi',\ -a\sin\phi',\ z)\) · \(R = \sqrt{a^2 + z^2}\) <b>ไม่ขึ้นกับ φ′</b></p></li>
+        <li><p>ขั้น 4: \(dq = \lambda\,a\,d\phi'\) กับ \(\lambda = Q/(2\pi a)\)</p></li>
+        <li><p>ขั้น 5: \(d\mathbf E = \dfrac{k\,dq\,\mathbf R}{R^3}\) แยกองค์ประกอบ</p>
+          \[ E_x = \frac{k\lambda a}{R^3}\int_0^{2\pi}(-a\cos\phi')\,d\phi' = 0,\quad E_y = 0,\quad E_z = \frac{k\lambda a\,z}{R^3}\int_0^{2\pi}d\phi' = \frac{kQz}{(a^2+z^2)^{3/2}} \]</li>
+      </ol>
+      <p class="answer">\(\mathbf E = \dfrac{kQz}{(a^2+z^2)^{3/2}}\,\mathbf a_z\) · ผลเดียวกับที่ตำราฟิสิกส์ได้จากการวาดรูปหักล้าง แต่ได้มาโดยไม่ต้องเดา เพราะ \(\int\cos\phi' = 0\) ทำงานแทน</p>
+    </div>
+    <p>ดูชิ้นและเวกเตอร์ R ของตัวอย่างนี้แบบหมุนได้ในแล็บถัดไป เลือก “วงแหวนประจุ” เลื่อนตำแหน่งชิ้น แล้วเปิดแสดงทุกชิ้น ส่วนรายละเอียดเต็มของสนามไฟฟ้ารูปทรงต่าง ๆ อยู่ในหน้า <a href="/learn/electromagnetics/electric-field-integrals/">29.3</a></p>
+    <div class="v3d" data-scene="emSrc" data-h="420"></div>
+    </section>
+
+    <!-- ============ PRACTICE ============ -->
+    <section class="tsec" aria-labelledby="practice">
+    <h2 id="practice">แบบฝึก 8 ข้อ <span class="lv lv-b">พื้นฐาน → กลาง</span></h2>
+    <details class="sr-q" id="q1"><summary><span class="mono">Q1</span><span class="sr-qt">ประจุอยู่ที่ A(1, 0, 2) จุดที่ถามคือ B(4, 4, 2) หา \(\mathbf R\), R, \(\hat{\mathbf R}\)</span></summary><div><p>\(\mathbf R = (3, 4, 0)\), \(R = 5\)</p><p class="answer">\(\hat{\mathbf R} = (0.6,\ 0.8,\ 0)\)</p></div></details>
+    <details class="sr-q" id="q2"><summary><span class="mono">Q2</span><span class="sr-qt">แปลง (−3, 3, 4) เป็นพิกัดทรงกระบอกและทรงกลม</span></summary><div><p>\(\rho = \sqrt{18} = 4.243\), φ อยู่จตุภาคที่ 2 = 135° · \(r = \sqrt{34} = 5.831\), \(\theta = \cos^{-1}(4/5.831) = 46.69^\circ\)</p><p class="answer">\((4.243,\ 135^\circ,\ 4)\) และ \((5.831,\ 46.69^\circ,\ 135^\circ)\)</p></div></details>
+    <details class="sr-q" id="q3"><summary><span class="mono">Q3</span><span class="sr-qt">\(\rho = 2,\ \phi = -60^\circ,\ z = 0\) อยู่ที่ไหน</span></summary><div><p>\(2\cos(-60^\circ) = 1\), \(2\sin(-60^\circ) = -\sqrt3\)</p><p class="answer">\((1,\ -1.732,\ 0)\)</p></div></details>
+    <details class="sr-q" id="q4"><summary><span class="mono">Q4</span><span class="sr-qt">ใช้ \(dS = \rho\,d\rho\,d\phi\) หาพื้นที่จานรัศมี a</span></summary><div><p>\(\int_0^{2\pi}\int_0^a\rho\,d\rho\,d\phi = 2\pi\cdot\tfrac{a^2}{2}\)</p><p class="answer">\(\pi a^2\)</p></div></details>
+    <details class="sr-q" id="q5"><summary><span class="mono">Q5</span><span class="sr-qt">ปริมาตรกรวยในทรงกลม: \(0\le r\le R,\ 0\le\theta\le60^\circ\)</span></summary><div><p>\(2\pi\cdot\tfrac{R^3}{3}\cdot\big[-\cos\theta\big]_0^{\pi/3} = \tfrac{2\pi R^3}{3}\cdot\tfrac12\)</p><p class="answer">\(\pi R^3/3\)</p></div></details>
+    <details class="sr-q" id="q6"><summary><span class="mono">Q6</span><span class="sr-qt">ทรงกลมรัศมี R มี \(\rho_v = \rho_0 r^2/R^2\) ประจุรวม</span></summary><div><p>\(\tfrac{4\pi\rho_0}{R^2}\int_0^R r^4dr\)</p><p class="answer">\(\tfrac45\pi\rho_0R^3\)</p></div></details>
+    <details class="sr-q" id="q7"><summary><span class="mono">Q7</span><span class="sr-qt">หา \(\mathbf a_\rho\cdot\mathbf a_x\) และ \(\mathbf a_\phi\cdot\mathbf a_x\)</span></summary><div><p>จาก V8</p><p class="answer">\(\cos\phi\) และ \(-\sin\phi\)</p></div></details>
+    <details class="sr-q" id="q8"><summary><span class="mono">Q8</span><span class="sr-qt">ความยาวส่วนโค้งหนึ่งในสี่วงกลมรัศมี 0.5 m จาก V10</span></summary><div><p>\(\int_0^{\pi/2}\rho\,d\phi = 0.5\cdot\tfrac\pi2\)</p><p class="answer">0.785 m</p></div></details>
+    </section>
+
+    <!-- ============ MISTAKES ============ -->
+    <section class="tsec" aria-labelledby="mistakes">
+    <h2 id="mistakes">ข้อผิดพลาดที่พบบ่อย (Common Mistakes)</h2>
+    <div class="table-wrap">
+      <table class="exact mistakes">
+        <thead><tr><th>ผิด</th><th>ที่ถูก</th><th>ดู</th></tr></thead>
+        <tbody>
+          <tr><td>\(\mathbf R = \mathbf r' - \mathbf r\)</td><td>ปลาย − ต้น: จุดที่ถาม − ต้นเหตุ</td><td>V1</td></tr>
+          <tr><td>ใช้ \(kq/R^2\) แต่คูณด้วย \(\mathbf R\) ไม่ใช่ \(\hat{\mathbf R}\)</td><td>\(kq\mathbf R/R^3\) หรือ \(kq\hat{\mathbf R}/R^2\)</td><td>V3</td></tr>
+          <tr><td>ดึง \(\mathbf a_\rho\) หรือ \(\mathbf a_r\) ออกนอกอินทิกรัล</td><td>แปลงเป็น \(\mathbf a_x, \mathbf a_y, \mathbf a_z\) ก่อน</td><td>V8, V-3</td></tr>
+          <tr><td>\(dV = d\rho\,d\phi\,dz\) หรือ \(dr\,d\theta\,d\phi\)</td><td>เติม ρ และ \(r^2\sin\theta\)</td><td>V11, V12</td></tr>
+          <tr><td>วัด θ จากพื้นขึ้นไป</td><td>θ วัดจากแกน +z ลงมา</td><td>V7</td></tr>
+          <tr><td>หา φ ด้วย \(\tan^{-1}(y/x)\) แล้วไม่ดูจตุภาค</td><td>ใช้ atan2(y, x)</td><td>V-2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">ขั้นต่อไป: <a href="/learn/electromagnetics/electric-field-integrals/">สนามไฟฟ้าจากประจุกระจายต่อเนื่อง (บทที่ 29.3)</a> ใช้ทุกอย่างในหน้านี้กับแท่ง วงแหวน แผ่นจาน และส่วนโค้ง</p>
+    </section>
+
+    <!--faq-->
+    <!--pager-->
+  </article>
+</div>
