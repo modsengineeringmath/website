@@ -1,4 +1,4 @@
-// Checks for the electromagnetism pages of the integral chapter (5.13–5.22) and assets/em-int.js.
+// Checks for chapter 29 electromagnetics (29.1–29.10, the pages were 5.13–5.22 of the integral chapter until 2026-12-04) and assets/em-int.js.
 // Run after `node build.mjs`:  node scripts/test-em-int.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -56,15 +56,15 @@ const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
 const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const slug of SLUGS) {
-  const src = fs.readFileSync(path.join(ROOT, `src/pages/learn/integral-calculus/${slug}.html`), "utf8");
-  const f = path.join(ROOT, `learn/integral-calculus/${slug}/index.html`);
+  const src = fs.readFileSync(path.join(ROOT, `src/pages/learn/electromagnetics/${slug}.html`), "utf8");
+  const f = path.join(ROOT, `learn/electromagnetics/${slug}/index.html`);
   ok(fs.existsSync(f), `${slug} built`);
   const html = fs.readFileSync(f, "utf8");
   ok(!html.includes("katex-error"), `${slug} has no KaTeX errors`);
   ok(!/<!--FIG:em-[\w-]+--><!--\/FIG-->/.test(src), `${slug} figures filled`);
-  ok(sitemap.includes(`/learn/integral-calculus/${slug}/`), `${slug} in sitemap`);
-  ok(llms.includes(`/learn/integral-calculus/${slug}/`), `${slug} in llms.txt`);
-  ok(fs.existsSync(path.join(ROOT, `learn/integral-calculus/${slug}/index.html.md`)), `${slug} markdown copy`);
+  ok(sitemap.includes(`/learn/electromagnetics/${slug}/`), `${slug} in sitemap`);
+  ok(llms.includes(`/learn/electromagnetics/${slug}/`), `${slug} in llms.txt`);
+  ok(fs.existsSync(path.join(ROOT, `learn/electromagnetics/${slug}/index.html.md`)), `${slug} markdown copy`);
   ok(/"@type":\s*"FAQPage"/.test(html), `${slug} FAQPage JSON-LD`);
   // formula ids unique and referenced labs present
   const fids = [...src.matchAll(/<div class="tf[^"]*" id="([A-Z]{1,2}\d+)"/g)].map((m) => m[1]);
@@ -88,20 +88,28 @@ for (const slug of SLUGS) {
 }
 // ---- English editions (stand-alone pages paired by "alt")
 for (const slug of ["vectors-3d-em", "transformer-integrals"]) {
-  const f = path.join(ROOT, `en/learn/integral-calculus/${slug}/index.html`);
+  const f = path.join(ROOT, `en/learn/electromagnetics/${slug}/index.html`);
   ok(fs.existsSync(f), `en ${slug} built`);
   const html = fs.readFileSync(f, "utf8");
   ok(!html.includes("katex-error"), `en ${slug} has no KaTeX errors`);
   const art = html.slice(html.indexOf("<article"), html.indexOf("</article>")).replace(/<[^>]+>/g, " ").replace("ภาษาไทย", "");
   ok(!/[\u0E00-\u0E7F]/.test(art), `en ${slug} has no Thai text in the article`);
-  ok(html.includes(`hreflang="th" href="https://modsengineeringmath.com/learn/integral-calculus/${slug}/"`), `en ${slug} hreflang th`);
-  ok(fs.readFileSync(path.join(ROOT, `learn/integral-calculus/${slug}/index.html`), "utf8").includes(`hreflang="en" href="https://modsengineeringmath.com/en/learn/integral-calculus/${slug}/"`), `th ${slug} hreflang en`);
-  ok(sitemap.includes(`/en/learn/integral-calculus/${slug}/`) && llms.includes(`/en/learn/integral-calculus/${slug}/`), `en ${slug} in sitemap and llms.txt`);
+  ok(html.includes(`hreflang="th" href="https://modsengineeringmath.com/learn/electromagnetics/${slug}/"`), `en ${slug} hreflang th`);
+  ok(fs.readFileSync(path.join(ROOT, `learn/electromagnetics/${slug}/index.html`), "utf8").includes(`hreflang="en" href="https://modsengineeringmath.com/en/learn/electromagnetics/${slug}/"`), `th ${slug} hreflang en`);
+  ok(sitemap.includes(`/en/learn/electromagnetics/${slug}/`) && llms.includes(`/en/learn/electromagnetics/${slug}/`), `en ${slug} in sitemap and llms.txt`);
   ok(/"@type":\s*"FAQPage"/.test(html), `en ${slug} FAQPage`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)(#[^"]*)?"/g)) {
     const p = m[1];
     if (/\.(css|js|png|jpg|webp|svg|ico|xml|txt|json|md|webmanifest)$/.test(p)) continue;
     ok(fs.existsSync(path.join(ROOT, p, "index.html")) || redirects.has(p.replace(/\/$/, "")) || fs.existsSync(path.join(ROOT, p)), `en ${slug}: link ${p}`);
+  }
+}
+// ---- chapter 29 (2026-12-04): the pages left the integral chapter; old URLs must redirect and no copy may stay behind
+ok(fs.existsSync(path.join(ROOT, "learn/electromagnetics/index.html")), "chapter hub built");
+for (const slug of SLUGS) {
+  for (const pre of ["/learn/integral-calculus/", ...(["vectors-3d-em", "transformer-integrals"].includes(slug) ? ["/en/learn/integral-calculus/"] : [])]) {
+    ok(redirects.has(pre + slug), `redirect ${pre}${slug}/`);
+    ok(!fs.existsSync(path.join(ROOT, pre, slug, "index.html")), `no stale copy at ${pre}${slug}/`);
   }
 }
 console.log(fails ? `${fails} of ${checks} checks failed` : `all ${checks} checks passed`);

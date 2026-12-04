@@ -6,6 +6,600 @@ Part of https://modsengineeringmath.com/llms-full.txt (all parts are listed in h
 
 ---
 
+# Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
+
+URL: https://modsengineeringmath.com/en/learn/electromagnetics/transformer-integrals/
+Updated: 2026-12-04
+Summary: Understand the transformer from one sentence: the core flux is the integral of the applied voltage, Φ = (1/N)∫v dt. Why a transformer cannot run on DC, designing the number of turns from V = 4.44 fNBA, square-wave drive V = 4fNBA, the constant of integration behind inrush current and residual flux, magnetizing current from the magnetic circuit, hysteresis loss as the B–H loop area ∮H dB, and eddy-current loss π²f²B²t²/6ρ in laminations, with an interactive saturating-core lab. Follows Chapman and Fitzgerald.
+
+THภาษาไทยENEnglish
+// Lesson 29.9 · Electromagnetics through integrals ⑨
+
+# Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
+
+Most machinery books open the transformer chapter with the equivalent circuit, so students learn to calculate without knowing what is happening inside the iron. This page starts from one sentence instead: the flux in the core is the integral of the applied voltage. From it we answer, one by one, the questions technicians and engineers actually ask. Why does a transformer burn on DC? Where does the number of turns come from? Why does a breaker sometimes trip at switch-on with no load connected? And where does the heat in the core come from?
+
+The 30-second version
+
+- $v_1 = N_1\,d\Phi/dt$ → $\Phi(t) = \Phi(0) + \tfrac{1}{N_1}\int_0^t v_1\,dt$ · the voltage sets the flux, not the load
+
+- Sine: $V_{rms} = 4.44\,fNB_mA$ · square wave: $V = 4fNB_mA$ · DC: the flux grows for ever → saturation
+
+- The constant of integration (switching angle + residual flux) can push the peak flux to $2\Phi_m + \Phi_r$ → inrush current
+
+- Hysteresis = $fV_{core}\oint H\,dB$ · eddy currents $\propto f^2B_m^2t^2$ per volume → thin laminations
+
+## Faraday's law read backwards: flux is the integral of voltage Basic
+
+A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law, lesson 29.8, in Thai). There we knew the flux and differentiated to get the voltage. In a transformer we know the voltage (the mains) and want the flux, so we integrate.
+
+TR1 Core flux from voltage the flux set by the applied voltage
+
+$$\Phi(t) = \Phi(0) + \frac{1}{N_1}\int_0^t v_1(\tau)\,d\tau,\qquad B(t) = \frac{\Phi(t)}{A}$$
+
+TR2 Ideal transformer one flux links both windings
+
+$$\frac{v_1}{v_2} = \frac{N_1\,d\Phi/dt}{N_2\,d\Phi/dt} = \frac{N_1}{N_2}$$
+
+The key consequence of TR1: the core flux is set by voltage and time (volt-seconds), not by the load current. When the transformer delivers full load, the secondary current produces an opposing flux and the primary current rises to cancel it exactly, so the net flux is unchanged. That is why the core does not saturate as the load grows, but does saturate when the voltage is too high or the frequency too low.
+
+Example TR-1 · integrate a sine and the 4.44 appears
+
+### Apply $v = V_m\sin\omega t$ with the flux already at its steady state. Find Φ(t) and Φ_m.
+
+- TR1: $\Phi(t) = \dfrac{1}{N}\displaystyle\int V_m\sin\omega t\,dt = -\dfrac{V_m}{N\omega}\cos\omega t + C$
+
+- In the steady state the flux is symmetric about zero (no DC average) → $C = 0$ → $\Phi_m = \dfrac{V_m}{N\omega} = \dfrac{\sqrt2\,V_{rms}}{2\pi fN}$
+
+- Rearrange: $V_{rms} = \dfrac{2\pi}{\sqrt2}fN\Phi_m = 4.44\,fN\Phi_m = 4.44\,fNB_mA$
+
+$\Phi(t) = -\Phi_m\cos\omega t$, lagging the voltage by 90° · the same 4.44 as in the generator equation, because it is the same law read in the other direction
+
+TR3 Transformer EMF equation (sinusoidal supply)
+
+$$V_{rms} = 4.44\,f\,N\,B_m\,A$$
+
+## Why a transformer cannot run on DC: the integral of a constant has no bound Basic
+
+Apply a constant voltage V to the primary and TR1 gives $\Phi(t) = Vt/N$, a straight line that never stops rising. Iron, however, can carry only so much flux density (silicon steel saturates at about 1.6–2.0 T). Beyond that point the iron barely helps, the inductance falls to air-core level, and the current climbs until only the few ohms of winding resistance limit it. The winding overheats.
+
+Example TR-2 · how long before the core saturates
+
+### 12 V DC is applied to a 350-turn winding on a 25 cm² core with no residual flux. The core saturates at 1.6 T. How long does that take?
+
+- $B(t) = \dfrac{Vt}{NA} = \dfrac{12\,t}{(350)(0.0025)} = 13.7\,t$ T
+
+- $13.7\,t = 1.6$ → $t = 0.117$ s
+
+About 0.12 s · after that the secondary has no voltage (the flux stops changing) and the primary current is limited only by the winding resistance · with normal AC the flux rises for half a cycle (10 ms) and then the voltage reverses, so nothing accumulates
+
+This generalises into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter (in Thai).
+
+## Designing the number of turns: 50 Hz sine and inverter square wave Intermediate
+
+Example TR-3 · a 230/12 V silicon-steel transformer
+
+### Core cross-section 25 cm², chosen B_m = 1.2 T at 50 Hz. Find the turns on both windings.
+
+- TR3: $N_1 = \dfrac{230}{4.44(50)(1.2)(0.0025)} = 345.3$ → round up to 346 turns (rounding up lowers B slightly, the safe side)
+
+- Turns per volt $345.3/230 = 1.50$ · secondary $12\times1.50 = 18.0$ → use 19 turns to allow for the voltage drop under load
+
+N₁ ≈ 346, N₂ ≈ 19 · the lab below uses N = 350, which gives B_m = 1.18 T
+
+Switch-mode supplies and inverters apply a ±V square wave instead of a sine. The integral of a constant over each half-period is a straight line, so the flux is a triangle wave. The half-period at $+V$ carries the flux from $-\Phi_m$ up to $+\Phi_m$:
+
+TR4 Square-wave drive ±V (volt-second balance)
+
+$$2B_mA = \frac{1}{N}\int_0^{T/2}V\,dt = \frac{V}{2fN}\ \Rightarrow\ V = 4\,f\,N\,B_m\,A$$
+
+Example TR-4 · a 20 kHz ferrite transformer
+
+### An inverter gives ±48 V at 20 kHz. Ferrite core of 1 cm², design B_m = 0.3 T (ferrite saturates near 0.4 T). How many turns?
+
+- TR4: $N = \dfrac{48}{4(20\,000)(0.3)(10^{-4})} = 20$ turns
+
+- Compare: the same core at 50 Hz would need 8000 turns. High frequency makes transformers small because each half-period is short and the flux rises only a little.
+
+20 turns · this is why a modern phone charger is many times smaller than a 50 Hz transformer
+
+## Magnetizing current: Ampère's law says what current builds this flux Intermediate
+
+Once B(t) is known from the integral of the voltage, some current must produce it. From the magnetic circuit (Ampère's law, lesson 29.7, in Thai), $H\ell_c = N i_m$, where H is read from the B–H curve of the steel. Cause and effect in a transformer therefore run
+
+voltage v(t) → (integrate) → B(t) → (B–H curve) → H(t) → (Ampère) → magnetizing current $i_m(t) = H\ell_c/N$
+
+TR5 Magnetizing current (no load)
+
+$$i_m(t) = \frac{\ell_c}{N}\,H\big(B(t)\big),\qquad B(t) = \frac{1}{NA}\int v\,dt$$
+
+Because the B–H curve is not a straight line, the magnetizing current is not sinusoidal even when the voltage is a perfect sine. Near the peak of B the steel starts to saturate and H must rise sharply to push B a little higher, so the current has a peaked shape rich in the third harmonic. In the lab, at B_m = 1.18 T the peak magnetizing current is about 0.11 A; raise the voltage by 20% and watch the peak multiply.
+
+## Inrush current: when the constant of integration becomes a real problem Applied
+
+Students often treat the “+C” of an integral as a formality. The transformer is an example where that constant trips breakers. At switch-on (t = 0) the flux starts from whatever is left in the core, the residual flux $\Phi_r$, not from its steady-state value, and the voltage starts at some angle α. The definite integral from 0 gives
+
+TR6 Flux after switch-on at voltage angle α (no damping)
+
+$$\Phi(t) = \Phi_r + \frac{1}{N}\int_0^t V_m\sin(\omega\tau + \alpha)\,d\tau = \Phi_r + \Phi_m\big[\cos\alpha - \cos(\omega t + \alpha)\big]$$
+
+- Switched at a voltage peak (α = 90°): $\cos\alpha = 0$ gives $\Phi = \Phi_r + \Phi_m\sin\omega t$. With no residual flux the flux is symmetric at once; no problem.
+
+- Switched at a voltage zero (α = 0): $\Phi = \Phi_r + \Phi_m(1 - \cos\omega t)$ swings from $\Phi_r$ to $\Phi_r + 2\Phi_m$. The peak flux doubles, plus the residual flux (the doubling effect).
+
+If $B_m$ was designed at 1.2 T, the peak may reach 2.4 T plus another 0.5–0.8 T of residual flux, far beyond saturation. The magnetizing current, normally one or two percent of rated current, jumps to several times rated current. The peaks shrink cycle by cycle as the winding resistance pulls the DC average of the flux back to zero. Transformer protection relays must therefore tell inrush apart from a fault, usually by its large second harmonic, and controlled switching devices choose the closing instant to suit the residual flux. All of it comes from a single constant of integration.
+
+## Lab: integrate the voltage into flux and watch the core saturate
+
+Top plot: the voltage (dashed) and B(t) obtained by integration; the red lines are saturation. Bottom left: the magnetizing current from the B–H curve. Bottom right: the B–H loop of the last cycle; the area inside it is the energy lost per cycle per unit volume. Choose “Switch on at a voltage zero”, then drag the angle towards 90°, and try a residual flux in the same direction as the swing.
+
+## Heat in the core: the two integrals steelmakers fight Advanced
+
+### ① Hysteresis: the area inside the B–H loop
+
+The work the supply does to change the flux is $\int v\,i\,dt$. Substitute $v = NA\,dB/dt$ and $i = H\ell_c/N$: $\int(NA\,\tfrac{dB}{dt})(\tfrac{H\ell_c}{N})dt = A\ell_c\int H\,dB$. The core volume $A\ell_c$ comes out, leaving the integral of H with respect to B. Without hysteresis the rising and falling branches coincide and a full cycle integrates to zero (energy stored and returned). Real steel needs more H on the way up than on the way down, so the loop has an area, and that area becomes heat every cycle.
+
+TR7 Hysteresis loss
+
+$$W_{cycle} = V_{core}\oint H\,dB,\qquad P_h = f\,V_{core}\oint H\,dB\ \ \big(\approx k_hfB_m^{\,n}\ \text{Steinmetz}\big)$$
+
+Example TR-5 · estimating the loop area from the lab
+
+### The lab core has coercive force $H_c = 40$ A/m, runs at $B_m = 1.18$ T, and has volume $25\ \mathrm{cm^2}\times0.4\ \mathrm m = 10^{-3}\ \mathrm{m^3}$. Estimate the hysteresis loss at 50 Hz.
+
+- The lab loop is $2H_c$ wide and $2B_m$ tall, area $\oint H\,dB \approx 4H_cB_m = 4(40)(1.18) = 189$ J/m³ per cycle
+
+- TR7: $P_h = 50\times10^{-3}\times189 = 9.4$ W
+
+≈ 9.4 W (the lab integrates numerically and gets the same 189 J/m³) · the core weighs about 7.7 kg, so about 1.2 W/kg, within the range of ordinary silicon steel
+
+### ② Eddy currents in laminations: why the sheets are paper-thin
+
+The changing flux in a steel sheet induces a circulating electric field (lesson 29.8), and steel conducts, so eddy currents flow. Take a sheet of thickness t, very wide, with its mid-plane at x = 0. The current loop at ±x encloses a flux of width 2x, so the electric field is $E(x) = x\,dB/dt$. The power density is $\sigma E^2$; integrate across the thickness and divide by t for the average per volume.
+
+TR8 Eddy-current loss in a lamination per unit volume (ρ_e = resistivity of the steel)
+
+$$p_e = \frac{1}{t}\int_{-t/2}^{t/2}\frac{1}{\rho_e}\Big(x\frac{dB}{dt}\Big)^2dx = \frac{t^2}{12\rho_e}\Big(\frac{dB}{dt}\Big)^2\ \xrightarrow{\ \text{time average}\ }\ \frac{\pi^2f^2B_m^2t^2}{6\rho_e}$$
+
+Example TR-6 · 0.35 mm laminations against a 10 mm solid block
+
+### Silicon steel $\rho_e \approx 0.5\ \mu\Omega\,\mathrm m$, 50 Hz, $B_m = 1.18$ T, volume $10^{-3}$ m³
+
+- t = 0.35 mm: $p_e = \dfrac{\pi^2(50^2)(1.18^2)(0.35\times10^{-3})^2}{6(0.5\times10^{-6})} = 1.40$ kW/m³ → 1.4 W
+
+- t = 10 mm (solid): $t^2$ is 816 times larger → 1145 W, far too hot to use
+
+- The factor $\tfrac12$ comes from averaging $\cos^2\omega t$ over a period ($\langle\cos^2\rangle = \tfrac12$, the same step as an RMS value)
+
+1.4 W against 1145 W · the loss grows with $t^2$ and $f^2$, so 50 Hz transformers use 0.23–0.35 mm sheets and high frequencies need ferrite, which barely conducts
+
+## Eight practice problems Basic → Advanced
+
+Q1A transformer designed for 230 V 50 Hz is used on 230 V 60 Hz. How does B_m change?
+TR3: $B_m \propto V/f$
+It falls to 5/6 (safe) · the other way round, 60 → 50 Hz, raises B by 20% and risks saturation
+
+Q2A 10 cm² core with 500 turns on 230 V 50 Hz. Find B_m.
+$230/(4.44\cdot50\cdot500\cdot0.001)$
+2.07 T, beyond saturation: the design does not work
+
+Q3A triangular voltage of peak $V_p$ and frequency f drives N turns. What shape is the flux?
+The integral of a straight line is a parabola
+Joined parabolic arcs (close to a sine)
+
+Q4The transformer of Example TR-3 is switched at α = 0 with +0.6 T residual flux. Peak flux?
+TR6: $0.6 + 2(1.2)$
+3.0 T (with −0.6 T residual it would be 1.8 T, a much smaller problem)
+
+Q5Which switching angle α gives no flux offset at all, with no residual flux?
+We need $\cos\alpha = 0$
+α = 90° or 270° (a positive or negative voltage peak)
+
+Q6A square-wave inverter has an unequal duty: +V for 55%, −V for 45%. What happens to the transformer?
+$\oint v\,dt = V(0.55 - 0.45)T \ne 0$
+The flux creeps up every period until the core saturates (volt-second balance is broken)
+
+Q7Laminations go from 0.5 mm to 0.35 mm. By what factor does the eddy-current loss fall?
+TR8: $(0.35/0.5)^2$
+To 49%
+
+Q8The frequency doubles at the same B_m. How do hysteresis and eddy-current losses change?
+$P_h\propto f$, $P_e\propto f^2$
+Hysteresis ×2 · eddy currents ×4
+
+## Common mistakes
+
+| Wrong | Right | See |
+
+| Thinking a heavier load means more core flux | The flux is set by $\int v\,dt$ | TR1 |
+
+| Using 4.44 for a square wave | Square waves use 4 (TR4) · 4.44 = $\sqrt2\pi$ belongs to the sine only | TR3, TR4 |
+
+| Dropping the constant of integration at switch-on | The flux starts at $\Phi_r$ and depends on α | TR6 |
+
+| Assuming the magnetizing current is sinusoidal | B–H is non-linear; the current is peaked | TR5 |
+
+| Reducing eddy-current loss by enlarging the core | Thinner sheets (t²) or higher resistivity | TR8 |
+
+Before this page: 3D vectors for electromagnetics (29.2). Next: electric machines through integrals, lesson 29.10 (in Thai), where the iron can rotate and the energy becomes torque.
+
+## Frequently asked questions
+
+Why is the core flux of a transformer the integral of the voltage?
+Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
+
+Why can't a transformer work on DC?
+Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.
+
+How is the 4.44 fNΦ equation used to design a transformer?
+From V_rms = 4.44 f N B_max A, choose B_max for the core material (about 1.2–1.5 T for silicon steel) and the core cross-section A, then solve N = V/(4.44 f B A). For example 230 V, 50 Hz, a 25 cm² core and B = 1.2 T need about 346 turns, or 1.5 turns per volt.
+
+What causes transformer inrush current?
+The constant of integration. If the transformer is switched on at a voltage zero, the flux Φ = (V_m/Nω)(1 − cos ωt) swings from 0 to 2Φ_m instead of ±Φ_m, plus any residual flux in the core. The flux passes saturation and the magnetizing current rises to several times rated current. Switching at a voltage peak avoids it.
+
+How is hysteresis loss related to an integral?
+The energy per unit volume needed to magnetize the core is ∫H dB. Over a full cycle this is the area inside the B–H loop, written ∮H dB. The power lost is core volume × frequency × loop area, which is why materials with a narrow loop (silicon steel, ferrite) lose less.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**Why is the core flux of a transformer the integral of the voltage?**
+Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
+
+**Why can't a transformer work on DC?**
+Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.
+
+**How is the 4.44 fNΦ equation used to design a transformer?**
+From V_rms = 4.44 f N B_max A, choose B_max for the core material (about 1.2–1.5 T for silicon steel) and the core cross-section A, then solve N = V/(4.44 f B A). For example 230 V, 50 Hz, a 25 cm² core and B = 1.2 T need about 346 turns, or 1.5 turns per volt.
+
+**What causes transformer inrush current?**
+The constant of integration. If the transformer is switched on at a voltage zero, the flux Φ = (V_m/Nω)(1 − cos ωt) swings from 0 to 2Φ_m instead of ±Φ_m, plus any residual flux in the core. The flux passes saturation and the magnetizing current rises to several times rated current. Switching at a voltage peak avoids it.
+
+**How is hysteresis loss related to an integral?**
+The energy per unit volume needed to magnetize the core is ∫H dB. Over a full cycle this is the area inside the B–H loop, written ∮H dB. The power lost is core volume × frequency × loop area, which is why materials with a narrow loop (silicon steel, ferrite) lose less.
+
+---
+
+# 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
+
+URL: https://modsengineeringmath.com/en/learn/electromagnetics/vectors-3d-em/
+Updated: 2026-12-04
+Summary: A slow, visual explanation of the 3D vectors used in Physics 2 and engineering electromagnetics: source point r′ and field point r, the distance vector R = r − r′ and its unit vector, what dot and cross do in field integrals, Cartesian, cylindrical (ρ, φ, z) and spherical (r, θ, φ) coordinates, unit vectors that change with position, the elements dl, dS and dV = ρ dρ dφ dz = r² sin θ dr dθ dφ, and a five-step recipe for setting up any field integral, with 3D labs you can rotate.
+
+THภาษาไทยENEnglish
+// Lesson 29.2 · Electromagnetics through integrals ②
+
+# 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
+
+Ask students what confuses them most in electromagnetics and the answer is rarely Maxwell's equations. It is the first few lines of every problem: $\mathbf R = \mathbf r - \mathbf r'$, $\hat{\mathbf R}$, $\mathbf a_\rho$, $\rho\,d\phi$, which most books pass over in a sentence. This page has one job: make those symbols readable and visible, with labs you can turn around in 3D, and finish with a five-step recipe that sets up every field integral in the lessons that follow.
+
+The 30-second version
+
+- $\mathbf r'$ = where the source is (a piece of charge or current) · $\mathbf r$ = where you want the field · $\mathbf R = \mathbf r - \mathbf r'$ points from source to field point
+
+- $|\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$ · $\hat{\mathbf R} = \mathbf R/|\mathbf R|$ · point charge: $\mathbf E = kq\,\hat{\mathbf R}/R^2 = kq\,\mathbf R/R^3$
+
+- Cylindrical $dV = \rho\,d\rho\,d\phi\,dz$ · spherical $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$ · a curved edge is “radius × angle”
+
+- $\mathbf a_\rho, \mathbf a_\phi, \mathbf a_r, \mathbf a_\theta$ change direction from point to point: convert to x, y, z before integrating a vector
+
+## Why electromagnetics needs vectors in three dimensions Basic
+
+In the previous lesson (29.1, in Thai) everything we added up was a scalar. Charges add, resistances in series add. Electric and magnetic fields, however, have a size and a direction. Two pieces of charge can produce fields of the same size pointing different ways, so the total is not the sum of the sizes. That is why every Physics 2 textbook has a vector appendix, and why an engineering electromagnetics course opens with Vector Analysis and Coordinate Systems.
+
+The good news is that the toolkit is small: subtracting vectors, magnitude, unit vectors, dot, cross and three coordinate systems. Notation differs between books, so here is a translation table.
+
+| Meaning | Physics 2 (Serway, Halliday) | Hayt & Buck / Sadiku | This page |
+
+| Radial unit vector | $\hat{\mathbf r}$ | $\mathbf a_r$ or $\mathbf a_R$ | $\hat{\mathbf R}$ (from the source) · $\mathbf a_r$ (spherical) |
+
+| Distance from the z axis | $r$ | $\rho$ | $\rho$ here · $r$ in physics problems |
+
+| Charge per length / area / volume | $\lambda,\ \sigma,\ \rho$ | $\rho_L,\ \rho_S,\ \rho_v$ | $\lambda,\ \sigma,\ \rho_v$ |
+
+| Directed area element | $d\mathbf A$ | $d\mathbf S$ | both |
+
+Watch the letter ρ: in Hayt, ρ is both the distance from the z axis and the charge density (ρ_v). The subscript tells them apart, so always read it. This page writes $\rho_v$ for density to avoid the clash.
+
+## Source point and field point: r′, r and R = r − r′ Basic
+
+Every field problem has two kinds of point. The source point is where the charge or current sits; its position vector is $\mathbf r'$. The field point is where we want to know the field; its position vector is $\mathbf r$. Both are measured from the same origin O.
+
+The field does not care where either point is on its own. It cares about the distance and direction from the source to the field point. Follow the arrows: going from O to the charge ($\mathbf r'$) and then on to P ($\mathbf R$) must land you in the same place as going from O to P directly ($\mathbf r$). So $\mathbf r' + \mathbf R = \mathbf r$, or
+
+V1 Distance vector from the source to the field point
+
+$$\mathbf R = \mathbf r - \mathbf r' = (x - x')\,\mathbf a_x + (y - y')\,\mathbf a_y + (z - z')\,\mathbf a_z$$
+
+V2 Magnitude and unit vector
+
+$$R = |\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2},\qquad \hat{\mathbf R} = \frac{\mathbf R}{R}$$
+
+V3 Point-charge field, vector form
+
+$$\mathbf E = \frac{kq}{R^2}\,\hat{\mathbf R} = \frac{kq\,(\mathbf r - \mathbf r')}{|\mathbf r - \mathbf r'|^3}$$
+
+The right-hand form of V3 has $R^3$ underneath, which surprises people: isn't Coulomb's law an inverse square? It still is. The numerator $\mathbf R$ carries one factor of R; dividing it out leaves $\hat{\mathbf R}/R^2$. The $\mathbf R/R^3$ form is handier for components because you never compute the unit vector separately.
+
+Example V-1 · line by line, the way EM books do it
+
+### A 5 nC charge sits at (1, 2, −1) m. Find $\mathbf E$ at P(3, −1, 5) m.
+
+- Write both positions: $\mathbf r' = (1, 2, -1)$, $\mathbf r = (3, -1, 5)$
+
+- Subtract “end − start”, component by component (V1)
+
+$$\mathbf R = (3-1,\ -1-2,\ 5-(-1)) = (2,\ -3,\ 6)$$
+
+- Magnitude (V2): $R = \sqrt{4 + 9 + 36} = \sqrt{49} = 7$ m · direction $\hat{\mathbf R} = \tfrac17(2, -3, 6)$
+
+- Field size $kq/R^2 = \dfrac{(8.99\times10^9)(5\times10^{-9})}{49} = 0.9173$ N/C, then multiply by the direction
+
+$$\mathbf E = 0.9173\cdot\tfrac17(2, -3, 6) = (0.262,\ -0.393,\ 0.786)\ \mathrm{N/C}$$
+
+$\mathbf E \approx 0.262\,\mathbf a_x - 0.393\,\mathbf a_y + 0.786\,\mathbf a_z$ N/C · check: $\sqrt{0.262^2 + 0.393^2 + 0.786^2} = 0.917$ ✓
+
+Subtract the wrong way round and you get $\mathbf r' - \mathbf r$, which points the other way: the field of a positive charge would point into it, which is wrong. Memory aid: R is born at the source and ends at the point you asked about, like light travelling from a lamp to your eye.
+
+## 3D lab: move the charge and the point P, watch R change
+
+The starting values are Example V-1. The three dashed segments are the components ΔX, ΔY, ΔZ laid end to end from the charge to P, as if you walked along one axis at a time. Drag the picture to rotate it, and use the xy, xz and yz buttons to look straight down each plane and see which component disappears.
+
+Try three things. (1) Move the charge to the origin: now $\mathbf R = \mathbf r$, the only case where the high-school formula applies directly. (2) Make q negative: the E arrow flips but R does not, because R is pure geometry. (3) Put P twice as far away: E drops to a quarter.
+
+## Dot and cross: what each one does in a field integral Basic
+
+The whole topic uses just two vector products, and each has a clear job.
+
+V4 Dot product = how much is along
+
+$$\mathbf A\cdot\mathbf B = AB\cos\theta = A_xB_x + A_yB_y + A_zB_z$$
+
+V5 Cross product = perpendicular, right-hand
+
+$$|\mathbf A\times\mathbf B| = AB\sin\theta,\quad \mathbf a_x\times\mathbf a_y = \mathbf a_z$$
+
+Use the dot when the question is “how much goes through” or “how much along”. Flux $\mathbf E\cdot d\mathbf A$ asks how much field pierces a surface (Gauss's law, 29.4, in Thai). Work and voltage $\mathbf E\cdot d\mathbf l$ ask how much the field helps or opposes a walk along a path (29.5). The result is a scalar, so the pieces simply add.
+
+Use the cross with currents and magnetic fields. The field of a current element $I\,d\mathbf l\times\hat{\mathbf R}$ (Biot–Savart, 29.6) and the force on a wire $I\,d\mathbf l\times\mathbf B$ (29.10). The result is perpendicular to both factors, so you must picture three dimensions.
+
+## Three coordinate systems: Cartesian, cylindrical, spherical Intermediate
+
+The same point in space can be described in several ways, like giving a house address by street number or by GPS. The best coordinates are the ones that make the boundary of the object a constant. A cylinder of radius a is $x^2 + y^2 = a^2$ in Cartesian coordinates but simply $\rho = a$ in cylindrical ones, and the limits of the integral become much simpler.
+
+V6 Cylindrical ↔ Cartesian $(\rho, \phi, z)$: ρ = distance from the z axis, φ measured from +x
+
+$$x = \rho\cos\phi,\quad y = \rho\sin\phi,\quad z = z,\qquad \rho = \sqrt{x^2+y^2}$$
+
+V7 Spherical ↔ Cartesian $(r, \theta, \phi)$: θ measured from +z (0 to π)
+
+$$x = r\sin\theta\cos\phi,\ \ y = r\sin\theta\sin\phi,\ \ z = r\cos\theta,\qquad r = \sqrt{x^2+y^2+z^2}$$
+
+V8 Cylindrical unit vectors in terms of $\mathbf a_x, \mathbf a_y$ (they depend on the φ of the point)
+
+$$\mathbf a_\rho = \cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y,\qquad \mathbf a_\phi = -\sin\phi\,\mathbf a_x + \cos\phi\,\mathbf a_y,\qquad \mathbf a_z = \mathbf a_z$$
+
+V9 Spherical unit vectors
+
+$$\mathbf a_r = (\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta),\quad \mathbf a_\theta = (\cos\theta\cos\phi,\ \cos\theta\sin\phi,\ -\sin\theta),\quad \mathbf a_\phi = (-\sin\phi,\ \cos\phi,\ 0)$$
+
+Mind the angle θ: in mathematical and physical spherical coordinates θ is measured down from the z axis (the equator is θ = 90°), not up from the ground like a geographic elevation angle. Get it wrong and sin and cos swap throughout the problem.
+
+Example V-2 · converting both ways
+
+### (a) Where is $\rho = 4,\ \phi = 120^\circ,\ z = 3$ in Cartesian coordinates? (b) Give (2, 2, 1) in spherical coordinates.
+
+- (a) V6: $x = 4\cos120^\circ = -2$, $y = 4\sin120^\circ = 2\sqrt3 \approx 3.464$, $z = 3$
+
+- (b) V7: $r = \sqrt{4+4+1} = 3$ · $\theta = \cos^{-1}(z/r) = \cos^{-1}(1/3) \approx 70.53^\circ$ · $\phi = \tan^{-1}(2/2) = 45^\circ$
+
+- Check (b): $3\sin70.53^\circ\cos45^\circ = 3(0.9428)(0.7071) = 2.000$ ✓
+
+(a) $(-2,\ 3.464,\ 3)$ · (b) $(3,\ 70.53^\circ,\ 45^\circ)$ · always use atan2 for φ, because a plain $\tan^{-1}$ cannot tell the first quadrant from the third
+
+### The biggest trap: curvilinear unit vectors are not constant
+
+$\mathbf a_x$ points the same way wherever you stand. $\mathbf a_\rho$ points “away from the z axis”, which depends on your angle φ: at φ = 0 it points along +x, at φ = 180° along −x. If you add the fields of all the pieces of a ring by writing each as “size × $\mathbf a_\rho$” and then pull $\mathbf a_\rho$ out of the integral, the answer is wrong at once.
+
+Example V-3 · why you convert to x, y, z first
+
+### Evaluate $\displaystyle\int_0^{2\pi}\mathbf a_\rho\,d\phi$
+
+- The common wrong answer: “$\mathbf a_\rho$ is a unit vector, take it out” → $2\pi\,\mathbf a_\rho$ ✗
+
+- Correct: convert with V8 first
+
+$$\int_0^{2\pi}\big(\cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y\big)d\phi = \big[\sin\phi\big]_0^{2\pi}\mathbf a_x + \big[-\cos\phi\big]_0^{2\pi}\mathbf a_y = \mathbf 0$$
+
+$\mathbf 0$ · arrows pointing outward all round the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part (lesson 29.3)
+
+See it in the lab: choose cylindrical coordinates and drag the angle φ. The arrows $\mathbf a_\rho$ (blue) and $\mathbf a_\phi$ (green) turn with the point P, yet stay perpendicular to each other everywhere, while $\mathbf a_z$ never moves.
+
+## Length, area and volume elements: where ρ and r² sin θ come from Intermediate
+
+In Cartesian coordinates, changing x by dx moves you a distance dx. In curvilinear coordinates, changing an angle by dφ does not move you a distance dφ, because an angle has no length unit. The real distance is the arc length = radius × angle, which is just the definition of the radian (see the trigonometric functions lesson). Nothing more is involved.
+
+- Cylindrical: turning φ by dφ at distance ρ from the axis traces an arc $\rho\,d\phi$
+
+- Spherical: turning θ by dθ on a circle of radius r traces $r\,d\theta$ · turning φ by dφ on a latitude circle, whose radius is only $r\sin\theta$, traces $r\sin\theta\,d\phi$
+
+V10 Differential length in the three systems
+
+$$d\mathbf l = dx\,\mathbf a_x + dy\,\mathbf a_y + dz\,\mathbf a_z = d\rho\,\mathbf a_\rho + \rho\,d\phi\,\mathbf a_\phi + dz\,\mathbf a_z = dr\,\mathbf a_r + r\,d\theta\,\mathbf a_\theta + r\sin\theta\,d\phi\,\mathbf a_\phi$$
+
+V11 Volume element, cylindrical
+
+$$dV = \rho\,d\rho\,d\phi\,dz$$
+
+V12 Volume element, spherical
+
+$$dV = r^2\sin\theta\,dr\,d\theta\,d\phi$$
+
+V13 Surface elements used most often (direction normal to the surface)
+
+$$d\mathbf S_{\text{cylinder wall}} = \rho\,d\phi\,dz\,\mathbf a_\rho,\qquad d\mathbf S_{\text{sphere}} = r^2\sin\theta\,d\theta\,d\phi\,\mathbf a_r$$
+
+The lab above has “Show the volume element dV” switched on. It draws the real curved element and compares its true volume with $\rho\,d\rho\,d\phi\,dz$. Shrink Δ and the percentage difference falls toward zero: that is the “limit” step of slice, approximate, sum, limit once again.
+
+Example V-4 · test the formulas on shapes you already know
+
+### Use V12 and V13 to find the volume and surface area of a sphere of radius R
+
+- Volume: all three limits are constants, so the integral splits into a product
+
+$$V = \int_0^{2\pi}\!d\phi\int_0^{\pi}\!\sin\theta\,d\theta\int_0^R\! r^2dr = (2\pi)(2)\Big(\frac{R^3}{3}\Big) = \frac43\pi R^3$$
+
+- Surface at r = R: $S = \int_0^{2\pi}\int_0^\pi R^2\sin\theta\,d\theta\,d\phi = R^2(2)(2\pi) = 4\pi R^2$
+
+- Note $\int_0^\pi\sin\theta\,d\theta = 2$. Forget the sin θ and you get π instead of 2, which is wrong immediately
+
+$\tfrac43\pi R^3$ and $4\pi R^2$ ✓ · the thin shell $4\pi r^2dr$ used in lesson 29.1 is V12 with both angles already integrated
+
+Example V-5 · density that depends on angle
+
+### A sphere of radius R has $\rho_v = \rho_0\cos^2\theta$. Find the total charge.
+
+- ρ_v depends on θ, so the shell $4\pi r^2dr$ no longer works; use the full V12
+
+$$Q = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^R \rho_0\cos^2\theta\; r^2\sin\theta\,dr\,d\theta\,d\phi$$
+
+- Split: $\int_0^R r^2dr = \tfrac{R^3}{3}$ · $\int_0^{2\pi}d\phi = 2\pi$ · for θ substitute ${u = \cos\theta,\ du = -\sin\theta\,d\theta}$
+
+$$\int_0^\pi\cos^2\theta\sin\theta\,d\theta = \int_{-1}^{1}u^2\,du = \frac23$$
+
+- Multiply: $Q = \rho_0\cdot\tfrac{R^3}{3}\cdot\tfrac23\cdot2\pi = \tfrac{4\pi\rho_0R^3}{9}$
+
+$Q = \tfrac{4\pi}{9}\rho_0R^3$ · one third of the constant-density case (the average of cos²θ over a sphere is 1/3)
+
+## The five-step recipe for any field integral Applied
+
+This is what electromagnetics textbooks do every time, even when they do not number the steps. Follow it and the field of a ring, a disk, a loop or a straight wire all look the same on paper.
+
+- Draw and place the axes for maximum symmetry, for example a ring in the xy plane centred at O, with the axis through the point you are asked about
+
+- Write r for the field point and r′ for a general piece in Cartesian components; the general piece contains the integration variable (x′, φ′, z′)
+
+- Find R = r − r′ and |R| with V1 and V2
+
+- Write the source element $dq = \lambda\,dl'$ or $I\,d\mathbf l'$ in the same variable (for a ring $dl' = a\,d\phi'$)
+
+- Write the x, y, z components and integrate. First see which components vanish by symmetry (for example $\int\cos\phi' = 0$); integrate only what is left
+
+Example V-6 · the five steps on a ring of charge
+
+### A ring of radius a carries charge Q uniformly and lies in the xy plane. Find $\mathbf E$ at (0, 0, z).
+
+- Steps 1–2: $\mathbf r = (0, 0, z)$ · the piece at angle φ′: $\mathbf r' = (a\cos\phi',\ a\sin\phi',\ 0)$
+
+- Step 3: $\mathbf R = (-a\cos\phi',\ -a\sin\phi',\ z)$ · $R = \sqrt{a^2 + z^2}$, independent of φ′
+
+- Step 4: $dq = \lambda\,a\,d\phi'$ with $\lambda = Q/(2\pi a)$
+
+- Step 5: $d\mathbf E = \dfrac{k\,dq\,\mathbf R}{R^3}$, component by component
+
+$$E_x = \frac{k\lambda a}{R^3}\int_0^{2\pi}(-a\cos\phi')\,d\phi' = 0,\quad E_y = 0,\quad E_z = \frac{k\lambda a\,z}{R^3}\int_0^{2\pi}d\phi' = \frac{kQz}{(a^2+z^2)^{3/2}}$$
+
+$\mathbf E = \dfrac{kQz}{(a^2+z^2)^{3/2}}\,\mathbf a_z$ · the same result physics books get by drawing the cancellation, but with no guessing: $\int\cos\phi' = 0$ does the work
+
+See the pieces and the vector R of this example in 3D below. Choose “Ring of charge”, move the chosen piece, then switch on the field of every piece. The full treatment of each shape is lesson 29.3 (in Thai).
+
+## Eight practice problems Basic → Intermediate
+
+Q1A charge at A(1, 0, 2); field point B(4, 4, 2). Find $\mathbf R$, R and $\hat{\mathbf R}$.
+$\mathbf R = (3, 4, 0)$, $R = 5$
+$\hat{\mathbf R} = (0.6,\ 0.8,\ 0)$
+
+Q2Convert (−3, 3, 4) to cylindrical and spherical coordinates.
+$\rho = \sqrt{18} = 4.243$, φ in the second quadrant = 135° · $r = \sqrt{34} = 5.831$, $\theta = \cos^{-1}(4/5.831) = 46.69^\circ$
+$(4.243,\ 135^\circ,\ 4)$ and $(5.831,\ 46.69^\circ,\ 135^\circ)$
+
+Q3Where is $\rho = 2,\ \phi = -60^\circ,\ z = 0$?
+$2\cos(-60^\circ) = 1$, $2\sin(-60^\circ) = -\sqrt3$
+$(1,\ -1.732,\ 0)$
+
+Q4Use $dS = \rho\,d\rho\,d\phi$ to find the area of a disk of radius a.
+$\int_0^{2\pi}\int_0^a\rho\,d\rho\,d\phi = 2\pi\cdot\tfrac{a^2}{2}$
+$\pi a^2$
+
+Q5Volume of the cone inside a sphere: $0\le r\le R,\ 0\le\theta\le60^\circ$
+$2\pi\cdot\tfrac{R^3}{3}\cdot\big[-\cos\theta\big]_0^{\pi/3} = \tfrac{2\pi R^3}{3}\cdot\tfrac12$
+$\pi R^3/3$
+
+Q6A sphere of radius R has $\rho_v = \rho_0 r^2/R^2$. Total charge?
+$\tfrac{4\pi\rho_0}{R^2}\int_0^R r^4dr$
+$\tfrac45\pi\rho_0R^3$
+
+Q7Find $\mathbf a_\rho\cdot\mathbf a_x$ and $\mathbf a_\phi\cdot\mathbf a_x$.
+From V8
+$\cos\phi$ and $-\sin\phi$
+
+Q8Arc length of a quarter circle of radius 0.5 m, from V10
+$\int_0^{\pi/2}\rho\,d\phi = 0.5\cdot\tfrac\pi2$
+0.785 m
+
+## Common mistakes
+
+| Wrong | Right | See |
+
+| $\mathbf R = \mathbf r' - \mathbf r$ | end − start: field point − source | V1 |
+
+| Use $kq/R^2$ but multiply by $\mathbf R$, not $\hat{\mathbf R}$ | $kq\mathbf R/R^3$ or $kq\hat{\mathbf R}/R^2$ | V3 |
+
+| Pull $\mathbf a_\rho$ or $\mathbf a_r$ out of an integral | Convert to $\mathbf a_x, \mathbf a_y, \mathbf a_z$ first | V8, V-3 |
+
+| $dV = d\rho\,d\phi\,dz$ or $dr\,d\theta\,d\phi$ | Include ρ and $r^2\sin\theta$ | V11, V12 |
+
+| Measure θ up from the ground | θ is measured down from the +z axis | V7 |
+
+| Find φ with $\tan^{-1}(y/x)$ without checking the quadrant | Use atan2(y, x) | V-2 |
+
+Next: the electric field of continuous charge distributions, lesson 29.3 (in Thai), which uses everything on this page on rods, rings, disks and arcs. In English, the series continues with Transformers through integrals (29.9).
+
+## Frequently asked questions
+
+What is the difference between r and r′ (r prime)?
+r is the position vector of the point where you want the field (the field point). r′ is the position vector of the piece of charge or current that causes it (the source point). The prime is only a label. When you integrate, r′ moves over the whole source while r stays fixed.
+
+Which way does R = r − r′ point?
+Always from the source to the field point, because r′ + R = r. Its length is the distance between the two points, and R̂ = R/|R| is the direction of the electric field of a positive charge at that point.
+
+Why does dV in spherical coordinates contain r² sin θ?
+Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
+
+Why can't I pull a_ρ out of an integral?
+Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
+
+Which coordinate system should I use?
+Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.
+
+Mod
+
+Ajarn Mod · Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**What is the difference between r and r′ (r prime)?**
+r is the position vector of the point where you want the field (the field point). r′ is the position vector of the piece of charge or current that causes it (the source point). The prime is only a label. When you integrate, r′ moves over the whole source while r stays fixed.
+
+**Which way does R = r − r′ point?**
+Always from the source to the field point, because r′ + R = r. Its length is the distance between the two points, and R̂ = R/|R| is the direction of the electric field of a positive charge at that point.
+
+**Why does dV in spherical coordinates contain r² sin θ?**
+Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
+
+**Why can't I pull a_ρ out of an integral?**
+Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
+
+**Which coordinate system should I use?**
+Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.
+
+---
+
 # What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
 
 URL: https://modsengineeringmath.com/en/learn/fourier-series/introduction/
@@ -248,600 +842,6 @@ A Fourier series is for periodic signals and gives a line spectrum at the freque
 
 **Why does the supply in a building full of computers have high harmonics?**
 A switch-mode power supply without PFC draws its current in sharp pulses near the voltage peaks. Broken down with a Fourier series, that current is rich in odd harmonics, especially the 3rd, which adds up in the neutral conductor.
-
----
-
-# Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
-
-URL: https://modsengineeringmath.com/en/learn/integral-calculus/transformer-integrals/
-Updated: 2026-12-03
-Summary: Understand the transformer from one sentence: the core flux is the integral of the applied voltage, Φ = (1/N)∫v dt. Why a transformer cannot run on DC, designing the number of turns from V = 4.44 fNBA, square-wave drive V = 4fNBA, the constant of integration behind inrush current and residual flux, magnetizing current from the magnetic circuit, hysteresis loss as the B–H loop area ∮H dB, and eddy-current loss π²f²B²t²/6ρ in laminations, with an interactive saturating-core lab. Follows Chapman and Fitzgerald.
-
-THภาษาไทยENEnglish
-// Lesson 5.21 · Integral calculus · Integrals in electromagnetism ⑨
-
-# Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
-
-Most machinery books open the transformer chapter with the equivalent circuit, so students learn to calculate without knowing what is happening inside the iron. This page starts from one sentence instead: the flux in the core is the integral of the applied voltage. From it we answer, one by one, the questions technicians and engineers actually ask. Why does a transformer burn on DC? Where does the number of turns come from? Why does a breaker sometimes trip at switch-on with no load connected? And where does the heat in the core come from?
-
-The 30-second version
-
-- $v_1 = N_1\,d\Phi/dt$ → $\Phi(t) = \Phi(0) + \tfrac{1}{N_1}\int_0^t v_1\,dt$ · the voltage sets the flux, not the load
-
-- Sine: $V_{rms} = 4.44\,fNB_mA$ · square wave: $V = 4fNB_mA$ · DC: the flux grows for ever → saturation
-
-- The constant of integration (switching angle + residual flux) can push the peak flux to $2\Phi_m + \Phi_r$ → inrush current
-
-- Hysteresis = $fV_{core}\oint H\,dB$ · eddy currents $\propto f^2B_m^2t^2$ per volume → thin laminations
-
-## Faraday's law read backwards: flux is the integral of voltage Basic
-
-A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law, lesson 5.20, in Thai). There we knew the flux and differentiated to get the voltage. In a transformer we know the voltage (the mains) and want the flux, so we integrate.
-
-TR1 Core flux from voltage the flux set by the applied voltage
-
-$$\Phi(t) = \Phi(0) + \frac{1}{N_1}\int_0^t v_1(\tau)\,d\tau,\qquad B(t) = \frac{\Phi(t)}{A}$$
-
-TR2 Ideal transformer one flux links both windings
-
-$$\frac{v_1}{v_2} = \frac{N_1\,d\Phi/dt}{N_2\,d\Phi/dt} = \frac{N_1}{N_2}$$
-
-The key consequence of TR1: the core flux is set by voltage and time (volt-seconds), not by the load current. When the transformer delivers full load, the secondary current produces an opposing flux and the primary current rises to cancel it exactly, so the net flux is unchanged. That is why the core does not saturate as the load grows, but does saturate when the voltage is too high or the frequency too low.
-
-Example TR-1 · integrate a sine and the 4.44 appears
-
-### Apply $v = V_m\sin\omega t$ with the flux already at its steady state. Find Φ(t) and Φ_m.
-
-- TR1: $\Phi(t) = \dfrac{1}{N}\displaystyle\int V_m\sin\omega t\,dt = -\dfrac{V_m}{N\omega}\cos\omega t + C$
-
-- In the steady state the flux is symmetric about zero (no DC average) → $C = 0$ → $\Phi_m = \dfrac{V_m}{N\omega} = \dfrac{\sqrt2\,V_{rms}}{2\pi fN}$
-
-- Rearrange: $V_{rms} = \dfrac{2\pi}{\sqrt2}fN\Phi_m = 4.44\,fN\Phi_m = 4.44\,fNB_mA$
-
-$\Phi(t) = -\Phi_m\cos\omega t$, lagging the voltage by 90° · the same 4.44 as in the generator equation, because it is the same law read in the other direction
-
-TR3 Transformer EMF equation (sinusoidal supply)
-
-$$V_{rms} = 4.44\,f\,N\,B_m\,A$$
-
-## Why a transformer cannot run on DC: the integral of a constant has no bound Basic
-
-Apply a constant voltage V to the primary and TR1 gives $\Phi(t) = Vt/N$, a straight line that never stops rising. Iron, however, can carry only so much flux density (silicon steel saturates at about 1.6–2.0 T). Beyond that point the iron barely helps, the inductance falls to air-core level, and the current climbs until only the few ohms of winding resistance limit it. The winding overheats.
-
-Example TR-2 · how long before the core saturates
-
-### 12 V DC is applied to a 350-turn winding on a 25 cm² core with no residual flux. The core saturates at 1.6 T. How long does that take?
-
-- $B(t) = \dfrac{Vt}{NA} = \dfrac{12\,t}{(350)(0.0025)} = 13.7\,t$ T
-
-- $13.7\,t = 1.6$ → $t = 0.117$ s
-
-About 0.12 s · after that the secondary has no voltage (the flux stops changing) and the primary current is limited only by the winding resistance · with normal AC the flux rises for half a cycle (10 ms) and then the voltage reverses, so nothing accumulates
-
-This generalises into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter (in Thai).
-
-## Designing the number of turns: 50 Hz sine and inverter square wave Intermediate
-
-Example TR-3 · a 230/12 V silicon-steel transformer
-
-### Core cross-section 25 cm², chosen B_m = 1.2 T at 50 Hz. Find the turns on both windings.
-
-- TR3: $N_1 = \dfrac{230}{4.44(50)(1.2)(0.0025)} = 345.3$ → round up to 346 turns (rounding up lowers B slightly, the safe side)
-
-- Turns per volt $345.3/230 = 1.50$ · secondary $12\times1.50 = 18.0$ → use 19 turns to allow for the voltage drop under load
-
-N₁ ≈ 346, N₂ ≈ 19 · the lab below uses N = 350, which gives B_m = 1.18 T
-
-Switch-mode supplies and inverters apply a ±V square wave instead of a sine. The integral of a constant over each half-period is a straight line, so the flux is a triangle wave. The half-period at $+V$ carries the flux from $-\Phi_m$ up to $+\Phi_m$:
-
-TR4 Square-wave drive ±V (volt-second balance)
-
-$$2B_mA = \frac{1}{N}\int_0^{T/2}V\,dt = \frac{V}{2fN}\ \Rightarrow\ V = 4\,f\,N\,B_m\,A$$
-
-Example TR-4 · a 20 kHz ferrite transformer
-
-### An inverter gives ±48 V at 20 kHz. Ferrite core of 1 cm², design B_m = 0.3 T (ferrite saturates near 0.4 T). How many turns?
-
-- TR4: $N = \dfrac{48}{4(20\,000)(0.3)(10^{-4})} = 20$ turns
-
-- Compare: the same core at 50 Hz would need 8000 turns. High frequency makes transformers small because each half-period is short and the flux rises only a little.
-
-20 turns · this is why a modern phone charger is many times smaller than a 50 Hz transformer
-
-## Magnetizing current: Ampère's law says what current builds this flux Intermediate
-
-Once B(t) is known from the integral of the voltage, some current must produce it. From the magnetic circuit (Ampère's law, lesson 5.19, in Thai), $H\ell_c = N i_m$, where H is read from the B–H curve of the steel. Cause and effect in a transformer therefore run
-
-voltage v(t) → (integrate) → B(t) → (B–H curve) → H(t) → (Ampère) → magnetizing current $i_m(t) = H\ell_c/N$
-
-TR5 Magnetizing current (no load)
-
-$$i_m(t) = \frac{\ell_c}{N}\,H\big(B(t)\big),\qquad B(t) = \frac{1}{NA}\int v\,dt$$
-
-Because the B–H curve is not a straight line, the magnetizing current is not sinusoidal even when the voltage is a perfect sine. Near the peak of B the steel starts to saturate and H must rise sharply to push B a little higher, so the current has a peaked shape rich in the third harmonic. In the lab, at B_m = 1.18 T the peak magnetizing current is about 0.11 A; raise the voltage by 20% and watch the peak multiply.
-
-## Inrush current: when the constant of integration becomes a real problem Applied
-
-Students often treat the “+C” of an integral as a formality. The transformer is an example where that constant trips breakers. At switch-on (t = 0) the flux starts from whatever is left in the core, the residual flux $\Phi_r$, not from its steady-state value, and the voltage starts at some angle α. The definite integral from 0 gives
-
-TR6 Flux after switch-on at voltage angle α (no damping)
-
-$$\Phi(t) = \Phi_r + \frac{1}{N}\int_0^t V_m\sin(\omega\tau + \alpha)\,d\tau = \Phi_r + \Phi_m\big[\cos\alpha - \cos(\omega t + \alpha)\big]$$
-
-- Switched at a voltage peak (α = 90°): $\cos\alpha = 0$ gives $\Phi = \Phi_r + \Phi_m\sin\omega t$. With no residual flux the flux is symmetric at once; no problem.
-
-- Switched at a voltage zero (α = 0): $\Phi = \Phi_r + \Phi_m(1 - \cos\omega t)$ swings from $\Phi_r$ to $\Phi_r + 2\Phi_m$. The peak flux doubles, plus the residual flux (the doubling effect).
-
-If $B_m$ was designed at 1.2 T, the peak may reach 2.4 T plus another 0.5–0.8 T of residual flux, far beyond saturation. The magnetizing current, normally one or two percent of rated current, jumps to several times rated current. The peaks shrink cycle by cycle as the winding resistance pulls the DC average of the flux back to zero. Transformer protection relays must therefore tell inrush apart from a fault, usually by its large second harmonic, and controlled switching devices choose the closing instant to suit the residual flux. All of it comes from a single constant of integration.
-
-## Lab: integrate the voltage into flux and watch the core saturate
-
-Top plot: the voltage (dashed) and B(t) obtained by integration; the red lines are saturation. Bottom left: the magnetizing current from the B–H curve. Bottom right: the B–H loop of the last cycle; the area inside it is the energy lost per cycle per unit volume. Choose “Switch on at a voltage zero”, then drag the angle towards 90°, and try a residual flux in the same direction as the swing.
-
-## Heat in the core: the two integrals steelmakers fight Advanced
-
-### ① Hysteresis: the area inside the B–H loop
-
-The work the supply does to change the flux is $\int v\,i\,dt$. Substitute $v = NA\,dB/dt$ and $i = H\ell_c/N$: $\int(NA\,\tfrac{dB}{dt})(\tfrac{H\ell_c}{N})dt = A\ell_c\int H\,dB$. The core volume $A\ell_c$ comes out, leaving the integral of H with respect to B. Without hysteresis the rising and falling branches coincide and a full cycle integrates to zero (energy stored and returned). Real steel needs more H on the way up than on the way down, so the loop has an area, and that area becomes heat every cycle.
-
-TR7 Hysteresis loss
-
-$$W_{cycle} = V_{core}\oint H\,dB,\qquad P_h = f\,V_{core}\oint H\,dB\ \ \big(\approx k_hfB_m^{\,n}\ \text{Steinmetz}\big)$$
-
-Example TR-5 · estimating the loop area from the lab
-
-### The lab core has coercive force $H_c = 40$ A/m, runs at $B_m = 1.18$ T, and has volume $25\ \mathrm{cm^2}\times0.4\ \mathrm m = 10^{-3}\ \mathrm{m^3}$. Estimate the hysteresis loss at 50 Hz.
-
-- The lab loop is $2H_c$ wide and $2B_m$ tall, area $\oint H\,dB \approx 4H_cB_m = 4(40)(1.18) = 189$ J/m³ per cycle
-
-- TR7: $P_h = 50\times10^{-3}\times189 = 9.4$ W
-
-≈ 9.4 W (the lab integrates numerically and gets the same 189 J/m³) · the core weighs about 7.7 kg, so about 1.2 W/kg, within the range of ordinary silicon steel
-
-### ② Eddy currents in laminations: why the sheets are paper-thin
-
-The changing flux in a steel sheet induces a circulating electric field (lesson 5.20), and steel conducts, so eddy currents flow. Take a sheet of thickness t, very wide, with its mid-plane at x = 0. The current loop at ±x encloses a flux of width 2x, so the electric field is $E(x) = x\,dB/dt$. The power density is $\sigma E^2$; integrate across the thickness and divide by t for the average per volume.
-
-TR8 Eddy-current loss in a lamination per unit volume (ρ_e = resistivity of the steel)
-
-$$p_e = \frac{1}{t}\int_{-t/2}^{t/2}\frac{1}{\rho_e}\Big(x\frac{dB}{dt}\Big)^2dx = \frac{t^2}{12\rho_e}\Big(\frac{dB}{dt}\Big)^2\ \xrightarrow{\ \text{time average}\ }\ \frac{\pi^2f^2B_m^2t^2}{6\rho_e}$$
-
-Example TR-6 · 0.35 mm laminations against a 10 mm solid block
-
-### Silicon steel $\rho_e \approx 0.5\ \mu\Omega\,\mathrm m$, 50 Hz, $B_m = 1.18$ T, volume $10^{-3}$ m³
-
-- t = 0.35 mm: $p_e = \dfrac{\pi^2(50^2)(1.18^2)(0.35\times10^{-3})^2}{6(0.5\times10^{-6})} = 1.40$ kW/m³ → 1.4 W
-
-- t = 10 mm (solid): $t^2$ is 816 times larger → 1145 W, far too hot to use
-
-- The factor $\tfrac12$ comes from averaging $\cos^2\omega t$ over a period ($\langle\cos^2\rangle = \tfrac12$, the same step as an RMS value)
-
-1.4 W against 1145 W · the loss grows with $t^2$ and $f^2$, so 50 Hz transformers use 0.23–0.35 mm sheets and high frequencies need ferrite, which barely conducts
-
-## Eight practice problems Basic → Advanced
-
-Q1A transformer designed for 230 V 50 Hz is used on 230 V 60 Hz. How does B_m change?
-TR3: $B_m \propto V/f$
-It falls to 5/6 (safe) · the other way round, 60 → 50 Hz, raises B by 20% and risks saturation
-
-Q2A 10 cm² core with 500 turns on 230 V 50 Hz. Find B_m.
-$230/(4.44\cdot50\cdot500\cdot0.001)$
-2.07 T, beyond saturation: the design does not work
-
-Q3A triangular voltage of peak $V_p$ and frequency f drives N turns. What shape is the flux?
-The integral of a straight line is a parabola
-Joined parabolic arcs (close to a sine)
-
-Q4The transformer of Example TR-3 is switched at α = 0 with +0.6 T residual flux. Peak flux?
-TR6: $0.6 + 2(1.2)$
-3.0 T (with −0.6 T residual it would be 1.8 T, a much smaller problem)
-
-Q5Which switching angle α gives no flux offset at all, with no residual flux?
-We need $\cos\alpha = 0$
-α = 90° or 270° (a positive or negative voltage peak)
-
-Q6A square-wave inverter has an unequal duty: +V for 55%, −V for 45%. What happens to the transformer?
-$\oint v\,dt = V(0.55 - 0.45)T \ne 0$
-The flux creeps up every period until the core saturates (volt-second balance is broken)
-
-Q7Laminations go from 0.5 mm to 0.35 mm. By what factor does the eddy-current loss fall?
-TR8: $(0.35/0.5)^2$
-To 49%
-
-Q8The frequency doubles at the same B_m. How do hysteresis and eddy-current losses change?
-$P_h\propto f$, $P_e\propto f^2$
-Hysteresis ×2 · eddy currents ×4
-
-## Common mistakes
-
-| Wrong | Right | See |
-
-| Thinking a heavier load means more core flux | The flux is set by $\int v\,dt$ | TR1 |
-
-| Using 4.44 for a square wave | Square waves use 4 (TR4) · 4.44 = $\sqrt2\pi$ belongs to the sine only | TR3, TR4 |
-
-| Dropping the constant of integration at switch-on | The flux starts at $\Phi_r$ and depends on α | TR6 |
-
-| Assuming the magnetizing current is sinusoidal | B–H is non-linear; the current is peaked | TR5 |
-
-| Reducing eddy-current loss by enlarging the core | Thinner sheets (t²) or higher resistivity | TR8 |
-
-Before this page: 3D vectors for electromagnetics (5.14). Next: electric machines through integrals, lesson 5.22 (in Thai), where the iron can rotate and the energy becomes torque.
-
-## Frequently asked questions
-
-Why is the core flux of a transformer the integral of the voltage?
-Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
-
-Why can't a transformer work on DC?
-Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.
-
-How is the 4.44 fNΦ equation used to design a transformer?
-From V_rms = 4.44 f N B_max A, choose B_max for the core material (about 1.2–1.5 T for silicon steel) and the core cross-section A, then solve N = V/(4.44 f B A). For example 230 V, 50 Hz, a 25 cm² core and B = 1.2 T need about 346 turns, or 1.5 turns per volt.
-
-What causes transformer inrush current?
-The constant of integration. If the transformer is switched on at a voltage zero, the flux Φ = (V_m/Nω)(1 − cos ωt) swings from 0 to 2Φ_m instead of ±Φ_m, plus any residual flux in the core. The flux passes saturation and the magnetizing current rises to several times rated current. Switching at a voltage peak avoids it.
-
-How is hysteresis loss related to an integral?
-The energy per unit volume needed to magnetize the core is ∫H dB. Over a full cycle this is the area inside the B–H loop, written ∮H dB. The power lost is core volume × frequency × loop area, which is why materials with a narrow loop (silicon steel, ferrite) lose less.
-
-Mod
-
-Ajarn Mod · Teerawut Savangboon
-Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
-
-## FAQ
-
-**Why is the core flux of a transformer the integral of the voltage?**
-Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
-
-**Why can't a transformer work on DC?**
-Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.
-
-**How is the 4.44 fNΦ equation used to design a transformer?**
-From V_rms = 4.44 f N B_max A, choose B_max for the core material (about 1.2–1.5 T for silicon steel) and the core cross-section A, then solve N = V/(4.44 f B A). For example 230 V, 50 Hz, a 25 cm² core and B = 1.2 T need about 346 turns, or 1.5 turns per volt.
-
-**What causes transformer inrush current?**
-The constant of integration. If the transformer is switched on at a voltage zero, the flux Φ = (V_m/Nω)(1 − cos ωt) swings from 0 to 2Φ_m instead of ±Φ_m, plus any residual flux in the core. The flux passes saturation and the magnetizing current rises to several times rated current. Switching at a voltage peak avoids it.
-
-**How is hysteresis loss related to an integral?**
-The energy per unit volume needed to magnetize the core is ∫H dB. Over a full cycle this is the area inside the B–H loop, written ∮H dB. The power lost is core volume × frequency × loop area, which is why materials with a narrow loop (silicon steel, ferrite) lose less.
-
----
-
-# 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
-
-URL: https://modsengineeringmath.com/en/learn/integral-calculus/vectors-3d-em/
-Updated: 2026-12-03
-Summary: A slow, visual explanation of the 3D vectors used in Physics 2 and engineering electromagnetics: source point r′ and field point r, the distance vector R = r − r′ and its unit vector, what dot and cross do in field integrals, Cartesian, cylindrical (ρ, φ, z) and spherical (r, θ, φ) coordinates, unit vectors that change with position, the elements dl, dS and dV = ρ dρ dφ dz = r² sin θ dr dθ dφ, and a five-step recipe for setting up any field integral, with 3D labs you can rotate.
-
-THภาษาไทยENEnglish
-// Lesson 5.14 · Integral calculus · Integrals in electromagnetism ②
-
-# 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
-
-Ask students what confuses them most in electromagnetics and the answer is rarely Maxwell's equations. It is the first few lines of every problem: $\mathbf R = \mathbf r - \mathbf r'$, $\hat{\mathbf R}$, $\mathbf a_\rho$, $\rho\,d\phi$, which most books pass over in a sentence. This page has one job: make those symbols readable and visible, with labs you can turn around in 3D, and finish with a five-step recipe that sets up every field integral in the lessons that follow.
-
-The 30-second version
-
-- $\mathbf r'$ = where the source is (a piece of charge or current) · $\mathbf r$ = where you want the field · $\mathbf R = \mathbf r - \mathbf r'$ points from source to field point
-
-- $|\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$ · $\hat{\mathbf R} = \mathbf R/|\mathbf R|$ · point charge: $\mathbf E = kq\,\hat{\mathbf R}/R^2 = kq\,\mathbf R/R^3$
-
-- Cylindrical $dV = \rho\,d\rho\,d\phi\,dz$ · spherical $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$ · a curved edge is “radius × angle”
-
-- $\mathbf a_\rho, \mathbf a_\phi, \mathbf a_r, \mathbf a_\theta$ change direction from point to point: convert to x, y, z before integrating a vector
-
-## Why electromagnetics needs vectors in three dimensions Basic
-
-In the previous lesson (5.13, in Thai) everything we added up was a scalar. Charges add, resistances in series add. Electric and magnetic fields, however, have a size and a direction. Two pieces of charge can produce fields of the same size pointing different ways, so the total is not the sum of the sizes. That is why every Physics 2 textbook has a vector appendix, and why an engineering electromagnetics course opens with Vector Analysis and Coordinate Systems.
-
-The good news is that the toolkit is small: subtracting vectors, magnitude, unit vectors, dot, cross and three coordinate systems. Notation differs between books, so here is a translation table.
-
-| Meaning | Physics 2 (Serway, Halliday) | Hayt & Buck / Sadiku | This page |
-
-| Radial unit vector | $\hat{\mathbf r}$ | $\mathbf a_r$ or $\mathbf a_R$ | $\hat{\mathbf R}$ (from the source) · $\mathbf a_r$ (spherical) |
-
-| Distance from the z axis | $r$ | $\rho$ | $\rho$ here · $r$ in physics problems |
-
-| Charge per length / area / volume | $\lambda,\ \sigma,\ \rho$ | $\rho_L,\ \rho_S,\ \rho_v$ | $\lambda,\ \sigma,\ \rho_v$ |
-
-| Directed area element | $d\mathbf A$ | $d\mathbf S$ | both |
-
-Watch the letter ρ: in Hayt, ρ is both the distance from the z axis and the charge density (ρ_v). The subscript tells them apart, so always read it. This page writes $\rho_v$ for density to avoid the clash.
-
-## Source point and field point: r′, r and R = r − r′ Basic
-
-Every field problem has two kinds of point. The source point is where the charge or current sits; its position vector is $\mathbf r'$. The field point is where we want to know the field; its position vector is $\mathbf r$. Both are measured from the same origin O.
-
-The field does not care where either point is on its own. It cares about the distance and direction from the source to the field point. Follow the arrows: going from O to the charge ($\mathbf r'$) and then on to P ($\mathbf R$) must land you in the same place as going from O to P directly ($\mathbf r$). So $\mathbf r' + \mathbf R = \mathbf r$, or
-
-V1 Distance vector from the source to the field point
-
-$$\mathbf R = \mathbf r - \mathbf r' = (x - x')\,\mathbf a_x + (y - y')\,\mathbf a_y + (z - z')\,\mathbf a_z$$
-
-V2 Magnitude and unit vector
-
-$$R = |\mathbf R| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2},\qquad \hat{\mathbf R} = \frac{\mathbf R}{R}$$
-
-V3 Point-charge field, vector form
-
-$$\mathbf E = \frac{kq}{R^2}\,\hat{\mathbf R} = \frac{kq\,(\mathbf r - \mathbf r')}{|\mathbf r - \mathbf r'|^3}$$
-
-The right-hand form of V3 has $R^3$ underneath, which surprises people: isn't Coulomb's law an inverse square? It still is. The numerator $\mathbf R$ carries one factor of R; dividing it out leaves $\hat{\mathbf R}/R^2$. The $\mathbf R/R^3$ form is handier for components because you never compute the unit vector separately.
-
-Example V-1 · line by line, the way EM books do it
-
-### A 5 nC charge sits at (1, 2, −1) m. Find $\mathbf E$ at P(3, −1, 5) m.
-
-- Write both positions: $\mathbf r' = (1, 2, -1)$, $\mathbf r = (3, -1, 5)$
-
-- Subtract “end − start”, component by component (V1)
-
-$$\mathbf R = (3-1,\ -1-2,\ 5-(-1)) = (2,\ -3,\ 6)$$
-
-- Magnitude (V2): $R = \sqrt{4 + 9 + 36} = \sqrt{49} = 7$ m · direction $\hat{\mathbf R} = \tfrac17(2, -3, 6)$
-
-- Field size $kq/R^2 = \dfrac{(8.99\times10^9)(5\times10^{-9})}{49} = 0.9173$ N/C, then multiply by the direction
-
-$$\mathbf E = 0.9173\cdot\tfrac17(2, -3, 6) = (0.262,\ -0.393,\ 0.786)\ \mathrm{N/C}$$
-
-$\mathbf E \approx 0.262\,\mathbf a_x - 0.393\,\mathbf a_y + 0.786\,\mathbf a_z$ N/C · check: $\sqrt{0.262^2 + 0.393^2 + 0.786^2} = 0.917$ ✓
-
-Subtract the wrong way round and you get $\mathbf r' - \mathbf r$, which points the other way: the field of a positive charge would point into it, which is wrong. Memory aid: R is born at the source and ends at the point you asked about, like light travelling from a lamp to your eye.
-
-## 3D lab: move the charge and the point P, watch R change
-
-The starting values are Example V-1. The three dashed segments are the components ΔX, ΔY, ΔZ laid end to end from the charge to P, as if you walked along one axis at a time. Drag the picture to rotate it, and use the xy, xz and yz buttons to look straight down each plane and see which component disappears.
-
-Try three things. (1) Move the charge to the origin: now $\mathbf R = \mathbf r$, the only case where the high-school formula applies directly. (2) Make q negative: the E arrow flips but R does not, because R is pure geometry. (3) Put P twice as far away: E drops to a quarter.
-
-## Dot and cross: what each one does in a field integral Basic
-
-The whole topic uses just two vector products, and each has a clear job.
-
-V4 Dot product = how much is along
-
-$$\mathbf A\cdot\mathbf B = AB\cos\theta = A_xB_x + A_yB_y + A_zB_z$$
-
-V5 Cross product = perpendicular, right-hand
-
-$$|\mathbf A\times\mathbf B| = AB\sin\theta,\quad \mathbf a_x\times\mathbf a_y = \mathbf a_z$$
-
-Use the dot when the question is “how much goes through” or “how much along”. Flux $\mathbf E\cdot d\mathbf A$ asks how much field pierces a surface (Gauss's law, 5.16, in Thai). Work and voltage $\mathbf E\cdot d\mathbf l$ ask how much the field helps or opposes a walk along a path (5.17). The result is a scalar, so the pieces simply add.
-
-Use the cross with currents and magnetic fields. The field of a current element $I\,d\mathbf l\times\hat{\mathbf R}$ (Biot–Savart, 5.18) and the force on a wire $I\,d\mathbf l\times\mathbf B$ (5.22). The result is perpendicular to both factors, so you must picture three dimensions.
-
-## Three coordinate systems: Cartesian, cylindrical, spherical Intermediate
-
-The same point in space can be described in several ways, like giving a house address by street number or by GPS. The best coordinates are the ones that make the boundary of the object a constant. A cylinder of radius a is $x^2 + y^2 = a^2$ in Cartesian coordinates but simply $\rho = a$ in cylindrical ones, and the limits of the integral become much simpler.
-
-V6 Cylindrical ↔ Cartesian $(\rho, \phi, z)$: ρ = distance from the z axis, φ measured from +x
-
-$$x = \rho\cos\phi,\quad y = \rho\sin\phi,\quad z = z,\qquad \rho = \sqrt{x^2+y^2}$$
-
-V7 Spherical ↔ Cartesian $(r, \theta, \phi)$: θ measured from +z (0 to π)
-
-$$x = r\sin\theta\cos\phi,\ \ y = r\sin\theta\sin\phi,\ \ z = r\cos\theta,\qquad r = \sqrt{x^2+y^2+z^2}$$
-
-V8 Cylindrical unit vectors in terms of $\mathbf a_x, \mathbf a_y$ (they depend on the φ of the point)
-
-$$\mathbf a_\rho = \cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y,\qquad \mathbf a_\phi = -\sin\phi\,\mathbf a_x + \cos\phi\,\mathbf a_y,\qquad \mathbf a_z = \mathbf a_z$$
-
-V9 Spherical unit vectors
-
-$$\mathbf a_r = (\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta),\quad \mathbf a_\theta = (\cos\theta\cos\phi,\ \cos\theta\sin\phi,\ -\sin\theta),\quad \mathbf a_\phi = (-\sin\phi,\ \cos\phi,\ 0)$$
-
-Mind the angle θ: in mathematical and physical spherical coordinates θ is measured down from the z axis (the equator is θ = 90°), not up from the ground like a geographic elevation angle. Get it wrong and sin and cos swap throughout the problem.
-
-Example V-2 · converting both ways
-
-### (a) Where is $\rho = 4,\ \phi = 120^\circ,\ z = 3$ in Cartesian coordinates? (b) Give (2, 2, 1) in spherical coordinates.
-
-- (a) V6: $x = 4\cos120^\circ = -2$, $y = 4\sin120^\circ = 2\sqrt3 \approx 3.464$, $z = 3$
-
-- (b) V7: $r = \sqrt{4+4+1} = 3$ · $\theta = \cos^{-1}(z/r) = \cos^{-1}(1/3) \approx 70.53^\circ$ · $\phi = \tan^{-1}(2/2) = 45^\circ$
-
-- Check (b): $3\sin70.53^\circ\cos45^\circ = 3(0.9428)(0.7071) = 2.000$ ✓
-
-(a) $(-2,\ 3.464,\ 3)$ · (b) $(3,\ 70.53^\circ,\ 45^\circ)$ · always use atan2 for φ, because a plain $\tan^{-1}$ cannot tell the first quadrant from the third
-
-### The biggest trap: curvilinear unit vectors are not constant
-
-$\mathbf a_x$ points the same way wherever you stand. $\mathbf a_\rho$ points “away from the z axis”, which depends on your angle φ: at φ = 0 it points along +x, at φ = 180° along −x. If you add the fields of all the pieces of a ring by writing each as “size × $\mathbf a_\rho$” and then pull $\mathbf a_\rho$ out of the integral, the answer is wrong at once.
-
-Example V-3 · why you convert to x, y, z first
-
-### Evaluate $\displaystyle\int_0^{2\pi}\mathbf a_\rho\,d\phi$
-
-- The common wrong answer: “$\mathbf a_\rho$ is a unit vector, take it out” → $2\pi\,\mathbf a_\rho$ ✗
-
-- Correct: convert with V8 first
-
-$$\int_0^{2\pi}\big(\cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y\big)d\phi = \big[\sin\phi\big]_0^{2\pi}\mathbf a_x + \big[-\cos\phi\big]_0^{2\pi}\mathbf a_y = \mathbf 0$$
-
-$\mathbf 0$ · arrows pointing outward all round the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part (lesson 5.15)
-
-See it in the lab: choose cylindrical coordinates and drag the angle φ. The arrows $\mathbf a_\rho$ (blue) and $\mathbf a_\phi$ (green) turn with the point P, yet stay perpendicular to each other everywhere, while $\mathbf a_z$ never moves.
-
-## Length, area and volume elements: where ρ and r² sin θ come from Intermediate
-
-In Cartesian coordinates, changing x by dx moves you a distance dx. In curvilinear coordinates, changing an angle by dφ does not move you a distance dφ, because an angle has no length unit. The real distance is the arc length = radius × angle, which is just the definition of the radian (see the trigonometric functions lesson). Nothing more is involved.
-
-- Cylindrical: turning φ by dφ at distance ρ from the axis traces an arc $\rho\,d\phi$
-
-- Spherical: turning θ by dθ on a circle of radius r traces $r\,d\theta$ · turning φ by dφ on a latitude circle, whose radius is only $r\sin\theta$, traces $r\sin\theta\,d\phi$
-
-V10 Differential length in the three systems
-
-$$d\mathbf l = dx\,\mathbf a_x + dy\,\mathbf a_y + dz\,\mathbf a_z = d\rho\,\mathbf a_\rho + \rho\,d\phi\,\mathbf a_\phi + dz\,\mathbf a_z = dr\,\mathbf a_r + r\,d\theta\,\mathbf a_\theta + r\sin\theta\,d\phi\,\mathbf a_\phi$$
-
-V11 Volume element, cylindrical
-
-$$dV = \rho\,d\rho\,d\phi\,dz$$
-
-V12 Volume element, spherical
-
-$$dV = r^2\sin\theta\,dr\,d\theta\,d\phi$$
-
-V13 Surface elements used most often (direction normal to the surface)
-
-$$d\mathbf S_{\text{cylinder wall}} = \rho\,d\phi\,dz\,\mathbf a_\rho,\qquad d\mathbf S_{\text{sphere}} = r^2\sin\theta\,d\theta\,d\phi\,\mathbf a_r$$
-
-The lab above has “Show the volume element dV” switched on. It draws the real curved element and compares its true volume with $\rho\,d\rho\,d\phi\,dz$. Shrink Δ and the percentage difference falls toward zero: that is the “limit” step of slice, approximate, sum, limit once again.
-
-Example V-4 · test the formulas on shapes you already know
-
-### Use V12 and V13 to find the volume and surface area of a sphere of radius R
-
-- Volume: all three limits are constants, so the integral splits into a product
-
-$$V = \int_0^{2\pi}\!d\phi\int_0^{\pi}\!\sin\theta\,d\theta\int_0^R\! r^2dr = (2\pi)(2)\Big(\frac{R^3}{3}\Big) = \frac43\pi R^3$$
-
-- Surface at r = R: $S = \int_0^{2\pi}\int_0^\pi R^2\sin\theta\,d\theta\,d\phi = R^2(2)(2\pi) = 4\pi R^2$
-
-- Note $\int_0^\pi\sin\theta\,d\theta = 2$. Forget the sin θ and you get π instead of 2, which is wrong immediately
-
-$\tfrac43\pi R^3$ and $4\pi R^2$ ✓ · the thin shell $4\pi r^2dr$ used in lesson 5.13 is V12 with both angles already integrated
-
-Example V-5 · density that depends on angle
-
-### A sphere of radius R has $\rho_v = \rho_0\cos^2\theta$. Find the total charge.
-
-- ρ_v depends on θ, so the shell $4\pi r^2dr$ no longer works; use the full V12
-
-$$Q = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^R \rho_0\cos^2\theta\; r^2\sin\theta\,dr\,d\theta\,d\phi$$
-
-- Split: $\int_0^R r^2dr = \tfrac{R^3}{3}$ · $\int_0^{2\pi}d\phi = 2\pi$ · for θ substitute ${u = \cos\theta,\ du = -\sin\theta\,d\theta}$
-
-$$\int_0^\pi\cos^2\theta\sin\theta\,d\theta = \int_{-1}^{1}u^2\,du = \frac23$$
-
-- Multiply: $Q = \rho_0\cdot\tfrac{R^3}{3}\cdot\tfrac23\cdot2\pi = \tfrac{4\pi\rho_0R^3}{9}$
-
-$Q = \tfrac{4\pi}{9}\rho_0R^3$ · one third of the constant-density case (the average of cos²θ over a sphere is 1/3)
-
-## The five-step recipe for any field integral Applied
-
-This is what electromagnetics textbooks do every time, even when they do not number the steps. Follow it and the field of a ring, a disk, a loop or a straight wire all look the same on paper.
-
-- Draw and place the axes for maximum symmetry, for example a ring in the xy plane centred at O, with the axis through the point you are asked about
-
-- Write r for the field point and r′ for a general piece in Cartesian components; the general piece contains the integration variable (x′, φ′, z′)
-
-- Find R = r − r′ and |R| with V1 and V2
-
-- Write the source element $dq = \lambda\,dl'$ or $I\,d\mathbf l'$ in the same variable (for a ring $dl' = a\,d\phi'$)
-
-- Write the x, y, z components and integrate. First see which components vanish by symmetry (for example $\int\cos\phi' = 0$); integrate only what is left
-
-Example V-6 · the five steps on a ring of charge
-
-### A ring of radius a carries charge Q uniformly and lies in the xy plane. Find $\mathbf E$ at (0, 0, z).
-
-- Steps 1–2: $\mathbf r = (0, 0, z)$ · the piece at angle φ′: $\mathbf r' = (a\cos\phi',\ a\sin\phi',\ 0)$
-
-- Step 3: $\mathbf R = (-a\cos\phi',\ -a\sin\phi',\ z)$ · $R = \sqrt{a^2 + z^2}$, independent of φ′
-
-- Step 4: $dq = \lambda\,a\,d\phi'$ with $\lambda = Q/(2\pi a)$
-
-- Step 5: $d\mathbf E = \dfrac{k\,dq\,\mathbf R}{R^3}$, component by component
-
-$$E_x = \frac{k\lambda a}{R^3}\int_0^{2\pi}(-a\cos\phi')\,d\phi' = 0,\quad E_y = 0,\quad E_z = \frac{k\lambda a\,z}{R^3}\int_0^{2\pi}d\phi' = \frac{kQz}{(a^2+z^2)^{3/2}}$$
-
-$\mathbf E = \dfrac{kQz}{(a^2+z^2)^{3/2}}\,\mathbf a_z$ · the same result physics books get by drawing the cancellation, but with no guessing: $\int\cos\phi' = 0$ does the work
-
-See the pieces and the vector R of this example in 3D below. Choose “Ring of charge”, move the chosen piece, then switch on the field of every piece. The full treatment of each shape is lesson 5.15 (in Thai).
-
-## Eight practice problems Basic → Intermediate
-
-Q1A charge at A(1, 0, 2); field point B(4, 4, 2). Find $\mathbf R$, R and $\hat{\mathbf R}$.
-$\mathbf R = (3, 4, 0)$, $R = 5$
-$\hat{\mathbf R} = (0.6,\ 0.8,\ 0)$
-
-Q2Convert (−3, 3, 4) to cylindrical and spherical coordinates.
-$\rho = \sqrt{18} = 4.243$, φ in the second quadrant = 135° · $r = \sqrt{34} = 5.831$, $\theta = \cos^{-1}(4/5.831) = 46.69^\circ$
-$(4.243,\ 135^\circ,\ 4)$ and $(5.831,\ 46.69^\circ,\ 135^\circ)$
-
-Q3Where is $\rho = 2,\ \phi = -60^\circ,\ z = 0$?
-$2\cos(-60^\circ) = 1$, $2\sin(-60^\circ) = -\sqrt3$
-$(1,\ -1.732,\ 0)$
-
-Q4Use $dS = \rho\,d\rho\,d\phi$ to find the area of a disk of radius a.
-$\int_0^{2\pi}\int_0^a\rho\,d\rho\,d\phi = 2\pi\cdot\tfrac{a^2}{2}$
-$\pi a^2$
-
-Q5Volume of the cone inside a sphere: $0\le r\le R,\ 0\le\theta\le60^\circ$
-$2\pi\cdot\tfrac{R^3}{3}\cdot\big[-\cos\theta\big]_0^{\pi/3} = \tfrac{2\pi R^3}{3}\cdot\tfrac12$
-$\pi R^3/3$
-
-Q6A sphere of radius R has $\rho_v = \rho_0 r^2/R^2$. Total charge?
-$\tfrac{4\pi\rho_0}{R^2}\int_0^R r^4dr$
-$\tfrac45\pi\rho_0R^3$
-
-Q7Find $\mathbf a_\rho\cdot\mathbf a_x$ and $\mathbf a_\phi\cdot\mathbf a_x$.
-From V8
-$\cos\phi$ and $-\sin\phi$
-
-Q8Arc length of a quarter circle of radius 0.5 m, from V10
-$\int_0^{\pi/2}\rho\,d\phi = 0.5\cdot\tfrac\pi2$
-0.785 m
-
-## Common mistakes
-
-| Wrong | Right | See |
-
-| $\mathbf R = \mathbf r' - \mathbf r$ | end − start: field point − source | V1 |
-
-| Use $kq/R^2$ but multiply by $\mathbf R$, not $\hat{\mathbf R}$ | $kq\mathbf R/R^3$ or $kq\hat{\mathbf R}/R^2$ | V3 |
-
-| Pull $\mathbf a_\rho$ or $\mathbf a_r$ out of an integral | Convert to $\mathbf a_x, \mathbf a_y, \mathbf a_z$ first | V8, V-3 |
-
-| $dV = d\rho\,d\phi\,dz$ or $dr\,d\theta\,d\phi$ | Include ρ and $r^2\sin\theta$ | V11, V12 |
-
-| Measure θ up from the ground | θ is measured down from the +z axis | V7 |
-
-| Find φ with $\tan^{-1}(y/x)$ without checking the quadrant | Use atan2(y, x) | V-2 |
-
-Next: the electric field of continuous charge distributions, lesson 5.15 (in Thai), which uses everything on this page on rods, rings, disks and arcs. In English, the series continues with Transformers through integrals (5.21).
-
-## Frequently asked questions
-
-What is the difference between r and r′ (r prime)?
-r is the position vector of the point where you want the field (the field point). r′ is the position vector of the piece of charge or current that causes it (the source point). The prime is only a label. When you integrate, r′ moves over the whole source while r stays fixed.
-
-Which way does R = r − r′ point?
-Always from the source to the field point, because r′ + R = r. Its length is the distance between the two points, and R̂ = R/|R| is the direction of the electric field of a positive charge at that point.
-
-Why does dV in spherical coordinates contain r² sin θ?
-Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
-
-Why can't I pull a_ρ out of an integral?
-Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
-
-Which coordinate system should I use?
-Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.
-
-Mod
-
-Ajarn Mod · Teerawut Savangboon
-Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
-
-## FAQ
-
-**What is the difference between r and r′ (r prime)?**
-r is the position vector of the point where you want the field (the field point). r′ is the position vector of the piece of charge or current that causes it (the source point). The prime is only a label. When you integrate, r′ moves over the whole source while r stays fixed.
-
-**Which way does R = r − r′ point?**
-Always from the source to the field point, because r′ + R = r. Its length is the distance between the two points, and R̂ = R/|R| is the direction of the electric field of a positive charge at that point.
-
-**Why does dV in spherical coordinates contain r² sin θ?**
-Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
-
-**Why can't I pull a_ρ out of an integral?**
-Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
-
-**Which coordinate system should I use?**
-Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.
 
 ---
 

@@ -3,7 +3,7 @@ title: "English lessons"
 url: https://modsengineeringmath.com/learn/en/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 > English editions of Ajarn Mod's courses: a 16-page precalculus course built around functions and graphs, with a 0°–360° trig table and z, t, chi-square and F tables, plus industrial electrical courses on AC motor control with magnetic contactors, star–delta starters, soft starters and VFDs, and PLC automation with ladder logic, timers, sequential control, analog PID and VFD control — written for the 230/400 V 50 Hz systems of Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore.
@@ -30,13 +30,13 @@ Lesson 1 · Fourier series
 Periodic signals, the fundamental and its harmonics, the line spectrum, a square wave built from sine waves, reading coefficients without integrating, and why 50 Hz mains carries 150 Hz and 250 Hz, with worked examples.
 Open the lesson Fourier series calculator
 
-Lesson 5.14 · Integrals in electromagnetism
+Lesson 29.2 · Electromagnetics through integrals
 
 ### 3D Vectors and Coordinate Systems for Electromagnetics
 Source point r′, field point r and the distance vector R = r − r′, what dot and cross do in field integrals, cylindrical and spherical coordinates, unit vectors that turn with position, and where ρ dφ and r² sin θ come from, with three 3D labs you can rotate.
 Open the lesson R = r − r′ lab Five-step recipe
 
-Lesson 5.21 · Integrals in electromagnetism
+Lesson 29.9 · Electromagnetics through integrals
 
 ### Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
 The core flux is the integral of the applied voltage: why DC burns a transformer, how to choose the number of turns for a sine or a square wave, how the constant of integration causes inrush current, and hysteresis and eddy-current loss as integrals, with a saturating-core lab.
