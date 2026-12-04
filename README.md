@@ -53,6 +53,12 @@ Hub `src/pages/tools/index.html` + 9 tool pages, each with an English twin of th
 - Inverse Laplace reuses `lap-core.js`; integrals the rule table cannot do fall back to `assets/vendor/nerdamer.min.js` (loaded on demand,
   result goes through the same check); image export uses `assets/vendor/mathjax-tex-svg.js` (loaded on demand). Both are copied from
   `node_modules` by build.mjs like the other vendor files.
+- **Equation board** (added 2026-12-04, below the editor on both `latex-equation-editor` pages, section `#board` + size table `#sizes` +
+  how-to `#board-how`): `assets/mt-board.js` + `assets/mt-board.css` (page meta `"css"`), widget `<div class="mt-board">`, separate from
+  `mt-ui.js` so the original editor is untouched. One SVG at the exact pixel size of a preset (`PRESETS` at the top of the file: 1:1, 4:5, 3:4,
+  9:16, 16:9 ×3, 1.91:1 ×2, 4:3, A4, custom; each with the platforms it suits — keep the size table on both pages in step with it).
+  Objects: LaTeX (multi-line), text with `$…$`, function graphs (MTCore parser; ticks/labels typeset by MathJax), arrows, shapes,
+  highlighter, pen, images. Export PNG/PNG 2×/JPG/SVG with the site fonts embedded from `fonts.css`; autosave in localStorage `mt-board-v1`.
 - **Electricity tariff: `assets/thai-tariff.js` is the only file to edit** when the ERC announces a new Ft (every 4 months) or MEA/PEA
   change the schedule; instructions and sources are at the top of that file. Then update the rate tables and the worked example in
   the two `electricity-bill-calculator.html` pages, run the test, and log the change in `data/updates.json`.
