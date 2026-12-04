@@ -118,8 +118,38 @@ Run the build occasionally so the pre-rendered copy (for search engines) matches
   (`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_site","arguments":{"query":"bode"}}}`).
   Delete the `.wrangler/` folder it creates (it is in `.gitignore`).
 
+## Reading order: `LEARN_TRACKS` (added 2026-12-04)
+Chapter numbers are a topic's place in `TOPICS` and never move (they are written on pages, share images, videos and notes; new
+topics are appended). The order readers follow is separate: `LEARN_TRACKS` in build.mjs puts every Thai topic in one of four tracks
+(คณิตศาสตร์พื้นฐาน · คณิตศาสตร์วิศวกรรม · วงจร สัญญาณ และระบบควบคุม · ไฟฟ้ากำลังและงานประยุกต์), in curriculum order.
+It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k · บทที่ n"), the hub pager and the last sub-page's
+"บทถัดไป" link (`readingList()`; English editions follow their Thai twin), and the "Lessons (reading order)" list in llms.txt.
+The build stops if a Thai topic is missing from the tracks or listed twice. The home section `#math` is hand-written in the same
+order with `<!--chapter:slug-->` numbers.
+
+## Home page and header (reworked 2026-12-04)
+The home page was cut from ~30,000 px to ~11,400 px (desktop). Order: hero → `#learn` "เริ่มเรียนตรงไหน" (`<!--track-map-->`: the four
+LEARN_TRACKS side by side, each topic with its chapter number, short names in `TOPIC_SHORT`; plus formula-table chips; an empty
+`<span id="math">` keeps old `/#math` links working) → `#calculators` → `#updates` → `#path` → `#watch` → `#blog` → `#solutions` →
+`#history` (compact chips) → `#about` → `#follow`. The per-subject feature blocks, the lab teasers, the second card list and the
+lesson-editor box were removed; that content lives on the topic hubs. **Do not add a section per new subject**: a new topic shows up
+in the track map by itself. Only `assets/home.js` is loaded on the home page.
+Header: `nav.nav-quick` in `src/layout.html` shows คลังความรู้ · เครื่องมือ · บทความ · เฉลยโจทย์ · มีอะไรใหม่ in the bar from 1000 px to
+1899 px wide (the full menu stays behind ☰ there; at 1900 px and up the full menu is inline and the quick links are hidden). English
+pages get Lessons · Calculators · Articles · History through `EN_CHROME`.
+
+## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
+Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;
+ตรีโกณมิติ: the formula sheet, the precalculus lesson, laws of sines/cosines and the 0°–360° table; ลำดับและอนุกรม: chapter 26, the
+one-page summary 3.1 and the two precalculus pages; ระบบอันดับหนึ่ง/สอง: the labs and the differential-equation pages). They were
+checked on 2026-12-04 and are **not duplicates**, so none is redirected. `PAGE_TWINS` in build.mjs lists each group with a short
+role for every page; the build puts an `aside.note.twin-note` right under the page's `<div class="lesson-meta">` saying what this
+page is for and linking the others (the build stops if that div is missing). When you write a page that overlaps an existing one,
+add it to a group (or start one) instead of letting the two compete. `/en/learn/` and its folders had no page; they now 301 to `/learn/en/`.
+
 ## Add a lesson
-1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist).
+1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist), and put its slug in the right
+   place of `LEARN_TRACKS` (the build stops otherwise).
 2. Copy an existing file in `src/pages/learn/` to `src/pages/learn/<slug>.html` and write the content.
    Math: `\( inline \)` and `\[ display \]` — pre-rendered with KaTeX at build time.
 3. `npm install` (first time) then `node build.mjs`, commit everything, push.

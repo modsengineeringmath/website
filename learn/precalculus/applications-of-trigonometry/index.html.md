@@ -3,7 +3,7 @@ title: "การประยุกต์ของฟังก์ชันตร
 url: https://modsengineeringmath.com/learn/precalculus/applications-of-trigonometry/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-09
+updated: 2026-12-04
 ---
 
 > การประยุกต์ของฟังก์ชันตรีโกณมิติ ม.5: แก้สามเหลี่ยมมุมฉาก มุมก้มและมุมเงย กฎของไซน์ กรณีกำกวม SSA กฎของโคไซน์ พื้นที่ ½ab sin C และสูตรเฮรอน ทิศและแบริ่ง สมการตรีโกณมิติในช่วง 0 ถึง 2π การรวม a sin x + b cos x และเครื่องแก้สามเหลี่ยมทุกกรณีที่วาดรูปให้
