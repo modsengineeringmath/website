@@ -118,8 +118,18 @@ Run the build occasionally so the pre-rendered copy (for search engines) matches
   (`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_site","arguments":{"query":"bode"}}}`).
   Delete the `.wrangler/` folder it creates (it is in `.gitignore`).
 
+## Reading order: `LEARN_TRACKS` (added 2026-12-04)
+Chapter numbers are a topic's place in `TOPICS` and never move (they are written on pages, share images, videos and notes; new
+topics are appended). The order readers follow is separate: `LEARN_TRACKS` in build.mjs puts every Thai topic in one of four tracks
+(คณิตศาสตร์พื้นฐาน · คณิตศาสตร์วิศวกรรม · วงจร สัญญาณ และระบบควบคุม · ไฟฟ้ากำลังและงานประยุกต์), in curriculum order.
+It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k · บทที่ n"), the hub pager and the last sub-page's
+"บทถัดไป" link (`readingList()`; English editions follow their Thai twin), and the "Lessons (reading order)" list in llms.txt.
+The build stops if a Thai topic is missing from the tracks or listed twice. The home section `#math` is hand-written in the same
+order with `<!--chapter:slug-->` numbers.
+
 ## Add a lesson
-1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist).
+1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist), and put its slug in the right
+   place of `LEARN_TRACKS` (the build stops otherwise).
 2. Copy an existing file in `src/pages/learn/` to `src/pages/learn/<slug>.html` and write the content.
    Math: `\( inline \)` and `\[ display \]` — pre-rendered with KaTeX at build time.
 3. `npm install` (first time) then `node build.mjs`, commit everything, push.

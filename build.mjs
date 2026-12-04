@@ -901,6 +901,39 @@ export const TOPICS = [
 ];
 
 // ---------------------------------------------------------------------------
+// Reading order (added 2026-12-04). Chapter numbers stay what they are (a topic's place in TOPICS, the number written on
+// its pages, share images, videos and notes), but readers move through the library in curriculum order: these four tracks
+// decide the order of the cards on /learn/ (<!--topic-cards-->) and every "previous / next chapter" link.
+// A new Thai topic must be added to one track (the build stops otherwise); English editions follow their Thai twin.
+const LEARN_TRACKS = [
+  { key: "foundations", name: "คณิตศาสตร์พื้นฐาน", en: "Mathematical foundations", level: "ม.ปลาย – ปี 1",
+    lede: "ปูพื้นจากพรีแคลคูลัสถึงแคลคูลัสตัวแปรเดียว ทุกวิชาในสายต่อไปใช้เครื่องมือจากสายนี้",
+    slugs: ["precalculus", "functions", "trigonometry", "limits", "differential-calculus", "integral-calculus", "sequences-and-series"] },
+  { key: "engineering-math", name: "คณิตศาสตร์วิศวกรรม", en: "Engineering mathematics", level: "ปี 1 – ปี 2",
+    lede: "เวกเตอร์ เมทริกซ์ แคลคูลัสหลายตัวแปร สมการเชิงอนุพันธ์ แล้วจบที่การแปลงลาปลาซและอนุกรมฟูเรียร์ที่ใช้ในทุกวิชาไฟฟ้า",
+    slugs: ["vector-algebra", "linear-algebra", "multivariable-calculus", "differential-equations", "laplace-transform", "fourier-series"] },
+  { key: "circuits-systems", name: "วงจร สัญญาณ และระบบควบคุม", en: "Circuits, signals & control", level: "ปี 2 – ปี 3",
+    lede: "เริ่มจากวงจรไฟฟ้ากระแสตรง ไปสู่ผลตอบสนองของระบบอันดับหนึ่ง-สอง สัญญาณ เครื่องมือวัด และระบบควบคุมป้อนกลับ",
+    slugs: ["dc-circuits", "first-order-system", "second-order-system", "signals", "function-generator", "control-systems"] },
+  { key: "power-applications", name: "ไฟฟ้ากำลังและงานประยุกต์", en: "Power engineering & applications", level: "ปี 3 – ทำงานจริง",
+    lede: "อิเล็กทรอนิกส์กำลัง ระบบไฟฟ้ากำลัง มอเตอร์และการควบคุม PLC เซนเซอร์ แล้วนำไปออกแบบโซลาร์เซลล์และระบบชาร์จรถไฟฟ้า",
+    slugs: ["power-electronics", "power-systems", "power-factor", "ac-induction-motor", "motor-control", "plc", "sensors-transducers", "solar-pv", "ev-charging"] },
+];
+{
+  const thSlugs = TOPICS.filter((t) => !t.lang).map((t) => t.slug);
+  const tracked = LEARN_TRACKS.flatMap((k) => k.slugs);
+  const missing = thSlugs.filter((s) => !tracked.includes(s));
+  const unknown = tracked.filter((s) => !thSlugs.includes(s));
+  const twice = tracked.filter((s, i) => tracked.indexOf(s) !== i);
+  if (missing.length || unknown.length || twice.length)
+    throw new Error(`LEARN_TRACKS (build.mjs): ${missing.length ? `add ${missing.join(", ")} to a track` : ""}${unknown.length ? ` unknown slug ${unknown.join(", ")}` : ""}${twice.length ? ` listed twice: ${twice.join(", ")}` : ""}`);
+}
+// topics of one language in reading order (English editions sorted by the place of their Thai twin)
+const READ_ORDER = LEARN_TRACKS.flatMap((k) => k.slugs);
+const readPos = (t) => READ_ORDER.indexOf(t.lang ? t.thSlug : t.slug);
+const readingList = (lang) => TOPICS.filter((t) => (t.lang || "th") === lang).sort((a, b) => readPos(a) - readPos(b));
+
+// ---------------------------------------------------------------------------
 // Language: a topic with lang: "en" is an English edition (pages under src/pages/learn/en/…). Thai topics name their
 // English edition with enSlug, English topics their Thai original with thSlug; sub-pages pair up by slug.
 const UI = {
@@ -1096,18 +1129,27 @@ function thaiDate(iso) {
 // ---------------------------------------------------------------------------
 // Generated fragments
 // ---------------------------------------------------------------------------
+// <!--topic-cards-->: the Thai topics grouped by LEARN_TRACKS, in reading order. Each card shows its step in the track
+// and its chapter number (the chapter number never changes, see LEARN_TRACKS).
 function topicCards() {
-  return (
-    '<div class="topic-grid">' +
-    TOPICS.filter((t) => !t.lang).map(
-      (t, i) => `
+  const thTopics = TOPICS.filter((t) => !t.lang);
+  const card = (t, k) => `
   <a class="topic-card" href="/learn/${t.slug}/">
-    <span class="tc-top"><span class="tc-sym" aria-hidden="true">${t.sym}</span><span class="tc-num">${String(i + 1).padStart(2, "0")}</span></span>
+    <span class="tc-top"><span class="tc-sym" aria-hidden="true">${t.sym}</span><span class="tc-num">ขั้น ${k + 1} · บทที่ ${thTopics.indexOf(t) + 1}</span></span>
     <b>${esc(t.title)}</b>
     <span class="tc-en">${esc(t.en)}</span>
     <span class="tc-sum">${esc(t.summary)}</span>
     <span class="tc-foot"><span class="tc-go">${t.sub ? `${live(t).length} หน้าย่อย →` : "อ่านบทเรียน →"}</span>${t.playlist ? '<span class="tc-vid">▶ มีวิดีโอ</span>' : ""}</span>
-  </a>`
+  </a>`;
+  return (
+    '<div class="tracks">' +
+    LEARN_TRACKS.map(
+      (k, i) => `
+<div class="track" id="track-${k.key}">
+  <div class="track-h"><span class="track-n mono">สายที่ ${i + 1} · ${esc(k.level)}</span><h3>${esc(k.name)} <span class="track-en">${esc(k.en)}</span></h3><p>${esc(k.lede)}</p></div>
+  <div class="topic-grid">${k.slugs.map((s, j) => card(thTopics.find((t) => t.slug === s), j)).join("")}
+  </div>
+</div>`
     ).join("") +
     "\n</div>"
   );
@@ -1202,7 +1244,7 @@ function seriesPager(t, s) {
   const U = ui(t);
   const L = live(t);
   const i = L.indexOf(s), prev = L[i - 1], next = L[i + 1];
-  const same = TOPICS.filter((x) => langOf(x) === langOf(t)), nextTopic = same[same.indexOf(t) + 1];
+  const same = readingList(langOf(t)), nextTopic = same[same.indexOf(t) + 1];
   const a = (href, dir, label, title) => `<a class="pager-${dir}" href="${href}"><span class="mono">${label}</span><b>${esc(title)}</b></a>`;
   return `<nav class="pager" aria-label="${U.pagerL}">${
     prev ? a(seriesUrl(t, prev), "prev", U.prev, prev.title) : a(seriesUrl(t), "prev", U.back, t.title)
@@ -1264,11 +1306,11 @@ function faqHtml(faq, lang = "th") {
   );
 }
 
-// hub pager: previous / next chapter in the same language (Thai hubs never point to an English edition and vice versa)
+// hub pager: previous / next chapter in reading order (LEARN_TRACKS), same language (Thai hubs never point to an English edition and vice versa)
 function pager(slug) {
   const cur = TOPICS.find((t) => t.slug === slug);
   const lang = langOf(cur), U = UI[lang], en = lang === "en";
-  const list = TOPICS.filter((t) => langOf(t) === lang);
+  const list = readingList(lang);
   const i = list.indexOf(cur);
   const prev = list[i - 1], next = list[i + 1];
   const link = (t, dir) =>
@@ -2346,7 +2388,7 @@ for (const { rel, raw } of pageSources) {
   body = body.replace(/<!--(formula|example)-count:([\w-]+)-->/g, (_, kind, s) => String(seriesCount(TOPICS.find((t) => t.slug === s), kind)));
   // <!--chapter:slug--> = the topic's chapter number (its place in TOPICS, the same number as on the topic cards);
   // <!--page-count:slug--> = how many of its sub-pages are live. Use these instead of typing numbers, so they never drift.
-  const thTopics = TOPICS.filter((t) => !t.lang); // same list and order as topicCards()
+  const thTopics = TOPICS.filter((t) => !t.lang); // chapter numbers (the cards are in reading order, see LEARN_TRACKS)
   const topicOf = (s) => { const i = thTopics.findIndex((t) => t.slug === s); if (i < 0) throw new Error(`Unknown topic "${s}" in ${rel}`); return i; };
   body = body.replace(/<!--chapter:([\w-]+)-->/g, (_, s) => String(topicOf(s) + 1));
   body = body.replace(/<!--page-count:([\w-]+)-->/g, (_, s) => String(live(thTopics[topicOf(s)]).length));
@@ -2735,7 +2777,7 @@ The site teaches mathematics the way an electrical engineer uses it: every lesso
 When citing, please name "Mod's Engineering Mathematics (อาจารย์มด)" and link the page URL.
 
 ## Lessons (reading order)
-${TOPICS.map((t, i) => `- [${t.en} — ${t.title}](${SITE}/learn/${t.slug}/): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${s.en} — ${s.title}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "")).join("\n")}
+${[...readingList("th"), ...readingList("en")].map((t) => `- [${t.en} — ${t.title}](${SITE}/learn/${t.slug}/): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${s.en} — ${s.title}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "")).join("\n")}
 
 ## Articles (short answers to common search questions, each linking into the lessons; grouped by category)
 - [All articles](${SITE}/blog/)
