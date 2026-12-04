@@ -3,7 +3,7 @@ title: "สมการเชิงอนุพันธ์อันดับห
 url: https://modsengineeringmath.com/learn/differential-equations/first-order/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-14
+updated: 2026-12-04
 ---
 
 > วิธีแก้สมการเชิงอนุพันธ์อันดับหนึ่งครบทุกแบบที่ออกสอบ: แยกตัวแปร สมการเชิงเส้นด้วยตัวประกอบอินทิเกรต (integrating factor) สมการแม่นตรง เอกพันธ์แบบ y/x และเบอร์นูลลี พร้อมวงจร RC RL ไฟ AC การเย็นตัวของนิวตัน ถังผสม และแล็บแก้สมการแสดงวิธีทำ

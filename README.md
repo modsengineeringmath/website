@@ -138,6 +138,15 @@ Header: `nav.nav-quick` in `src/layout.html` shows คลังความร�
 1899 px wide (the full menu stays behind ☰ there; at 1900 px and up the full menu is inline and the quick links are hidden). English
 pages get Lessons · Calculators · Articles · History through `EN_CHROME`.
 
+## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
+Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;
+ตรีโกณมิติ: the formula sheet, the precalculus lesson, laws of sines/cosines and the 0°–360° table; ลำดับและอนุกรม: chapter 26, the
+one-page summary 3.1 and the two precalculus pages; ระบบอันดับหนึ่ง/สอง: the labs and the differential-equation pages). They were
+checked on 2026-12-04 and are **not duplicates**, so none is redirected. `PAGE_TWINS` in build.mjs lists each group with a short
+role for every page; the build puts an `aside.note.twin-note` right under the page's `<div class="lesson-meta">` saying what this
+page is for and linking the others (the build stops if that div is missing). When you write a page that overlaps an existing one,
+add it to a group (or start one) instead of letting the two compete. `/en/learn/` and its folders had no page; they now 301 to `/learn/en/`.
+
 ## Add a lesson
 1. Add an entry to `TOPICS` in `build.mjs` (slug, title, en, sym, summary, optional playlist), and put its slug in the right
    place of `LEARN_TRACKS` (the build stops otherwise).

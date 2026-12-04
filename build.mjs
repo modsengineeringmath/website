@@ -944,6 +944,42 @@ const TOPIC_SHORT = {
   const noShort = LEARN_TRACKS.flatMap((k) => k.slugs).filter((s) => !TOPIC_SHORT[s]);
   if (noShort.length) throw new Error(`TOPIC_SHORT (build.mjs): add a short name for ${noShort.join(", ")}`);
 }
+// Pages that cover the same subject at different levels or from different angles (added 2026-12-04). They are not
+// duplicates, so none is redirected; instead each page of a group gets a box under its header saying what it is for and
+// where the others are, so a reader who landed on the wrong one can switch. The build stops if an anchor is missing.
+const PAGE_TWINS = [
+  { name: "ฟังก์ชัน", pages: [
+    ["/learn/functions/", "ฟังก์ชันฉบับวิศวกรรม", "ภาพรวมทั้งเรื่อง กราฟฟังก์ชันพื้นฐาน แล็บเลื่อน-ยืด-สะท้อน และ u(t) r(t) e^(−t/τ) ที่ใช้ในวงจร"],
+    ["/learn/precalculus/functions/", "ฟังก์ชัน ม.4", "วิธีหาโดเมนและเรนจ์ทีละขั้น การบวกลบคูณหารฟังก์ชัน ฟังก์ชันประกอบ และแบบฝึกพร้อมเฉลย"],
+    ["/learn/precalculus/graphs/", "การแปลงกราฟ", "เลื่อน ยืด หด สะท้อนกราฟทีละแบบอย่างละเอียด"],
+    ["/learn/precalculus/inverse-functions/", "ฟังก์ชันผกผัน", "ฟังก์ชันหนึ่งต่อหนึ่ง วิธีหา f⁻¹ และกราฟสะท้อนเส้น y = x"] ] },
+  { name: "ตรีโกณมิติ", pages: [
+    ["/learn/trigonometry/", "สูตรตรีโกณมิติทั้งหมด", "รวมสูตรพร้อมชื่อสากลและตาราง sin cos tan 0°–90° สำหรับเปิดดูเร็ว"],
+    ["/learn/precalculus/trigonometric-functions/", "ฟังก์ชันตรีโกณมิติ", "บทเรียนตั้งแต่ต้น: วงกลมหนึ่งหน่วย เรเดียน และกราฟ sin cos tan"],
+    ["/learn/precalculus/applications-of-trigonometry/", "กฎไซน์ · กฎโคไซน์", "แก้สามเหลี่ยมใด ๆ พร้อมเครื่องแก้สามเหลี่ยม"],
+    ["/learn/precalculus/trig-table/", "ตารางตรีโกณมิติ 0°–360°", "ค่าของทั้ง 6 ฟังก์ชันครบทุกจตุภาค"] ] },
+  { name: "ลำดับและอนุกรม", pages: [
+    ["/learn/sequences-and-series/", "ลำดับและอนุกรมฉบับเต็ม", "ทั้งบทตั้งแต่ลำดับถึงอนุกรมโลรองต์ พร้อมแล็บ เครื่องคิดเลข และแนวข้อสอบ"],
+    ["/learn/limits/sequences-series/", "ฉบับสรุปหน้าเดียว", "ทบทวนสูตรหลักทั้งเรื่องในหน้าเดียวก่อนสอบ"],
+    ["/learn/precalculus/sequences/", "ลำดับ ม.ปลาย", "ลำดับเลขคณิตและเรขาคณิตตามหลักสูตรมัธยม"],
+    ["/learn/precalculus/series/", "อนุกรม ม.ปลาย", "สัญลักษณ์ซิกมา อนุกรมเลขคณิต เรขาคณิต และเงินผ่อน"] ] },
+  { name: "ระบบอันดับหนึ่ง", pages: [
+    ["/learn/first-order-system/", "ระบบอันดับหนึ่ง (แล็บ)", "มุมมองระบบ: ค่าคงตัวเวลา τ ผลตอบสนอง และการหา τ จากผลการวัด"],
+    ["/learn/differential-equations/first-order/", "สมการเชิงอนุพันธ์อันดับหนึ่ง", "มุมมองคณิตศาสตร์: วิธีแก้สมการแบบต่าง ๆ ทีละขั้น"] ] },
+  { name: "ระบบอันดับสอง", pages: [
+    ["/learn/second-order-system/", "ระบบอันดับสอง (แล็บ)", "มุมมองระบบ: ζ กับ ωn ตำแหน่งขั้ว และสเปกในโดเมนเวลา"],
+    ["/learn/differential-equations/second-order/", "สมการเชิงอนุพันธ์อันดับสอง", "มุมมองคณิตศาสตร์: สมการลักษณะเฉพาะ รากสามกรณี และยูเลอร์–โคชี"],
+    ["/learn/differential-equations/applications/", "สปริง · RLC · ζ", "นำสมการอันดับสองไปใช้กับระบบสปริงและวงจรจริง"] ] },
+];
+const TWIN_OF = new Map(PAGE_TWINS.flatMap((g) => g.pages.map(([route]) => [route, g])));
+function twinNote(route) {
+  const g = TWIN_OF.get(route);
+  if (!g) return "";
+  const me = g.pages.find((p) => p[0] === route);
+  return `<aside class="note twin-note" aria-label="หน้าที่เนื้อหาใกล้เคียงกัน"><p><b>หน้านี้คือ${esc(me[1])}</b> — ${esc(me[2])}</p><p>เรื่อง${esc(g.name)}ยังมีอีก ${g.pages.length - 1} หน้า เลือกตามสิ่งที่ต้องการ:</p><ul>${g.pages
+    .filter((p) => p !== me).map(([r, t, d]) => `<li><a href="${r}">${esc(t)}</a> — ${esc(d)}</li>`).join("")}</ul></aside>`;
+}
+
 // topics of one language in reading order (English editions sorted by the place of their Thai twin)
 const READ_ORDER = LEARN_TRACKS.flatMap((k) => k.slugs);
 const readPos = (t) => READ_ORDER.indexOf(t.lang ? t.thSlug : t.slug);
@@ -2432,6 +2468,12 @@ for (const { rel, raw } of pageSources) {
   const topicOf = (s) => { const i = thTopics.findIndex((t) => t.slug === s); if (i < 0) throw new Error(`Unknown topic "${s}" in ${rel}`); return i; };
   body = body.replace(/<!--chapter:([\w-]+)-->/g, (_, s) => String(topicOf(s) + 1));
   body = body.replace(/<!--page-count:([\w-]+)-->/g, (_, s) => String(live(thTopics[topicOf(s)]).length));
+  if (TWIN_OF.has(route)) {
+    const n = twinNote(route);
+    const out = body.replace(/(<div class="lesson-meta">[\s\S]*?<\/div>)/, (m) => m + "\n      " + n);
+    if (out === body) throw new Error(`PAGE_TWINS: ${rel} has no <div class="lesson-meta"> to put the note under`);
+    body = out;
+  }
   // the page's real last-change date: from its content fingerprint (title, description, <main> text) — see src/lastmod.mjs.
   // Everything below (visible date, JSON-LD dateModified, Markdown copy, sitemap) uses this one value.
   if (!meta.noindex)

@@ -3,7 +3,7 @@ title: "ฟังก์ชันตรีโกณมิติ: วงกลม�
 url: https://modsengineeringmath.com/learn/precalculus/trigonometric-functions/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-09
+updated: 2026-12-04
 ---
 
 > ฟังก์ชันตรีโกณมิติสำหรับ ม.5 และพรีแคลคูลัส: องศากับเรเดียน ความยาวส่วนโค้ง วงกลมหนึ่งหน่วยที่ลากมุมได้ มุมอ้างอิงและเครื่องหมาย ASTC ค่ามุมพิเศษ กราฟ y = A sin(B(x − C)) + D แอมพลิจูด คาบ การเลื่อนเฟส กราฟ tan cot sec csc เอกลักษณ์พื้นฐาน และฟังก์ชันตรีโกณมิติผกผัน พร้อมแล็บกราฟไซน์

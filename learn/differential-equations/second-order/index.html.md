@@ -3,7 +3,7 @@ title: "สมการเชิงอนุพันธ์อันดับส
 url: https://modsengineeringmath.com/learn/differential-equations/second-order/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-14
+updated: 2026-12-04
 ---
 
 > แก้ ay″ + by′ + cy = 0 ด้วยสมการลักษณะเฉพาะ รากจริงสองค่า รากซ้ำ (ที่มาของ te^{rt}) รากเชิงซ้อนและทำไมได้ cos sin จากสูตรออยเลอร์ การเขียนเป็น R cos(ωt − φ) วรอนสเกียน สมการยูเลอร์–โคชี และแล็บแก้สมการแสดงวิธีทำ
