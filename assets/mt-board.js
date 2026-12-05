@@ -619,6 +619,14 @@
     /* ---------- objects */
     function editorTex() { var t = document.getElementById("mt-tex"); return t && t.value.trim() ? t.value.trim() : "x = \\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}"; }
     var U = function () { return Math.min(B.w, B.h) / 1080; };
+    /* other widgets on the page (assets/mt-aipack.js) hand over a graph: fields as in make("graph") */
+    document.addEventListener("mt-board:add-graph", function (e) {
+      var d = e.detail || {}, n = make("graph", 0, 0), u = U(), k;
+      for (k in d) if (Object.prototype.hasOwnProperty.call(d, k)) n[k] = d[k];
+      (n.fns || []).forEach(function (f) { if (f.lw == null) f.lw = Math.max(2, Math.round(4 * u)); if (f.on == null) f.on = true; });
+      n = add(n); n.x = (B.w - n._bb.w) / 2 - n._bb.x; n.y = (B.h - n._bb.h) / 2 - n._bb.y; move(n); overlay(); commit();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     function add(o, keepTool) {
       o.id = nextId++; if (o.op == null) o.op = 1;
       B.objs.push(o); layerObjs.insertAdjacentHTML("beforeend", '<g data-id="' + o.id + '"></g>'); drawObj(o);

@@ -3,7 +3,7 @@ title: "Online LaTeX Equation Editor: Type an Equation, Download It as PNG or SV
 url: https://modsengineeringmath.com/en/tools/latex-equation-editor/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 > Type maths in plain text or LaTeX and download a transparent PNG or vector SVG for Word, PowerPoint and Canva, or build a Facebook, YouTube, X, Instagram or TikTok-sized image with equations, notes, arrows and function graphs. Free, no sign-up, nothing uploaded.
@@ -21,6 +21,14 @@ Type an equation as plain text, such as y = x^2*sin(3x)/(1+x), or write LaTeX di
 ## Calculator
 
 This calculator needs JavaScript.
+
+## Syntax, graph templates and AI prompts
+
+This section reads the equation from the LaTeX box above as you type and gets it ready to paste elsewhere in three ways: the equation in 7 formats (such as $$…$$ for AI chats, a numbered equation for LaTeX documents, MathML and Unicode text); 10 graph templates you can edit straight away, with TikZ/pgfplots, Python (Matplotlib), Desmos and GeoGebra code; and prompts for ChatGPT, Claude and Gemini chats or for image generators, filled in with the equation, the axis window, the axis crossings, maxima, minima and any shaded area.
+
+This section needs JavaScript.
+
+Image generators often garble maths symbols, so choose “No text” and lay the equation from the editor over the picture on the image board below. “Put this graph on the image board” moves the graph there with its colours, window and shaded area. Your choices are remembered in this browser.
 
 ## Equation board in social-media sizes: Facebook, YouTube, X, Instagram, TikTok
 
@@ -146,7 +154,7 @@ For a dark slide background, choose the “Transparent” background and set the
 
 ## Privacy
 
-Typesetting and image creation happen entirely in your browser. The equation is never sent to a server, so the tool is safe for unpublished exams and documents. The typesetter is MathJax 3, the same engine many academic journals use.
+Typesetting and image creation happen entirely in your browser. The equation is never sent to a server, so the tool is safe for unpublished exams and documents. The AI prompts are also built in your browser; nothing is sent to an AI service unless you copy and paste it yourself. The typesetter is MathJax 3, the same engine many academic journals use.
 
 ## Frequently asked questions
 
@@ -167,6 +175,9 @@ Yes. The graph tool on the board plots several functions such as sin(x) or x^2 -
 
 Is this page available in Thai?
 Yes. Use the TH / EN switch at the top of the page; the Thai edition has the same tool.
+
+How do I take an equation to ChatGPT, or ask an AI for an illustration?
+Use the section “Syntax, graph templates and AI prompts” below the editor. Pick a task (explain step by step, solve and check, practice set, plotting code or image prompt) and copy the prompt into the chat; it carries the equation as $$…$$ together with the graph window and key points. For illustrations, an English prompt with no text in the image works best; then lay the equation over it on the image board.
 
 ## More calculators
 
@@ -199,3 +210,6 @@ Yes. The graph tool on the board plots several functions such as sin(x) or x^2 -
 
 **Is this page available in Thai?**
 Yes. Use the TH / EN switch at the top of the page; the Thai edition has the same tool.
+
+**How do I take an equation to ChatGPT, or ask an AI for an illustration?**
+Use the section “Syntax, graph templates and AI prompts” below the editor. Pick a task (explain step by step, solve and check, practice set, plotting code or image prompt) and copy the prompt into the chat; it carries the equation as $$…$$ together with the graph window and key points. For illustrations, an English prompt with no text in the image works best; then lay the equation over it on the image board.

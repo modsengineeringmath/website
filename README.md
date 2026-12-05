@@ -59,6 +59,17 @@ Hub `src/pages/tools/index.html` + 9 tool pages, each with an English twin of th
   9:16, 16:9 ×3, 1.91:1 ×2, 4:3, A4, custom; each with the platforms it suits — keep the size table on both pages in step with it).
   Objects: LaTeX (multi-line), text with `$…$`, function graphs (MTCore parser; ticks/labels typeset by MathJax), arrows, shapes,
   highlighter, pen, images. Export PNG/PNG 2×/JPG/SVG with the site fonts embedded from `fonts.css`; autosave in localStorage `mt-board-v1`.
+- **Syntax, graph templates and AI prompts** (added 2026-12-05, between the editor and the board on both `latex-equation-editor` pages,
+  section `#ai-pack`): `assets/mt-aipack.js` + `assets/mt-aipack.css` (page meta `"scripts"`/`"css"`), widget `<div class="mt-aipack">`.
+  It only reads the editor's `#mt-tex` (input events + a 1.5 s poll, so palette buttons, templates and plain mode are followed) and never
+  writes to it. Three parts: the equation in 7 copy formats (`$$…$$`, LaTeX, `$…$`, `\[…\]`, numbered `equation`, MathML via KaTeX,
+  Unicode); 10 graph templates (`TPL` at the top) with its own small parser → LaTeX / NumPy / pgfplots / GeoGebra / Unicode printers,
+  numerical roots, extrema, asymptotes and a Simpson integral for the shaded area, and TikZ, Python, Desmos, GeoGebra code; prompts for
+  AI chats (explain, solve and check, practice set, plotting code with the generated code as a starter) and for image generators
+  (ChatGPT, Gemini, Midjourney `--ar … --no`, Stable Diffusion positive/negative; aspect ratios match the board presets). Thai and English
+  text side by side in `L("ไทย", "English")`, prompts written in the page language. "Put this graph on the image board" fires the
+  document event `mt-board:add-graph` (detail = fields of a board graph object), which `mt-board.js` listens for. State in localStorage
+  `mt-aipack-v1`.
 - **Electricity tariff: `assets/thai-tariff.js` is the only file to edit** when the ERC announces a new Ft (every 4 months) or MEA/PEA
   change the schedule; instructions and sources are at the top of that file. Then update the rate tables and the worked example in
   the two `electricity-bill-calculator.html` pages, run the test, and log the change in `data/updates.json`.
