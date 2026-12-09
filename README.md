@@ -441,6 +441,11 @@ Three series in `TOPICS` (build.mjs), topics 15–17; formula cards use the same
   - In Node, copy the files to `.cjs` and set `globalThis.EEKit = require("./ee-kit.cjs")` before requiring a calculator file.
 - Thai tariffs (2025 rates, Ft as an input), cable ampacity and meter tables are rounded teaching values; worked-example numbers were checked against the engines in Node.
 - Menu: one group "ไฟฟ้ากำลัง" (`data-nav` ev ps pf). Short URLs (`/ev`, `/wallbox`, `/tou`, `/per-unit`, `/tcc`, `/pf`, `/pf-lab` …) are in `_redirects`.
+- **EV battery health (added 2026-12-09):** `ev-charging/battery-health` (17.3, formula prefix L; later pages renumbered 17.4–17.10) + article
+  `ev-battery-myths` (TH/EN). Calculators `data-ev="life"` (SOH from Geotab 2026 fleet rates 1.5/2.2/3.0 %/yr + 0.4 hot) and `data-ev="crate"`
+  (C-rate, passive balancing time) in `ev-calc.js`. Figures: `node scripts/ev_battery_figs.mjs` fills `<!--FIG:evb-…-->`. A meta block may carry
+  `"citation": [{name, author, year, journal?, doi?, url?, type?}]` → schema.org `citation` in the Article/BlogPosting JSON-LD (any lesson or post).
+  Short URLs `/ev-battery`, `/battery-health`, `/ev-battery-myths`, `/en/ev-battery-myths`.
 
 ## Mathematics split into subjects · calculus track · Laplace series (added 2026-10-14)
 - Menu: the old combined math dropdown is gone. Inside `<div class="nav-math">` each subject has its own group, in reading order:
