@@ -48,11 +48,11 @@ What to do: use DC chargers freely on trips, stop at about 80 % and drive on; if
 
 ## 3. “Never charge to 100 %”
 
-It depends on the chemistry. For high-nickel batteries (NMC/NCA) a high cell voltage speeds up ageing, so makers suggest an 80–90 % limit for daily use; a full charge right before a long trip, followed by driving away, is no problem. For LFP batteries several makers say the opposite: Tesla asks owners to keep the limit at 100 % and to charge fully at least once a week, because the LFP voltage curve is so flat that the state-of-charge estimate needs the top end as a reference.
+It depends on the chemistry. For high-nickel batteries (NMC/NCA) a high cell voltage speeds up ageing, so makers suggest an 80–90 % limit for daily use; a full charge right before a long trip, followed by driving away, is no problem. For LFP batteries the recommended limit is usually higher and the pack needs to reach the top end from time to time, because the LFP voltage curve is so flat that the state-of-charge estimate needs the top end as a reference. The figure and how often vary by model, so check the recommended charge limit on the car's screen or in its app, as Tesla's Model 3 owner's manual instructs for LFP cars.
 
 What research does identify as a real problem is spending a long time at a high state of charge, especially in heat. Keil et al. (2016) stored cells at 16 charge levels and found that calendar ageing rises in steps and is clearly higher in the upper range.
 
-What to do: check which chemistry your car uses, then schedule charging to finish close to departure.
+What to do: check which chemistry your car uses and the recommended limit on its screen or app, then schedule charging to finish close to departure.
 
 ## 4. “Keep it strictly between 20 and 80 % at all times”
 
@@ -94,11 +94,11 @@ False. Cycle life is counted in equivalent full cycles, the total energy passed 
 
 ## 11. “LFP batteries survive anything; no care needed”
 
-Tougher, yes, but not immune. In the Sandia study LFP cells had the longest cycle life of LFP, NMC and NCA under the same conditions. Heat is still a key accelerator for every chemistry, and sitting at 100 % in the heat for long periods still speeds up calendar ageing. What LFP needs in addition is a periodic full charge for recalibration, which is not the same as keeping it full all the time.
+Tougher, yes, but not immune. In the Sandia study LFP cells had the longest cycle life of LFP, NMC and NCA under the same conditions. Heat is still a key accelerator for every chemistry, and sitting at 100 % in the heat for long periods still speeds up calendar ageing. What LFP needs in addition is reaching the top end at the limit and frequency the maker recommends, for recalibration, which is not the same as keeping it full all the time.
 
 ## 12. “The range on the display has dropped, so the battery is worn”
 
-Not necessarily. The range estimate is computed from recent driving, air-conditioning use, speed and temperature. Fast motorway driving or traffic jams with the air-conditioning on can lower it without any battery wear at all. The figure that measures wear is SOH (state of health), shown in some cars' menus or apps, in a service-centre report, or estimated from the energy taken in over a wide charge window compared with the new-car capacity at a similar temperature.
+Not necessarily. The range estimate is computed from recent driving, air-conditioning use, speed and temperature. Fast motorway driving or traffic jams with the air-conditioning on can lower it without any battery wear at all. The figure that measures wear is SOH (state of health), and the figures to rely on are the car's own test (a menu or app in some models) or a service-centre report. Don't divide the energy charged from 10 % to 100 % by the full new-car capacity: the two cover different ranges, and energy read from a home meter also includes the losses during charging.
 
 ## If you remember only five things
 
@@ -110,7 +110,7 @@ Not necessarily. The range estimate is computed from recent driving, air-conditi
 
 - No need to drain it, leaving it plugged in is fine, and phases don't matter.
 
-- Judge battery health by SOH, not the range display, and keep a service report every year.
+- Judge battery health by the SOH from the car's own test or a service centre, not the range display, and keep the report every year.
 
 To see how much capacity a car like yours might keep under different charging habits, try the SOH estimator in the full lesson (in Thai), which also covers cell chemistry, formulas and worked examples.
 
@@ -134,7 +134,7 @@ To see how much capacity a car like yours might keep under different charging ha
 
 - U.S. DOE Vehicle Technologies Office, FOTW #1339 (22 April 2024) — energy.gov
 
-- Tesla, Inc., 2023 Impact Report (2024) · Tesla's LFP charging advice as summarised by InsideEVs
+- Tesla, Inc., 2023 Impact Report (2024) · Tesla, Model 3 owner's manual (Thai edition), charge limits for LFP vehicles — tesla.com/ownersmanual
 
 ## Keep learning
 
@@ -155,7 +155,7 @@ How many years does an EV battery last?
 Geotab's data from more than 22,700 vehicles shows an average capacity loss of 2.3 % per year, about 81.6 % remaining after eight years. Recurrent data published by the US Department of Energy found that well under 1 % of 2016-and-newer EVs needed a battery replaced because of failure, so most packs last the life of the car.
 
 Can I charge an LFP battery to 100 % every day?
-Yes, if the owner's manual says so. Several makers recommend charging LFP packs to 100 % regularly, Tesla at least once a week, so the BMS can recalibrate the state of charge, because the LFP voltage curve is very flat. Sitting at 100 % in the heat for long periods still speeds up ageing, so scheduling the charge to end near departure is best.
+Check the recommended charge limit shown on the car's screen or in its app, because it differs by make and model. Tesla's Model 3 owner's manual, for example, says LFP cars have different charge limits and points owners to the touchscreen or mobile app for the recommended daily and trip limits. LFP packs do need to reach the top end from time to time so the BMS can recalibrate the state of charge, because their voltage curve is very flat. Sitting at 100 % in the heat for long periods still speeds up ageing, so scheduling the charge to end near departure is best.
 
 Does three-phase charging wear the battery faster than single-phase?
 No. The battery receives DC from the on-board charger whatever the number of phases. The only difference is power: 7.4 kW and 11 kW on a 60 kWh battery are 0.12C and 0.18C, both very low.
@@ -188,7 +188,7 @@ No. The battery management system (BMS) stops charging at the limit you set. Sta
 Geotab's data from more than 22,700 vehicles shows an average capacity loss of 2.3 % per year, about 81.6 % remaining after eight years. Recurrent data published by the US Department of Energy found that well under 1 % of 2016-and-newer EVs needed a battery replaced because of failure, so most packs last the life of the car.
 
 **Can I charge an LFP battery to 100 % every day?**
-Yes, if the owner's manual says so. Several makers recommend charging LFP packs to 100 % regularly, Tesla at least once a week, so the BMS can recalibrate the state of charge, because the LFP voltage curve is very flat. Sitting at 100 % in the heat for long periods still speeds up ageing, so scheduling the charge to end near departure is best.
+Check the recommended charge limit shown on the car's screen or in its app, because it differs by make and model. Tesla's Model 3 owner's manual, for example, says LFP cars have different charge limits and points owners to the touchscreen or mobile app for the recommended daily and trip limits. LFP packs do need to reach the top end from time to time so the BMS can recalibrate the state of charge, because their voltage curve is very flat. Sitting at 100 % in the heat for long periods still speeds up ageing, so scheduling the charge to end near departure is best.
 
 **Does three-phase charging wear the battery faster than single-phase?**
 No. The battery receives DC from the on-board charger whatever the number of phases. The only difference is power: 7.4 kW and 11 kW on a 60 kWh battery are 0.12C and 0.18C, both very low.
