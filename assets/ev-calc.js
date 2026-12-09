@@ -363,6 +363,67 @@
     if (pre && PRESETS[pre]) setVals(PRESETS[pre]); else run();
   }
 
+  // ------------------------------------------------------------------ battery health (/learn/ev-charging/battery-health/)
+  // Annual capacity-loss rates are the fleet averages of the Geotab EV battery health study (2025 data, published Jan 2026,
+  // 22,700 vehicles, 21 models): DC fast charging under 12 % of sessions 1.5 %/yr; 12 % or more but under 40 % of those above
+  // 100 kW 2.2 %/yr; 12 % or more with 40 % or more above 100 kW ≈ 3.0 %/yr; hot climate about +0.4 %/yr. Linear in time
+  // (the study's own projection). A fleet average, not a forecast for one car — the page says so next to the tool.
+  var LIFE_DC = [["DC น้อยกว่า 12 % ของครั้ง (ชาร์จบ้านเป็นหลัก)", 1.5], ["DC ≥ 12 % ของครั้ง ส่วนใหญ่ ≤ 100 kW", 2.2], ["DC ≥ 12 % และ ≥ 40 % ของครั้งเกิน 100 kW", 3.0]];
+  var LIFE_CLIMATE = [["ร้อน (ประเทศไทยส่วนใหญ่)", 0.4], ["อบอุ่นปานกลาง", 0]];
+  var LIFE_SOC = ["ตั้งขีดตามคู่มือ (ปกติ)", "เกือบเต็ม/เกือบหมด เกิน 80 % ของเวลา"];
+  var pick = function (list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return list[0][1]; };
+  function lifeModel(o) {
+    // o: {dc, climate (labels), years, km, cons kWh/100 km, cap kWh usable, limit % SOH}
+    var rate = pick(LIFE_DC, o.dc) + pick(LIFE_CLIMATE, o.climate);
+    var soh = function (y) { return Math.max(0, 100 - rate * y); };
+    var efcYear = o.km * o.cons / 100 / o.cap; // equivalent full cycles per year (energy drawn ÷ usable capacity)
+    return { rate: rate, soh: soh, sohAt: soh(o.years), yearsToLimit: (100 - o.limit) / rate, efcYear: efcYear, efc: efcYear * o.years };
+  }
+  CALC.life = {
+    t: "ประเมินความจุแบตที่เหลือ (SOH) ตามพฤติกรรมการชาร์จ จากค่าเฉลี่ยกองรถจริง", ref: "L1, L6, L8",
+    ins: [["dc", "ความถี่และกำลังของการชาร์จ DC", "sel", LIFE_DC[0][0], LIFE_DC.map(function (a) { return a[0]; })],
+      ["climate", "สภาพอากาศที่ใช้รถ", "sel", LIFE_CLIMATE[0][0], LIFE_CLIMATE.map(function (a) { return a[0]; })],
+      ["soc", "ระดับประจุที่รถจอดอยู่เป็นส่วนใหญ่", "sel", LIFE_SOC[0], LIFE_SOC],
+      ["years", "ดูผลที่อายุรถ", "ปี", "8"], ["km", "ระยะทางต่อปี", "km", "20000"], ["cons", "อัตราสิ้นเปลือง", "kWh/100 km", "15"],
+      ["cap", "ความจุแบตที่ใช้ได้ตอนรถใหม่", "kWh", "60"], ["range", "ระยะทางต่อการชาร์จเต็มตอนรถใหม่", "km", "400"], ["limit", "เกณฑ์ SOH ในเงื่อนไขรับประกัน", "%", "70"]],
+    f: function (x) {
+      if (!(x.years > 0 && x.cap > 0 && x.cons > 0 && x.km >= 0)) throw new Error("range");
+      var r = lifeModel(x), Y = Math.max(15, Math.ceil(x.years)), pts = [], avg = [];
+      for (var y = 0; y <= Y; y += 0.5) { pts.push([y, r.soh(y)]); avg.push([y, 100 - 2.3 * y]); }
+      var svg = K.chart({ w: 640, h: 250, L: 60, xs: [0, Y], ys: [40, 100], xt: K.niceTicks(Y, 6).ticks.filter(function (t) { return t <= Y; }), yt: [40, 50, 60, 70, 80, 90, 100],
+        xl: "อายุรถ (ปี)", yl: "SOH (%)", label: "ความจุแบตที่เหลือตามอายุรถ",
+        series: [{ cls: "s3 dsh", pts: avg }, { cls: "s1", pts: pts }], legend: [["f1", "กรณีที่เลือก " + n(r.rate, 1) + " %/ปี"], ["f3", "ค่าเฉลี่ยทุกคัน 2.3 %/ปี"]],
+        hlines: [{ y: x.limit, cls: "hl red", label: "เกณฑ์รับประกัน " + n(x.limit, 0) + " %" }], vlines: [{ x: x.years, cls: "hl dsh", label: n(x.years, 0) + " ปี" }],
+        marks: [{ x: x.years, y: r.sohAt, label: n(r.sohAt, 1) + " %" }] });
+      var socWarn = x.soc === LIFE_SOC[1];
+      return {
+        rows: [["อัตราความจุลดลงโดยเฉลี่ย", "<b>" + n(r.rate, 1) + " % ต่อปี</b>"],
+          ["SOH ที่ " + n(x.years, 0) + " ปี", "<b>" + n(r.sohAt, 1) + " %</b>" + (socWarn ? " " + warn("น่าจะต่ำกว่านี้: งานศึกษาเดียวกันพบว่าการเสื่อมเร่งขึ้นเมื่อรถอยู่ที่ SOC สุดขั้วเกิน 80 % ของเวลา") : "")],
+          ["ความจุที่ใช้ได้ตอนนั้น", n(x.cap * r.sohAt / 100, 1) + " kWh"],
+          ["ระยะทางต่อการชาร์จเต็มโดยประมาณ", n(x.range * r.sohAt / 100, 0) + " km (จาก " + n(x.range, 0) + " km)"],
+          ["ถึงเกณฑ์ " + n(x.limit, 0) + " % เมื่ออายุราว", isFinite(r.yearsToLimit) ? n(r.yearsToLimit, 1) + " ปี" : "—"],
+          ["รอบเทียบเต็ม (EFC) ต่อปี", n(r.efcYear, 0) + " รอบ · รวม " + n(r.efc, 0) + " รอบใน " + n(x.years, 0) + " ปี"]],
+        svg: svg,
+        note: "ใช้ค่าเฉลี่ยของรถจริง 22,700 คันจากการศึกษาของ Geotab (ข้อมูลปี 2025 เผยแพร่ ม.ค. 2026) ลากเป็นเส้นตรงแบบเดียวกับที่ผู้ศึกษาใช้ รถแต่ละคันต่างจากค่าเฉลี่ยได้มาก ปีแรก ๆ มักลดเร็วกว่าแล้วช้าลง และเซลล์ที่ใกล้หมดอายุอาจลดลงชันขึ้น (จุดหักศอก) จำนวนรอบเทียบเต็มที่น้อยบอกว่าสำหรับรถบ้าน เวลา ความร้อน และระดับประจุตอนจอด มีผลพอ ๆ กับหรือมากกว่าจำนวนรอบที่ใช้"
+      };
+    }
+  };
+  CALC.crate = {
+    t: "C-rate ของการชาร์จ และเวลาที่ BMS ใช้ปรับสมดุลเซลล์แบบ passive", ref: "L5, L7",
+    ins: [["cap", "ความจุแบตที่ใช้ได้", "kWh", "60"], ["p", "กำลังชาร์จเข้าแบต", "kW", "7.4"],
+      ["ah", "ความจุเซลล์ (ต่อกลุ่มที่ต่อขนาน)", "Ah", "150"], ["mis", "ความต่างของประจุระหว่างเซลล์ที่ต้องเกลี่ย", "%", "1"], ["ib", "กระแสบายพาสของ BMS ต่อเซลล์", "mA", "50"], ["vc", "แรงดันเซลล์ขณะเกลี่ย", "V", "3.45"]],
+    f: function (x) {
+      var c = x.p / x.cap, dq = x.ah * x.mis / 100, t = dq / (x.ib / 1000), r = x.vc / (x.ib / 1000), pb = x.vc * x.ib / 1000;
+      var level = c <= 0.25 ? ok(true, "ต่ำมาก ระดับชาร์จ AC ที่บ้าน") : c <= 1 ? ok(true, "ปานกลาง") : warn("สูง ระดับชาร์จด่วน DC: BMS จะลดกำลังตามอุณหภูมิและ SOC");
+      return {
+        rows: [["C-rate = P ÷ E", "<b>" + n(c, 2) + "C</b> " + level], ["เวลาเติม 0→100 % ที่กำลังนี้ (ไม่รวมช่วง CV)", n(1 / c, 1) + " ชม."],
+          ["—", "การปรับสมดุลเซลล์ (passive balancing)"], ["ประจุที่ต้องระบายออกจากเซลล์ที่สูงกว่า", n(dq, 2) + " Ah"],
+          ["เวลาที่ต้องใช้ระบาย", "<b>" + n(t, 1) + " ชม.</b>"], ["ตัวต้านทานบายพาสโดยประมาณ", n(r, 0) + " Ω · ความร้อน " + n(pb, 2) + " W ต่อเซลล์"]],
+        note: "ค่าตั้งต้นเป็นตัวอย่างเพื่อการสอน (กระแสบายพาสแบบ passive มักอยู่ระดับสิบถึงหลักร้อย mA) เวลาที่ได้บอกว่าทำไมการปรับสมดุลต้องค่อย ๆ ทำทีละรอบชาร์จ และทำไมการปล่อยรถเสียบสายไว้จนชาร์จจบจึงช่วย BMS ไม่ใช่ทำร้ายแบต"
+      };
+    }
+  };
+
   K.calcs("data-ev", CALC, "ev");
   K.onReady(function () {
     Array.prototype.forEach.call(document.querySelectorAll(".ev-cp"), buildCP);
@@ -371,7 +432,7 @@
       b.addEventListener("click", function () { var s = document.querySelector(".ev-sim"); if (s && s._preset) { s._preset(b.getAttribute("data-ev-preset")); s.scrollIntoView({ behavior: "smooth", block: "start" }); } });
     });
   });
-  var api = { CALC: CALC, TARIFF: TARIFF, AMPACITY: AMPACITY, chargeProfile: chargeProfile, billNormal: billNormal, billTOU: billTOU, dutyToAmp: dutyToAmp, ampToDuty: ampToDuty, simulate: simulate, STRATS: STRATS, PRESETS: PRESETS };
+  var api = { CALC: CALC, lifeModel: lifeModel, TARIFF: TARIFF, AMPACITY: AMPACITY, chargeProfile: chargeProfile, billNormal: billNormal, billTOU: billTOU, dutyToAmp: dutyToAmp, ampToDuty: ampToDuty, simulate: simulate, STRATS: STRATS, PRESETS: PRESETS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.EVCalc = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -3,7 +3,7 @@ title: "Engineering Math, Power & Programming Articles: PID, Laplace, Matrices, 
 url: https://modsengineeringmath.com/en/blog/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-09
 ---
 
 > English articles from Ajarn Mod in six categories: sequences and series, vectors and linear algebra, the Laplace transform, control and PID, power and motors, and programming in the AI era.
@@ -13,14 +13,19 @@ Markdown copy of https://modsengineeringmath.com/en/blog/ for AI assistants and 
 # Engineering Math, Power & Programming Articles: PID, Laplace, Matrices, Python | Ajarn Mod
 
 THภาษาไทยENEnglish
-// Articles · 27 in English · 6 categories
+// Articles · 28 in English · 6 categories
 
 
 Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the full lessons, interactive labs and reference formulas in the library. Pick a category below.
 
-✎All 27ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 5</>Programming & AI 1
+✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
 
 ## Latest articles
+
+EV battery
+EV Battery Myths: 12 Beliefs That Research Has Already Answered
+Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
+9 Dec 2026Read the article →
 
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
@@ -30,11 +35,6 @@ Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn'
 3-phase motors
 Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
 U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours,…
-14 Nov 2026Read the article →
-
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
 14 Nov 2026Read the article →
 
 ## Articles by category
@@ -165,9 +165,14 @@ A PID controller adds proportional, integral and derivative action on the error.
 16 Oct 2026Read the article →
 
 ## 3φPower Systems & Motors
-5 articles · Open the category →
+6 articles · Open the category →
 
 Electrical work in factories and buildings, from power factor and the penalty on the bill to choosing a capacitor and connecting and starting three-phase motors. Every article uses the numbers of a 230/400 V 50 Hz system.
+
+EV battery
+EV Battery Myths: 12 Beliefs That Research Has Already Answered
+Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
+9 Dec 2026Read the article →
 
 3-phase motors
 Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads

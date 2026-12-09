@@ -602,10 +602,10 @@ Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 25 Nov 2026Read the article →
 
-3-phase motors
-Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
-U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours,…
-14 Nov 2026Read the article →
+EV battery
+EV Battery Myths: 12 Beliefs That Research Has Already Answered
+Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
+9 Dec 2026Read the article →
 
 All 2 articles in Control Systems & PID → · All articles
 

@@ -583,6 +583,8 @@ export const TOPICS = [
         summary: "กำลังกับพลังงาน ชาร์จช้า ชาร์จเร็วที่บ้าน และชาร์จด่วน DC ต่างกันอย่างไร Mode 1–4 ตาม IEC 61851 เครื่องชาร์จในรถ (OBC) หัว Type 2 CCS2 CHAdeMO GB/T และตารางเลือกวิธีชาร์จ" },
       { slug: "battery-charging", part: "basics", short: "แบตเตอรี่ · เวลาชาร์จ", title: "แบตเตอรี่รถ EV กับเวลาชาร์จ: SOC, CC-CV, ประสิทธิภาพ, กำลังที่ลดลงหลัง 80 % และอายุแบตเตอรี่", en: "EV Battery & Charging Time", sym: "SOC", prefix: "B",
         summary: "ความจุ kWh กับ Ah แรงดันแพ็ก SOC กราฟ CC-CV ทำไมชาร์จช้าลงหลัง 80 % การสูญเสียในเครื่องชาร์จ คำนวณเวลาชาร์จจริง อุณหภูมิ และวิธีชาร์จให้แบตอายุยาว" },
+      { slug: "battery-health", part: "basics", short: "ดูแลแบตให้อายุยืน", title: "ดูแลแบตเตอรี่รถ EV ให้อายุยืน: กลไกการเสื่อม วิธีชาร์จที่ถูก และสิ่งที่งานวิจัยยืนยันแล้ว", en: "EV Battery Health & Longevity", sym: "SOH", prefix: "L", tag: "งานวิจัย + เครื่องประเมิน SOH",
+        summary: "แบตเสื่อมปีละเท่าไรจากรถจริง 22,700 คัน ความร้อนกับ SOC ขณะจอด ชาร์จ DC มีผลแค่ไหน 80 % หรือ 100 % สำหรับ LFP กับ NMC การปรับสมดุลเซลล์ ไฟ 1 เฟสกับ 3 เฟส ความเชื่อผิด ๆ และเอกสารอ้างอิงงานวิจัย" },
       { slug: "portable-charger", part: "home", short: "ชาร์จช้า (Mode 2)", title: "ชาร์จช้าด้วยไฟบ้าน (Mode 2): สายชาร์จพกพา เต้ารับ 16 A กระแสที่ปลอดภัย และความร้อนที่ปลั๊ก", en: "Portable Charger from a House Socket (Mode 2)", sym: "16A", prefix: "M",
         summary: "สายชาร์จพกพา (ICCB) ทำงานอย่างไร เลือกกระแส 8–16 A ให้เหมาะกับเต้ารับและสาย ความร้อนที่หน้าสัมผัส I²R แรงดันตก เต้ารับ IEC 60309 กับเต้ารับบ้าน ข้อห้ามสายพ่วง และเวลาชาร์จ" },
       { slug: "wallbox", part: "home", short: "ชาร์จเร็วที่บ้าน (Wallbox)", title: "ชาร์จเร็วที่บ้านด้วยวอลล์บ็อกซ์ (Mode 3): 7.4 kW 11 kW 22 kW, Control Pilot PWM, Proximity และการเลือกเครื่อง", en: "Home Wallbox Charger (Mode 3) & Control Pilot", sym: "PWM", prefix: "W",
@@ -981,6 +983,10 @@ const PAGE_TWINS = [
   { name: "ระบบอันดับหนึ่ง", pages: [
     ["/learn/first-order-system/", "ระบบอันดับหนึ่ง (แล็บ)", "มุมมองระบบ: ค่าคงตัวเวลา τ ผลตอบสนอง และการหา τ จากผลการวัด"],
     ["/learn/differential-equations/first-order/", "สมการเชิงอนุพันธ์อันดับหนึ่ง", "มุมมองคณิตศาสตร์: วิธีแก้สมการแบบต่าง ๆ ทีละขั้น"] ] },
+  { name: "แบตเตอรี่รถยนต์ไฟฟ้า", pages: [
+    ["/learn/ev-charging/battery-charging/", "แบตเตอรี่ · เวลาชาร์จ", "ความจุ kWh กับ Ah, SOC, CC-CV และการคำนวณเวลาชาร์จให้ใกล้ความจริง"],
+    ["/learn/ev-charging/battery-health/", "ดูแลแบตให้อายุยืน", "แบตเสื่อมเพราะอะไร ปีละเท่าไรจากข้อมูลรถจริง และวิธีชาร์จที่งานวิจัยรองรับ"],
+    ["/blog/ev-battery-myths/", "ความเชื่อผิด ๆ เรื่องแบต EV", "บทความอ่านง่าย 12 ข้อ แต่ละข้อมีหลักฐานจากงานวิจัย"] ] },
   { name: "ระบบอันดับสอง", pages: [
     ["/learn/second-order-system/", "ระบบอันดับสอง (แล็บ)", "มุมมองระบบ: ζ กับ ωn ตำแหน่งขั้ว และสเปกในโดเมนเวลา"],
     ["/learn/differential-equations/second-order/", "สมการเชิงอนุพันธ์อันดับสอง", "มุมมองคณิตศาสตร์: สมการลักษณะเฉพาะ รากสามกรณี และยูเลอร์–โคชี"],
@@ -1527,7 +1533,7 @@ function lessonSchema(meta, url, topic, ogImageUrl, sub) {
       ...(!sub && topic.sub ? { hasPart: live(topic).map((s) => ({ "@id": SITE + seriesUrl(topic, s) + "#article" })) } : {}),
       image: [ogImageUrl],
       educationalLevel: meta.level || "Undergraduate",
-      ...(topic.playlist ? { citation: `https://www.youtube.com/playlist?list=${topic.playlist}` } : {}),
+      ...(topic.playlist || meta.citation ? { citation: [...(topic.playlist ? [`https://www.youtube.com/playlist?list=${topic.playlist}`] : []), ...citations(meta)] } : {}),
     },
     { "@type": "BreadcrumbList", itemListElement: crumbs },
   ];
@@ -1963,6 +1969,18 @@ const blogMore = (cur, lang = "th") => {
   const links = c ? `<p class="post-cat-link"><a href="${catRoute(c, lang)}">${esc(B.catAll(c[lang].name, catPosts(c, lang).length))}</a> · <a href="${BLOG_HUB[lang]}">${B.allPosts}</a></p>` : "";
   return list.length || links ? `<section class="post-more" aria-labelledby="more-posts"><h2 id="more-posts">${B.more}</h2>${list.length ? blogGrid(list) : ""}${links}</section>` : "";
 };
+// "citation" in a meta block: [{name, author, year, journal?, doi?, url?, type?}] → schema.org citation (ScholarlyArticle by default)
+function citations(meta) {
+  return (meta.citation || []).map((c) => ({
+    "@type": c.type || "ScholarlyArticle",
+    name: c.name,
+    ...(c.author ? { author: c.author } : {}),
+    ...(c.year ? { datePublished: String(c.year) } : {}),
+    ...(c.journal ? { isPartOf: c.journal } : {}),
+    ...(c.doi ? { sameAs: `https://doi.org/${c.doi}`, identifier: `doi:${c.doi}` } : {}),
+    ...(c.url || c.doi ? { url: c.url || `https://doi.org/${c.doi}` } : {}),
+  }));
+}
 function postSchema(meta, url, ogImageUrl, lang = "th") {
   const en = lang === "en";
   const cat = blogCat(meta.category);
@@ -1984,6 +2002,7 @@ function postSchema(meta, url, ogImageUrl, lang = "th") {
       isPartOf: { "@id": SITE + BLOG_HUB[lang] + "#blog" },
       image: [ogImageUrl],
       ...(meta.keywords ? { keywords: meta.keywords.join(", ") } : {}),
+      ...(meta.citation ? { citation: citations(meta) } : {}),
     },
     {
       "@type": "BreadcrumbList",

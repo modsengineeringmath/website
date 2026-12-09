@@ -3,7 +3,7 @@ title: "Power Systems & Motors Articles: Power Factor, Delta Connection and Star
 url: https://modsengineeringmath.com/en/blog/category/power-motors/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-09
 ---
 
 > Articles on power systems and motors: what power factor is, sizing a correction capacitor, connecting a three-phase motor in delta, and setting a star–delta timer, with real 400 V 50 Hz numbers.
@@ -13,14 +13,19 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/power-motors/ 
 # Power Systems & Motors Articles: Power Factor, Delta Connection and Star–Delta
 
 THภาษาไทยENEnglish
-// Article category · 5 articles
+// Article category · 6 articles
 
 
 Electrical work in factories and buildings, from power factor and the penalty on the bill to choosing a capacitor and connecting and starting three-phase motors. Every article uses the numbers of a 230/400 V 50 Hz system.
 
-✎All 27ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 5</>Programming & AI 1
+✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
 
 ## All articles in Power Systems & Motors
+
+EV battery
+EV Battery Myths: 12 Beliefs That Research Has Already Answered
+Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
+9 Dec 2026Read the article →
 
 3-phase motors
 Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads

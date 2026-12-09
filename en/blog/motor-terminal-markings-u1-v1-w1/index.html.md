@@ -159,12 +159,12 @@ How many seconds for a star–delta timer? Research simulating a 7.5 kW squirrel
 What U1 V1 W1 U2 V2 W2 mean on a 3-phase motor (IEC 60034-8), which wire colours go where, and how to link U1-W2, V1-U2, W1-V2 for delta, with line…
 17 Oct 2026Read the article →
 
-Power factor
-How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example
-The formula Qc = P(tan φ1 − tan φ2) with a 100 kW, 400 V load corrected from PF 0.75 to 0.95 giving 55.3 kvar, microfarads per phase, a multiplier…
-16 Oct 2026Read the article →
+EV battery
+EV Battery Myths: 12 Beliefs That Research Has Already Answered
+Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
+9 Dec 2026Read the article →
 
-All 5 articles in Power Systems & Motors → · All articles
+All 6 articles in Power Systems & Motors → · All articles
 
 ## Frequently asked questions
 
