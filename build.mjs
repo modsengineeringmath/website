@@ -1022,21 +1022,18 @@ const UI = {
     home: "Home", library: "Library", chapter: "Chapter", pagerL: "Next page", locale: "en_US", subs: (n) => `${n} pages →`, read: "Read →" },
 };
 const EN_CHROME = [
+  // English pages keep a shorter bar (Lessons · Calculators · Articles · History · More): the Thai-only solutions and videos
+  // move into "More" (see the nav-upd-more pair below). These two must run before the label pairs.
+  ['\n      <a href="/solutions/" data-nav="solutions">เฉลยโจทย์</a>', ""],
+  ['\n      <a href="/videos/" data-nav="videos">ดูคลิป</a>', ""],
   ["— อัปเดตล่าสุด", "— latest updates"],
   [">ข้ามไปที่เนื้อหา<", ">Skip to content<"],
   ["Mod's Engineering Mathematics หน้าแรก", "Mod's Engineering Mathematics home"],
   ["<small>อาจารย์มด · คณิตศาสตร์วิศวกรรม</small>", "<small>Ajarn Mod · Engineering Mathematics</small>"],
   ['aria-label="เมนูหลัก"', 'aria-label="Main menu"'],
-  ['aria-label="เมนูลัด"', 'aria-label="Quick links"'],
-  ['href="/tools/" data-nav="tools">เครื่องมือ<', 'href="/en/tools/" data-nav="tools">Calculators<'],
-  ['<a class="nq" href="/learn/" data-nav="learn">คลังความรู้<', '<a class="nq" href="/learn/en/" data-nav="en">Lessons<'],
-  ['<a class="nq" href="/solutions/" data-nav="solutions">เฉลยโจทย์</a>', '<a class="nq" href="/en/history/" data-nav="history">History</a>'],
-  ['\n      <a class="nq-upd" href="/updates/" data-nav="updates">มีอะไรใหม่</a>', ""],
   ['data-nav="home">หน้าแรก<', 'data-nav="home">Home<'],
-  ['href="/learn/" data-nav="learn">คลังความรู้<', 'href="/learn/" data-nav="learn">Library (Thai)<'],
-  ['href="/learn/" aria-current="page">คลังความรู้<', 'href="/learn/" aria-current="page">Library (Thai)<'],
   [">ดูคลิป<", ">Videos<"],
-  ['aria-controls="navtools">เครื่องมือ<', 'aria-controls="navtools">Tools<'],
+  ['aria-controls="navtools">เครื่องมือ<', 'aria-controls="navtools">Calculators<'],
   ['<a href="/tools/" data-nav="tools">เครื่องมือคำนวณทั้งหมด<', '<a href="/en/tools/" data-nav="tools">All calculators<'],
   ['<span class="nav-h">คณิตศาสตร์</span>\n          <a href="/tools/derivative', '<span class="nav-h">Mathematics</span>\n          <a href="/tools/derivative'],
   ['<span class="nav-h">วิศวกรรมไฟฟ้า</span>\n          <a href="/tools/power', '<span class="nav-h">Electrical engineering</span>\n          <a href="/tools/power'],
@@ -1059,11 +1056,25 @@ const EN_CHROME = [
   ['<a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX เป็นรูป PNG / SVG</a>', '<a href="/en/tools/latex-equation-editor/">LaTeX equation editor (PNG / SVG)</a>'],
   ['<a href="/en/tools/" lang="en">Calculators in English</a>', '<a href="/tools/" lang="th">เครื่องมือคำนวณ (ภาษาไทย)</a>'],
   ['href="/blog/" data-nav="blog">บทความ<', 'href="/en/blog/" data-nav="blog">Articles<'],
-  ['href="/solutions/" data-nav="solutions">เฉลยโจทย์<', 'href="/solutions/" data-nav="solutions">Solutions (Thai)<'],
   ['<a href="/solutions/">เฉลยโจทย์ทีละขั้น: อินทิเกรต อนุพันธ์ ลาปลาซ ฯลฯ</a>', '<a href="/solutions/">Step-by-step worked solutions (Thai)</a>'],
   [">เกี่ยวกับอาจารย์มด<", ">About Ajarn Mod<"],
-  ['<a href="/history/">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม: นักคณิตศาสตร์ วิศวกร ผู้คิดค้น</a>\n      <a href="/en/history/">History of mathematics &amp; engineering</a>', '<a href="/en/history/">History of mathematics &amp; engineering</a>\n      <a href="/history/" lang="th">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม (ภาษาไทย)</a>'],
-  ['aria-controls="navhist">ประวัติศาสตร์<', 'aria-controls="navhist">History<'],
+  // header menu + footer reworked 2026-12-18: the English bar shows History where Thai pages show มีอะไรใหม่; in "More" the English
+  // group becomes a Thai-editions group (its calculators and history lines are swapped by the pairs further down)
+  ['<a class="nav-upd" href="/updates/" data-nav="updates">มีอะไรใหม่</a>', '<a class="nav-upd" href="/en/history/" data-nav="history">History</a>'],
+  ['aria-controls="navmore">เพิ่มเติม<', 'aria-controls="navmore">More<'],
+  ['<span class="nav-h">ประวัติศาสตร์</span>', '<span class="nav-h">History</span>'],
+  ['<span class="nav-h">English</span>\n          <a href="/learn/en/" data-nav="en" lang="en">English lessons</a>\n          <a href="/en/blog/" lang="en">Articles in English</a>',
+    '<span class="nav-h">ภาษาไทย · Thai</span>\n          <a href="/learn/" lang="th">คลังความรู้ (ภาษาไทย)</a>\n          <a href="/blog/" lang="th">บทความ (ภาษาไทย)</a>'],
+  ['<span class="nav-h">เว็บไซต์</span>', '<span class="nav-h">Site</span>'],
+  ['<a class="nav-upd-more" href="/updates/">มีอะไรใหม่ · บันทึกการปรับปรุง</a>',
+    '<a href="/solutions/" data-nav="solutions" lang="th">Worked solutions (Thai)</a>\n          <a href="/videos/" data-nav="videos" lang="th">Videos (Thai)</a>\n          <a class="nav-upd-more" href="/updates/" lang="th">Site updates (Thai)</a>'],
+  ['<a href="/learn/">คลังความรู้</a>', '<a href="/learn/" lang="th">Library (Thai)</a>'],
+  ['<a href="/history/">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม: นักคณิตศาสตร์ วิศวกร ผู้คิดค้น</a>', '<a href="/history/" lang="th">History of mathematics (Thai)</a>'],
+  ['<b class="mono foot-sub">เครื่องมือ</b>', '<b class="mono foot-sub">Calculators</b>'],
+  ['<b class="mono">คณิตศาสตร์พื้นฐาน</b>', '<b class="mono">Mathematical foundations</b>'],
+  ['<b class="mono">คณิตศาสตร์วิศวกรรม</b>', '<b class="mono">Engineering mathematics</b>'],
+  ['<b class="mono">วงจร สัญญาณ และระบบควบคุม</b>', '<b class="mono">Circuits, signals &amp; control</b>'],
+  ['<b class="mono">ไฟฟ้ากำลังและงานประยุกต์</b>', '<b class="mono">Power engineering &amp; applications</b>'],
   ['<a href="/history/" data-nav="history">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม<', '<a href="/en/history/" data-nav="history">History of mathematics &amp; engineering<'],
   ['<a href="/history/mathematics/">คณิตศาสตร์ · นักคณิตศาสตร์<', '<a href="/en/history/mathematics/">Mathematics · mathematicians<'],
   ['<a href="/history/electrical-engineering/">วิศวกรรมไฟฟ้า<', '<a href="/en/history/electrical-engineering/">Electrical engineering<'],
@@ -1249,6 +1260,83 @@ function trackMap() {
     ).join("") +
     "\n</div>"
   );
+}
+
+// ---------------------------------------------------------------------------
+// Header menu "คลังความรู้" (added 2026-12-18): {{navLearn}} in src/layout.html. One panel that mirrors LEARN_TRACKS — the four
+// tracks side by side, every chapter in reading order with its number, the same map as the home page — instead of the old
+// hand-written menu of 22 subject dropdowns and ~250 links that ran off the screen on PCs. Sub-pages are not listed here: each
+// hub lists its own pages (and every page is linked from its hub, checked 2026-12-18). A new topic shows up by itself.
+// Thai and English pages get their own copy; the current chapter is marked at build time and its track opens in the ☰ drawer.
+const TRACK_LEVEL_EN = { foundations: "High school – year 1", "engineering-math": "Year 1 – 2", "circuits-systems": "Year 2 – 3", "power-applications": "Year 3 – on the job" };
+const TOPIC_SHORT_EN = {
+  precalculus: "Precalculus", functions: "Functions", trigonometry: "Trigonometry", limits: "Limits & continuity",
+  "differential-calculus": "Derivatives", "integral-calculus": "Integrals", "sequences-and-series": "Sequences & series",
+  "vector-algebra": "Vectors", "linear-algebra": "Linear algebra", "multivariable-calculus": "Multivariable calculus", electromagnetics: "Electromagnetics",
+  "differential-equations": "Differential equations", "laplace-transform": "Laplace transform", "fourier-series": "Fourier series",
+  "dc-circuits": "DC circuits", "first-order-system": "First-order systems", "second-order-system": "Second-order systems",
+  signals: "Signals & systems", "function-generator": "Function generator · scope", "control-systems": "Control systems",
+  "power-electronics": "Power electronics", "power-systems": "Power systems · protection", "power-factor": "Power factor",
+  "ac-induction-motor": "Induction motors", "motor-control": "Motor control", plc: "PLC",
+  "sensors-transducers": "Sensors · transducers", "solar-pv": "Solar PV", "ev-charging": "Home EV charging",
+};
+{
+  const noShort = LEARN_TRACKS.flatMap((k) => k.slugs).filter((s) => !TOPIC_SHORT_EN[s]);
+  if (noShort.length) throw new Error(`TOPIC_SHORT_EN (build.mjs): add an English short name for ${noShort.join(", ")}`);
+}
+// formula sheets and tables people open most, shown as chips under the tracks (Thai pages; English pages get their own)
+const NAV_QUICK = {
+  th: { label: "สูตรและตาราง", links: [
+    ["/learn/integral-calculus/integral-table/", "ตารางสูตรอินทิเกรต"], ["/learn/differential-calculus/derivative-table/", "สูตรดิฟทั้งหมด"],
+    ["/learn/trigonometry/", "สูตรตรีโกณมิติ"], ["/learn/precalculus/trig-table/", "ตารางตรีโกณ 0°–360°"],
+    ["/learn/laplace-transform/#table", "ตารางลาปลาซ"], ["/learn/precalculus/statistical-tables/", "ตาราง z t χ² F"]] },
+  en: { label: "Quick reference", links: [
+    ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z t χ² F tables"],
+    ["/en/learn/fourier-series/introduction/", "Fourier series"], ["/en/tools/", "Calculators"]] },
+};
+// the Thai chapter a route belongs to (Thai pages, /learn/en/<topic>/… English editions, /en/learn/<topic>/… English twins)
+function navChapter(route) {
+  let m = route.match(/^\/learn\/en\/([^/]+)\//);
+  if (m) return TOPICS.find((t) => t.slug === "en/" + m[1])?.thSlug || null;
+  m = route.match(/^\/(?:en\/)?learn\/([^/]+)\//);
+  return m && TOPICS.some((t) => !t.lang && t.slug === m[1]) ? m[1] : null;
+}
+function navLearn(lang, route) {
+  const en = lang === "en", th = TOPICS.filter((t) => !t.lang), cur = navChapter(route);
+  const onLearn = /^\/(?:en\/)?learn\//.test(route);
+  const head = en
+    ? `<a class="np-all" href="/learn/en/" data-nav="en">All English lessons <span>${TOPICS.filter((t) => t.lang === "en").length} topics in English · the full library below is in Thai</span></a>
+          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · ${th.length} บท</a>`
+    : `<a class="np-all" href="/learn/" data-nav="learn">คลังความรู้ทั้งหมด <span>${th.length} บท เรียงตามลำดับที่ควรเรียน</span></a>
+          <a class="np-alt" href="/learn/en/" lang="en">English lessons</a>`;
+  const tracks = LEARN_TRACKS.map((k, i) => {
+    const open = k.slugs.includes(cur);
+    const name = en ? k.en : k.name, level = en ? TRACK_LEVEL_EN[k.key] : k.level, n = en ? `Track ${i + 1}` : `สายที่ ${i + 1}`;
+    const items = k.slugs.map((s) => {
+      const t = th.find((x) => x.slug === s), e = en && t.enSlug ? TOPICS.find((x) => x.slug === t.enSlug) : null;
+      const href = `/learn/${e ? e.slug : s}/`, thOnly = en && !e;
+      const mark = s !== cur ? "" : route === href ? ' aria-current="page"' : ' class="np-here"';
+      return `<li><a href="${href}"${mark}${thOnly ? ' hreflang="th"' : ""}>${esc(en ? TOPIC_SHORT_EN[s] : TOPIC_SHORT[s])}${thOnly ? '<span class="np-lang mono" title="Thai lesson">TH</span>' : ""}<span class="np-ch mono">${en ? "Ch." : "บท"} ${th.indexOf(t) + 1}</span></a></li>`;
+    }).join("");
+    return `
+          <div class="np-track"${open ? " data-open" : ""}>
+            <p class="np-th"><small class="mono">${n} · ${esc(level)}</small><b>${esc(name)}</b></p>
+            <button class="np-tg" type="button" aria-expanded="${open}"><small class="mono">${n}</small>${esc(name)}</button>
+            <ol class="np-list">${items}</ol>
+          </div>`;
+  }).join("");
+  const q = NAV_QUICK[lang];
+  return `<div class="nav-grp nav-mega${onLearn ? " nav-cur" : ""}">
+        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">${en ? "Lessons" : "คลังความรู้"}</button>
+        <div class="nav-panel" id="navlearn">
+          <div class="np-head">
+          ${head}
+          </div>
+          <div class="np-tracks">${tracks}
+          </div>
+          <p class="np-foot"><span class="np-fl mono">${q.label}</span>${q.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join("")}</p>
+        </div>
+      </div>`;
 }
 
 // level badges inside headings: <span class="lv lv-b">…</span> (b = basic, i = intermediate, a = advanced)
@@ -1655,30 +1743,8 @@ function htmlToText(html) {
 // Build
 // ---------------------------------------------------------------------------
 const layout = fs.readFileSync(path.join(ROOT, "src/layout.html"), "utf8");
-// English pages: the precalculus menu group (chapter 27) has a full English twin, so swap the whole list
-// for links to /learn/en/precalculus/… (other subject groups stay Thai, see EN_CHROME)
-{
-  const thPre = layout.match(/<div class="nav-list nav-list-wide" id="navpre">[\s\S]*?\n {8}<\/div>/);
-  if (thPre) {
-    const enPre = PRECALC_TOPICS.find((t) => t.lang === "en");
-    const link = (s) => `          <a href="/learn/en/precalculus/${s.slug}/">${esc(s.short)}</a>`;
-    const grp = (ids) => enPre.sub.filter((s) => ids.includes(s.part)).map(link).join("\n");
-    const html = [
-      `<div class="nav-list nav-list-wide" id="navpre">`,
-      `          <a href="/learn/en/precalculus/" data-nav="pre">Overview · course map</a>`,
-      `          <span class="nav-h">Algebra · functions · graphs</span>`,
-      grp(["algebra", "polynomial", "explog"]),
-      `          <span class="nav-h">Trigonometry</span>`,
-      grp(["trig"]),
-      `          <span class="nav-h">Sequences · probability · statistics</span>`,
-      grp(["discrete"]),
-      `          <span class="nav-h">ภาษาไทย</span>`,
-      `          <a href="/learn/precalculus/" lang="th">พรีแคลคูลัส ฉบับภาษาไทย</a>`,
-      `        </div>`,
-    ].join("\n");
-    EN_CHROME.push([thPre[0], html], ['aria-controls="navpre">พรีแคลคูลัส<', 'aria-controls="navpre">Precalculus<']);
-  }
-}
+// (English pages used to swap in an English precalculus menu group here; since 2026-12-18 the whole "Lessons" panel is
+// generated per language by navLearn(), which links the English editions directly.)
 const pagesDir = path.join(ROOT, "src/pages");
 const sitemap = [];
 // real "last changed" dates of every indexable page (data/lastmod.json, see src/lastmod.mjs)
@@ -2667,6 +2733,7 @@ for (const { rel, raw } of pageSources) {
     jsonld,
     content: body,
     scripts,
+    navLearn: navLearn(lang, route),
     bodyClass: meta.bodyClass || "",
     v: ASSET_V,
     lang,

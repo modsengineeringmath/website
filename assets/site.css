@@ -75,44 +75,109 @@ h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
 .brand span{line-height:1.15;font-size:.95rem}
 .brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;color:var(--ink-3);line-height:1.2}
 .nav-yt{margin-left:auto}
+/* ---------- main menu (reworked 2026-12-18) ----------
+   One row from 1100 px: คลังความรู้ (a panel built by build.mjs navLearn() from LEARN_TRACKS: four tracks, every chapter) ·
+   เครื่องมือ · บทความ · เฉลยโจทย์ · ดูคลิป · มีอะไรใหม่ · เพิ่มเติม. Below 1100 px the same <nav> is a drawer behind ☰ in which
+   every group is an accordion. Markup: src/layout.html; behaviour: assets/site.js ("menu"). Replaces the 2026-10 menu that
+   put 22 subject dropdowns in two header rows on 1900 px+ screens and ran under the logo. */
 .nav-links a{text-decoration:none;color:var(--ink-2);white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
-.nav-links a[aria-current="page"]{color:var(--ink);font-weight:600}
-.nav-yt-panel{display:none}
-.nav-links a.nav-sub{display:none}
-/* quick links in the header bar on laptop/desktop screens (the full menu stays behind ☰ below 1900px) */
-.nav-quick{display:none}
-@media (min-width:1000px) and (max-width:1899px){
-  .nav-quick{display:flex;gap:4px;margin-left:auto;font-size:.92rem}
-  .nav-quick a{padding:8px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
-  .nav-quick a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-  .nav-quick a[aria-current="page"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
-  .nav-quick + .nav-links + .nav-yt{margin-left:8px}
-}
+.nav-yt-panel,.np-tg{display:none}
+.nav-tg{font:inherit;background:none;border:0;color:var(--ink-2);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-align:left}
+.nav-tg:hover{color:var(--ink)}
+.nav-tg::after,.np-tg::after{content:"";flex:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+.nav-grp[data-open] > .nav-tg::after,.np-track[data-open] > .np-tg::after{transform:translateY(1px) rotate(-135deg)}
+.nav-list{display:none}
+.nav-list .nav-h{display:block;font:500 .72rem var(--mono);letter-spacing:.02em;color:var(--ink-3);text-transform:uppercase}
+.np-list{list-style:none;margin:0;padding:0}
+.nav-links .np-list a{display:flex;align-items:baseline;gap:8px;white-space:normal}
+.np-ch{margin-left:auto;flex:none;color:var(--ink-3);font-size:.7rem}
+.np-lang{flex:none;font-size:.62rem;line-height:1.5;color:var(--ink-3);border:1px solid var(--rule);border-radius:4px;padding:0 4px}
+.nav-links .np-list a[aria-current="page"],.nav-links .np-list a.np-here{color:var(--accent);font-weight:600}
+.np-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0}
+.np-fl{color:var(--ink-3);margin-right:4px}
+.nav-links .np-foot a{padding:4px 11px;border:1px solid var(--rule);border-radius:999px;font-size:.82rem;background:var(--card);color:var(--ink-2)}
+.nav-links .np-foot a:hover{border-color:var(--ink-3);color:var(--ink)}
 
-/* desktop */
-@media (min-width:1900px){
-  .nav .wrap{max-width:1300px}
-  .nav-links{display:flex;gap:16px;margin-left:auto;font-size:.92rem}
-  .nav-links a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent)}
+/* desktop and laptop: one row; dropdowns open on hover (after a short pause), focus or click */
+@media (min-width:1100px){
+  .menu-btn,.nav-home,.nav-upd-more{display:none}
+  .nav .wrap{position:relative}
+  .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;font-size:.92rem}
+  .nav-links > a,.nav-links > .nav-grp > .nav-tg{padding:8px 10px;border-radius:8px}
+  .nav-links > a:hover,.nav-links > .nav-grp > .nav-tg:hover,.nav-links > .nav-grp[data-open] > .nav-tg{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .nav-links > a[aria-current="page"],.nav-links > .nav-grp.nav-cur > .nav-tg{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
   .nav-yt{margin-left:8px}
-  .menu-btn{display:none}
+  .nav-grp{position:relative}
+  .nav-grp > .nav-tg{position:relative}
+  .nav-grp > .nav-tg::before{content:"";position:absolute;left:0;right:0;top:100%;height:16px} /* hover bridge to the panel */
+  .nav-list,.nav-panel{position:absolute;z-index:40;background:var(--paper);border:1px solid var(--rule);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);
+    overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .12s ease,visibility 0s linear .12s}
+  .nav-grp:hover > .nav-list,.nav-grp:hover > .nav-panel{visibility:visible;opacity:1;transition-delay:.08s,.08s}
+  .nav-grp[data-open] > .nav-list,.nav-grp[data-open] > .nav-panel{visibility:visible;opacity:1;transition-delay:0s,0s}
+  .nav-list{display:grid;top:calc(100% + 12px);left:-6px;min-width:250px;max-height:calc(100vh - 90px);border-radius:12px;padding:8px;gap:1px}
+  .nav-list-r{left:auto;right:-6px}
+  .nav-list-wide{grid-template-columns:1fr 1fr;min-width:520px;column-gap:6px}
+  .nav-list-wide .nav-h{grid-column:1/-1}
+  .nav-links .nav-list a{padding:7px 10px;border-radius:7px;font-size:.9rem}
+  .nav-links .nav-list a:hover{background:var(--paper-2)}
+  .nav-links .nav-list a[aria-current="page"],.nav-links .nav-list a.nav-here{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink);font-weight:600}
+  .nav-list .nav-h{padding:10px 10px 3px}
+  /* คลังความรู้: a panel the width of the page, four tracks side by side */
+  .nav-mega{position:static}
+  .nav-panel{display:block;top:calc(100% - 1px);left:32px;right:32px;max-height:calc(100vh - 72px);border-radius:0 0 14px 14px;padding:14px 18px 14px}
+  .np-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:2px 6px 12px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+  .nav-links .np-all{font-weight:600;color:var(--ink);white-space:normal}
+  .np-all span{font-weight:400;color:var(--ink-3);font-size:.84rem;margin-left:6px}
+  .nav-links .np-alt{margin-left:auto;font-size:.84rem}
+  .np-tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px}
+  .np-th{margin:0 0 6px;padding:0 6px;line-height:1.3}
+  .np-th small{display:block;color:var(--accent);font-size:.68rem;margin-bottom:2px}
+  .np-th b{font-family:var(--serif);font-size:1rem;color:var(--ink)}
+  .nav-links .np-list a{padding:5px 6px;border-radius:7px;font-size:.88rem;line-height:1.35}
+  .nav-links .np-list a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links .np-list a[aria-current="page"],.nav-links .np-list a.np-here{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .np-foot{margin-top:12px;padding:12px 6px 0;border-top:1px solid var(--rule)}
 }
-/* mobile: hamburger */
-@media (max-width:1899px){
+/* tablet and phone: the menu is a drawer behind ☰; every group is an accordion, the current page's group opens itself */
+@media (max-width:1099px){
   .menu-btn{display:grid;gap:4px;align-content:center;justify-items:center}
   .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
   .nav[data-open] .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
   .nav[data-open] .menu-btn span:nth-child(2){opacity:0}
   .nav[data-open] .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  .nav-links{display:none;position:fixed;left:0;right:0;top:62px;max-height:calc(100dvh - 62px);overflow:auto;
+  .nav-links{display:none;position:fixed;left:0;right:0;top:62px;max-height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;
     flex-direction:column;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);padding:8px 16px 20px}
   .nav[data-open] .nav-links{display:flex}
-  .nav-links a{padding:15px 4px;font-size:1.08rem;border-bottom:1px solid var(--rule);color:var(--ink)}
-  .nav-links a[aria-current="page"]{color:var(--accent)}
+  .nav-links > a,.nav-links .np-head a{padding:13px 4px;font-size:1.05rem;border-bottom:1px solid var(--rule);color:var(--ink);white-space:normal}
+  .nav-links > a[aria-current="page"],.nav-links .np-head a[aria-current="page"]{color:var(--accent)}
   .nav-yt-panel{display:block;border-bottom:0!important;color:var(--accent)!important;font-weight:600}
-  .nav-links a.nav-sub{display:block;padding:11px 4px 11px 24px;font-size:.98rem;color:var(--ink-2);position:relative}
-  .nav-links a.nav-sub::before{content:"↳";position:absolute;left:4px;color:var(--ink-3)}
+  .nav-upd-more{display:none}
+  .nav-grp{border-bottom:1px solid var(--rule)}
+  .nav-tg,.np-tg{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;font:inherit;font-size:1.05rem;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left}
+  .nav-tg::after,.np-tg::after{margin-right:6px}
+  .nav-grp.nav-cur > .nav-tg,.np-track[data-open] > .np-tg{color:var(--accent)}
+  .nav-grp[data-open] > .nav-list{display:flex;flex-direction:column;padding:0 0 10px 10px;border-left:2px solid var(--rule);margin:0 0 10px 6px}
+  .nav-links .nav-list a{padding:10px 8px;font-size:.98rem;color:var(--ink-2);white-space:normal}
+  .nav-links .nav-list a[aria-current="page"],.nav-links .nav-list a.nav-here{color:var(--accent);font-weight:600}
+  .nav-list .nav-h{padding:12px 8px 2px}
+  /* คลังความรู้ has no button in the drawer: its two links, the four tracks and the formula chips are listed in place */
+  .nav-mega{border-bottom:0}
+  .nav-mega > .nav-tg,.np-th{display:none}
+  .np-head{display:flex;flex-direction:column}
+  .np-all span{display:block;font-size:.8rem;color:var(--ink-3)}
+  .np-track{border-bottom:1px solid var(--rule)}
+  .np-tg{justify-content:flex-start}
+  .np-tg small{color:var(--accent);font-size:.7rem;flex:none;min-width:4.6em}
+  .np-tg::after{margin-left:auto}
+  .np-list{display:none}
+  .np-track[data-open] > .np-list{display:block;padding:0 0 10px 10px;border-left:2px solid var(--rule);margin:0 0 10px 6px}
+  .nav-links .np-list a{padding:9px 8px;font-size:.98rem;color:var(--ink-2)}
+  .np-foot{padding:14px 4px;border-bottom:1px solid var(--rule)}
+}
+/* tablets: the drawer slides in from the right instead of covering the whole page */
+@media (min-width:600px) and (max-width:1099px){
+  .nav-links{left:auto;width:min(420px,100vw);height:calc(100dvh - 62px);border-left:1px solid var(--rule);box-shadow:-18px 0 36px -24px rgba(0,0,0,.35)}
 }
 @media (max-width:440px){
   .brand small{display:none}
@@ -154,13 +219,24 @@ h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
 
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid var(--rule);background:var(--paper-2);color:var(--ink-2);font-size:.92rem;margin-top:0}
-.footer-grid{display:grid;gap:28px;padding-top:40px;padding-bottom:28px}
-@media (min-width:720px){.footer-grid{grid-template-columns:2fr 1fr 1fr}}
-.footer-grid p{margin:10px 0 0}
-.footer-grid nav{display:flex;flex-direction:column;gap:6px}
-.footer-grid nav b{color:var(--ink-3);font-weight:500;margin-bottom:4px}
-.footer-grid nav a{text-decoration:none}
-.footer-grid nav a:hover{color:var(--ink)}
+/* reorganised 2026-12-18: brand + follow on top, then site links and one column per reading track (LEARN_TRACKS order);
+   chapter hubs first, their most-searched pages under them (a.fl-sub). Markup in src/layout.html. */
+.footer-grid{display:grid;gap:26px;padding-top:40px;padding-bottom:28px}
+.foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot-brand p{margin:0;color:var(--ink-2)}
+.foot-follow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+@media (min-width:720px){.foot-follow{margin-left:auto}}
+.footer-grid b{color:var(--ink-3);font-weight:500}
+.foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+@media (min-width:720px){.foot-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.foot-links{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.foot-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.foot-col b{margin-bottom:2px}
+.foot-col .foot-sub{margin-top:14px}
+.footer-grid a{text-decoration:none;line-height:1.4;overflow-wrap:break-word}
+.footer-grid a:hover{color:var(--ink)}
+.foot-col a.fl-sub{padding-left:10px;font-size:.84rem;color:var(--ink-3)}
+.foot-col a.fl-sub:hover{color:var(--ink)}
 .footer-base{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.85rem}
 .footer-base a{text-decoration:none}
 
@@ -324,7 +400,9 @@ section.block{padding:72px 0}
 
 /* contact link cards */
 .links{display:grid;gap:14px}
-@media (min-width:760px){.links{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.linkcard{min-width:0}
+.linkcard .mono{overflow-wrap:anywhere}
 .linkcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px;
   transition:transform .18s,border-color .18s,box-shadow .18s}
 .linkcard:hover{transform:translateY(-3px);border-color:var(--ink-3);box-shadow:var(--shadow)}
@@ -817,7 +895,6 @@ section.block{padding:72px 0}
 .lab-teaser .t-dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
 .lab-teaser text{font:500 12px var(--mono);fill:var(--ink-2)}
 .lab-teaser text.acc{fill:var(--signal)}
-@media (min-width:1900px){.nav-links .nav-home{display:none}}
 @media (min-width:1000px){.topic-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 /* lab on narrow screens: chart first, then controls, then the other views */
 @media (max-width:1099px){
@@ -1460,12 +1537,6 @@ table.tt tr:target :is(th,td),table.tt tr.hit :is(th,td){background:color-mix(in
 .la-feature text.g{fill:#1baf7a} .la-feature text.o{fill:#eb6834} .la-feature text.b{fill:#2a78d6}
 @media print{.mx-calc,.la-lab,.series-nav,.fx-tools,.fx-chips,.mxp-h{display:none!important}}
 
-/* desktop nav: one more top-level link (พีชคณิตเชิงเส้น) — tighten on mid-size screens, widen the bar on large ones */
-/* 2026-10-12: more top-level links (แล็บ FG + สโคป, อนุกรมฟูเรียร์) — the inline menu starts at 1900 px (was 1600 until 2026-10-24), hamburger below that */
-/* full desktop menu needs ~1850 px; below 2000 px the brand shows only its mark so the row never overlaps (2026-10-24) */
-@media (min-width:1900px) and (max-width:2299px){.nav .wrap{padding:0 20px;max-width:none}.nav-links{gap:11px;font-size:.86rem}.brand small{display:none}}
-@media (min-width:1900px) and (max-width:1999px){.brand > span:last-child{display:none}}
-@media (min-width:2300px){.nav .wrap{max-width:2200px}}
 
 /* ==========================================================================
    FG + OSCILLOSCOPE LAB (/learn/function-generator/)
@@ -2033,7 +2104,6 @@ table.fsl-tab td:first-child,table.fsl-tab th:first-child{text-align:center}
 .wtfig .w1{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .wtfig .arh{fill:var(--ink)}
 .lab-card .fsfig.lab-fig svg{background:var(--paper)}
-@media (max-width:1899px){.nav-links a.nav-sub{white-space:normal}}
 
 /* ==========================================================================
    POWER ELECTRONICS CONVERTER LAB (/learn/power-electronics/) — assets/pe-sim.js + pe-lab.js
@@ -2103,46 +2173,6 @@ table.fsl-tab td:first-child,table.fsl-tab th:first-child{text-align:center}
 .pv-ws summary{cursor:pointer}
 .pv-ws p{margin:8px 0 0}
 
-/* ==========================================================================
-   NAV GROUPS (2026-10-13): the main menu is grouped — dropdowns on desktop (≥1900 px),
-   accordion sections inside the hamburger panel below that. Markup in src/layout.html:
-   <div class="nav-grp"><button class="nav-tg" aria-expanded aria-controls>…</button><div class="nav-list [nav-list-r] [nav-list-wide]">links / <span class="nav-h"></div></div>
-   ========================================================================== */
-.nav-grp{position:relative}
-.nav-tg{font:inherit;background:none;border:0;color:var(--ink-2);cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-align:left}
-.nav-tg:hover{color:var(--ink)}
-.nav-tg::after{content:"";flex:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
-.nav-grp[data-open] > .nav-tg::after{transform:translateY(1px) rotate(-135deg)}
-.nav-grp.nav-cur > .nav-tg{color:var(--ink);font-weight:600}
-.nav-list{display:none}
-.nav-list .nav-h{display:block;font:500 .72rem var(--mono);letter-spacing:.02em;color:var(--ink-3);text-transform:uppercase}
-@media (min-width:1900px){
-  .nav-grp{display:flex;align-items:center}
-  .nav-grp::after{content:"";position:absolute;left:-8px;right:-8px;top:100%;height:16px} /* hover bridge to the panel */
-  .nav-grp.nav-cur > .nav-tg{box-shadow:inset 0 -2px 0 var(--accent)}
-  .nav-list{position:absolute;top:calc(100% + 14px);left:-14px;z-index:40;min-width:250px;max-height:calc(100vh - 90px);overflow:auto;
-    background:var(--paper);border:1px solid var(--rule);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:8px;gap:1px}
-  .nav-list-r{left:auto;right:-14px}
-  .nav-list-wide{grid-template-columns:1fr 1fr;min-width:540px;column-gap:6px}
-  .nav-list-wide .nav-h{grid-column:1/-1}
-  .nav-grp:hover > .nav-list,.nav-grp:focus-within > .nav-list,.nav-grp[data-open] > .nav-list{display:grid}
-  .nav-links .nav-list a{padding:7px 10px;border-radius:7px;white-space:nowrap;font-size:.9rem;box-shadow:none}
-  .nav-links .nav-list a:hover{background:var(--paper-2)}
-  .nav-links .nav-list a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink)}
-  .nav-list .nav-h{padding:10px 10px 3px}
-}
-@media (max-width:1899px){
-  .nav-grp{border-bottom:1px solid var(--rule)}
-  .nav-tg{display:flex;width:100%;justify-content:space-between;padding:15px 4px;font-size:1.08rem;color:var(--ink)}
-  .nav-tg::after{margin-right:6px}
-  .nav-grp.nav-cur > .nav-tg{color:var(--accent)}
-  .nav-grp[data-open] > .nav-list{display:flex;flex-direction:column;padding:0 0 10px 10px;border-left:2px solid var(--rule);margin:0 0 10px 6px}
-  .nav-links .nav-list a{padding:10px 8px;font-size:.98rem;border-bottom:0;color:var(--ink-2);white-space:normal}
-  .nav-links .nav-list a[aria-current="page"]{color:var(--accent);font-weight:600}
-  .nav-list .nav-h{padding:12px 8px 2px}
-}
-@media (min-width:1900px) and (max-width:2299px){.nav-tg{gap:5px}}
-.nav-links .nav-list a.nav-here{color:var(--accent);font-weight:600}
 
 /* ==========================================================================
    VECTOR ALGEBRA LAB — /learn/vector-algebra/ · assets/vector-lab.js
@@ -2596,27 +2626,6 @@ table.fsl-tab td:first-child,table.fsl-tab th:first-child{text-align:center}
 .ee-cards a.ee-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow)}
 .v3d.v3-compact{margin:0}
 .v3-compact .v3-ctls{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
-
-/* ==========================================================================
-   MATH TABS (2026-10-14): every math subject is its own top-level tab inside <div class="nav-math">.
-   Desktop (≥1900 px): a second header row under the main menu. Hamburger: grouped under the "คณิตศาสตร์" heading.
-   ========================================================================== */
-.nav-sec{display:none}
-@media (min-width:1900px){
-  .nav{padding-bottom:44px}
-  .nav-math{position:absolute;left:0;right:0;top:62px;height:44px;display:flex;align-items:center;justify-content:center;gap:26px;
-    border-top:1px solid var(--rule);background:color-mix(in srgb,var(--paper-2) 55%,transparent);font-size:.9rem;padding:0 20px}
-  .nav-math > .nav-sec{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.06em;color:var(--accent);text-transform:uppercase;margin-right:2px}
-  .nav-math > .nav-sec::after{content:"›";font-size:1rem;color:var(--ink-3)}
-  .nav-math .nav-list{top:calc(100% + 11px)}
-  .nav-math .nav-grp::after{height:14px}
-  html{scroll-padding-top:120px}
-  .wx{scroll-margin-top:124px}
-}
-@media (max-width:1899px){
-  .nav-math{display:contents}
-  .nav-sec{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:18px 4px 6px;border-bottom:1px solid var(--rule)}
-}
 
 /* ==========================================================================
    MATH LABS (2026-10-14): shared look for assets/lap-lab.js, calc-lab.js and la-eng.js (MathKit plots, s-plane, calculators)

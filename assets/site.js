@@ -24,15 +24,21 @@
     try { localStorage.setItem(KEY, next); } catch (e) {}
   });
 
-  // mobile menu
+  // menu (reworked 2026-12-18). From 1100 px the items sit in one row and their panels open on hover (CSS), on click, or with
+  // Enter/Space; Esc or a click outside closes them. Below 1100 px the <nav> is a drawer behind ☰ in which every group and each
+  // of the four library tracks (.np-track, built by build.mjs) is an accordion; the group of the current page opens by itself.
   var header = document.getElementById("siteHeader"), menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("siteNav");
+  var wide = matchMedia("(min-width:1100px)");
   function setMenu(open) {
-    if (!header) return;
+    if (!header || !menuBtn) return;
     if (open) header.setAttribute("data-open", ""); else header.removeAttribute("data-open");
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open ? "ปิดเมนู" : "เปิดเมนู");
+    menuBtn.setAttribute("aria-label", menuBtn.getAttribute(open ? "data-l-close" : "data-l-open") || (open ? "ปิดเมนู" : "เปิดเมนู"));
   }
   if (menuBtn) {
+    // keep the button's own label language (English pages translate "เปิดเมนู" at build time)
+    menuBtn.setAttribute("data-l-open", menuBtn.getAttribute("aria-label"));
+    menuBtn.setAttribute("data-l-close", /[ก-๙]/.test(menuBtn.getAttribute("aria-label")) ? "ปิดเมนู" : "Close menu");
     menuBtn.addEventListener("click", function () { setMenu(!header.hasAttribute("data-open")); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
@@ -41,35 +47,50 @@
     document.addEventListener("click", function (e) {
       if (header.hasAttribute("data-open") && !header.contains(e.target)) setMenu(false);
     });
-    matchMedia("(min-width:1900px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+    wide.addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
-  // menu groups: accordion in the hamburger panel, dropdown on desktop (hover, focus or click)
   if (nav) {
-    var wide = matchMedia("(min-width:1900px)"), grps = nav.querySelectorAll(".nav-grp");
+    var grps = nav.querySelectorAll(".nav-grp"), tracks = nav.querySelectorAll(".np-track");
+    var trigger = function (g) { return g.querySelector(":scope > .nav-tg"); };
     var setGrp = function (g, open) {
       if (open) g.setAttribute("data-open", ""); else g.removeAttribute("data-open");
-      g.querySelector(".nav-tg").setAttribute("aria-expanded", open ? "true" : "false");
+      trigger(g).setAttribute("aria-expanded", open ? "true" : "false");
     };
-    var closeOthers = function (keep) { Array.prototype.forEach.call(grps, function (g) { if (g !== keep) setGrp(g, false); }); };
+    var closeAll = function (keep) { Array.prototype.forEach.call(grps, function (g) { if (g !== keep) setGrp(g, false); }); };
+    var openCurrent = function () { // drawer: open the group that holds the current page (the library has no button there)
+      Array.prototype.forEach.call(grps, function (g) { setGrp(g, !wide.matches && g.classList.contains("nav-cur") && !g.classList.contains("nav-mega")); });
+    };
     Array.prototype.forEach.call(grps, function (g) {
-      Array.prototype.forEach.call(g.querySelectorAll("a"), function (a) { if (a.getAttribute("href") === location.pathname) a.classList.add("nav-here"); });
-      var here = g.querySelector(".nav-here"), top = g.querySelector('[aria-current="page"]');
-      if (here && top && here !== top) top.removeAttribute("aria-current");
-      var cur = here || top;
-      if (cur) { g.classList.add("nav-cur"); if (!wide.matches) setGrp(g, true); }
-      g.querySelector(".nav-tg").addEventListener("click", function (e) {
+      Array.prototype.forEach.call(g.querySelectorAll(".nav-list a"), function (a) { if (a.getAttribute("href") === location.pathname) a.classList.add("nav-here"); });
+      if (g.querySelector('.nav-here, [aria-current="page"], .np-here')) g.classList.add("nav-cur");
+      trigger(g).addEventListener("click", function (e) {
         e.stopPropagation();
         var open = !g.hasAttribute("data-open");
-        if (wide.matches) closeOthers(g);
+        if (wide.matches) closeAll(g);
         setGrp(g, open);
       });
+      // keyboard on desktop: leaving a panel with Tab closes it
+      g.addEventListener("focusout", function (e) { if (wide.matches && !g.contains(e.relatedTarget)) setGrp(g, false); });
     });
-    document.addEventListener("click", function (e) { if (wide.matches && !nav.contains(e.target)) closeOthers(null); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && wide.matches) closeOthers(null); });
-    wide.addEventListener("change", function (m) {
-      Array.prototype.forEach.call(grps, function (g) { setGrp(g, !m.matches && g.classList.contains("nav-cur")); });
+    Array.prototype.forEach.call(tracks, function (t) {
+      var b = t.querySelector(".np-tg");
+      if (b) b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = !t.hasAttribute("data-open");
+        if (open) t.setAttribute("data-open", ""); else t.removeAttribute("data-open");
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
     });
+    openCurrent();
+    document.addEventListener("click", function (e) { if (wide.matches && !nav.contains(e.target)) closeAll(null); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !wide.matches) return;
+      var open = nav.querySelector(".nav-grp[data-open]");
+      closeAll(null);
+      if (open && open.contains(document.activeElement)) trigger(open).focus();
+    });
+    wide.addEventListener("change", openCurrent);
   }
 
   // site search: header button, "/" or Ctrl/⌘+K opens a dialog over /search-index.json (written by build.mjs, loaded on first open).

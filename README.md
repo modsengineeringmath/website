@@ -97,7 +97,7 @@ Hub `src/pages/history/index.html` + 6 discipline hubs (`mathematics`, `electric
 - Writing rules used: Thai and English are full parallel texts (no Thai left in English pages; Thai government sources get an
   English description in the English edition). Years in Common Era; Thai events also carry B.E. in the Thai text. Every factual
   page lists its sources. In English pages, links to Thai-only lessons carry `hreflang="th"` and "(in Thai)".
-- Menu group "ประวัติศาสตร์" (`aria-controls="navhist"`, English labels in `EN_CHROME`), footer link, home section `#history`,
+- History links in the header menu "เพิ่มเติม" (`aria-controls="navmore"`, English labels in `EN_CHROME`), footer link, home section `#history`,
   llms.txt section "History of mathematics and engineering". Short URLs (`/history-of-mathematics`, `/war-of-the-currents`,
   `/history-of-calculus`, `/mathematicians` …) are in `_redirects`.
 - Social images: `python3 scripts/og.py --prefix history` and `--prefix en-history`, then `node build.mjs`.
@@ -139,7 +139,7 @@ Run the build occasionally so the pre-rendered copy (for search engines) matches
 Chapter numbers are a topic's place in `TOPICS` and never move (they are written on pages, share images, videos and notes; new
 topics are appended). The order readers follow is separate: `LEARN_TRACKS` in build.mjs puts every Thai topic in one of four tracks
 (คณิตศาสตร์พื้นฐาน · คณิตศาสตร์วิศวกรรม · วงจร สัญญาณ และระบบควบคุม · ไฟฟ้ากำลังและงานประยุกต์), in curriculum order.
-It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k · บทที่ n"), the hub pager and the last sub-page's
+It drives `<!--topic-cards-->` (cards grouped by track, labelled "ขั้น k · บทที่ n"), the header menu panel คลังความรู้ (`navLearn()`), the hub pager and the last sub-page's
 "บทถัดไป" link (`readingList()`; English editions follow their Thai twin), and the "Lessons (reading order)" list in llms.txt.
 The build stops if a Thai topic is missing from the tracks or listed twice. The home page shows the same tracks through
 `<!--track-map-->` (see "Home page and header").
@@ -151,9 +151,29 @@ LEARN_TRACKS side by side, each topic with its chapter number, short names in `T
 `#history` (compact chips) → `#about` → `#follow`. The per-subject feature blocks, the lab teasers, the second card list and the
 lesson-editor box were removed; that content lives on the topic hubs. **Do not add a section per new subject**: a new topic shows up
 in the track map by itself. Only `assets/home.js` is loaded on the home page.
-Header: `nav.nav-quick` in `src/layout.html` shows คลังความรู้ · เครื่องมือ · บทความ · เฉลยโจทย์ · มีอะไรใหม่ in the bar from 1000 px to
-1899 px wide (the full menu stays behind ☰ there; at 1900 px and up the full menu is inline and the quick links are hidden). English
-pages get Lessons · Calculators · Articles · History through `EN_CHROME`.
+Header and footer: see "Header menu and footer" below (the `nav-quick` bar of 2026-12-04 was folded into the new one-row menu).
+
+## Header menu and footer (reworked 2026-12-18)
+The old menu put 22 subject dropdowns (~250 links) in two header rows from 1900 px and ran under the site name on Full-HD screens;
+below 1900 px the ☰ panel was a full-width list longer than the screen. Now:
+- **One row from 1100 px**: คลังความรู้ ▾ · เครื่องมือ ▾ · บทความ · เฉลยโจทย์ · ดูคลิป · มีอะไรใหม่ · เพิ่มเติม ▾, then YouTube, search, theme.
+  It is about 570 px wide and fits from 1100 px up (checked 1100–2560 px: never touches the site name, never scrolls sideways).
+  Panels open on hover after a short pause, on click, or with Enter/Space; Esc or a click outside closes them (`assets/site.js`, "menu").
+- **คลังความรู้ panel = `{{navLearn}}`**, written by `navLearn()` in build.mjs from `LEARN_TRACKS`: the four tracks side by side, every
+  chapter with its number (same map as the home page), the chapter of the current page highlighted, and the formula-sheet chips
+  (`NAV_QUICK`). Sub-pages are not listed in the menu: every hub lists its own pages, and every page in the sitemap is linked from
+  some page's content or the footer (checked 2026-12-18), so nothing is orphaned. **Never hand-edit chapter links**; a new topic in
+  `LEARN_TRACKS` appears by itself. English pages get an English copy (`TOPIC_SHORT_EN`, `TRACK_LEVEL_EN`): English editions are linked
+  directly, Thai-only chapters carry a "TH" tag and `hreflang="th"`.
+- **เครื่องมือ** and **เพิ่มเติม** (history · English sections · about) are hand-edited lists in `src/layout.html`; their English text is
+  `EN_CHROME` pairs, which match exact strings — after editing one of those lines, update its pair. English pages show
+  Lessons · Calculators · Articles · History · More (Thai-only solutions and videos move into More).
+- **Below 1100 px** the same `<nav>` is a drawer behind ☰ (full width on phones, a 420 px panel from the right on tablets). Every group
+  and each of the four tracks is an accordion; the track of the current chapter opens by itself (`data-open` written at build time).
+- **Footer**: brand + follow links, then one column of site links (with the calculators and English links) and one column per reading
+  track: chapter hubs first, their most-searched pages under them (`a.fl-sub`). All links of the old single 80-link column were kept;
+  the hubs that were missing (precalculus, multivariable, electromagnetics, ODE, DC circuits, induction motor, motor control, PLC) were added.
+- A new top-level menu item still needs the owner's explicit approval (see "Site structure rules").
 
 ## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
 Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;
@@ -171,7 +191,8 @@ add it to a group (or start one) instead of letting the two compete. `/en/learn/
    Math: `\( inline \)` and `\[ display \]` — pre-rendered with KaTeX at build time.
 3. `npm install` (first time) then `node build.mjs`, commit everything, push.
 
-The new page appears in the library, on the home page, in the prev/next links, sitemap.xml and llms.txt automatically.
+The new page appears in the library, on the home page, in the header menu (also add its English short name to `TOPIC_SHORT_EN`;
+the build stops otherwise), in the prev/next links, sitemap.xml and llms.txt automatically.
 
 ## SEO and AI visibility (added 2026-10-09)
 - `node build.mjs` also writes `llms.txt`, `llms-full.txt` (plain text of every page for AI assistants), `feed.xml` (RSS from `data/updates.json`), `sitemap.xml` and `404.html`.
@@ -401,12 +422,10 @@ calculator engine in Node.
 - OG images: the solar pages set `"og": {"title": …}` (short title) because the full titles are long.
 - Short URLs (`/solar`, `/pv`, `/mppt`, `/solar-calculator`, `/string-sizing`, `/solar-ac`, `/solar-pump`, `/lcoe` …) are in `_redirects`.
 
-## Main menu (changed 2026-10-13)
-`src/layout.html` groups the menu: `<div class="nav-grp"><button class="nav-tg" aria-controls>` + `<div class="nav-list [nav-list-r] [nav-list-wide]">`
-(links and `<span class="nav-h">` headings). Below 1600 px the hamburger panel shows the groups as an accordion (the group of the
-current page opens automatically, the current link is highlighted by `site.js` via `.nav-here`); from 1600 px they are dropdowns
-(hover, focus or click; Esc closes). `data-nav` keys: home learn fn trig lim der int vec la lap fos sos sig fg fs cs pe pv videos tools about.
-To add a page to the menu, add a link to the right group; to add a series, add a group.
+## Main menu (changed 2026-10-13, replaced 2026-12-18)
+Superseded by "Header menu and footer". What still holds: a dropdown is `<div class="nav-grp"><button class="nav-tg" aria-controls>` +
+`<div class="nav-list [nav-list-r] [nav-list-wide]">` (links and `<span class="nav-h">` headings); `site.js` marks the link of the current
+page with `.nav-here` and its group with `.nav-cur`. Do not add a menu group per subject any more: subjects live in the คลังความรู้ panel.
 
 ## Vector algebra series (added 2026-10-13)
 The original `/learn/vector-algebra/` URL is now a hub with 7 sub-pages: foundations (F), operations (V),
