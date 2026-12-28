@@ -148,7 +148,7 @@ function score(x, toks, phrase, lang, all) {
   // an assistant wants the page that teaches it, so these rank below real content unless nothing else matches
   return LISTING.test(x.e.u) ? s * 0.5 : s;
 }
-const LISTING = /^\/(|about\/|updates\/|learn\/|learn\/en\/|solutions\/|(en\/)?blog\/(category\/[^/]+\/)?)$/;
+const LISTING = /^\/(|en\/|(en\/)?about\/|updates\/|learn\/|learn\/en\/|solutions\/|(en\/)?blog\/(category\/[^/]+\/)?)$/;
 // Thai and English editions of the same page (/blog/x/ ⇄ /en/blog/x/, /learn/motor-control/x/ ⇄ /learn/en/motor-control/x/)
 const twinKey = (u) => u.replace(/^\/en\//, "/").replace(/^\/learn\/en\//, "/learn/");
 

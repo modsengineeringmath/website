@@ -26,8 +26,9 @@
 
   function render(data) {
     if (nowList && data.now) {
-      nowList.innerHTML = data.now.map(function (n) {
-        return '<li><span class="now-ic" aria-hidden="true">' + esc(n.icon || "•") + "</span><span>" + esc(n.text) + "</span></li>";
+      var EN = document.documentElement.lang === "en"; // /en/about/ shows the items that have an English text ("en")
+      nowList.innerHTML = data.now.filter(function (n) { return !EN || n.en; }).map(function (n) {
+        return '<li><span class="now-ic" aria-hidden="true">' + esc(n.icon || "•") + "</span><span>" + esc(EN ? n.en : n.text) + "</span></li>";
       }).join("");
     }
     if (!feed) return;

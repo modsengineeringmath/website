@@ -3,7 +3,7 @@ title: "Precalculus: Functions and Graphs, a Complete Course with Interactive La
 url: https://modsengineeringmath.com/learn/en/precalculus/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-28
 ---
 
 > A free 16-page precalculus course built around functions and graphs: algebra review, domain and range, graph transformations, polynomial, rational and inverse functions, exponential and logarithmic functions, trigonometry and its applications, a 0°–360° trig table, sequences, series, probability, statistics and z, t, chi-square and F tables, with 21 interactive labs that work on a phone.
@@ -274,7 +274,7 @@ Are there trig and statistics tables?
 Yes. The trig table lists sin, cos, tan, cot, sec and csc for every degree from 0° to 360° with radians and exact values for the special angles. The statistics page has the standard normal table in both the cumulative Φ(z) form and the area-from-0-to-z form, plus Student's t, chi-square and F tables. Every value was recomputed with SciPy and every table can be searched.
 
 Is there a Thai version?
-Yes. Every page has a Thai twin at /learn/precalculus/. Use the ไทย / EN switch at the top of a page to jump to the same page in the other language.
+Yes. Every page has a Thai twin at /learn/precalculus/. The TH | EN switch in the header opens the same page in the other language.
 
 Mod
 
@@ -296,4 +296,4 @@ Start with the algebra review, then functions and graph transformations, because
 Yes. The trig table lists sin, cos, tan, cot, sec and csc for every degree from 0° to 360° with radians and exact values for the special angles. The statistics page has the standard normal table in both the cumulative Φ(z) form and the area-from-0-to-z form, plus Student's t, chi-square and F tables. Every value was recomputed with SciPy and every table can be searched.
 
 **Is there a Thai version?**
-Yes. Every page has a Thai twin at /learn/precalculus/. Use the ไทย / EN switch at the top of a page to jump to the same page in the other language.
+Yes. Every page has a Thai twin at /learn/precalculus/. The TH | EN switch in the header opens the same page in the other language.

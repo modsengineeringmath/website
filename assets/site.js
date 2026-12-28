@@ -1,6 +1,7 @@
 /* Shared behaviour: theme toggle, mobile menu, site search, YouTube facades, copy & print buttons */
 (function () {
   var root = document.documentElement, KEY = "mem-theme";
+  var L = function (th, en) { return root.lang === "en" ? en : th; }; // message in the language of the page
 
   // The site no longer shows ads (removed 2026-10-26). Delete anything the old AdSense setup may have left
   // on this domain for visitors who had accepted ad cookies: its first-party cookies and the old consent choice.
@@ -315,7 +316,7 @@
     btn.addEventListener("click", function () {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(box.dataset.ytList) + "&autoplay=1&rel=0";
-      f.title = (box.dataset.ytTitle || "YouTube") + " — เพลย์ลิสต์";
+      f.title = (box.dataset.ytTitle || "YouTube") + L(" — เพลย์ลิสต์", " — playlist");
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       f.allowFullscreen = true;
       box.innerHTML = "";
@@ -348,7 +349,7 @@
     var text = el.innerText.trim();
     var done = function () {
       var old = b.textContent;
-      b.textContent = "คัดลอกแล้ว ✓";
+      b.textContent = L("คัดลอกแล้ว ✓", "Copied ✓");
       setTimeout(function () { b.textContent = old; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -370,7 +371,7 @@
     var url = b.getAttribute("data-share-url"), title = b.getAttribute("data-share-title") || document.title;
     var done = function () {
       var old = b.textContent;
-      b.textContent = "คัดลอกลิงก์แล้ว ✓";
+      b.textContent = L("คัดลอกลิงก์แล้ว ✓", "Link copied ✓");
       setTimeout(function () { b.textContent = old; }, 1800);
     };
     if (navigator.share && matchMedia("(pointer:coarse)").matches) {

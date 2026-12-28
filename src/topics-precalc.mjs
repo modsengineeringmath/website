@@ -94,6 +94,7 @@ export const PRECALC_TOPICS = [
   },
   {
     slug: "en/precalculus",
+    blurb: "Functions and graphs from algebra review to logarithms and trigonometry, then probability and statistics. 21 interactive labs, a 0°–360° trig table and z, t, χ² and F tables.", // card on the English home page
     lang: "en", num: 27, thSlug: "precalculus",
     title: "Precalculus: Functions and Graphs, a Complete Course with Interactive Labs",
     en: "Precalculus",

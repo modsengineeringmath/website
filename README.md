@@ -10,7 +10,7 @@ The site was getting cluttered; the online classroom `/courses/` was removed on 
   elsewhere (no new "course", "classroom" or "e-learning" trees); a teaching sequence is a hub page inside the topic.
 - **Calculators** live only under `/tools/<name>/` (English `/en/tools/<name>/`). A lesson that needs one embeds it or links to it.
 - **Articles** `/blog/<slug>/`, **solutions** `/solutions/<slug>/`, **videos** `/videos/<slug>/`, **history** `/history/…`.
-- **English pages**: new English sections go under `/en/…` mirroring the Thai path. The existing `/learn/en/…` lessons stay where
+- **English pages**: `/en/` is the English home page (see "English edition: /en/"). New English sections go under `/en/…` mirroring the Thai path. The existing `/learn/en/…` lessons stay where
   they are (they already rank); do not move them.
 - **Never change or delete a live URL** without adding a 301 line to `_redirects` in the same commit.
 - **Never type counts or chapter numbers by hand** on hub/home pages: use `<!--page-count:<topic>-->`, `<!--chapter:<topic>-->`,
@@ -28,7 +28,8 @@ The owner should only have to say what to write. Every addition goes through the
    with `hero` and `link` becomes the "ใหม่" banner at the top of the home page. Site-plumbing changes (tag เว็บไซต์) get no `hero`
    and go after the day's content entries.
 3. **Build and test:** `npm install` (first time), `node build.mjs`, then the tests that apply — `node scripts/test-blog.mjs`
-   (articles, both languages), `node scripts/test-solutions.mjs` (solutions), and the series tests in `scripts/test-*.mjs`.
+   (articles, both languages), `node scripts/test-solutions.mjs` (solutions), `node scripts/test-en.mjs` (always: header switch and
+   English edition), and the series tests in `scripts/test-*.mjs`.
 4. **Share images** for new pages: `python3 scripts/og.py --prefix <key>` then `node build.mjs` again (needs Playwright and
    Chromium; if they are missing, say so instead of skipping silently).
 5. **Commit sources and generated files together and push to `main`**; Cloudflare Pages deploys in about a minute.
@@ -163,17 +164,40 @@ below 1900 px the ☰ panel was a full-width list longer than the screen. Now:
   chapter with its number (same map as the home page), the chapter of the current page highlighted, and the formula-sheet chips
   (`NAV_QUICK`). Sub-pages are not listed in the menu: every hub lists its own pages, and every page in the sitemap is linked from
   some page's content or the footer (checked 2026-12-18), so nothing is orphaned. **Never hand-edit chapter links**; a new topic in
-  `LEARN_TRACKS` appears by itself. English pages get an English copy (`TOPIC_SHORT_EN`, `TRACK_LEVEL_EN`): English editions are linked
-  directly, Thai-only chapters carry a "TH" tag and `hreflang="th"`.
+  `LEARN_TRACKS` appears by itself. English pages get their own panel, `navLearnEn()`: English lessons only (changed 2026-12-28).
 - **เครื่องมือ** and **เพิ่มเติม** (history · English sections · about) are hand-edited lists in `src/layout.html`; their English text is
-  `EN_CHROME` pairs, which match exact strings — after editing one of those lines, update its pair. English pages show
+  `EN_CHROME` pairs, which match exact strings — after editing one of those lines, update its pair (the build prints a warning when a
+  pair no longer matches). English pages show
   Lessons · Calculators · Articles · History · More (Thai-only solutions and videos move into More).
 - **Below 1100 px** the same `<nav>` is a drawer behind ☰ (full width on phones, a 420 px panel from the right on tablets). Every group
   and each of the four tracks is an accordion; the track of the current chapter opens by itself (`data-open` written at build time).
 - **Footer**: brand + follow links, then one column of site links (with the calculators and English links) and one column per reading
   track: chapter hubs first, their most-searched pages under them (`a.fl-sub`). All links of the old single 80-link column were kept;
   the hubs that were missing (precalculus, multivariable, electromagnetics, ODE, DC circuits, induction motor, motor control, PLC) were added.
+- **TH | EN switch** (added 2026-12-28, approved by the owner): `{{navLang}}` = `langBar()` in build.mjs, in the header of every page.
+  To make room, the desktop menu items sit closer together, the YouTube button moves into the drawer below 641 px, and the site name
+  takes two lines on phones. Checked at 23 widths from 320 to 2560 px: nothing overlaps.
 - A new top-level menu item still needs the owner's explicit approval (see "Site structure rules").
+
+## English edition: /en/ (added 2026-12-28)
+Goal: a reader who came for English stays in English. Everything below runs at build time, so the page sources need no special care.
+- **Pages:** `/en/` (`src/pages/en/index.html`, pair of `/`), `/en/about/` (pair of `/about/`; keep the two in step, the Thai status feed is
+  left out), and `en/404.html` + `learn/en/404.html` (Cloudflare Pages serves the nearest `404.html` up the tree). `/en` and `/english` → `/en/`.
+- **Pairs:** `twinRoute()` finds the page in the other language: `"alt"` in the meta block, else the same sub-page of the topic's other
+  edition, else the article with the same slug. It feeds hreflang, the switch inside the page and the TH | EN switch in the header. On a page
+  without a pair the header switch leads to the same kind of page (`EN_SECTIONS`: a Thai-only lesson → `/learn/en/`; solutions, videos → `/en/`).
+- **English lessons list:** `EN_LESSONS` = topics with an English edition + single lessons in `src/pages/en/learn/<topic>/`, in `LEARN_TRACKS`
+  order. The Lessons menu, the footer (`footerEn()`), the cards on `/en/` and the not-found pages (`<!--en-courses-->`, `<!--en-singles-->`) and the
+  "More lessons in English" box under single lessons (`enMore()`, needs `<!--pager-->`) are built from it: **a new translation shows up in all of
+  them by itself**. Optional meta for a single lesson: `"short"` (menu label) and `"blurb"` (one line for the card); for a course, `blurb` in its topic.
+- **Links in English text** (`linksEn()`): a link to a Thai page that has an English edition is pointed to that edition and a leftover "(in Thai)" is
+  removed; a link to a Thai-only page gets `hreflang="th"` and a small "Thai" tag (`a.th-only`) unless its text already says so. When a page is
+  translated later, every English link to it changes over on the next build. A link with `lang="th"` is left alone.
+- **"Now" list on /en/about/:** `"en"` next to `"text"` in the `now` items of `data/updates.json`; an item without `"en"` is not shown there.
+- **Warnings:** the build prints `⚠ English edition — …` for Thai text left on an English page. It does not stop (a typo made on github.com must not
+  block the site); `node scripts/test-en.mjs` does fail on it, and also checks the pairs, the switch on every page, the "Thai" tags and that every
+  English page can be reached from `/en/` through English pages only.
+- Share images: `python3 scripts/og.py --key en` and `--prefix en-about`.
 
 ## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
 Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;

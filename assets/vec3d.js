@@ -615,7 +615,7 @@
     } else if (c.type === "sel") {
       lab.innerHTML = "<span>" + esc(c.l) + "</span><select>" + c.o.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
     } else {
-      lab.innerHTML = "<span>" + esc(c.l) + (c.u ? " <i>" + esc(c.u) + "</i>" : "") + '</span><input type="range" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + val + '" aria-label="' + esc(c.l) + '"><input type="number" step="any" value="' + val + '" aria-label="' + esc(c.l) + ' (พิมพ์ค่า)">';
+      lab.innerHTML = "<span>" + esc(c.l) + (c.u ? " <i>" + esc(c.u) + "</i>" : "") + '</span><input type="range" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + val + '" aria-label="' + esc(c.l) + '"><input type="number" step="any" value="' + val + '" aria-label="' + esc(c.l) + (EN ? ' (type a value)' : ' (พิมพ์ค่า)') + '">';
     }
     return lab;
   }

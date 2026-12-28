@@ -38,12 +38,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
-<link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=5ff8c65f">
-<link rel="stylesheet" href="/assets/site.css?v=5ff8c65f">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
+<link rel="stylesheet" href="/assets/site.css?v=33acf285">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/en/blog/pid-tuning-guide/index.html.md" title="Markdown">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/#article","headline":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","description":"A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the results by simulation, then fix windup and noise.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","datePublished":"2026-10-16T00:00:00+07:00","dateModified":"2026-10-16T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["PID tuning","Ziegler-Nichols method","Cohen-Coon method","SIMC tuning","Relay feedback","Integrator windup","First-order plus dead time"],"articleSection":"Control Systems & PID","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-pid-tuning-guide.jpg"],"keywords":"PID tuning, PID tuning guide, how to tune a PID controller, Ziegler-Nichols method, Cohen-Coon, SIMC tuning, lambda tuning, relay auto-tuning, step test FOPDT, anti-windup, Kp Ki Kd, control systems"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Control Systems & PID","item":"https://modsengineeringmath.com/en/blog/category/control-systems/"},{"@type":"ListItem","position":4,"name":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","item":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the fastest reliable way to tune a PID loop?","acceptedAnswer":{"@type":"Answer","text":"Run one open-loop step test, read the gain K, dead time L and time constant T from the recording, then apply the SIMC rule K_p=T/(K(tau_c+L)), T_i=min(T,4(tau_c+L)) with tau_c=L. It needs one experiment, has one knob, and gives a smooth response with a gain margin near 3."}},{"@type":"Question","name":"Should I use Ziegler–Nichols?","acceptedAnswer":{"@type":"Answer","text":"Use it as a starting point when you have nothing else, and expect 40–80% overshoot and thin stability margins, because it was designed for a quarter-amplitude decay ratio. Most engineers detune it (lower K_p, larger T_i) or use SIMC or Tyreus–Luyben instead."}},{"@type":"Question","name":"Do I always need the D term?","acceptedAnswer":{"@type":"Answer","text":"No. Most industrial loops run PI. Derivative action helps lag-dominant processes with clean measurements (temperature, some position and speed loops) and is of little use when dead time dominates or the signal is noisy. If you use it, always filter it."}},{"@type":"Question","name":"How do I choose the integral time \\(T_i\\)?","acceptedAnswer":{"@type":"Answer","text":"For a self-regulating process a good first value is T_iapprox T (the process time constant), limited to 4(tau_c+L) when that is smaller. A T_i that is too short gives slow, rolling oscillation; too long leaves the error hanging around. The load-disturbance error area is about Delta d/K_i with K_i=K_p/T_i."}},{"@type":"Question","name":"What sample time should the controller use?","acceptedAnswer":{"@type":"Answer","text":"Roughly one tenth of the process time constant or smaller, and no more than about half the dead time when the dead time is small. Sampling adds about T_s/2 of extra delay, so slow sampling forces lower gains."}},{"@type":"Question","name":"Why does my loop oscillate even with small gains?","acceptedAnswer":{"@type":"Answer","text":"Suspect the hardware first: valve stiction, backlash or a dead band produces a limit cycle that no gain setting removes, and a noisy or badly filtered measurement can do the same. Look at the controller output: a sawtooth in the measurement with a square-wave output is the classic sign of stiction."}},{"@type":"Question","name":"What is integral windup and how do I stop it?","acceptedAnswer":{"@type":"Answer","text":"Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterwards. Stop it with anti-windup: clamp the integrator, or use back-calculation dot I=K_ie+(u_{sat}-u)/T_t. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%."}},{"@type":"Question","name":"How can I tell whether a tuning is robust enough?","acceptedAnswer":{"@type":"Answer","text":"Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sensitivity M_s of 1.4–2. A quick field check is to raise K_p by 50% (or let the process gain double) and confirm that the response stays damped."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/#article","headline":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","description":"A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the results by simulation, then fix windup and noise.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","datePublished":"2026-10-16T00:00:00+07:00","dateModified":"2026-10-16T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["PID tuning","Ziegler-Nichols method","Cohen-Coon method","SIMC tuning","Relay feedback","Integrator windup","First-order plus dead time"],"articleSection":"Control Systems & PID","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-pid-tuning-guide.jpg"],"keywords":"PID tuning, PID tuning guide, how to tune a PID controller, Ziegler-Nichols method, Cohen-Coon, SIMC tuning, lambda tuning, relay auto-tuning, step test FOPDT, anti-windup, Kp Ki Kd, control systems"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Control Systems & PID","item":"https://modsengineeringmath.com/en/blog/category/control-systems/"},{"@type":"ListItem","position":4,"name":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","item":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the fastest reliable way to tune a PID loop?","acceptedAnswer":{"@type":"Answer","text":"Run one open-loop step test, read the gain K, dead time L and time constant T from the recording, then apply the SIMC rule K_p=T/(K(tau_c+L)), T_i=min(T,4(tau_c+L)) with tau_c=L. It needs one experiment, has one knob, and gives a smooth response with a gain margin near 3."}},{"@type":"Question","name":"Should I use Ziegler–Nichols?","acceptedAnswer":{"@type":"Answer","text":"Use it as a starting point when you have nothing else, and expect 40–80% overshoot and thin stability margins, because it was designed for a quarter-amplitude decay ratio. Most engineers detune it (lower K_p, larger T_i) or use SIMC or Tyreus–Luyben instead."}},{"@type":"Question","name":"Do I always need the D term?","acceptedAnswer":{"@type":"Answer","text":"No. Most industrial loops run PI. Derivative action helps lag-dominant processes with clean measurements (temperature, some position and speed loops) and is of little use when dead time dominates or the signal is noisy. If you use it, always filter it."}},{"@type":"Question","name":"How do I choose the integral time \\(T_i\\)?","acceptedAnswer":{"@type":"Answer","text":"For a self-regulating process a good first value is T_iapprox T (the process time constant), limited to 4(tau_c+L) when that is smaller. A T_i that is too short gives slow, rolling oscillation; too long leaves the error hanging around. The load-disturbance error area is about Delta d/K_i with K_i=K_p/T_i."}},{"@type":"Question","name":"What sample time should the controller use?","acceptedAnswer":{"@type":"Answer","text":"Roughly one tenth of the process time constant or smaller, and no more than about half the dead time when the dead time is small. Sampling adds about T_s/2 of extra delay, so slow sampling forces lower gains."}},{"@type":"Question","name":"Why does my loop oscillate even with small gains?","acceptedAnswer":{"@type":"Answer","text":"Suspect the hardware first: valve stiction, backlash or a dead band produces a limit cycle that no gain setting removes, and a noisy or badly filtered measurement can do the same. Look at the controller output: a sawtooth in the measurement with a square-wave output is the classic sign of stiction."}},{"@type":"Question","name":"What is integral windup and how do I stop it?","acceptedAnswer":{"@type":"Answer","text":"Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterwards. Stop it with anti-windup: clamp the integrator, or use back-calculation dot I=K_ie+(u_{sat}-u)/T_t. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%."}},{"@type":"Question","name":"How can I tell whether a tuning is robust enough?","acceptedAnswer":{"@type":"Answer","text":"Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sensitivity M_s of 1.4–2. A quick field check is to raise K_p by 50% (or let the process gain double) and confirm that the response stays damped."}}]}]}</script>
 <script>try{var t=localStorage.getItem("mem-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="">
@@ -52,78 +52,42 @@
 
 <header class="nav" id="siteHeader">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Mod's Engineering Mathematics home">
+    <a class="brand" href="/en/" aria-label="Mod's Engineering Mathematics home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg>
       </span>
       <span>Mod's Engineering Math<small>Ajarn Mod · Engineering Mathematics</small></span>
     </a>
     <!-- Main menu (reworked 2026-12-18, README "Header menu"): one row from 1100 px, a drawer behind ☰ below that.
-         คลังความรู้ = <div class="nav-grp nav-mega">
-        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">Lessons</button>
-        <div class="nav-panel" id="navlearn">
-          <div class="np-head">
-          <a class="np-all" href="/learn/en/" >All English lessons <span>3 topics in English · the full library below is in Thai</span></a>
-          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · 29 บท</a>
-          </div>
-          <div class="np-tracks">
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 1 · High school – year 1</small><b>Mathematical foundations</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 1</small>Mathematical foundations</button>
-            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">Ch. 27</span></a></li><li><a href="/learn/functions/" hreflang="th">Functions<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 1</span></a></li><li><a href="/learn/trigonometry/" hreflang="th">Trigonometry<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 2</span></a></li><li><a href="/learn/limits/" hreflang="th">Limits &amp; continuity<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 3</span></a></li><li><a href="/learn/differential-calculus/" hreflang="th">Derivatives<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 4</span></a></li><li><a href="/learn/integral-calculus/" hreflang="th">Integrals<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 5</span></a></li><li><a href="/learn/sequences-and-series/" hreflang="th">Sequences &amp; series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 26</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 2 · Year 1 – 2</small><b>Engineering mathematics</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 2</small>Engineering mathematics</button>
-            <ol class="np-list"><li><a href="/learn/vector-algebra/" hreflang="th">Vectors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 6</span></a></li><li><a href="/learn/linear-algebra/" hreflang="th">Linear algebra<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 7</span></a></li><li><a href="/learn/multivariable-calculus/" hreflang="th">Multivariable calculus<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 24</span></a></li><li><a href="/learn/electromagnetics/" hreflang="th">Electromagnetics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 29</span></a></li><li><a href="/learn/differential-equations/" hreflang="th">Differential equations<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 28</span></a></li><li><a href="/learn/laplace-transform/" hreflang="th">Laplace transform<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 8</span></a></li><li><a href="/learn/fourier-series/" hreflang="th">Fourier series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 14</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 3 · Year 2 – 3</small><b>Circuits, signals &amp; control</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 3</small>Circuits, signals &amp; control</button>
-            <ol class="np-list"><li><a href="/learn/dc-circuits/" hreflang="th">DC circuits<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 25</span></a></li><li><a href="/learn/first-order-system/" hreflang="th">First-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 9</span></a></li><li><a href="/learn/second-order-system/" hreflang="th">Second-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 10</span></a></li><li><a href="/learn/signals/" hreflang="th">Signals &amp; systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 11</span></a></li><li><a href="/learn/function-generator/" hreflang="th">Function generator · scope<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 12</span></a></li><li><a href="/learn/control-systems/" hreflang="th">Control systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 13</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 4 · Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 4</small>Power engineering &amp; applications</button>
-            <ol class="np-list"><li><a href="/learn/power-electronics/" hreflang="th">Power electronics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 15</span></a></li><li><a href="/learn/power-systems/" hreflang="th">Power systems · protection<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 18</span></a></li><li><a href="/learn/power-factor/" hreflang="th">Power factor<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 19</span></a></li><li><a href="/learn/ac-induction-motor/" hreflang="th">Induction motors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 23</span></a></li><li><a href="/learn/en/motor-control/">Motor control<span class="np-ch mono">Ch. 21</span></a></li><li><a href="/learn/en/plc/">PLC<span class="np-ch mono">Ch. 22</span></a></li><li><a href="/learn/sensors-transducers/" hreflang="th">Sensors · transducers<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 20</span></a></li><li><a href="/learn/solar-pv/" hreflang="th">Solar PV<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 16</span></a></li><li><a href="/learn/ev-charging/" hreflang="th">Home EV charging<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 17</span></a></li></ol>
-          </div>
-          </div>
-          <p class="np-foot"><span class="np-fl mono">Quick reference</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/learn/fourier-series/introduction/">Fourier series</a><a href="/en/tools/">Calculators</a></p>
-        </div>
-      </div>, generated by build.mjs from LEARN_TRACKS (never edit chapter links here).
-         The เครื่องมือ and เพิ่มเติม lists below are edited by hand; their English labels are EN_CHROME pairs in build.mjs. -->
+         คลังความรู้ = navLearn(), generated by build.mjs from LEARN_TRACKS (never edit chapter links here).
+         The เครื่องมือ and เพิ่มเติม lists below are edited by hand; their English labels are EN_CHROME pairs in build.mjs. The TH | EN switch is langBar() in build.mjs. -->
     <nav class="nav-links" id="siteNav" aria-label="Main menu">
-      <a class="nav-home" href="/" >Home</a>
+      <a class="nav-home" href="/en/" >Home</a>
       <div class="nav-grp nav-mega">
         <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">Lessons</button>
         <div class="nav-panel" id="navlearn">
           <div class="np-head">
-          <a class="np-all" href="/learn/en/" >All English lessons <span>3 topics in English · the full library below is in Thai</span></a>
-          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · 29 บท</a>
+          <a class="np-all" href="/learn/en/" >All English lessons</a>
+          <a class="np-alt" href="/learn/" hreflang="th">Full library in Thai (29 chapters)</a>
           </div>
-          <div class="np-tracks">
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 1 · High school – year 1</small><b>Mathematical foundations</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 1</small>Mathematical foundations</button>
-            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">Ch. 27</span></a></li><li><a href="/learn/functions/" hreflang="th">Functions<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 1</span></a></li><li><a href="/learn/trigonometry/" hreflang="th">Trigonometry<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 2</span></a></li><li><a href="/learn/limits/" hreflang="th">Limits &amp; continuity<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 3</span></a></li><li><a href="/learn/differential-calculus/" hreflang="th">Derivatives<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 4</span></a></li><li><a href="/learn/integral-calculus/" hreflang="th">Integrals<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 5</span></a></li><li><a href="/learn/sequences-and-series/" hreflang="th">Sequences &amp; series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 26</span></a></li></ol>
+          <div class="np-tracks" style="--np-cols:3">
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">High school – year 1</small><b>Mathematical foundations</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Mathematical foundations</button>
+            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">16 pages</span></a></li></ol>
           </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 2 · Year 1 – 2</small><b>Engineering mathematics</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 2</small>Engineering mathematics</button>
-            <ol class="np-list"><li><a href="/learn/vector-algebra/" hreflang="th">Vectors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 6</span></a></li><li><a href="/learn/linear-algebra/" hreflang="th">Linear algebra<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 7</span></a></li><li><a href="/learn/multivariable-calculus/" hreflang="th">Multivariable calculus<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 24</span></a></li><li><a href="/learn/electromagnetics/" hreflang="th">Electromagnetics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 29</span></a></li><li><a href="/learn/differential-equations/" hreflang="th">Differential equations<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 28</span></a></li><li><a href="/learn/laplace-transform/" hreflang="th">Laplace transform<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 8</span></a></li><li><a href="/learn/fourier-series/" hreflang="th">Fourier series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 14</span></a></li></ol>
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">Year 1 – 2</small><b>Engineering mathematics</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Engineering mathematics</button>
+            <ol class="np-list"><li><a href="/en/learn/electromagnetics/vectors-3d-em/">3D vectors for electromagnetics<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/electromagnetics/transformer-integrals/">Transformers through integrals<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/laplace-transform/why-re-s-positive/">Laplace transform: why Re{s} &gt; 0<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/fourier-series/introduction/">What is a Fourier series?<span class="np-ch mono">1 lesson</span></a></li></ol>
           </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 3 · Year 2 – 3</small><b>Circuits, signals &amp; control</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 3</small>Circuits, signals &amp; control</button>
-            <ol class="np-list"><li><a href="/learn/dc-circuits/" hreflang="th">DC circuits<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 25</span></a></li><li><a href="/learn/first-order-system/" hreflang="th">First-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 9</span></a></li><li><a href="/learn/second-order-system/" hreflang="th">Second-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 10</span></a></li><li><a href="/learn/signals/" hreflang="th">Signals &amp; systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 11</span></a></li><li><a href="/learn/function-generator/" hreflang="th">Function generator · scope<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 12</span></a></li><li><a href="/learn/control-systems/" hreflang="th">Control systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 13</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 4 · Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 4</small>Power engineering &amp; applications</button>
-            <ol class="np-list"><li><a href="/learn/power-electronics/" hreflang="th">Power electronics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 15</span></a></li><li><a href="/learn/power-systems/" hreflang="th">Power systems · protection<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 18</span></a></li><li><a href="/learn/power-factor/" hreflang="th">Power factor<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 19</span></a></li><li><a href="/learn/ac-induction-motor/" hreflang="th">Induction motors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 23</span></a></li><li><a href="/learn/en/motor-control/">Motor control<span class="np-ch mono">Ch. 21</span></a></li><li><a href="/learn/en/plc/">PLC<span class="np-ch mono">Ch. 22</span></a></li><li><a href="/learn/sensors-transducers/" hreflang="th">Sensors · transducers<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 20</span></a></li><li><a href="/learn/solar-pv/" hreflang="th">Solar PV<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 16</span></a></li><li><a href="/learn/ev-charging/" hreflang="th">Home EV charging<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 17</span></a></li></ol>
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Power engineering &amp; applications</button>
+            <ol class="np-list"><li><a href="/learn/en/motor-control/">AC motor control<span class="np-ch mono">15 pages</span></a></li><li><a href="/learn/en/plc/">PLC automation<span class="np-ch mono">10 pages</span></a></li></ol>
           </div>
           </div>
-          <p class="np-foot"><span class="np-fl mono">Quick reference</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/learn/fourier-series/introduction/">Fourier series</a><a href="/en/tools/">Calculators</a></p>
+          <p class="np-foot"><span class="np-fl mono">Tables and formulas</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/blog/laplace-transform-table/">Laplace transform table</a><a href="/learn/en/precalculus/#formulas">Precalculus formulas</a></p>
         </div>
       </div>
       <div class="nav-grp">
@@ -144,7 +108,6 @@
           <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
           <span class="nav-h">Writing and teaching</span>
           <a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG</a>
-          <a href="/tools/lesson-editor/">Math lesson editor (Thai)</a>
         </div>
       </div>
       <a href="/en/blog/" >Articles</a>
@@ -160,21 +123,18 @@
           <a href="/en/history/mechanical-engineering/">Mechanical engineering</a>
           <a href="/en/history/chemical-engineering/">Chemical engineering</a>
           <a href="/en/history/industrial-engineering/">Industrial engineering</a>
-          <span class="nav-h">ภาษาไทย · Thai</span>
-          <a href="/learn/" lang="th">คลังความรู้ (ภาษาไทย)</a>
-          <a href="/blog/" lang="th">บทความ (ภาษาไทย)</a>
-          <a href="/tools/" lang="th">เครื่องมือคำนวณ (ภาษาไทย)</a>
-          <a href="/history/" lang="th">ประวัติศาสตร์ (ภาษาไทย)</a>
+          <span class="nav-h">In Thai only</span>
+          <a href="/learn/" hreflang="th">Full lesson library</a>
+          <a href="/solutions/"  hreflang="th">Worked solutions</a>
+          <a href="/videos/"  hreflang="th">Video lessons</a>
           <span class="nav-h">Site</span>
-          <a href="/about/" >About Ajarn Mod</a>
-          <a href="/solutions/"  lang="th">Worked solutions (Thai)</a>
-          <a href="/videos/"  lang="th">Videos (Thai)</a>
-          <a class="nav-upd-more" href="/updates/" lang="th">Site updates (Thai)</a>
+          <a href="/en/about/" >About Ajarn Mod</a>
         </div>
       </div>
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
+    <nav class="nav-lang" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="searchDlg" title="Search (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -202,12 +162,12 @@
   <aside class="lesson-side"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li><a href="#goals">Decide what “well tuned” means</a></li><li><a href="#forms">Know the equation your controller really uses</a></li><li><a href="#effects">What P, I and D do to the response</a></li><li><a href="#process">Classify the process before you tune</a></li><li><a href="#steptest">Measure the process with a step test</a></li><li><a href="#manual">Manual tuning: the procedure that always works</a></li><li><a href="#zn">Ziegler–Nichols closed-loop (ultimate gain) method</a></li><li><a href="#znol">Ziegler–Nichols open-loop (reaction-curve) method</a></li><li><a href="#cc">Cohen–Coon</a></li><li><a href="#simc">IMC, lambda and SIMC: tune by choosing the speed</a></li><li><a href="#relay">Relay auto-tuning</a></li><li><a href="#compare">Head-to-head: the same plant, many rules</a></li><li><a href="#practice">Practical fixes every real loop needs</a></li><li><a href="#loops">Typical loop types and where to begin</a></li><li><a href="#metrics">How to judge a tuning</a></li><li><a href="#trouble">Troubleshooting guide</a></li><li><a href="#workflow">A repeatable tuning workflow</a></li><li><a href="#exercises">Practice problems</a></li><li><a href="#next">Keep learning in the library</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#more-posts">More articles worth reading</a></li></ol></details></nav></aside>
   <article class="lesson">
     <header>
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/control-systems/">Control Systems &amp; PID</a></li><li>PID tuning guide</li></ol>
+      <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/control-systems/">Control Systems &amp; PID</a></li><li>PID tuning guide</li></ol>
       <nav class="lang-sw" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" lang="th">TH<small>ภาษาไทย</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
       <p class="eyebrow">// Guide · PID Academy · Control systems</p>
       <h1>PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup</h1>
       <p class="lede">Tuning decides whether a PID loop runs quietly for ten years or rings every shift. This is the whole course in one article: how to read your controller's equation, how to measure the process, seven tuning methods with their formulas and limits, a simulated head-to-head comparison on one plant, the practical fixes that real loops need, and a troubleshooting table you can take to the plant floor. Every number is worked out and checked by simulation.</p>
-      <div class="lesson-meta"><span>By <a href="/about/">Ajarn Mod</a></span><span>Updated <time datetime="2026-10-16">16 Oct 2026</time></span></div>
+      <div class="lesson-meta"><span>By <a href="/en/about/">Ajarn Mod</a></span><span>Updated <time datetime="2026-10-16">16 Oct 2026</time></span></div>
       <div class="tldr">
         <b>30-second summary</b>
         <ul>
@@ -647,11 +607,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <h2 id="next">Keep learning in the library</h2>
       <p>The full lessons are in Thai, with English technical terms and the same formulas; the interactive labs run in the browser.</p>
       <ul>
-        <li><a href="/learn/control-systems/pid/">The PID controller: structure, effects and a simulation lab (in Thai)</a></li>
-        <li><a href="/learn/control-systems/pid-tuning/">PID tuning: Ziegler–Nichols, Cohen–Coon, SIMC, relay and a try-it lab (in Thai)</a></li>
-        <li><a href="/learn/control-systems/margins/">Gain and phase margins, the robustness numbers used here (in Thai)</a></li>
-        <li><a href="/learn/control-systems/time-response/">Time response: rise time, overshoot, settling time (in Thai)</a></li>
-        <li><a href="/learn/control-systems/digital-control/">Digital control and choosing the sample time (in Thai)</a></li>
+        <li><a href="/learn/control-systems/pid/" hreflang="th">The PID controller: structure, effects and a simulation lab (in Thai)</a></li>
+        <li><a href="/learn/control-systems/pid-tuning/" hreflang="th">PID tuning: Ziegler–Nichols, Cohen–Coon, SIMC, relay and a try-it lab (in Thai)</a></li>
+        <li><a href="/learn/control-systems/margins/" hreflang="th">Gain and phase margins, the robustness numbers used here (in Thai)</a></li>
+        <li><a href="/learn/control-systems/time-response/" hreflang="th">Time response: rise time, overshoot, settling time (in Thai)</a></li>
+        <li><a href="/learn/control-systems/digital-control/" hreflang="th">Digital control and choosing the sample time (in Thai)</a></li>
         <li><a href="/learn/en/plc/analog-pid-vfd/">Analog I/O, PID blocks and VFDs in a PLC (English)</a></li>
         <li><a href="/en/blog/what-is-pid-controller/">Short article: what is a PID controller?</a></li>
       </ul>
@@ -690,11 +650,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </main>
 
 <footer class="site-footer">
-  <!-- Footer (reorganised 2026-12-18): site links, then one column per reading track (LEARN_TRACKS order). Chapter hubs
-       first, their most-searched pages under them (class="fl-sub"). English labels: EN_CHROME pairs in build.mjs. -->
   <div class="wrap footer-grid">
     <div class="foot-brand">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span><span>Mod's Engineering Math</span></a>
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span><span>Mod's Engineering Math</span></a>
       <p>Engineering mathematics you truly understand, not formulas you memorise.</p>
       <nav class="foot-follow" aria-label="Follow">
         <b class="mono">Follow</b>
@@ -705,119 +663,72 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     <nav class="foot-links" aria-label="Site links">
       <div class="foot-col">
         <b class="mono">Site</b>
-        <a href="/">Home</a>
-        <a href="/learn/" lang="th">Library (Thai)</a>
-        <a href="/updates/">Latest site updates (Thai)</a>
-        <a href="/en/blog/">Articles by category: Python, matrices, series, Laplace &amp; more</a>
-        <a href="/solutions/">Step-by-step worked solutions (Thai)</a>
-        <a href="/videos/">Videos</a>
-        <a href="/history/" lang="th">History of mathematics (Thai)</a>
-        <a href="/about/">About Ajarn Mod</a>
-        <b class="mono foot-sub">Calculators</b>
-        <a href="/en/tools/">Calculators: derivative, integral, Laplace, Fourier, area</a>
-        <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
+        <a href="/en/">Home</a>
+        <a href="/learn/en/">Lessons</a>
+        <a href="/en/tools/">Calculators</a>
+        <a href="/en/blog/">Articles</a>
+        <a href="/en/history/">History</a>
+        <a href="/en/about/">About Ajarn Mod</a>
+        <b class="mono foot-sub">In Thai only</b>
+        <a href="/" hreflang="th">Thai home page</a>
+        <a href="/learn/" hreflang="th">Full lesson library</a>
+        <a href="/solutions/" hreflang="th">Worked solutions</a>
+        <a href="/videos/" hreflang="th">Video lessons</a>
+      </div>
+      <div class="foot-col">
+        <b class="mono">Lessons</b>
+        <a href="/learn/en/precalculus/">Precalculus</a>
+        <a href="/en/learn/electromagnetics/vectors-3d-em/">3D vectors for electromagnetics</a>
+        <a href="/en/learn/electromagnetics/transformer-integrals/">Transformers through integrals</a>
+        <a href="/en/learn/laplace-transform/why-re-s-positive/">Laplace transform: why Re{s} &gt; 0</a>
+        <a href="/en/learn/fourier-series/introduction/">What is a Fourier series?</a>
+        <a href="/learn/en/motor-control/">AC motor control</a>
+        <a href="/learn/en/plc/">PLC automation</a>
+        <a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a>
+        <a href="/learn/en/precalculus/statistical-tables/">z, t, χ² and F tables</a>
+      </div>
+      <div class="foot-col">
+        <b class="mono">Calculators</b>
+        <a href="/en/tools/derivative-calculator/">Derivative calculator</a>
+        <a href="/en/tools/integral-calculator/">Integral calculator</a>
+        <a href="/en/tools/area-calculator/">Area calculator</a>
+        <a href="/en/tools/laplace-transform-calculator/">Laplace transform calculator</a>
+        <a href="/en/tools/inverse-laplace-transform-calculator/">Inverse Laplace calculator</a>
+        <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
+        <a href="/en/tools/ode-solver/">Differential equation solver</a>
+        <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
         <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
-        <a href="/en/tools/latex-equation-editor/">LaTeX equation editor (PNG / SVG)</a>
-        <a href="/tools/lesson-editor/">Lesson editor</a>
-        <b class="mono foot-sub">English</b>
-        <a href="/learn/en/" lang="en">Lessons in English</a>
-        <a href="/en/blog/">Articles in English</a>
-        <a href="/en/tools/" lang="en">Calculators (English)</a>
-        <a href="/en/history/">History of mathematics &amp; engineering</a>
+        <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill</a>
+        <a href="/en/tools/latex-equation-editor/">LaTeX equation editor</a>
       </div>
       <div class="foot-col">
-        <b class="mono">Mathematical foundations</b>
-        <a href="/learn/precalculus/">พรีแคลคูลัส: ฟังก์ชันและกราฟ ม.4–ม.6</a>
-        <a href="/learn/functions/">ฟังก์ชันและกราฟ</a>
-        <a href="/learn/trigonometry/">สูตรและตารางตรีโกณมิติ</a>
-        <a href="/learn/limits/">ลิมิตและความต่อเนื่อง</a>
-        <a class="fl-sub" href="/learn/limits/mathematical-induction/">อุปนัยเชิงคณิตศาสตร์</a>
-        <a href="/learn/differential-calculus/">อนุพันธ์: สูตรและวิธีทำ</a>
-        <a class="fl-sub" href="/learn/differential-calculus/engineering-applications/">การประยุกต์อนุพันธ์ทางวิศวกรรม</a>
-        <a href="/learn/integral-calculus/">สูตรอินทิเกรตและวิธีทำ</a>
-        <a class="fl-sub" href="/learn/integral-calculus/engineering-applications/">การประยุกต์อินทิกรัลทางวิศวกรรม</a>
-        <a href="/learn/sequences-and-series/">ลำดับและอนุกรม (ครบชุด)</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/taylor-series/">อนุกรมเทย์เลอร์และแมคลอริน</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/laurent-series/">อนุกรมโลรองต์และเรซิดิว</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/exam-practice/">แนวข้อสอบลำดับและอนุกรม</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/calculators/">เครื่องคิดเลขลำดับและอนุกรม พร้อมวิธีทำ</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/strong-induction/">อุปนัยแบบเข้ม (Strong Induction)</a>
+        <b class="mono">Articles</b>
+        <a href="/en/blog/category/sequences-series/">Sequences &amp; Series</a>
+        <a href="/en/blog/category/linear-algebra/">Vectors &amp; Linear Algebra</a>
+        <a href="/en/blog/category/laplace-transform/">Laplace Transform</a>
+        <a href="/en/blog/category/control-systems/">Control Systems &amp; PID</a>
+        <a href="/en/blog/category/power-motors/">Power Systems &amp; Motors</a>
+        <a href="/en/blog/category/programming-ai/">Programming &amp; AI</a>
       </div>
       <div class="foot-col">
-        <b class="mono">Engineering mathematics</b>
-        <a href="/learn/vector-algebra/">เวกเตอร์: แรงลัพธ์ สนาม เฟสเซอร์</a>
-        <a class="fl-sub" href="/learn/vector-algebra/vector-lab/">สตูดิโอเวกเตอร์ 3 มิติ</a>
-        <a class="fl-sub" href="/learn/vector-algebra/resultant-forces/">แรงลัพธ์ด้วยกฎไซน์-โคไซน์</a>
-        <a class="fl-sub" href="/learn/vector-algebra/phasors/">เฟสเซอร์และวงจรไฟฟ้ากระแสสลับ</a>
-        <a class="fl-sub" href="/learn/vector-algebra/mechanics-lab/">แล็บกลศาสตร์เสมือน (ฟิสิกส์ 1)</a>
-        <a class="fl-sub" href="/learn/vector-algebra/field-lab/">แล็บสนามไฟฟ้า-แม่เหล็ก (ฟิสิกส์ 2)</a>
-        <a href="/learn/linear-algebra/">พีชคณิตเชิงเส้น: เมทริกซ์ ดีเทอร์มิแนนต์ ค่าเฉพาะ</a>
-        <a class="fl-sub" href="/learn/linear-algebra/matrix-lab/">แล็บเมทริกซ์: เครื่องคิดเลขแสดงวิธีทำ</a>
-        <a class="fl-sub" href="/learn/linear-algebra/rank/">แรงก์ (ค่าลำดับขั้น) ของเมทริกซ์</a>
-        <a class="fl-sub" href="/learn/linear-algebra/numerical-methods/">ผลเฉลยเชิงตัวเลข: LU จาโคบี เกาส์-ไซเดล</a>
-        <a class="fl-sub" href="/learn/linear-algebra/exam-practice/">แนวข้อสอบเมทริกซ์ ดีเทอร์มิแนนต์ คราเมอร์</a>
-        <a class="fl-sub" href="/learn/linear-algebra/engineering-applications/">การประยุกต์พีชคณิตเชิงเส้นทางวิศวกรรม</a>
-        <a href="/learn/multivariable-calculus/">แคลคูลัสหลายตัวแปรและแคลคูลัสเวกเตอร์</a>
-        <a href="/learn/electromagnetics/">แม่เหล็กไฟฟ้าด้วยอินทิกรัล</a>
-        <a href="/learn/differential-equations/">สมการเชิงอนุพันธ์อันดับหนึ่งและสอง</a>
-        <a href="/learn/laplace-transform/">การแปลงลาปลาซ: ตารางและ ROC</a>
-        <a class="fl-sub" href="/learn/laplace-transform/pole-zero-roc/">แผนภาพโพล-ซีโร่และ ROC</a>
-        <a class="fl-sub" href="/learn/laplace-transform/properties/">คุณสมบัติการแปลงลาปลาซ</a>
-        <a class="fl-sub" href="/learn/laplace-transform/inverse-laplace-transform/">การแปลงลาปลาซผกผัน (Inverse Laplace)</a>
-        <a href="/learn/fourier-series/">อนุกรมฟูเรียร์และการวิเคราะห์ฮาร์มอนิก</a>
-        <a class="fl-sub" href="/learn/fourier-series/analyzer-lab/">แล็บวิเคราะห์ฮาร์มอนิก: สโคป + เครื่องวิเคราะห์กำลังไฟฟ้า</a>
-        <a class="fl-sub" href="/learn/fourier-series/waveform-table/">ตารางอนุกรมฟูเรียร์ของรูปคลื่น</a>
-        <a class="fl-sub" href="/learn/fourier-series/power-harmonics/">THD เพาเวอร์แฟกเตอร์ และ IEEE 519</a>
-      </div>
-      <div class="foot-col">
-        <b class="mono">Circuits, signals &amp; control</b>
-        <a href="/learn/dc-circuits/">วงจรไฟฟ้ากระแสตรง</a>
-        <a href="/learn/first-order-system/">แล็บระบบอันดับหนึ่ง</a>
-        <a href="/learn/second-order-system/">แล็บระบบอันดับสอง</a>
-        <a href="/learn/signals/">แล็บสัญญาณเบื้องต้น</a>
-        <a href="/learn/function-generator/">แล็บเครื่องกำเนิดสัญญาณและออสซิลโลสโคป</a>
-        <a class="fl-sub" href="/learn/function-generator/simulator/">ออสซิลโลสโคปจำลองออนไลน์</a>
-        <a class="fl-sub" href="/learn/function-generator/op-amp/">แล็บออปแอมป์</a>
-        <a href="/learn/control-systems/">ระบบควบคุม: ป้อนกลับ เสถียรภาพ รูทโลคัส โบด PID</a>
-        <a class="fl-sub" href="/learn/control-systems/routh-hurwitz/">เกณฑ์เสถียรภาพของเราท์–เฮอร์วิตซ์</a>
-        <a class="fl-sub" href="/learn/control-systems/root-locus-sketching/">วาดรูทโลคัสด้วยมือ</a>
-        <a class="fl-sub" href="/learn/control-systems/pid/">ตัวควบคุม PID และการจูน</a>
-        <a class="fl-sub" href="/learn/control-systems/robotics/">เมคาทรอนิกส์และโรโบติกส์</a>
-      </div>
-      <div class="foot-col">
-        <b class="mono">Power engineering &amp; applications</b>
-        <a href="/learn/power-electronics/">อิเล็กทรอนิกส์กำลัง: บั๊ก บูสต์ ชุค ตัวชดเชย</a>
-        <a class="fl-sub" href="/learn/power-electronics/converter-lab/">แล็บจำลองคอนเวอร์เตอร์ DC-DC ออนไลน์</a>
-        <a class="fl-sub" href="/learn/power-electronics/buck-averaged-model/">แบบจำลองเฉลี่ยและสเตตสเปซของบั๊กคอนเวอร์เตอร์</a>
-        <a class="fl-sub" href="/learn/power-electronics/buck-design-lab/">แล็บออกแบบบั๊ก: เลือกชิ้นส่วนและโปรแกรมโหลด</a>
-        <a href="/learn/power-systems/">ระบบไฟฟ้ากำลังและระบบป้องกัน (ปูพื้น)</a>
-        <a class="fl-sub" href="/learn/power-systems/overcurrent-coordination/">ประสานรีเลย์กระแสเกิน TCC</a>
-        <a href="/learn/power-factor/">เพาเวอร์แฟกเตอร์ เข้าใจได้ทุกระดับ</a>
-        <a class="fl-sub" href="/learn/power-factor/pf-lab/">ซิมูเลเตอร์เพาเวอร์แฟกเตอร์</a>
-        <a href="/learn/ac-induction-motor/">มอเตอร์ไฟฟ้ากระแสสลับ ฉบับสมบูรณ์</a>
-        <a href="/learn/motor-control/">ควบคุมมอเตอร์: คอนแทกเตอร์ สตาร์–เดลต้า อินเวอร์เตอร์</a>
-        <a href="/learn/plc/">การควบคุมอัตโนมัติด้วย PLC</a>
-        <a href="/learn/sensors-transducers/">เซนเซอร์และทรานส์ดิวเซอร์: เครื่องมือวัดคุมอุตสาหกรรม</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/instrumentation-lab/">แล็บวัดคุมเสมือน 4–20 mA PID</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/industrial-signals/">4–20 mA และ HART</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/modbus/">Modbus RTU และ TCP</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/unit-lab/">เครื่องมือแปลงหน่วย</a>
-        <a href="/learn/solar-pv/">ออกแบบระบบโซลาร์เซลล์: แผง สตริง แบตเตอรี่ MPPT อินเวอร์เตอร์</a>
-        <a class="fl-sub" href="/learn/solar-pv/design-lab/">เครื่องมือออกแบบโซลาร์เซลล์ออนไลน์</a>
-        <a class="fl-sub" href="/learn/solar-pv/solar-air-conditioner/">โซลาร์เซลล์จ่ายแอร์</a>
-        <a class="fl-sub" href="/learn/solar-pv/solar-agriculture/">ปั๊มน้ำโซลาร์และโซลาร์เพื่อการเกษตร</a>
-        <a href="/learn/ev-charging/">ระบบชาร์จรถยนต์ไฟฟ้าที่บ้าน: ชาร์จช้า ชาร์จเร็ว ไฟบ้าน</a>
-        <a class="fl-sub" href="/learn/ev-charging/solar-ac-ev/">โซลาร์เซลล์ แอร์ และรถ EV ในบ้านเดียว</a>
+        <b class="mono">History</b>
+        <a href="/en/history/">Overview and timeline</a>
+        <a href="/en/history/mathematics/">Mathematics</a>
+        <a href="/en/history/electrical-engineering/">Electrical engineering</a>
+        <a href="/en/history/civil-engineering/">Civil engineering</a>
+        <a href="/en/history/mechanical-engineering/">Mechanical engineering</a>
+        <a href="/en/history/chemical-engineering/">Chemical engineering</a>
+        <a href="/en/history/industrial-engineering/">Industrial engineering</a>
       </div>
     </nav>
   </div>
   <div class="wrap footer-base">
-    <span>© <span id="yr">2026</span> Teerawut Savangboon · modsengineeringmath.com · <a href="/privacy/">นโยบายความเป็นส่วนตัว</a></span>
+    <span>© <span id="yr">2026</span> Teerawut Savangboon · modsengineeringmath.com · <a href="/privacy/#english">Privacy</a></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script src="/assets/site.js?v=5ff8c65f" defer></script>
+<script src="/assets/site.js?v=33acf285" defer></script>
 
 </body>
 </html>

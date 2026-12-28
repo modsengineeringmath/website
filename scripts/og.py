@@ -152,10 +152,11 @@ h1{{font:700 58px/1.25 Trirong,serif;color:#fff;margin-top:-18px}}
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", default="", help="Render only manifest keys starting with this prefix")
+    parser.add_argument("--key", help="Render only this manifest key, e.g. --key en for the English home page")
     parser.add_argument("--chromium", help="Path to an installed Chromium executable")
     args = parser.parse_args()
     pages = json.loads((ROOT / "src/og-manifest.json").read_text("utf-8"))
-    pages = [e for e in pages if e["key"].startswith(args.prefix)]
+    pages = [e for e in pages if (e["key"] == args.key if args.key else e["key"].startswith(args.prefix))]
     if not pages:
         parser.error("No manifest entries matched --prefix")
 
@@ -204,7 +205,7 @@ def main():
                 size = 66 if len(t) <= 22 else 56 if len(t) <= 40 else 48
                 doc = TEMPLATE.format(fonts=fonts, sym=html.escape(e["sym"]), eyebrow=html.escape(e["eyebrow"]),
                                       title=html.escape(t), sub=html.escape(e["sub"]), size=size,
-                                      foot="Ajarn Mod · English edition" if e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
+                                      foot="Ajarn Mod · English edition" if e["key"] == "en" or e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
                 # any card can carry an illustration: images/og-art/<key>.svg replaces the big symbol (added 2026-12-02, first used by the integral hub)
                 art_file = ROOT / "images/og-art" / f"{e['key']}.svg"
                 if art_file.is_file() and not e["key"].startswith("learn-vector-algebra"):

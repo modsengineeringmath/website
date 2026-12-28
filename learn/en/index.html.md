@@ -3,7 +3,7 @@ title: "English lessons"
 url: https://modsengineeringmath.com/learn/en/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 > English editions of Ajarn Mod's courses: a 16-page precalculus course built around functions and graphs, with a 0°–360° trig table and z, t, chi-square and F tables, plus industrial electrical courses on AC motor control with magnetic contactors, star–delta starters, soft starters and VFDs, and PLC automation with ladder logic, timers, sequential control, analog PID and VFD control — written for the 230/400 V 50 Hz systems of Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore.
@@ -16,7 +16,7 @@ THภาษาไทยENEnglish
 // English editions · precalculus · industrial electrical engineering
 
 
-Complete courses written alongside the Thai originals, with the same diagrams, formula IDs, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. In the electrical courses, every example uses the 230/400 V 50 Hz low-voltage supply shared by Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore, so the device ratings and settings apply directly in all of these countries. Use the ไทย / EN switch at the top of any page to jump to the same page in the other language.
+Complete courses written alongside the Thai originals, with the same diagrams, formula IDs, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. In the electrical courses, every example uses the 230/400 V 50 Hz low-voltage supply shared by Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore, so the device ratings and settings apply directly in all of these countries. The TH | EN switch in the header opens the same page in Thai.
 
 Chapter 27 · 16 pages
 
@@ -54,7 +54,7 @@ Chapter 21 · 15 pages
 Induction motor principles and nameplates, the 400 V 50 Hz supply and earthing, star and delta connections, contactors and overload relays, IEC symbols, DOL and reversing starters, a detailed star–delta starter, soft starters, applied circuits, VFD principles and set-up, design, installation and troubleshooting, plus a starting simulator.
 Open the course Star–delta VFD Simulator
 
-Chapter 22 · 11 pages
+Chapter 22 · 10 pages
 
 ### Industrial Automation with PLCs
 PLC hardware and the scan cycle, sink/source I/O wiring, ladder logic, timers and counters, the IEC 61131-3 languages, PLC motor control including star–delta, sequential control and SFC, analog signals, PID and VFD control, commissioning and machine safety, plus a ladder simulator.
@@ -62,4 +62,4 @@ Open the course Ladder basics Ladder simulator
 
 Short English articles with worked examples (Laplace transform, vectors, power factor, matrices, PID) are in the English articles.
 
-The Thai library with all other subjects (calculus, linear algebra, Laplace, control systems, power electronics, solar PV, power systems, sensors) is at คลังความรู้ (Thai).
+The other subjects (calculus, linear algebra, control systems, power electronics, solar PV, power systems, sensors) are in the Thai library. They are not in English yet.

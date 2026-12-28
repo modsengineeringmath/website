@@ -53,7 +53,7 @@
     var X = function (x) { return L + ((x - o.xs[0]) / (o.xs[1] - o.xs[0])) * (W - L - R); };
     var Y = function (y, ax) { var s = ax === 2 ? o.y2s : o.ys; return H - B - ((y - s[0]) / (s[1] - s[0])) * (H - T - B); };
     var f1 = function (v) { return v.toFixed(1); };
-    var s = '<svg class="ee-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.label || "กราฟ") + '">';
+    var s = '<svg class="ee-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.label || (EN() ? "Graph" : "กราฟ")) + '">';
     (o.yt || []).forEach(function (t) { s += '<line class="gr" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(t)) + '" y2="' + f1(Y(t)) + '"/><text class="tk" x="' + (L - 6) + '" y="' + f1(Y(t) + 4) + '" text-anchor="end">' + (o.yf ? o.yf(t) : t) + "</text>"; });
     (o.y2t || []).forEach(function (t) { s += '<text class="tk t2" x="' + (W - R + 6) + '" y="' + f1(Y(t, 2) + 4) + '">' + (o.y2f ? o.y2f(t) : t) + "</text>"; });
     (o.xt || []).forEach(function (t, i) { s += '<line class="gr gx" x1="' + f1(X(t)) + '" x2="' + f1(X(t)) + '" y1="' + T + '" y2="' + (H - B) + '"/><text class="tk" x="' + f1(X(t)) + '" y="' + (H - B + 16) + '" text-anchor="middle">' + (o.xf ? o.xf(t, i) : t) + "</text>"; });

@@ -1022,17 +1022,21 @@ const UI = {
     home: "Home", library: "Library", chapter: "Chapter", pagerL: "Next page", locale: "en_US", subs: (n) => `${n} pages →`, read: "Read →" },
 };
 const EN_CHROME = [
+  // Header strings only: exact text of src/layout.html → its English version (the English footer is footerEn(), the lessons panel
+  // navLearnEn(), the switch langBar()). After editing a header line in the layout, update its pair here: the build warns about a
+  // pair that no longer matches and about Thai text left in an English header.
   // English pages keep a shorter bar (Lessons · Calculators · Articles · History · More): the Thai-only solutions and videos
-  // move into "More" (see the nav-upd-more pair below). These two must run before the label pairs.
+  // move into "More". These two must run before the label pairs.
   ['\n      <a href="/solutions/" data-nav="solutions">เฉลยโจทย์</a>', ""],
   ['\n      <a href="/videos/" data-nav="videos">ดูคลิป</a>', ""],
   ["— อัปเดตล่าสุด", "— latest updates"],
   [">ข้ามไปที่เนื้อหา<", ">Skip to content<"],
-  ["Mod's Engineering Mathematics หน้าแรก", "Mod's Engineering Mathematics home"],
   ["<small>อาจารย์มด · คณิตศาสตร์วิศวกรรม</small>", "<small>Ajarn Mod · Engineering Mathematics</small>"],
+  // the site name and "Home" stay in the English edition (added 2026-12-28)
+  [`<a class="brand" href="/" aria-label="Mod's Engineering Mathematics หน้าแรก">`, `<a class="brand" href="/en/" aria-label="Mod's Engineering Mathematics home">`],
+  ['<a class="nav-home" href="/" data-nav="home">หน้าแรก<', '<a class="nav-home" href="/en/" data-nav="home">Home<'],
+  ["ibm-plex-sans-thai-thai-400-normal.woff2", "ibm-plex-sans-thai-latin-400-normal.woff2"], // font preload
   ['aria-label="เมนูหลัก"', 'aria-label="Main menu"'],
-  ['data-nav="home">หน้าแรก<', 'data-nav="home">Home<'],
-  [">ดูคลิป<", ">Videos<"],
   ['aria-controls="navtools">เครื่องมือ<', 'aria-controls="navtools">Calculators<'],
   ['<a href="/tools/" data-nav="tools">เครื่องมือคำนวณทั้งหมด<', '<a href="/en/tools/" data-nav="tools">All calculators<'],
   ['<span class="nav-h">คณิตศาสตร์</span>\n          <a href="/tools/derivative', '<span class="nav-h">Mathematics</span>\n          <a href="/tools/derivative'],
@@ -1049,32 +1053,18 @@ const EN_CHROME = [
   ['<a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์ · คาปาซิเตอร์<', '<a href="/en/tools/power-factor-calculator/">Power factor calculator<'],
   ['<a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ. 2569<', '<a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator<'],
   ['<a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG<', '<a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG<'],
-  ['<a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX<', '<a href="/tools/lesson-editor/">Math lesson editor (Thai)<'],
-  ['<a href="/tools/">เครื่องมือคำนวณ: อนุพันธ์ ปริพันธ์ ลาปลาซ ฟูเรียร์ พื้นที่</a>', '<a href="/en/tools/">Calculators: derivative, integral, Laplace, Fourier, area</a>'],
-  ['<a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ.</a>', '<a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>'],
-  ['<a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์</a>', '<a href="/en/tools/power-factor-calculator/">Power factor calculator</a>'],
-  ['<a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX เป็นรูป PNG / SVG</a>', '<a href="/en/tools/latex-equation-editor/">LaTeX equation editor (PNG / SVG)</a>'],
-  ['<a href="/en/tools/" lang="en">Calculators in English</a>', '<a href="/tools/" lang="th">เครื่องมือคำนวณ (ภาษาไทย)</a>'],
   ['href="/blog/" data-nav="blog">บทความ<', 'href="/en/blog/" data-nav="blog">Articles<'],
-  ['<a href="/solutions/">เฉลยโจทย์ทีละขั้น: อินทิเกรต อนุพันธ์ ลาปลาซ ฯลฯ</a>', '<a href="/solutions/">Step-by-step worked solutions (Thai)</a>'],
-  [">เกี่ยวกับอาจารย์มด<", ">About Ajarn Mod<"],
-  // header menu + footer reworked 2026-12-18: the English bar shows History where Thai pages show มีอะไรใหม่; in "More" the English
-  // group becomes a Thai-editions group (its calculators and history lines are swapped by the pairs further down)
+  // the English bar shows History where Thai pages show มีอะไรใหม่; in "More" the English group becomes a short list of the
+  // Thai-only sections, with English labels (no Thai script in the English header)
   ['<a class="nav-upd" href="/updates/" data-nav="updates">มีอะไรใหม่</a>', '<a class="nav-upd" href="/en/history/" data-nav="history">History</a>'],
   ['aria-controls="navmore">เพิ่มเติม<', 'aria-controls="navmore">More<'],
   ['<span class="nav-h">ประวัติศาสตร์</span>', '<span class="nav-h">History</span>'],
-  ['<span class="nav-h">English</span>\n          <a href="/learn/en/" data-nav="en" lang="en">English lessons</a>\n          <a href="/en/blog/" lang="en">Articles in English</a>',
-    '<span class="nav-h">ภาษาไทย · Thai</span>\n          <a href="/learn/" lang="th">คลังความรู้ (ภาษาไทย)</a>\n          <a href="/blog/" lang="th">บทความ (ภาษาไทย)</a>'],
+  ['<span class="nav-h">English</span>\n          <a href="/en/" lang="en">English home page</a>\n          <a href="/learn/en/" data-nav="en" lang="en">English lessons</a>\n          <a href="/en/blog/" lang="en">Articles in English</a>\n          <a href="/en/tools/" lang="en">Calculators in English</a>\n          <a href="/en/history/" lang="en">History in English</a>',
+    '<span class="nav-h">In Thai only</span>\n          <a href="/learn/" hreflang="th">Full lesson library</a>\n          <a href="/solutions/" data-nav="solutions" hreflang="th">Worked solutions</a>\n          <a href="/videos/" data-nav="videos" hreflang="th">Video lessons</a>'],
   ['<span class="nav-h">เว็บไซต์</span>', '<span class="nav-h">Site</span>'],
-  ['<a class="nav-upd-more" href="/updates/">มีอะไรใหม่ · บันทึกการปรับปรุง</a>',
-    '<a href="/solutions/" data-nav="solutions" lang="th">Worked solutions (Thai)</a>\n          <a href="/videos/" data-nav="videos" lang="th">Videos (Thai)</a>\n          <a class="nav-upd-more" href="/updates/" lang="th">Site updates (Thai)</a>'],
-  ['<a href="/learn/">คลังความรู้</a>', '<a href="/learn/" lang="th">Library (Thai)</a>'],
-  ['<a href="/history/">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม: นักคณิตศาสตร์ วิศวกร ผู้คิดค้น</a>', '<a href="/history/" lang="th">History of mathematics (Thai)</a>'],
-  ['<b class="mono foot-sub">เครื่องมือ</b>', '<b class="mono foot-sub">Calculators</b>'],
-  ['<b class="mono">คณิตศาสตร์พื้นฐาน</b>', '<b class="mono">Mathematical foundations</b>'],
-  ['<b class="mono">คณิตศาสตร์วิศวกรรม</b>', '<b class="mono">Engineering mathematics</b>'],
-  ['<b class="mono">วงจร สัญญาณ และระบบควบคุม</b>', '<b class="mono">Circuits, signals &amp; control</b>'],
-  ['<b class="mono">ไฟฟ้ากำลังและงานประยุกต์</b>', '<b class="mono">Power engineering &amp; applications</b>'],
+  ['\n          <a class="nav-upd-more" href="/updates/">มีอะไรใหม่ · บันทึกการปรับปรุง</a>', ""],
+  ['\n          <a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX</a>', ""], // Thai interface
+  ['<a href="/about/" data-nav="about">เกี่ยวกับอาจารย์มด</a>', '<a href="/en/about/" data-nav="about">About Ajarn Mod</a>'],
   ['<a href="/history/" data-nav="history">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม<', '<a href="/en/history/" data-nav="history">History of mathematics &amp; engineering<'],
   ['<a href="/history/mathematics/">คณิตศาสตร์ · นักคณิตศาสตร์<', '<a href="/en/history/mathematics/">Mathematics · mathematicians<'],
   ['<a href="/history/electrical-engineering/">วิศวกรรมไฟฟ้า<', '<a href="/en/history/electrical-engineering/">Electrical engineering<'],
@@ -1082,9 +1072,6 @@ const EN_CHROME = [
   ['<a href="/history/mechanical-engineering/">วิศวกรรมเครื่องกล<', '<a href="/en/history/mechanical-engineering/">Mechanical engineering<'],
   ['<a href="/history/chemical-engineering/">วิศวกรรมเคมี<', '<a href="/en/history/chemical-engineering/">Chemical engineering<'],
   ['<a href="/history/industrial-engineering/">วิศวกรรมอุตสาหการ<', '<a href="/en/history/industrial-engineering/">Industrial engineering<'],
-  ['<a href="/en/history/" lang="en">History in English</a>', '<a href="/history/" lang="th">ประวัติศาสตร์ (ภาษาไทย)</a>'],
-  ['<a href="/blog/">บทความแยกหมวด: Python ยุค AI เมทริกซ์ ลำดับและอนุกรม Laplace ฯลฯ</a>', '<a href="/en/blog/">Articles by category: Python, matrices, series, Laplace &amp; more</a>'],
-  ['<a href="/updates/">อัปเดตล่าสุด · บันทึกการปรับปรุง</a>', '<a href="/updates/">Latest site updates (Thai)</a>'],
   ['aria-label="สลับโหมดสว่าง/มืด"', 'aria-label="Toggle light/dark mode"'],
   ['aria-label="ค้นหาในเว็บไซต์"', 'aria-label="Search the site"'],
   ['title="ค้นหา (/)"', 'title="Search (/)"'],
@@ -1094,14 +1081,6 @@ const EN_CHROME = [
   ['aria-label="ผลการค้นหา"', 'aria-label="Search results"'],
   [">พิมพ์คำที่ต้องการค้นหา ทั้งภาษาไทยและอังกฤษ<", ">Type to search, in English or Thai<"],
   ['aria-label="เปิดเมนู"', 'aria-label="Open menu"'],
-  ["<p>คณิตศาสตร์วิศวกรรมที่เข้าใจจริง ไม่ใช่ท่องสูตร</p>", "<p>Engineering mathematics you truly understand, not formulas you memorise.</p>"],
-  ['aria-label="ลิงก์ในเว็บ"', 'aria-label="Site links"'],
-  ['<b class="mono">เว็บไซต์</b>', '<b class="mono">Site</b>'],
-  ['<a href="/">หน้าแรก</a>', '<a href="/">Home</a>'],
-  [">เครื่องมือเขียนบทเรียน<", ">Lesson editor<"],
-  ['aria-label="ช่องทางติดตาม"', 'aria-label="Follow"'],
-  ['<b class="mono">ติดตาม</b>', '<b class="mono">Follow</b>'],
-  [">กลับขึ้นด้านบน ↑<", ">Back to top ↑<"],
 ];
 const langOf = (t) => (t && t.lang) || "th";
 const ui = (t) => UI[langOf(t)];
@@ -1267,8 +1246,7 @@ function trackMap() {
 // tracks side by side, every chapter in reading order with its number, the same map as the home page — instead of the old
 // hand-written menu of 22 subject dropdowns and ~250 links that ran off the screen on PCs. Sub-pages are not listed here: each
 // hub lists its own pages (and every page is linked from its hub, checked 2026-12-18). A new topic shows up by itself.
-// Thai and English pages get their own copy; the current chapter is marked at build time and its track opens in the ☰ drawer.
-const TRACK_LEVEL_EN = { foundations: "High school – year 1", "engineering-math": "Year 1 – 2", "circuits-systems": "Year 2 – 3", "power-applications": "Year 3 – on the job" };
+// The current chapter is marked at build time and its track opens in the ☰ drawer. English pages get navLearnEn() (below).
 const TOPIC_SHORT_EN = {
   precalculus: "Precalculus", functions: "Functions", trigonometry: "Trigonometry", limits: "Limits & continuity",
   "differential-calculus": "Derivatives", "integral-calculus": "Integrals", "sequences-and-series": "Sequences & series",
@@ -1277,7 +1255,7 @@ const TOPIC_SHORT_EN = {
   "dc-circuits": "DC circuits", "first-order-system": "First-order systems", "second-order-system": "Second-order systems",
   signals: "Signals & systems", "function-generator": "Function generator · scope", "control-systems": "Control systems",
   "power-electronics": "Power electronics", "power-systems": "Power systems · protection", "power-factor": "Power factor",
-  "ac-induction-motor": "Induction motors", "motor-control": "Motor control", plc: "PLC",
+  "ac-induction-motor": "Induction motors", "motor-control": "AC motor control", plc: "PLC automation",
   "sensors-transducers": "Sensors · transducers", "solar-pv": "Solar PV", "ev-charging": "Home EV charging",
 };
 {
@@ -1290,9 +1268,9 @@ const NAV_QUICK = {
     ["/learn/integral-calculus/integral-table/", "ตารางสูตรอินทิเกรต"], ["/learn/differential-calculus/derivative-table/", "สูตรดิฟทั้งหมด"],
     ["/learn/trigonometry/", "สูตรตรีโกณมิติ"], ["/learn/precalculus/trig-table/", "ตารางตรีโกณ 0°–360°"],
     ["/learn/laplace-transform/#table", "ตารางลาปลาซ"], ["/learn/precalculus/statistical-tables/", "ตาราง z t χ² F"]] },
-  en: { label: "Quick reference", links: [
+  en: { label: "Tables and formulas", links: [
     ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z t χ² F tables"],
-    ["/en/learn/fourier-series/introduction/", "Fourier series"], ["/en/tools/", "Calculators"]] },
+    ["/en/blog/laplace-transform-table/", "Laplace transform table"], ["/learn/en/precalculus/#formulas", "Precalculus formulas"]] },
 };
 // the Thai chapter a route belongs to (Thai pages, /learn/en/<topic>/… English editions, /en/learn/<topic>/… English twins)
 function navChapter(route) {
@@ -1302,32 +1280,29 @@ function navChapter(route) {
   return m && TOPICS.some((t) => !t.lang && t.slug === m[1]) ? m[1] : null;
 }
 function navLearn(lang, route) {
-  const en = lang === "en", th = TOPICS.filter((t) => !t.lang), cur = navChapter(route);
-  const onLearn = /^\/(?:en\/)?learn\//.test(route);
-  const head = en
-    ? `<a class="np-all" href="/learn/en/" data-nav="en">All English lessons <span>${TOPICS.filter((t) => t.lang === "en").length} topics in English · the full library below is in Thai</span></a>
-          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · ${th.length} บท</a>`
-    : `<a class="np-all" href="/learn/" data-nav="learn">คลังความรู้ทั้งหมด <span>${th.length} บท เรียงตามลำดับที่ควรเรียน</span></a>
+  if (lang === "en") return navLearnEn(route);
+  const th = TOPICS.filter((t) => !t.lang), cur = navChapter(route);
+  const onLearn = /^\/learn\//.test(route);
+  const head = `<a class="np-all" href="/learn/" data-nav="learn">คลังความรู้ทั้งหมด <span>${th.length} บท เรียงตามลำดับที่ควรเรียน</span></a>
           <a class="np-alt" href="/learn/en/" lang="en">English lessons</a>`;
   const tracks = LEARN_TRACKS.map((k, i) => {
     const open = k.slugs.includes(cur);
-    const name = en ? k.en : k.name, level = en ? TRACK_LEVEL_EN[k.key] : k.level, n = en ? `Track ${i + 1}` : `สายที่ ${i + 1}`;
+    const n = `สายที่ ${i + 1}`;
     const items = k.slugs.map((s) => {
-      const t = th.find((x) => x.slug === s), e = en && t.enSlug ? TOPICS.find((x) => x.slug === t.enSlug) : null;
-      const href = `/learn/${e ? e.slug : s}/`, thOnly = en && !e;
+      const t = th.find((x) => x.slug === s), href = `/learn/${s}/`;
       const mark = s !== cur ? "" : route === href ? ' aria-current="page"' : ' class="np-here"';
-      return `<li><a href="${href}"${mark}${thOnly ? ' hreflang="th"' : ""}>${esc(en ? TOPIC_SHORT_EN[s] : TOPIC_SHORT[s])}${thOnly ? '<span class="np-lang mono" title="Thai lesson">TH</span>' : ""}<span class="np-ch mono">${en ? "Ch." : "บท"} ${th.indexOf(t) + 1}</span></a></li>`;
+      return `<li><a href="${href}"${mark}>${esc(TOPIC_SHORT[s])}<span class="np-ch mono">บท ${th.indexOf(t) + 1}</span></a></li>`;
     }).join("");
     return `
           <div class="np-track"${open ? " data-open" : ""}>
-            <p class="np-th"><small class="mono">${n} · ${esc(level)}</small><b>${esc(name)}</b></p>
-            <button class="np-tg" type="button" aria-expanded="${open}"><small class="mono">${n}</small>${esc(name)}</button>
+            <p class="np-th"><small class="mono">${n} · ${esc(k.level)}</small><b>${esc(k.name)}</b></p>
+            <button class="np-tg" type="button" aria-expanded="${open}"><small class="mono">${n}</small>${esc(k.name)}</button>
             <ol class="np-list">${items}</ol>
           </div>`;
   }).join("");
-  const q = NAV_QUICK[lang];
+  const q = NAV_QUICK.th;
   return `<div class="nav-grp nav-mega${onLearn ? " nav-cur" : ""}">
-        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">${en ? "Lessons" : "คลังความรู้"}</button>
+        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">คลังความรู้</button>
         <div class="nav-panel" id="navlearn">
           <div class="np-head">
           ${head}
@@ -1545,8 +1520,10 @@ function updatesData() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "data/updates.json"), "utf8"));
 }
 
-function nowHtml(data) {
+// "now" items may carry an English text ("en") for /en/about/; items without one are left out there
+function nowHtml(data, lang = "th") {
   return (data.now || [])
+    .flatMap((n) => (lang !== "en" ? [n] : n.en ? [{ ...n, text: n.en }] : []))
     .map((n) => `<li><span class="now-ic" aria-hidden="true">${esc(n.icon || "•")}</span><span>${esc(n.text)}</span></li>`)
     .join("");
 }
@@ -2023,6 +2000,10 @@ const blogCard = (p) => {
 const blogGrid = (list) => `<div class="blog-grid">${list.map(blogCard).join("")}\n</div>`;
 // posts that belong to a lesson series, shown at the bottom of every page of that series
 const blogForTopic = (t) => {
+  if (t.lang === "en") {
+    const l = blogEn.filter((p) => p.series.includes(t.thSlug));
+    return l.length ? `<aside class="post-box" aria-label="Related articles"><p class="post-box-h">Articles on this topic</p><ul>${l.map((p) => `<li><a href="${p.route}">${esc(p.h1 || p.title)}</a></li>`).join("")}</ul><p><a href="/en/blog/">All articles →</a></p></aside>` : "";
+  }
   const list = blogPosts.filter((p) => p.series.includes(t.slug));
   if (!list.length || t.lang) return "";
   return `<aside class="post-box" aria-label="บทความที่เกี่ยวข้อง"><p class="post-box-h">บทความอ่านง่ายเกี่ยวกับหัวข้อนี้</p><ul>${list.map((p) => `<li><a href="${p.route}">${esc(p.h1 || p.title)}</a></li>`).join("")}</ul><p><a href="/blog/">ดูบทความทั้งหมด →</a></p></aside>`;
@@ -2436,6 +2417,174 @@ const pageSources = [
   ...walk(pagesDir).map((file) => ({ rel: path.relative(pagesDir, file), raw: fs.readFileSync(file, "utf8") })),
   ...["th", "en"].flatMap((lang) => liveCats(lang).map((c) => ({ rel: catRel(c, lang), raw: blogCatPage(c, lang) }))),
 ];
+// ---------------------------------------------------------------------------
+// English edition (added 2026-12-28): keeps a reader who came for English in English. README "English edition: /en/".
+// ---------------------------------------------------------------------------
+const metaOfSource = ({ rel, raw }) => { const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/); return m ? parseMeta(m[1], `src/pages/${rel}`) : {}; };
+const isEnRoute = (p) => /^\/(?:en|learn\/en)(?:\/|$)/.test(p);
+// the same page in the other language: meta.alt, else the same sub-page of the topic's other edition, else the post with the same slug
+function twinRoute(rel, meta) {
+  if (meta.alt) return meta.alt;
+  const topic = meta.lesson ? TOPICS.find((t) => t.slug === meta.lesson) : null, tw = twin(topic);
+  if (tw) {
+    const sub = meta.sub ? topic.sub?.find((s) => s.slug === meta.sub) : null, ts = sub ? tw.sub.find((x) => x.slug === sub.slug) : null;
+    if (sub ? ts && fs.existsSync(subFile(tw, ts)) : fs.existsSync(path.join(ROOT, "src/pages/learn", tw.slug, "index.html"))) return seriesUrl(tw, ts);
+  }
+  if (meta.blog || /^(en\/)?blog\/index\.html$/.test(rel.replace(/\\/g, "/"))) return blogTwin(meta.lang || langOf(topic), meta.blog ? path.basename(rel, ".html") : "");
+  return null;
+}
+const EN_OF = new Map(); // Thai route → route of its English edition
+const EN_RAW = new Map(); // English route → page source (to check that a #section exists there too)
+for (const src of pageSources) {
+  const meta = metaOfSource(src), route = routeFor(src.rel);
+  if (isEnRoute(route)) EN_RAW.set(route, src.raw);
+  else if (!meta.draft) { const tw = twinRoute(src.rel, meta); if (tw && isEnRoute(tw)) EN_OF.set(route, tw); }
+}
+
+// English lessons grouped by reading track (LEARN_TRACKS): whole courses (topics with an English edition) and single lessons
+// (src/pages/en/learn/<topic>/<page>.html, meta "short" = menu label, "blurb" = one line for the home page). The English menu,
+// footer, home page and "more lessons" boxes are all built from this list, so a new translation shows up everywhere by itself.
+const TRACK_LEVEL_EN = { foundations: "High school – year 1", "engineering-math": "Year 1 – 2", "circuits-systems": "Year 2 – 3", "power-applications": "Year 3 – on the job" };
+const EN_LESSONS = LEARN_TRACKS.map((k) => ({
+  key: k.key, name: k.en, level: TRACK_LEVEL_EN[k.key],
+  items: k.slugs.flatMap((s) => {
+    const t = TOPICS.find((x) => x.slug === s), e = t.enSlug ? TOPICS.find((x) => x.slug === t.enSlug) : null;
+    const course = e && EN_RAW.has(`/learn/${e.slug}/`) ? [{ topic: s, route: `/learn/${e.slug}/`, label: TOPIC_SHORT_EN[s], pages: live(e).length, blurb: e.blurb || e.summary, sym: e.sym }] : [];
+    const order = (r) => { const i = (t.sub || []).findIndex((x) => r.endsWith(`/${x.slug}/`)); return i < 0 ? 999 : i; };
+    const single = pageSources.filter((p) => routeFor(p.rel).startsWith(`/en/learn/${s}/`)).map((p) => ({ meta: metaOfSource(p), route: routeFor(p.rel) }))
+      .filter((p) => !p.meta.draft && !p.meta.noindex).sort((a, b) => order(a.route) - order(b.route))
+      .map((p) => { const x = (t.sub || []).find((y) => p.route.endsWith(`/${y.slug}/`)); return { topic: s, route: p.route, label: p.meta.short || x?.en || p.meta.h1 || p.meta.title, blurb: p.meta.blurb || p.meta.description, sym: x?.sym || t.sym }; });
+    return [...course, ...single];
+  }),
+})).filter((k) => k.items.length);
+const enLessonItems = EN_LESSONS.flatMap((k) => k.items);
+
+// Header menu "Lessons" on English pages: only what is written in English, plus one link to the Thai library.
+function navLearnEn(route) {
+  const onLearn = /^\/(?:learn\/en|en\/learn)\//.test(route), n = TOPICS.filter((t) => !t.lang).length;
+  const tracks = EN_LESSONS.map((k) => {
+    const items = k.items.map((x) => {
+      const mark = route === x.route ? ' aria-current="page"' : x.pages && route.startsWith(x.route) ? ' class="np-here"' : "";
+      return `<li><a href="${x.route}"${mark}>${esc(x.label)}<span class="np-ch mono">${x.pages ? `${x.pages} pages` : "1 lesson"}</span></a></li>`;
+    }).join("");
+    return `
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">${esc(k.level)}</small><b>${esc(k.name)}</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">${esc(k.name)}</button>
+            <ol class="np-list">${items}</ol>
+          </div>`;
+  }).join("");
+  const q = NAV_QUICK.en;
+  return `<div class="nav-grp nav-mega${onLearn ? " nav-cur" : ""}">
+        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">Lessons</button>
+        <div class="nav-panel" id="navlearn">
+          <div class="np-head">
+          <a class="np-all" href="/learn/en/" data-nav="en">All English lessons</a>
+          <a class="np-alt" href="/learn/" hreflang="th">Full library in Thai (${n} chapters)</a>
+          </div>
+          <div class="np-tracks" style="--np-cols:${EN_LESSONS.length}">${tracks}
+          </div>
+          <p class="np-foot"><span class="np-fl mono">${q.label}</span>${q.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join("")}</p>
+        </div>
+      </div>`;
+}
+
+// TH | EN switch in the header of every page. A page without a twin leads to the same kind of page in the other language
+// (a Thai-only lesson → the English lessons, a solution or video → the English home page).
+const EN_SECTIONS = [["/learn/", "/learn/en/"], ["/tools/", "/en/tools/"], ["/blog/", "/en/blog/"], ["/history/", "/en/history/"]];
+function langBar(lang, route, twRoute) {
+  const en = lang === "en", to = twRoute || (en ? "/" : EN_SECTIONS.find(([p]) => route.startsWith(p))?.[1] || "/en/");
+  const title = en ? (twRoute ? "This page in Thai" : "Thai home page") : twRoute ? "This page in English" : "Not translated yet: go to the English pages";
+  const cur = (t, l) => `<span lang="${l}" aria-current="true">${t}</span>`, link = (t, l) => `<a href="${to}" hreflang="${l}" lang="${l}" title="${title}">${t}</a>`;
+  return `<nav class="nav-lang" aria-label="${en ? "Language" : "ภาษา · Language"}">${en ? link("TH", "th") + cur("EN", "en") : cur("TH", "th") + link("EN", "en")}</nav>`;
+}
+
+// Footer of English pages: English pages only (the Thai footer lists ~80 Thai lessons).
+const EN_TOOLS = [["derivative-calculator", "Derivative calculator"], ["integral-calculator", "Integral calculator"], ["area-calculator", "Area calculator"],
+  ["laplace-transform-calculator", "Laplace transform calculator"], ["inverse-laplace-transform-calculator", "Inverse Laplace calculator"],
+  ["fourier-series-calculator", "Fourier series calculator"], ["ode-solver", "Differential equation solver"], ["convolution-calculator", "Convolution calculator"],
+  ["power-factor-calculator", "Power factor calculator"], ["electricity-bill-calculator", "Thailand electricity bill"], ["latex-equation-editor", "LaTeX equation editor"]];
+for (const p of pageSources) { // a calculator that is not in the list yet still gets its link
+  const slug = p.rel.replace(/\\/g, "/").match(/^en\/tools\/([\w-]+)\.html$/)?.[1];
+  if (slug && slug !== "index" && !EN_TOOLS.some(([x]) => x === slug)) { const m = metaOfSource(p); if (!m.draft && !m.noindex) EN_TOOLS.push([slug, m.short || m.h1 || m.title]); }
+}
+const EN_HISTORY = [["mathematics", "Mathematics"], ["electrical-engineering", "Electrical engineering"], ["civil-engineering", "Civil engineering"],
+  ["mechanical-engineering", "Mechanical engineering"], ["chemical-engineering", "Chemical engineering"], ["industrial-engineering", "Industrial engineering"]];
+function footerEn() {
+  const a = ([href, label, attrs = ""]) => `\n        <a href="${href}"${attrs}>${esc(label)}</a>`, th = ' hreflang="th"';
+  const col = (head, links) => `
+      <div class="foot-col">
+        <b class="mono">${head}</b>${links.map(a).join("")}`;
+  const mark = layout.match(/<a class="brand"[^>]*>(<span class="brand-mark"[\s\S]*?<\/span>)/)[1];
+  return `<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/en/">${mark}<span>Mod's Engineering Math</span></a>
+      <p>Engineering mathematics you truly understand, not formulas you memorise.</p>
+      <nav class="foot-follow" aria-label="Follow">
+        <b class="mono">Follow</b>
+        <a href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://www.facebook.com/modsengineeringmath" target="_blank" rel="noopener">Facebook ↗</a>
+      </nav>
+    </div>
+    <nav class="foot-links" aria-label="Site links">${col("Site", [["/en/", "Home"], ["/learn/en/", "Lessons"], ["/en/tools/", "Calculators"], ["/en/blog/", "Articles"], ["/en/history/", "History"], ["/en/about/", "About Ajarn Mod"]])}
+        <b class="mono foot-sub">In Thai only</b>${[["/", "Thai home page", th], ["/learn/", "Full lesson library", th], ["/solutions/", "Worked solutions", th], ["/videos/", "Video lessons", th]].map(a).join("")}
+      </div>${col("Lessons", [...enLessonItems.map((x) => [x.route, x.label]), ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z, t, χ² and F tables"]])}
+      </div>${col("Calculators", EN_TOOLS.map(([s, t]) => [`/en/tools/${s}/`, t]))}
+      </div>${col("Articles", liveCats("en").map((c) => [catRoute(c, "en"), c.en.name]))}
+      </div>${col("History", [["/en/history/", "Overview and timeline"], ...EN_HISTORY.map(([s, t]) => [`/en/history/${s}/`, t])])}
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <span>© <span id="yr">${TODAY.slice(0, 4)}</span> Teerawut Savangboon · modsengineeringmath.com · <a href="/privacy/#english">Privacy</a></span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>`;
+}
+
+// Links inside an English page (run on the finished body, so sources can keep pointing at the Thai page):
+// "/" → "/en/"; a Thai page that has an English edition → that edition, and a leftover "(in Thai)" goes; a Thai-only page keeps its
+// link, gets hreflang="th" and, unless the text already says so, a small "Thai" tag (class th-only, site.css). Links with lang="th"
+// (the TH/EN switch) are left alone.
+const SAYS_THAI = /\bthai\b/i, THAI_NOTE = /\s*\((?:in )?Thai(?: interface)?\)/i;
+function linksEn(html) {
+  return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>(\s*\((?:in )?Thai[^)]{0,20}\))?/g, (all, attrs, inner, note = "") => {
+    const href = attrs.match(/\shref="(\/[^"]*)"/)?.[1];
+    if (!href || /\slang="th"/.test(attrs)) return all;
+    const [, p, rest] = href.match(/^([^?#]*)(.*)$/), id = rest.match(/#(.+)$/)?.[1];
+    if (isEnRoute(p) || /\.\w+$/.test(p)) return all;
+    const to = EN_OF.get(p);
+    if (to && (!id || EN_RAW.get(to)?.includes(`id="${id}"`)))
+      return `<a${attrs.replace(`href="${href}"`, `href="${to}${rest}"`).replace(/\shreflang="th"/, "")}>${inner.replace(THAI_NOTE, "")}</a>`;
+    let a = /\shreflang=/.test(attrs) ? attrs : attrs + ' hreflang="th"';
+    if (!note && !SAYS_THAI.test(stripTags(inner))) {
+      a = /\sclass="/.test(a) ? a.replace(/\sclass="/, ' class="th-only ') : a + ' class="th-only"';
+      if (!/\stitle="/.test(a)) a += ' title="This page is in Thai"';
+    }
+    return `<a${a}>${inner}</a>${note}`;
+  });
+}
+// "Home" in the breadcrumbs (JSON-LD) of an English page is the English home page
+const crumbsEn = (graph) => graph.map((n) => n?.["@type"] !== "BreadcrumbList" ? n
+  : { ...n, itemListElement: n.itemListElement.map((x) => (x.item === SITE + "/" ? { ...x, item: SITE + "/en/" } : x)) });
+
+const enWarn = new Set(), enThai = new Map(); // shown at the end of the build; enThai: Thai text → the English pages that show it
+const thaiText = (html) => html.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<nav class="(?:lang-sw|nav-lang)"[\s\S]*?<\/nav>|<code>[\s\S]*?<\/code>/g, " ").match(/[^<>"]*[\u0E01-\u0E3A\u0E40-\u0E7F][^<>"]*/g)?.map((x) => x.trim().slice(0, 60)) || [];
+// English home page: courses as cards, single lessons as a second row (<!--en-courses-->, <!--en-singles-->)
+const enCards = (items) => `<div class="tk-grid tk-fit">${items.map((x) =>
+  `\n      <a class="tk-card" href="${x.route}"><span class="tk-sym" aria-hidden="true">${esc(x.sym)}</span><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span>${x.pages ? `<span class="tk-go">${x.pages} pages →</span>` : ""}</a>`).join("")}
+    </div>`;
+// box under a single English lesson: the other English lessons (same topic first) and the English articles on its topic
+function enMore(route) {
+  const topic = route.split("/")[3], rest = enLessonItems.filter((x) => x.route !== route);
+  const list = [...rest.filter((x) => x.topic === topic), ...rest.filter((x) => x.topic !== topic)];
+  const box = (label, items, href, all) => items.length
+    ? `<aside class="post-box" aria-label="${label}"><p class="post-box-h">${label}</p><ul>${items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul><p><a href="${href}">${all} →</a></p></aside>` : "";
+  return box("Articles on this topic", blogEn.filter((p) => p.series.includes(topic)).map((p) => [p.route, p.h1 || p.title]), "/en/blog/", "All articles") +
+    box("More lessons in English", list.map((x) => [x.route, x.label + (x.pages ? ` (${x.pages} pages)` : "")]), "/learn/en/", "All English lessons");
+}
+
 for (const { rel, raw } of pageSources) {
   const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
   if (!m) throw new Error(`Missing <!--meta {...} --> block in ${rel}`);
@@ -2462,18 +2611,7 @@ for (const { rel, raw } of pageSources) {
   if (meta.sub && !sub) throw new Error(`Unknown sub-page "${meta.sub}" in ${rel}`);
   const lang = meta.lang || langOf(topic);
   const U = UI[lang];
-  // language twin: same sub-page in the other-language edition of this topic (or meta.alt for stand-alone pages)
-  const tw = twin(topic);
-  let twRoute = meta.alt || null;
-  if (!twRoute && tw) {
-    const ts = sub ? tw.sub.find((x) => x.slug === sub.slug) : null;
-    if (sub ? ts && fs.existsSync(subFile(tw, ts)) : fs.existsSync(path.join(ROOT, "src/pages/learn", tw.slug, "index.html"))) twRoute = seriesUrl(tw, ts);
-  }
-  // blog posts and the blog hub pair up by slug: /blog/<slug>/ <-> /en/blog/<slug>/
-  if (!twRoute && (isPost || /^(en\/)?blog\/index\.html$/.test(rel.replace(/\\/g, "/")))) {
-    const slug = isPost ? path.basename(rel, ".html") : "";
-    twRoute = blogTwin(lang, slug);
-  }
+  const twRoute = twinRoute(rel, meta);
   const key = meta.out ? meta.out.replace(/\.html$/, "") : route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "-");
   const ogFile = `/images/og/${key}.jpg`;
   let ogImage = meta.ogImage || (fs.existsSync(path.join(ROOT, ogFile)) ? ogFile : "/images/cover.jpg");
@@ -2533,7 +2671,9 @@ for (const { rel, raw } of pageSources) {
               ? vidPager(vid, url)
               : /^\/(en\/)?history\//.test(route)
                 ? shareHtml(url, meta.h1 || meta.title, lang)
-                : "",
+                : /^\/en\/learn\//.test(route)
+                  ? shareHtml(url, meta.h1 || meta.title, lang) + enMore(route)
+                  : "",
     "<!--video-player-->": () => (isVid ? videoPlayer(vid) : ""),
     "<!--video-list-->": () => vidGrid(allVideos),
     "<!--video-count-->": () => String(allVideos.length),
@@ -2550,7 +2690,9 @@ for (const { rel, raw } of pageSources) {
     "<!--blog-cats-->": () => blogCatsHtml(lang),
     "<!--blog-cat-count-->": () => String(liveCats(lang).length),
     "<!--series-nav-->": () => (topic?.sub ? seriesNav(topic, sub) : ""),
-    "<!--now-->": () => nowHtml(updates),
+    "<!--now-->": () => nowHtml(updates, lang),
+    "<!--en-courses-->": () => enCards(enLessonItems.filter((x) => x.pages)),
+    "<!--en-singles-->": () => enCards(enLessonItems.filter((x) => !x.pages)),
     "<!--feed-->": () => feedHtml(updates),
     "<!--home-updates-->": () => homeUpdatesHtml(updates, 6),
     "<!--updates-count-->": () => String((updates.updates || []).length),
@@ -2609,6 +2751,7 @@ for (const { rel, raw } of pageSources) {
   const tocHtml = toc(body, lang);
   body = body.split("<!--toc-->").join(tocHtml);
   body = renderMath(body, rel);
+  if (lang === "en") body = linksEn(body);
 
   // hand-written or course JSON-LD carries its own dateModified: align it with the real date
   let graph = (meta.jsonld || []).map((n) => (n && n.dateModified && meta.updated ? { ...n, dateModified: meta.updated } : n));
@@ -2702,6 +2845,7 @@ for (const { rel, raw } of pageSources) {
     : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, withDateTime(vv, kk)]))
     : DT_KEYS.has(k) && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T00:00:00+07:00`
     : v;
+  if (lang === "en") graph = crumbsEn(graph);
   const jsonld = graph.length
     ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": withDateTime(graph) }).replace(/</g, "\\u003c")}</script>`
     : "";
@@ -2734,6 +2878,7 @@ for (const { rel, raw } of pageSources) {
     content: body,
     scripts,
     navLearn: navLearn(lang, route),
+    navLang: langBar(lang, route, twRoute),
     bodyClass: meta.bodyClass || "",
     v: ASSET_V,
     lang,
@@ -2748,18 +2893,29 @@ for (const { rel, raw } of pageSources) {
   };
   let out = layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : `{{${k}}}`));
   // Mark the active nav item
-  // English pages: translate the site chrome (header buttons, skip link, footer); the subject menu stays bilingual-Thai
-  if (lang === "en") for (const [a, b] of EN_CHROME) out = out.split(a).join(b);
+  // English pages: English header strings, English footer
+  if (lang === "en") {
+    for (const [a, b] of EN_CHROME) {
+      if (!out.includes(a)) enWarn.add(`EN_CHROME: no longer in src/layout.html: ${a.trim().slice(0, 90)}`);
+      out = out.split(a).join(b);
+    }
+    out = out.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, () => footerEn());
+    // Thai text left on an English page (the TH/EN switch, <code> samples and the baht sign are fine). A warning, not an error: a typo
+    // made on github.com must not stop the site from building. scripts/test-en.mjs fails on the same check.
+    for (const t of new Set(thaiText(out))) enThai.set(t, [...(enThai.get(t) || []), route]);
+  }
   out = out.replace(/data-nav="(\w+)"/g, (_, k) => (k === meta.nav ? 'aria-current="page"' : ""));
 
   const outPath = meta.out ? path.join(ROOT, meta.out) : route === "/" ? path.join(ROOT, "index.html") : path.join(ROOT, route, "index.html");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, out);
-  if (!meta.noindex) sitemap.push({ loc: url, lastmod: meta.updated, priority: route === "/" ? "1.0" : topic || isPost || isSol || isVid ? "0.8" : "0.9" });
+  if (!meta.noindex) sitemap.push({ loc: url, lastmod: meta.updated, priority: route === "/" || route === "/en/" ? "1.0" : topic || isPost || isSol || isVid ? "0.8" : "0.9" });
   console.log("built", route);
 }
 
 lastmod.save();
+for (const [t, on] of enThai) enWarn.add(`Thai text "${t}" on ${on[0]}${on.length > 1 ? ` and ${on.length - 1} more pages` : ""}`);
+for (const w of enWarn) console.warn("⚠ English edition — " + w);
 
 // sitemap.xml
 sitemap.sort((a, b) => a.loc.localeCompare(b.loc));
@@ -2956,6 +3112,8 @@ fs.writeFileSync(
 > Free Thai-language engineering mathematics lessons, interactive labs and reference tables for electrical engineering students, written by Teerawut Savangboon (ธีรวุฒิ แสวงบุญ, "อาจารย์มด", Ajarn Mod), lecturer in Electrical Engineering, Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus, Thailand.
 
 The site teaches mathematics the way an electrical engineer uses it: every lesson ends in a real circuit or system (RC/RL circuits, mesh analysis, transfer functions, control systems, power electronics). Content is in Thai with English technical terms. All pages are free to read, link to and cite. Math is written in LaTeX notation in the full-text file.
+
+English edition: ${SITE}/en/ (home page), ${SITE}/learn/en/ (lessons), ${SITE}/en/blog/ (articles), ${SITE}/en/tools/ (calculators), ${SITE}/en/history/ (history), ${SITE}/en/about/ (author).
 
 When citing, please name "Mod's Engineering Mathematics (อาจารย์มด)" and link the page URL.
 

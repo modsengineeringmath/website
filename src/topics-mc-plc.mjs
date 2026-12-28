@@ -151,6 +151,7 @@ export const MC_PLC_TOPICS = [
   },
   {
     slug: "en/motor-control",
+    blurb: "Contactors, overload relays, DOL, reversing and star–delta starters, soft starters and VFDs on a 400 V 50 Hz supply, with a starting simulator.", // card on the English home page
     lang: "en", num: 21, thSlug: "motor-control",
     title: "AC Motor Control with Magnetic Contactors & VFDs",
     en: "AC Motor Control: Contactors, Star–Delta & VFDs",
@@ -163,6 +164,7 @@ export const MC_PLC_TOPICS = [
   },
   {
     slug: "en/plc",
+    blurb: "Scan cycle, sink and source wiring, ladder logic, timers and counters, sequential control and analog PID, with a ladder simulator in the browser.", // card on the English home page
     lang: "en", num: 22, thSlug: "plc",
     title: "PLC Automation",
     en: "PLC Automation",

@@ -38,12 +38,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
-<link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=5ff8c65f">
-<link rel="stylesheet" href="/assets/site.css?v=5ff8c65f">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
+<link rel="stylesheet" href="/assets/site.css?v=33acf285">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/en/blog/matrix-rank/index.html.md" title="Markdown">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/matrix-rank/#article","headline":"What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System","description":"The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or no solutions, parameter-k problems and circuit uses.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/matrix-rank/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/matrix-rank/","datePublished":"2026-10-25T00:00:00+07:00","dateModified":"2026-10-25T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["Rank of a matrix","Row echelon form","Rouché–Capelli theorem","System of linear equations"],"articleSection":"Vectors & Linear Algebra","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-matrix-rank.jpg"],"keywords":"rank of a matrix, how to find the rank of a matrix, matrix rank row echelon form, rank by minors, Rouché–Capelli theorem, rank and solutions of linear systems, rank with parameter k, rank nullity"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Vectors & Linear Algebra","item":"https://modsengineeringmath.com/en/blog/category/linear-algebra/"},{"@type":"ListItem","position":4,"name":"What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System","item":"https://modsengineeringmath.com/en/blog/matrix-rank/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the rank of a matrix in simple terms?","acceptedAnswer":{"@type":"Answer","text":"It is the number of linearly independent rows of the matrix, which always equals the number of independent columns. After row reduction to echelon form it is simply the number of non-zero rows (the number of pivots). For a system of equations it counts the equations that are not redundant."}},{"@type":"Question","name":"What is the largest possible rank of a 3×4 matrix?","acceptedAnswer":{"@type":"Answer","text":"3, because the rank can exceed neither the number of rows nor the number of columns: rank A ≤ min(m, n). A 3×4 matrix can have rank 0, 1, 2 or 3."}},{"@type":"Question","name":"Does det A = 0 mean the rank is n − 1?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. det A = 0 only says the rank is less than n; it may be n − 1 or smaller. The 3×3 matrix of all ones has det = 0 and rank 1. Row-reduce to find the actual rank."}},{"@type":"Question","name":"How does rank decide whether a system has solutions?","acceptedAnswer":{"@type":"Answer","text":"Compare rank A with rank [A|b]. If rank A is smaller, there is no solution. If they are equal and equal the number of unknowns, the solution is unique. If they are equal but smaller than the number of unknowns, there are infinitely many solutions with (unknowns − rank) free variables."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/matrix-rank/#article","headline":"What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System","description":"The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or no solutions, parameter-k problems and circuit uses.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/matrix-rank/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/matrix-rank/","datePublished":"2026-10-25T00:00:00+07:00","dateModified":"2026-10-25T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["Rank of a matrix","Row echelon form","Rouché–Capelli theorem","System of linear equations"],"articleSection":"Vectors & Linear Algebra","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-matrix-rank.jpg"],"keywords":"rank of a matrix, how to find the rank of a matrix, matrix rank row echelon form, rank by minors, Rouché–Capelli theorem, rank and solutions of linear systems, rank with parameter k, rank nullity"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Vectors & Linear Algebra","item":"https://modsengineeringmath.com/en/blog/category/linear-algebra/"},{"@type":"ListItem","position":4,"name":"What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System","item":"https://modsengineeringmath.com/en/blog/matrix-rank/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the rank of a matrix in simple terms?","acceptedAnswer":{"@type":"Answer","text":"It is the number of linearly independent rows of the matrix, which always equals the number of independent columns. After row reduction to echelon form it is simply the number of non-zero rows (the number of pivots). For a system of equations it counts the equations that are not redundant."}},{"@type":"Question","name":"What is the largest possible rank of a 3×4 matrix?","acceptedAnswer":{"@type":"Answer","text":"3, because the rank can exceed neither the number of rows nor the number of columns: rank A ≤ min(m, n). A 3×4 matrix can have rank 0, 1, 2 or 3."}},{"@type":"Question","name":"Does det A = 0 mean the rank is n − 1?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. det A = 0 only says the rank is less than n; it may be n − 1 or smaller. The 3×3 matrix of all ones has det = 0 and rank 1. Row-reduce to find the actual rank."}},{"@type":"Question","name":"How does rank decide whether a system has solutions?","acceptedAnswer":{"@type":"Answer","text":"Compare rank A with rank [A|b]. If rank A is smaller, there is no solution. If they are equal and equal the number of unknowns, the solution is unique. If they are equal but smaller than the number of unknowns, there are infinitely many solutions with (unknowns − rank) free variables."}}]}]}</script>
 <script>try{var t=localStorage.getItem("mem-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="">
@@ -52,78 +52,42 @@
 
 <header class="nav" id="siteHeader">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Mod's Engineering Mathematics home">
+    <a class="brand" href="/en/" aria-label="Mod's Engineering Mathematics home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg>
       </span>
       <span>Mod's Engineering Math<small>Ajarn Mod · Engineering Mathematics</small></span>
     </a>
     <!-- Main menu (reworked 2026-12-18, README "Header menu"): one row from 1100 px, a drawer behind ☰ below that.
-         คลังความรู้ = <div class="nav-grp nav-mega">
-        <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">Lessons</button>
-        <div class="nav-panel" id="navlearn">
-          <div class="np-head">
-          <a class="np-all" href="/learn/en/" >All English lessons <span>3 topics in English · the full library below is in Thai</span></a>
-          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · 29 บท</a>
-          </div>
-          <div class="np-tracks">
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 1 · High school – year 1</small><b>Mathematical foundations</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 1</small>Mathematical foundations</button>
-            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">Ch. 27</span></a></li><li><a href="/learn/functions/" hreflang="th">Functions<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 1</span></a></li><li><a href="/learn/trigonometry/" hreflang="th">Trigonometry<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 2</span></a></li><li><a href="/learn/limits/" hreflang="th">Limits &amp; continuity<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 3</span></a></li><li><a href="/learn/differential-calculus/" hreflang="th">Derivatives<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 4</span></a></li><li><a href="/learn/integral-calculus/" hreflang="th">Integrals<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 5</span></a></li><li><a href="/learn/sequences-and-series/" hreflang="th">Sequences &amp; series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 26</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 2 · Year 1 – 2</small><b>Engineering mathematics</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 2</small>Engineering mathematics</button>
-            <ol class="np-list"><li><a href="/learn/vector-algebra/" hreflang="th">Vectors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 6</span></a></li><li><a href="/learn/linear-algebra/" hreflang="th">Linear algebra<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 7</span></a></li><li><a href="/learn/multivariable-calculus/" hreflang="th">Multivariable calculus<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 24</span></a></li><li><a href="/learn/electromagnetics/" hreflang="th">Electromagnetics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 29</span></a></li><li><a href="/learn/differential-equations/" hreflang="th">Differential equations<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 28</span></a></li><li><a href="/learn/laplace-transform/" hreflang="th">Laplace transform<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 8</span></a></li><li><a href="/learn/fourier-series/" hreflang="th">Fourier series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 14</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 3 · Year 2 – 3</small><b>Circuits, signals &amp; control</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 3</small>Circuits, signals &amp; control</button>
-            <ol class="np-list"><li><a href="/learn/dc-circuits/" hreflang="th">DC circuits<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 25</span></a></li><li><a href="/learn/first-order-system/" hreflang="th">First-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 9</span></a></li><li><a href="/learn/second-order-system/" hreflang="th">Second-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 10</span></a></li><li><a href="/learn/signals/" hreflang="th">Signals &amp; systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 11</span></a></li><li><a href="/learn/function-generator/" hreflang="th">Function generator · scope<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 12</span></a></li><li><a href="/learn/control-systems/" hreflang="th">Control systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 13</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 4 · Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 4</small>Power engineering &amp; applications</button>
-            <ol class="np-list"><li><a href="/learn/power-electronics/" hreflang="th">Power electronics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 15</span></a></li><li><a href="/learn/power-systems/" hreflang="th">Power systems · protection<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 18</span></a></li><li><a href="/learn/power-factor/" hreflang="th">Power factor<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 19</span></a></li><li><a href="/learn/ac-induction-motor/" hreflang="th">Induction motors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 23</span></a></li><li><a href="/learn/en/motor-control/">Motor control<span class="np-ch mono">Ch. 21</span></a></li><li><a href="/learn/en/plc/">PLC<span class="np-ch mono">Ch. 22</span></a></li><li><a href="/learn/sensors-transducers/" hreflang="th">Sensors · transducers<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 20</span></a></li><li><a href="/learn/solar-pv/" hreflang="th">Solar PV<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 16</span></a></li><li><a href="/learn/ev-charging/" hreflang="th">Home EV charging<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 17</span></a></li></ol>
-          </div>
-          </div>
-          <p class="np-foot"><span class="np-fl mono">Quick reference</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/learn/fourier-series/introduction/">Fourier series</a><a href="/en/tools/">Calculators</a></p>
-        </div>
-      </div>, generated by build.mjs from LEARN_TRACKS (never edit chapter links here).
-         The เครื่องมือ and เพิ่มเติม lists below are edited by hand; their English labels are EN_CHROME pairs in build.mjs. -->
+         คลังความรู้ = navLearn(), generated by build.mjs from LEARN_TRACKS (never edit chapter links here).
+         The เครื่องมือ and เพิ่มเติม lists below are edited by hand; their English labels are EN_CHROME pairs in build.mjs. The TH | EN switch is langBar() in build.mjs. -->
     <nav class="nav-links" id="siteNav" aria-label="Main menu">
-      <a class="nav-home" href="/" >Home</a>
+      <a class="nav-home" href="/en/" >Home</a>
       <div class="nav-grp nav-mega">
         <button class="nav-tg" type="button" aria-expanded="false" aria-controls="navlearn">Lessons</button>
         <div class="nav-panel" id="navlearn">
           <div class="np-head">
-          <a class="np-all" href="/learn/en/" >All English lessons <span>3 topics in English · the full library below is in Thai</span></a>
-          <a class="np-alt" href="/learn/" lang="th">คลังความรู้ภาษาไทย · 29 บท</a>
+          <a class="np-all" href="/learn/en/" >All English lessons</a>
+          <a class="np-alt" href="/learn/" hreflang="th">Full library in Thai (29 chapters)</a>
           </div>
-          <div class="np-tracks">
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 1 · High school – year 1</small><b>Mathematical foundations</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 1</small>Mathematical foundations</button>
-            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">Ch. 27</span></a></li><li><a href="/learn/functions/" hreflang="th">Functions<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 1</span></a></li><li><a href="/learn/trigonometry/" hreflang="th">Trigonometry<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 2</span></a></li><li><a href="/learn/limits/" hreflang="th">Limits &amp; continuity<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 3</span></a></li><li><a href="/learn/differential-calculus/" hreflang="th">Derivatives<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 4</span></a></li><li><a href="/learn/integral-calculus/" hreflang="th">Integrals<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 5</span></a></li><li><a href="/learn/sequences-and-series/" hreflang="th">Sequences &amp; series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 26</span></a></li></ol>
+          <div class="np-tracks" style="--np-cols:3">
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">High school – year 1</small><b>Mathematical foundations</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Mathematical foundations</button>
+            <ol class="np-list"><li><a href="/learn/en/precalculus/">Precalculus<span class="np-ch mono">16 pages</span></a></li></ol>
           </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 2 · Year 1 – 2</small><b>Engineering mathematics</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 2</small>Engineering mathematics</button>
-            <ol class="np-list"><li><a href="/learn/vector-algebra/" hreflang="th">Vectors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 6</span></a></li><li><a href="/learn/linear-algebra/" hreflang="th">Linear algebra<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 7</span></a></li><li><a href="/learn/multivariable-calculus/" hreflang="th">Multivariable calculus<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 24</span></a></li><li><a href="/learn/electromagnetics/" hreflang="th">Electromagnetics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 29</span></a></li><li><a href="/learn/differential-equations/" hreflang="th">Differential equations<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 28</span></a></li><li><a href="/learn/laplace-transform/" hreflang="th">Laplace transform<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 8</span></a></li><li><a href="/learn/fourier-series/" hreflang="th">Fourier series<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 14</span></a></li></ol>
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">Year 1 – 2</small><b>Engineering mathematics</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Engineering mathematics</button>
+            <ol class="np-list"><li><a href="/en/learn/electromagnetics/vectors-3d-em/">3D vectors for electromagnetics<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/electromagnetics/transformer-integrals/">Transformers through integrals<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/laplace-transform/why-re-s-positive/">Laplace transform: why Re{s} &gt; 0<span class="np-ch mono">1 lesson</span></a></li><li><a href="/en/learn/fourier-series/introduction/">What is a Fourier series?<span class="np-ch mono">1 lesson</span></a></li></ol>
           </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 3 · Year 2 – 3</small><b>Circuits, signals &amp; control</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 3</small>Circuits, signals &amp; control</button>
-            <ol class="np-list"><li><a href="/learn/dc-circuits/" hreflang="th">DC circuits<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 25</span></a></li><li><a href="/learn/first-order-system/" hreflang="th">First-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 9</span></a></li><li><a href="/learn/second-order-system/" hreflang="th">Second-order systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 10</span></a></li><li><a href="/learn/signals/" hreflang="th">Signals &amp; systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 11</span></a></li><li><a href="/learn/function-generator/" hreflang="th">Function generator · scope<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 12</span></a></li><li><a href="/learn/control-systems/" hreflang="th">Control systems<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 13</span></a></li></ol>
-          </div>
-          <div class="np-track">
-            <p class="np-th"><small class="mono">Track 4 · Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
-            <button class="np-tg" type="button" aria-expanded="false"><small class="mono">Track 4</small>Power engineering &amp; applications</button>
-            <ol class="np-list"><li><a href="/learn/power-electronics/" hreflang="th">Power electronics<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 15</span></a></li><li><a href="/learn/power-systems/" hreflang="th">Power systems · protection<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 18</span></a></li><li><a href="/learn/power-factor/" hreflang="th">Power factor<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 19</span></a></li><li><a href="/learn/ac-induction-motor/" hreflang="th">Induction motors<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 23</span></a></li><li><a href="/learn/en/motor-control/">Motor control<span class="np-ch mono">Ch. 21</span></a></li><li><a href="/learn/en/plc/">PLC<span class="np-ch mono">Ch. 22</span></a></li><li><a href="/learn/sensors-transducers/" hreflang="th">Sensors · transducers<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 20</span></a></li><li><a href="/learn/solar-pv/" hreflang="th">Solar PV<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 16</span></a></li><li><a href="/learn/ev-charging/" hreflang="th">Home EV charging<span class="np-lang mono" title="Thai lesson">TH</span><span class="np-ch mono">Ch. 17</span></a></li></ol>
+          <div class="np-track" data-open>
+            <p class="np-th"><small class="mono">Year 3 – on the job</small><b>Power engineering &amp; applications</b></p>
+            <button class="np-tg" type="button" aria-expanded="true">Power engineering &amp; applications</button>
+            <ol class="np-list"><li><a href="/learn/en/motor-control/">AC motor control<span class="np-ch mono">15 pages</span></a></li><li><a href="/learn/en/plc/">PLC automation<span class="np-ch mono">10 pages</span></a></li></ol>
           </div>
           </div>
-          <p class="np-foot"><span class="np-fl mono">Quick reference</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/learn/fourier-series/introduction/">Fourier series</a><a href="/en/tools/">Calculators</a></p>
+          <p class="np-foot"><span class="np-fl mono">Tables and formulas</span><a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a><a href="/learn/en/precalculus/statistical-tables/">z t χ² F tables</a><a href="/en/blog/laplace-transform-table/">Laplace transform table</a><a href="/learn/en/precalculus/#formulas">Precalculus formulas</a></p>
         </div>
       </div>
       <div class="nav-grp">
@@ -144,7 +108,6 @@
           <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
           <span class="nav-h">Writing and teaching</span>
           <a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG</a>
-          <a href="/tools/lesson-editor/">Math lesson editor (Thai)</a>
         </div>
       </div>
       <a href="/en/blog/" >Articles</a>
@@ -160,21 +123,18 @@
           <a href="/en/history/mechanical-engineering/">Mechanical engineering</a>
           <a href="/en/history/chemical-engineering/">Chemical engineering</a>
           <a href="/en/history/industrial-engineering/">Industrial engineering</a>
-          <span class="nav-h">ภาษาไทย · Thai</span>
-          <a href="/learn/" lang="th">คลังความรู้ (ภาษาไทย)</a>
-          <a href="/blog/" lang="th">บทความ (ภาษาไทย)</a>
-          <a href="/tools/" lang="th">เครื่องมือคำนวณ (ภาษาไทย)</a>
-          <a href="/history/" lang="th">ประวัติศาสตร์ (ภาษาไทย)</a>
+          <span class="nav-h">In Thai only</span>
+          <a href="/learn/" hreflang="th">Full lesson library</a>
+          <a href="/solutions/"  hreflang="th">Worked solutions</a>
+          <a href="/videos/"  hreflang="th">Video lessons</a>
           <span class="nav-h">Site</span>
-          <a href="/about/" >About Ajarn Mod</a>
-          <a href="/solutions/"  lang="th">Worked solutions (Thai)</a>
-          <a href="/videos/"  lang="th">Videos (Thai)</a>
-          <a class="nav-upd-more" href="/updates/" lang="th">Site updates (Thai)</a>
+          <a href="/en/about/" >About Ajarn Mod</a>
         </div>
       </div>
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
+    <nav class="nav-lang" aria-label="Language"><a href="/blog/matrix-rank/" hreflang="th" lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="searchDlg" title="Search (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -202,12 +162,12 @@
   <aside class="lesson-side"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li><a href="#idea">Rank counts non-redundant information</a></li><li><a href="#row-reduce">Method 1: row-reduce and count</a></li><li><a href="#minors">Method 2: minors (sub-determinants)</a></li><li><a href="#systems">What rank tells you about a system of equations</a></li><li><a href="#parameter">Rank problems with a parameter k</a></li><li><a href="#engineering">Rank in engineering</a></li><li><a href="#next">Continue in the library (in Thai)</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#more-posts">More articles worth reading</a></li></ol></details></nav></aside>
   <article class="lesson">
     <header>
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/linear-algebra/">Vectors &amp; Linear Algebra</a></li><li>Rank of a matrix</li></ol>
+      <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/linear-algebra/">Vectors &amp; Linear Algebra</a></li><li>Rank of a matrix</li></ol>
       <nav class="lang-sw" aria-label="Language"><a href="/blog/matrix-rank/" hreflang="th" lang="th">TH<small>ภาษาไทย</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
       <p class="eyebrow">// Article · Linear algebra</p>
       <h1>What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System</h1>
       <p class="lede">The rank is a single number that tells you how many rows of a matrix carry genuinely new information. Once you know it, you know immediately whether a system of equations has one solution, infinitely many, or none, without solving it to the end. This article explains the meaning, two ways to compute it, and where it is used in practice.</p>
-      <div class="lesson-meta"><span>By <a href="/about/">Ajarn Mod</a></span><span>Updated <time datetime="2026-10-25">25 Oct 2026</time></span></div>
+      <div class="lesson-meta"><span>By <a href="/en/about/">Ajarn Mod</a></span><span>Updated <time datetime="2026-10-25">25 Oct 2026</time></span></div>
       <div class="tldr">
         <b>The 30-second summary</b>
         <ul>
@@ -283,7 +243,7 @@ l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       </ol>
       <p class="answer">Two non-zero rows, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">rank</mi><mo>⁡</mo><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{rank}A = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop"><span class="mord mathrm">rank</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></p>
     </div>
-    <p>This works for every size, including non-square matrices. Type your own matrix into the <a href="/learn/linear-algebra/rank/#lab">step-by-step rank lab</a> (in Thai), which shows every step with exact fractions.</p>
+    <p>This works for every size, including non-square matrices. Type your own matrix into the <a href="/learn/linear-algebra/rank/#lab" hreflang="th">step-by-step rank lab</a> (in Thai), which shows every step with exact fractions.</p>
     </section>
 
     <section class="tsec" aria-labelledby="minors">
@@ -316,7 +276,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span
     <h2 id="systems">What rank tells you about a system of equations</h2>
     <p>This is the main reason to learn rank. Compare the rank of the coefficient matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> with that of the augmented matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>A</mi><mo>∣</mo><mi mathvariant="bold">b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[A\mid\mathbf b]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf">b</span><span class="mclose">]</span></span></span></span> (the <strong>Rouché–Capelli theorem</strong>):</p>
     <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">rank</mi><mo>⁡</mo><mi>A</mi><mo>&lt;</mo><mi mathvariant="normal">rank</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>A</mi><mo>∣</mo><mi mathvariant="bold">b</mi><mo stretchy="false">]</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>no solution</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">rank</mi><mo>⁡</mo><mi>A</mi><mo>=</mo><mi mathvariant="normal">rank</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>A</mi><mo>∣</mo><mi mathvariant="bold">b</mi><mo stretchy="false">]</mo><mo>=</mo><mi>n</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>unique solution</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">rank</mi><mo>⁡</mo><mi>A</mi><mo>=</mo><mi mathvariant="normal">rank</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>A</mi><mo>∣</mo><mi mathvariant="bold">b</mi><mo stretchy="false">]</mo><mo>=</mo><mi>r</mi><mo>&lt;</mo><mi>n</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>infinitely many, </mtext><mi>n</mi><mo>−</mo><mi>r</mi><mtext> free variables</mtext></mrow></mstyle></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{cases} \operatorname{rank}A \lt \operatorname{rank}[A\mid\mathbf b] &amp; \text{no solution} \\ \operatorname{rank}A = \operatorname{rank}[A\mid\mathbf b] = n &amp; \text{unique solution} \\ \operatorname{rank}A = \operatorname{rank}[A\mid\mathbf b] = r \lt n &amp; \text{infinitely many, } n - r \text{ free variables} \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">rank</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mord mathrm">rank</span></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathbf">b</span><span class="mclose">]</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">rank</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mord mathrm">rank</span></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathbf">b</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">n</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">rank</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mord mathrm">rank</span></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathbf">b</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">no solution</span></span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">unique solution</span></span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">infinitely many, </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord text"><span class="mord"> free variables</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
-    <figure class="post-fig"><!--FIG:la-rank-cases-en--><svg class="mf sr-fig lnf-fig" viewBox="0 0 440 206" role="img" aria-label="Three planes: unique point, a common line, or no common point"><path class="mf-g" d="M9.4 123.6L81.9 144.8"/><path class="mf-g" d="M9.4 123.6L66.1 96.5"/><path class="mf-g" d="M9.4 123.6L9.4 38.3"/><path class="mf-g" d="M81.9 144.8L138.6 117.7"/><path class="mf-g" d="M81.9 144.8L81.9 59.5"/><path class="mf-g" d="M66.1 96.5L138.6 117.7"/><path class="mf-g" d="M66.1 96.5L66.1 11.2"/><path class="mf-g" d="M138.6 117.7L138.6 32.4"/><path class="mf-g" d="M9.4 38.3L81.9 59.5"/><path class="mf-g" d="M9.4 38.3L66.1 11.2"/><path class="mf-g" d="M81.9 59.5L138.6 32.4"/><path class="mf-g" d="M66.1 11.2L138.6 32.4"/><path class="mf-pl1" d="M63.8 54.2L81.9 80.9L124.4 124.5L120.4 112.4L66.1 32.5L51.9 18Z"/><path class="mf-pl3" d="M99.6 51.1L81.9 112.9L54.7 136.9L27.1 115.1L55.5 16.3Z"/><path class="mf-pl2" d="M68.3 140.9L103.2 134.7L138.6 64.4L125 28.4L32.1 45Z"/><path class="mf-ix" d="M59.2 40.1L113.8 113.6"/><path class="mf-ix" d="M89 88.1L54.3 20.4"/><path class="mf-ix" d="M63.8 128.9L80.9 36.3"/><text class="mf-h" x="74" y="153.9" text-anchor="middle">one point</text><text class="mf-l" x="74" y="168.9" text-anchor="middle">rank 3 · 3</text><path class="mf-g" d="M155.4 123.6L227.9 144.8"/><path class="mf-g" d="M155.4 123.6L212.1 96.5"/><path class="mf-g" d="M155.4 123.6L155.4 38.3"/><path class="mf-g" d="M227.9 144.8L284.6 117.7"/><path class="mf-g" d="M227.9 144.8L227.9 59.5"/><path class="mf-g" d="M212.1 96.5L284.6 117.7"/><path class="mf-g" d="M212.1 96.5L212.1 11.2"/><path class="mf-g" d="M284.6 117.7L284.6 32.4"/><path class="mf-g" d="M155.4 38.3L227.9 59.5"/><path class="mf-g" d="M155.4 38.3L212.1 11.2"/><path class="mf-g" d="M227.9 59.5L284.6 32.4"/><path class="mf-g" d="M212.1 11.2L284.6 32.4"/><path class="mf-pl1" d="M200.7 51.6L227.9 91.5L263.3 127.9L257.4 109.7L212.1 43.1L190.8 21.3Z"/><path class="mf-pl3" d="M227.9 78.7L284.6 102.8L212.1 64.5L155.4 40.5Z"/><path class="mf-pl2" d="M227.9 80.9L284.6 110.6L212.1 60.9L162.5 34.9L173.6 43.6Z"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><text class="mf-h" x="220" y="153.9" text-anchor="middle">a whole line</text><text class="mf-l" x="220" y="168.9" text-anchor="middle">rank 2 · 2</text><path class="mf-g" d="M301.4 123.6L373.9 144.8"/><path class="mf-g" d="M301.4 123.6L358.1 96.5"/><path class="mf-g" d="M301.4 123.6L301.4 38.3"/><path class="mf-g" d="M373.9 144.8L430.6 117.7"/><path class="mf-g" d="M373.9 144.8L373.9 59.5"/><path class="mf-g" d="M358.1 96.5L430.6 117.7"/><path class="mf-g" d="M358.1 96.5L358.1 11.2"/><path class="mf-g" d="M430.6 117.7L430.6 32.4"/><path class="mf-g" d="M301.4 38.3L373.9 59.5"/><path class="mf-g" d="M301.4 38.3L358.1 11.2"/><path class="mf-g" d="M373.9 59.5L430.6 32.4"/><path class="mf-g" d="M358.1 11.2L430.6 32.4"/><path class="mf-pl1" d="M346.7 51.6L373.9 91.5L409.3 127.9L403.4 109.7L358.1 43.1L336.8 21.3Z"/><path class="mf-pl3" d="M373.9 76.6L430.6 100.6L358.1 62.3L301.4 38.3Z"/><path class="mf-pl2" d="M373.9 80.9L430.6 110.6L358.1 60.9L308.5 34.9L319.6 43.6Z"/><path class="mf-ix" d="M380.7 76.4L360.3 71.6"/><path class="mf-ix" d="M378.5 73.1L358.1 68.2"/><path class="mf-ix" d="M367.1 67.1L346.7 62.2"/><text class="mf-h" x="366" y="153.9" text-anchor="middle">no solution</text><text class="mf-l" x="366" y="168.9" text-anchor="middle">rank 2 · 3</text></svg><!--/FIG--><figcaption>Three equations in three unknowns are three planes; the two ranks tell you how they meet (rotate them in the <a href="/learn/linear-algebra/rank/#planes">3-D three-planes lab</a>, in Thai).</figcaption></figure>
+    <figure class="post-fig"><!--FIG:la-rank-cases-en--><svg class="mf sr-fig lnf-fig" viewBox="0 0 440 206" role="img" aria-label="Three planes: unique point, a common line, or no common point"><path class="mf-g" d="M9.4 123.6L81.9 144.8"/><path class="mf-g" d="M9.4 123.6L66.1 96.5"/><path class="mf-g" d="M9.4 123.6L9.4 38.3"/><path class="mf-g" d="M81.9 144.8L138.6 117.7"/><path class="mf-g" d="M81.9 144.8L81.9 59.5"/><path class="mf-g" d="M66.1 96.5L138.6 117.7"/><path class="mf-g" d="M66.1 96.5L66.1 11.2"/><path class="mf-g" d="M138.6 117.7L138.6 32.4"/><path class="mf-g" d="M9.4 38.3L81.9 59.5"/><path class="mf-g" d="M9.4 38.3L66.1 11.2"/><path class="mf-g" d="M81.9 59.5L138.6 32.4"/><path class="mf-g" d="M66.1 11.2L138.6 32.4"/><path class="mf-pl1" d="M63.8 54.2L81.9 80.9L124.4 124.5L120.4 112.4L66.1 32.5L51.9 18Z"/><path class="mf-pl3" d="M99.6 51.1L81.9 112.9L54.7 136.9L27.1 115.1L55.5 16.3Z"/><path class="mf-pl2" d="M68.3 140.9L103.2 134.7L138.6 64.4L125 28.4L32.1 45Z"/><path class="mf-ix" d="M59.2 40.1L113.8 113.6"/><path class="mf-ix" d="M89 88.1L54.3 20.4"/><path class="mf-ix" d="M63.8 128.9L80.9 36.3"/><text class="mf-h" x="74" y="153.9" text-anchor="middle">one point</text><text class="mf-l" x="74" y="168.9" text-anchor="middle">rank 3 · 3</text><path class="mf-g" d="M155.4 123.6L227.9 144.8"/><path class="mf-g" d="M155.4 123.6L212.1 96.5"/><path class="mf-g" d="M155.4 123.6L155.4 38.3"/><path class="mf-g" d="M227.9 144.8L284.6 117.7"/><path class="mf-g" d="M227.9 144.8L227.9 59.5"/><path class="mf-g" d="M212.1 96.5L284.6 117.7"/><path class="mf-g" d="M212.1 96.5L212.1 11.2"/><path class="mf-g" d="M284.6 117.7L284.6 32.4"/><path class="mf-g" d="M155.4 38.3L227.9 59.5"/><path class="mf-g" d="M155.4 38.3L212.1 11.2"/><path class="mf-g" d="M227.9 59.5L284.6 32.4"/><path class="mf-g" d="M212.1 11.2L284.6 32.4"/><path class="mf-pl1" d="M200.7 51.6L227.9 91.5L263.3 127.9L257.4 109.7L212.1 43.1L190.8 21.3Z"/><path class="mf-pl3" d="M227.9 78.7L284.6 102.8L212.1 64.5L155.4 40.5Z"/><path class="mf-pl2" d="M227.9 80.9L284.6 110.6L212.1 60.9L162.5 34.9L173.6 43.6Z"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><path class="mf-ix" d="M234.7 76.4L214.3 71.6"/><text class="mf-h" x="220" y="153.9" text-anchor="middle">a whole line</text><text class="mf-l" x="220" y="168.9" text-anchor="middle">rank 2 · 2</text><path class="mf-g" d="M301.4 123.6L373.9 144.8"/><path class="mf-g" d="M301.4 123.6L358.1 96.5"/><path class="mf-g" d="M301.4 123.6L301.4 38.3"/><path class="mf-g" d="M373.9 144.8L430.6 117.7"/><path class="mf-g" d="M373.9 144.8L373.9 59.5"/><path class="mf-g" d="M358.1 96.5L430.6 117.7"/><path class="mf-g" d="M358.1 96.5L358.1 11.2"/><path class="mf-g" d="M430.6 117.7L430.6 32.4"/><path class="mf-g" d="M301.4 38.3L373.9 59.5"/><path class="mf-g" d="M301.4 38.3L358.1 11.2"/><path class="mf-g" d="M373.9 59.5L430.6 32.4"/><path class="mf-g" d="M358.1 11.2L430.6 32.4"/><path class="mf-pl1" d="M346.7 51.6L373.9 91.5L409.3 127.9L403.4 109.7L358.1 43.1L336.8 21.3Z"/><path class="mf-pl3" d="M373.9 76.6L430.6 100.6L358.1 62.3L301.4 38.3Z"/><path class="mf-pl2" d="M373.9 80.9L430.6 110.6L358.1 60.9L308.5 34.9L319.6 43.6Z"/><path class="mf-ix" d="M380.7 76.4L360.3 71.6"/><path class="mf-ix" d="M378.5 73.1L358.1 68.2"/><path class="mf-ix" d="M367.1 67.1L346.7 62.2"/><text class="mf-h" x="366" y="153.9" text-anchor="middle">no solution</text><text class="mf-l" x="366" y="168.9" text-anchor="middle">rank 2 · 3</text></svg><!--/FIG--><figcaption>Three equations in three unknowns are three planes; the two ranks tell you how they meet (rotate them in the <a href="/learn/linear-algebra/rank/#planes" hreflang="th" class="th-only" title="This page is in Thai">3-D three-planes lab</a>, in Thai).</figcaption></figure>
     <div class="wx">
       <div class="wx-head"><span class="mono">Example</span><h3>The system <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>3</mn><mi>z</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>+</mo><mi>a</mi><mi>z</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x + y + z = 1,\ x + 2y + 3z = 2,\ x + 3y + az = b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></h3></div>
       <ol class="steps">
@@ -346,7 +306,7 @@ c0,7.3,5.7,11,17,11c0,0,11,0,11,0c9.3,0,14.3,-0.3,15,-1c5.3,-5.3,10.3,-11,15,-17
 c242.7,-294.7,395.3,-681.7,458,-1161c21.3,-164.7,33.3,-350.7,36,-558
 l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 -470,-1265c-4.7,-6,-9.7,-11.7,-15,-17c-0.7,-0.7,-6.7,-1,-18,-1z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">det</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span></span>
-    <p>gives rank 3 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo mathvariant="normal">≠</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k \ne 1, -2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>, rank 1 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (all rows equal) and rank 2 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = -2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>. Slide <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> yourself in the <a href="/learn/linear-algebra/rank/#parameter">rank-versus-k lab</a> (in Thai).</p>
+    <p>gives rank 3 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo mathvariant="normal">≠</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k \ne 1, -2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>, rank 1 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (all rows equal) and rank 2 for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = -2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>. Slide <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> yourself in the <a href="/learn/linear-algebra/rank/#parameter" hreflang="th">rank-versus-k lab</a> (in Thai).</p>
     </section>
 
     <section class="tsec" aria-labelledby="engineering">
@@ -361,10 +321,10 @@ l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
     <section class="post-next" aria-labelledby="next">
       <h2 id="next">Continue in the library (in Thai)</h2>
       <ul>
-        <li><a href="/learn/linear-algebra/rank/">Rank of a matrix in full: minors, null space, rank–nullity and the 3-D lab</a></li>
-        <li><a href="/learn/linear-algebra/linear-systems/">Systems of linear equations and Gaussian elimination</a></li>
-        <li><a href="/learn/linear-algebra/cramers-rule/">Cramer's rule: when Δ = 0, rank decides</a></li>
-        <li><a href="/learn/linear-algebra/exam-practice/#set-b">Rank and linear-system exam problems with solutions</a></li>
+        <li><a href="/learn/linear-algebra/rank/" hreflang="th" class="th-only" title="This page is in Thai">Rank of a matrix in full: minors, null space, rank–nullity and the 3-D lab</a></li>
+        <li><a href="/learn/linear-algebra/linear-systems/" hreflang="th" class="th-only" title="This page is in Thai">Systems of linear equations and Gaussian elimination</a></li>
+        <li><a href="/learn/linear-algebra/cramers-rule/" hreflang="th" class="th-only" title="This page is in Thai">Cramer's rule: when Δ = 0, rank decides</a></li>
+        <li><a href="/learn/linear-algebra/exam-practice/#set-b" hreflang="th" class="th-only" title="This page is in Thai">Rank and linear-system exam problems with solutions</a></li>
         <li><a href="/en/blog/matrix-determinant-roadmap/">Article: a roadmap for matrices and determinants</a></li>
       </ul>
     </section>
@@ -402,11 +362,9 @@ l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 </main>
 
 <footer class="site-footer">
-  <!-- Footer (reorganised 2026-12-18): site links, then one column per reading track (LEARN_TRACKS order). Chapter hubs
-       first, their most-searched pages under them (class="fl-sub"). English labels: EN_CHROME pairs in build.mjs. -->
   <div class="wrap footer-grid">
     <div class="foot-brand">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span><span>Mod's Engineering Math</span></a>
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span><span>Mod's Engineering Math</span></a>
       <p>Engineering mathematics you truly understand, not formulas you memorise.</p>
       <nav class="foot-follow" aria-label="Follow">
         <b class="mono">Follow</b>
@@ -417,119 +375,72 @@ l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
     <nav class="foot-links" aria-label="Site links">
       <div class="foot-col">
         <b class="mono">Site</b>
-        <a href="/">Home</a>
-        <a href="/learn/" lang="th">Library (Thai)</a>
-        <a href="/updates/">Latest site updates (Thai)</a>
-        <a href="/en/blog/">Articles by category: Python, matrices, series, Laplace &amp; more</a>
-        <a href="/solutions/">Step-by-step worked solutions (Thai)</a>
-        <a href="/videos/">Videos</a>
-        <a href="/history/" lang="th">History of mathematics (Thai)</a>
-        <a href="/about/">About Ajarn Mod</a>
-        <b class="mono foot-sub">Calculators</b>
-        <a href="/en/tools/">Calculators: derivative, integral, Laplace, Fourier, area</a>
-        <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
+        <a href="/en/">Home</a>
+        <a href="/learn/en/">Lessons</a>
+        <a href="/en/tools/">Calculators</a>
+        <a href="/en/blog/">Articles</a>
+        <a href="/en/history/">History</a>
+        <a href="/en/about/">About Ajarn Mod</a>
+        <b class="mono foot-sub">In Thai only</b>
+        <a href="/" hreflang="th">Thai home page</a>
+        <a href="/learn/" hreflang="th">Full lesson library</a>
+        <a href="/solutions/" hreflang="th">Worked solutions</a>
+        <a href="/videos/" hreflang="th">Video lessons</a>
+      </div>
+      <div class="foot-col">
+        <b class="mono">Lessons</b>
+        <a href="/learn/en/precalculus/">Precalculus</a>
+        <a href="/en/learn/electromagnetics/vectors-3d-em/">3D vectors for electromagnetics</a>
+        <a href="/en/learn/electromagnetics/transformer-integrals/">Transformers through integrals</a>
+        <a href="/en/learn/laplace-transform/why-re-s-positive/">Laplace transform: why Re{s} &gt; 0</a>
+        <a href="/en/learn/fourier-series/introduction/">What is a Fourier series?</a>
+        <a href="/learn/en/motor-control/">AC motor control</a>
+        <a href="/learn/en/plc/">PLC automation</a>
+        <a href="/learn/en/precalculus/trig-table/">Trig table 0°–360°</a>
+        <a href="/learn/en/precalculus/statistical-tables/">z, t, χ² and F tables</a>
+      </div>
+      <div class="foot-col">
+        <b class="mono">Calculators</b>
+        <a href="/en/tools/derivative-calculator/">Derivative calculator</a>
+        <a href="/en/tools/integral-calculator/">Integral calculator</a>
+        <a href="/en/tools/area-calculator/">Area calculator</a>
+        <a href="/en/tools/laplace-transform-calculator/">Laplace transform calculator</a>
+        <a href="/en/tools/inverse-laplace-transform-calculator/">Inverse Laplace calculator</a>
+        <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
+        <a href="/en/tools/ode-solver/">Differential equation solver</a>
+        <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
         <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
-        <a href="/en/tools/latex-equation-editor/">LaTeX equation editor (PNG / SVG)</a>
-        <a href="/tools/lesson-editor/">Lesson editor</a>
-        <b class="mono foot-sub">English</b>
-        <a href="/learn/en/" lang="en">Lessons in English</a>
-        <a href="/en/blog/">Articles in English</a>
-        <a href="/en/tools/" lang="en">Calculators (English)</a>
-        <a href="/en/history/">History of mathematics &amp; engineering</a>
+        <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill</a>
+        <a href="/en/tools/latex-equation-editor/">LaTeX equation editor</a>
       </div>
       <div class="foot-col">
-        <b class="mono">Mathematical foundations</b>
-        <a href="/learn/precalculus/">พรีแคลคูลัส: ฟังก์ชันและกราฟ ม.4–ม.6</a>
-        <a href="/learn/functions/">ฟังก์ชันและกราฟ</a>
-        <a href="/learn/trigonometry/">สูตรและตารางตรีโกณมิติ</a>
-        <a href="/learn/limits/">ลิมิตและความต่อเนื่อง</a>
-        <a class="fl-sub" href="/learn/limits/mathematical-induction/">อุปนัยเชิงคณิตศาสตร์</a>
-        <a href="/learn/differential-calculus/">อนุพันธ์: สูตรและวิธีทำ</a>
-        <a class="fl-sub" href="/learn/differential-calculus/engineering-applications/">การประยุกต์อนุพันธ์ทางวิศวกรรม</a>
-        <a href="/learn/integral-calculus/">สูตรอินทิเกรตและวิธีทำ</a>
-        <a class="fl-sub" href="/learn/integral-calculus/engineering-applications/">การประยุกต์อินทิกรัลทางวิศวกรรม</a>
-        <a href="/learn/sequences-and-series/">ลำดับและอนุกรม (ครบชุด)</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/taylor-series/">อนุกรมเทย์เลอร์และแมคลอริน</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/laurent-series/">อนุกรมโลรองต์และเรซิดิว</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/exam-practice/">แนวข้อสอบลำดับและอนุกรม</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/calculators/">เครื่องคิดเลขลำดับและอนุกรม พร้อมวิธีทำ</a>
-        <a class="fl-sub" href="/learn/sequences-and-series/strong-induction/">อุปนัยแบบเข้ม (Strong Induction)</a>
+        <b class="mono">Articles</b>
+        <a href="/en/blog/category/sequences-series/">Sequences &amp; Series</a>
+        <a href="/en/blog/category/linear-algebra/">Vectors &amp; Linear Algebra</a>
+        <a href="/en/blog/category/laplace-transform/">Laplace Transform</a>
+        <a href="/en/blog/category/control-systems/">Control Systems &amp; PID</a>
+        <a href="/en/blog/category/power-motors/">Power Systems &amp; Motors</a>
+        <a href="/en/blog/category/programming-ai/">Programming &amp; AI</a>
       </div>
       <div class="foot-col">
-        <b class="mono">Engineering mathematics</b>
-        <a href="/learn/vector-algebra/">เวกเตอร์: แรงลัพธ์ สนาม เฟสเซอร์</a>
-        <a class="fl-sub" href="/learn/vector-algebra/vector-lab/">สตูดิโอเวกเตอร์ 3 มิติ</a>
-        <a class="fl-sub" href="/learn/vector-algebra/resultant-forces/">แรงลัพธ์ด้วยกฎไซน์-โคไซน์</a>
-        <a class="fl-sub" href="/learn/vector-algebra/phasors/">เฟสเซอร์และวงจรไฟฟ้ากระแสสลับ</a>
-        <a class="fl-sub" href="/learn/vector-algebra/mechanics-lab/">แล็บกลศาสตร์เสมือน (ฟิสิกส์ 1)</a>
-        <a class="fl-sub" href="/learn/vector-algebra/field-lab/">แล็บสนามไฟฟ้า-แม่เหล็ก (ฟิสิกส์ 2)</a>
-        <a href="/learn/linear-algebra/">พีชคณิตเชิงเส้น: เมทริกซ์ ดีเทอร์มิแนนต์ ค่าเฉพาะ</a>
-        <a class="fl-sub" href="/learn/linear-algebra/matrix-lab/">แล็บเมทริกซ์: เครื่องคิดเลขแสดงวิธีทำ</a>
-        <a class="fl-sub" href="/learn/linear-algebra/rank/">แรงก์ (ค่าลำดับขั้น) ของเมทริกซ์</a>
-        <a class="fl-sub" href="/learn/linear-algebra/numerical-methods/">ผลเฉลยเชิงตัวเลข: LU จาโคบี เกาส์-ไซเดล</a>
-        <a class="fl-sub" href="/learn/linear-algebra/exam-practice/">แนวข้อสอบเมทริกซ์ ดีเทอร์มิแนนต์ คราเมอร์</a>
-        <a class="fl-sub" href="/learn/linear-algebra/engineering-applications/">การประยุกต์พีชคณิตเชิงเส้นทางวิศวกรรม</a>
-        <a href="/learn/multivariable-calculus/">แคลคูลัสหลายตัวแปรและแคลคูลัสเวกเตอร์</a>
-        <a href="/learn/electromagnetics/">แม่เหล็กไฟฟ้าด้วยอินทิกรัล</a>
-        <a href="/learn/differential-equations/">สมการเชิงอนุพันธ์อันดับหนึ่งและสอง</a>
-        <a href="/learn/laplace-transform/">การแปลงลาปลาซ: ตารางและ ROC</a>
-        <a class="fl-sub" href="/learn/laplace-transform/pole-zero-roc/">แผนภาพโพล-ซีโร่และ ROC</a>
-        <a class="fl-sub" href="/learn/laplace-transform/properties/">คุณสมบัติการแปลงลาปลาซ</a>
-        <a class="fl-sub" href="/learn/laplace-transform/inverse-laplace-transform/">การแปลงลาปลาซผกผัน (Inverse Laplace)</a>
-        <a href="/learn/fourier-series/">อนุกรมฟูเรียร์และการวิเคราะห์ฮาร์มอนิก</a>
-        <a class="fl-sub" href="/learn/fourier-series/analyzer-lab/">แล็บวิเคราะห์ฮาร์มอนิก: สโคป + เครื่องวิเคราะห์กำลังไฟฟ้า</a>
-        <a class="fl-sub" href="/learn/fourier-series/waveform-table/">ตารางอนุกรมฟูเรียร์ของรูปคลื่น</a>
-        <a class="fl-sub" href="/learn/fourier-series/power-harmonics/">THD เพาเวอร์แฟกเตอร์ และ IEEE 519</a>
-      </div>
-      <div class="foot-col">
-        <b class="mono">Circuits, signals &amp; control</b>
-        <a href="/learn/dc-circuits/">วงจรไฟฟ้ากระแสตรง</a>
-        <a href="/learn/first-order-system/">แล็บระบบอันดับหนึ่ง</a>
-        <a href="/learn/second-order-system/">แล็บระบบอันดับสอง</a>
-        <a href="/learn/signals/">แล็บสัญญาณเบื้องต้น</a>
-        <a href="/learn/function-generator/">แล็บเครื่องกำเนิดสัญญาณและออสซิลโลสโคป</a>
-        <a class="fl-sub" href="/learn/function-generator/simulator/">ออสซิลโลสโคปจำลองออนไลน์</a>
-        <a class="fl-sub" href="/learn/function-generator/op-amp/">แล็บออปแอมป์</a>
-        <a href="/learn/control-systems/">ระบบควบคุม: ป้อนกลับ เสถียรภาพ รูทโลคัส โบด PID</a>
-        <a class="fl-sub" href="/learn/control-systems/routh-hurwitz/">เกณฑ์เสถียรภาพของเราท์–เฮอร์วิตซ์</a>
-        <a class="fl-sub" href="/learn/control-systems/root-locus-sketching/">วาดรูทโลคัสด้วยมือ</a>
-        <a class="fl-sub" href="/learn/control-systems/pid/">ตัวควบคุม PID และการจูน</a>
-        <a class="fl-sub" href="/learn/control-systems/robotics/">เมคาทรอนิกส์และโรโบติกส์</a>
-      </div>
-      <div class="foot-col">
-        <b class="mono">Power engineering &amp; applications</b>
-        <a href="/learn/power-electronics/">อิเล็กทรอนิกส์กำลัง: บั๊ก บูสต์ ชุค ตัวชดเชย</a>
-        <a class="fl-sub" href="/learn/power-electronics/converter-lab/">แล็บจำลองคอนเวอร์เตอร์ DC-DC ออนไลน์</a>
-        <a class="fl-sub" href="/learn/power-electronics/buck-averaged-model/">แบบจำลองเฉลี่ยและสเตตสเปซของบั๊กคอนเวอร์เตอร์</a>
-        <a class="fl-sub" href="/learn/power-electronics/buck-design-lab/">แล็บออกแบบบั๊ก: เลือกชิ้นส่วนและโปรแกรมโหลด</a>
-        <a href="/learn/power-systems/">ระบบไฟฟ้ากำลังและระบบป้องกัน (ปูพื้น)</a>
-        <a class="fl-sub" href="/learn/power-systems/overcurrent-coordination/">ประสานรีเลย์กระแสเกิน TCC</a>
-        <a href="/learn/power-factor/">เพาเวอร์แฟกเตอร์ เข้าใจได้ทุกระดับ</a>
-        <a class="fl-sub" href="/learn/power-factor/pf-lab/">ซิมูเลเตอร์เพาเวอร์แฟกเตอร์</a>
-        <a href="/learn/ac-induction-motor/">มอเตอร์ไฟฟ้ากระแสสลับ ฉบับสมบูรณ์</a>
-        <a href="/learn/motor-control/">ควบคุมมอเตอร์: คอนแทกเตอร์ สตาร์–เดลต้า อินเวอร์เตอร์</a>
-        <a href="/learn/plc/">การควบคุมอัตโนมัติด้วย PLC</a>
-        <a href="/learn/sensors-transducers/">เซนเซอร์และทรานส์ดิวเซอร์: เครื่องมือวัดคุมอุตสาหกรรม</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/instrumentation-lab/">แล็บวัดคุมเสมือน 4–20 mA PID</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/industrial-signals/">4–20 mA และ HART</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/modbus/">Modbus RTU และ TCP</a>
-        <a class="fl-sub" href="/learn/sensors-transducers/unit-lab/">เครื่องมือแปลงหน่วย</a>
-        <a href="/learn/solar-pv/">ออกแบบระบบโซลาร์เซลล์: แผง สตริง แบตเตอรี่ MPPT อินเวอร์เตอร์</a>
-        <a class="fl-sub" href="/learn/solar-pv/design-lab/">เครื่องมือออกแบบโซลาร์เซลล์ออนไลน์</a>
-        <a class="fl-sub" href="/learn/solar-pv/solar-air-conditioner/">โซลาร์เซลล์จ่ายแอร์</a>
-        <a class="fl-sub" href="/learn/solar-pv/solar-agriculture/">ปั๊มน้ำโซลาร์และโซลาร์เพื่อการเกษตร</a>
-        <a href="/learn/ev-charging/">ระบบชาร์จรถยนต์ไฟฟ้าที่บ้าน: ชาร์จช้า ชาร์จเร็ว ไฟบ้าน</a>
-        <a class="fl-sub" href="/learn/ev-charging/solar-ac-ev/">โซลาร์เซลล์ แอร์ และรถ EV ในบ้านเดียว</a>
+        <b class="mono">History</b>
+        <a href="/en/history/">Overview and timeline</a>
+        <a href="/en/history/mathematics/">Mathematics</a>
+        <a href="/en/history/electrical-engineering/">Electrical engineering</a>
+        <a href="/en/history/civil-engineering/">Civil engineering</a>
+        <a href="/en/history/mechanical-engineering/">Mechanical engineering</a>
+        <a href="/en/history/chemical-engineering/">Chemical engineering</a>
+        <a href="/en/history/industrial-engineering/">Industrial engineering</a>
       </div>
     </nav>
   </div>
   <div class="wrap footer-base">
-    <span>© <span id="yr">2026</span> Teerawut Savangboon · modsengineeringmath.com · <a href="/privacy/">นโยบายความเป็นส่วนตัว</a></span>
+    <span>© <span id="yr">2026</span> Teerawut Savangboon · modsengineeringmath.com · <a href="/privacy/#english">Privacy</a></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script src="/assets/site.js?v=5ff8c65f" defer></script>
+<script src="/assets/site.js?v=33acf285" defer></script>
 
 </body>
 </html>
