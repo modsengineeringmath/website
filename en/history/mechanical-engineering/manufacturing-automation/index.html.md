@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of manufacturing and automation: from the lathe to Industry 4.0
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mechanical Engineering · 4/4
 
 

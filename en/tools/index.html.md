@@ -3,16 +3,16 @@ title: "Calculators for Engineering Mathematics and Electrical Engineering"
 url: https://modsengineeringmath.com/en/tools/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-14
+updated: 2026-12-28
 ---
 
-> Free online calculators from Mod's Engineering Mathematics: derivative, integral, Laplace and inverse Laplace transform, Fourier series, area, power factor, the Thailand electricity bill (MEA, PEA), and a LaTeX equation editor that exports images. Answers come with working and a check.
+> Free online calculators from Mod's Engineering Mathematics: derivative, integral, matrices, Laplace and inverse Laplace transform, Fourier series, root locus and Bode plots, power factor, and a LaTeX equation editor that exports images. Answers come with working and a check.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Calculators for Engineering Mathematics and Electrical Engineering
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tools · Free online calculators
 
 
@@ -28,15 +28,18 @@ A = ?Area calculator13 shapes, area under curves, polygon by coordinates, Thai l
 aₙ bₙFourier series calculatora₀, aₙ, bₙ of a periodic function, harmonic table, THD and graphOpen →
 y″ + by′Differential equation solverFirst and second order with steps: roots, particular solution, graph, RK4-checkedOpen →
 x ∗ hConvolution calculatorDiscrete convolution in exact fractions, multiplication table, z⁻¹ polynomials, stem plotsOpen →
+[A | b]Matrix calculatorDeterminant, inverse, rank, linear systems, LU, eigenvalues and more, with steps in fractionsOpen →
 
 ## Electrical engineering
 
+× ○ jωRoot locus, Bode and Nyquist plotterDrag poles and zeros; margins, closed-loop poles, step response and sketching rulesOpen →
 cos φPower factor calculatorPF, capacitor size in kvar and µF, current reduction, PF chargeOpen →
-฿/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, September 2026 rates, Ft and VATOpen →
+THB/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, September 2026 rates, Ft and VATOpen →
 
 ## Writing and teaching
 
 ∑→PNGLaTeX equation editor (PNG / SVG)Type plain maths or LaTeX and download a transparent PNG or an SVGOpen →
+# $x²$Lesson editor (Markdown + LaTeX)Write a lesson with formulas, see it live, export HTML or PDFOpen →
 
 ## How these calculators are built
 
@@ -52,18 +55,14 @@ cos φPower factor calculatorPF, capacitor size in kvar and µF, current reducti
 
 ## More tools and labs inside the lessons
 
-- Precalculus in English: 16 lessons with labs and tables
+- PLC ladder simulator with timers, counters and ready-made programs
 
-- All English lessons: motor control and PLC
+- Motor starter simulator: DOL, reversing, star-delta, soft starter and VFD
 
-- Articles in English
+- Trigonometric table 0°–360° with exact values and an angle finder
 
-- Markdown + LaTeX lesson editor (Thai interface)
+- Statistical tables z, t, χ² and F with a p-value calculator
 
-- Sequence and series calculators with steps (Thai interface)
+- 3D vectors and coordinate systems you can turn by hand
 
-- Matrix calculator: determinant, inverse, systems, eigenvalues (Thai interface)
-
-- Root locus, Bode and Nyquist lab (Thai interface)
-
-- Solar PV design calculators (Thai interface)
+- All lessons in English and all articles in English

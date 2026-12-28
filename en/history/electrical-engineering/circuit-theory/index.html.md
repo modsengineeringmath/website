@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of circuit theory: from Ohm's law to computer simulation
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering · 2/5
 
 

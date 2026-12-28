@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/polynomial
 
 # Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.4 · Precalculus · Polynomial Functions
 

@@ -151,7 +151,7 @@
       '<div class="roc-out"></div>';
     var g1 = $(".roc-r1", box), g2 = $(".roc-r2", box), out = $(".roc-out", box);
     function draw() {
-      var s = st.s, c = st.c, T = st.T, W = 360, H = 230, Lm = 36, Rm = 10, Tm = 12, Bm = 26;
+      var s = st.s, c = st.c, T = st.T, W = 360, H = 230, Lm = 36, Rm = 10, Tm = 12, Bm = 33;
       // panel 1: integrand on [0, 10] (or T if larger, up to 40)
       var t1 = Math.max(6, Math.min(40, T * 1.25)), ymax = c * 2.6;
       var sx = function (t) { return Lm + t / t1 * (W - Lm - Rm); }, sy = function (v) { return Tm + (ymax - v) / ymax * (H - Tm - Bm); };
@@ -276,7 +276,7 @@
     }
 
     function drawTime(t, T) {
-      var narrow = (tp.parentNode.getBoundingClientRect().width || 640) < 520, W = narrow ? 380 : 640, H = narrow ? 270 : 220, Lm = 40, Rm = 10, Tm = narrow ? 48 : 34, Bm = 24;
+      var narrow = (tp.parentNode.getBoundingClientRect().width || 640) < 520, W = narrow ? 380 : 640, H = narrow ? 278 : 228, Lm = 40, Rm = 10, Tm = narrow ? 48 : 34, Bm = 32;
       tp.setAttribute("viewBox", "0 0 " + W + " " + H);
       var n = Math.min(4000, Math.max(500, Math.ceil(Math.abs(st.om) * T / 0.04)));
       var re = [], im = [], env = [], lo = 0, hi = 0, tgt = R.limit(st.c, st.a, st.sig, st.om);

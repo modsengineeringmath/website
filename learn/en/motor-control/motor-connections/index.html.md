@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/motor-co
 
 # Star and Delta Motor Connections: the U1 V1 W1 / W2 U2 V2 Terminal Box, 230/400 V vs 400/690 V Motors and Reversing
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.3 · AC Motor Control · Star & Delta Connections
 

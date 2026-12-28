@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/jacobi-vs-gauss-seidel/
 
 # Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Numerical methods
 
 

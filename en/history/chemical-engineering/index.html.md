@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of chemical engineering: from the chemistry lab to plants making thousands of tonnes a day
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Chemical Engineering
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of electronics and power electronics: from vacuum tubes to SiC and GaN
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering · 4/5
 
 

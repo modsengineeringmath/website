@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/sequences-and-series-ro
 
 # What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

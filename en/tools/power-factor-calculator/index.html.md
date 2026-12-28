@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/power-factor-calculato
 
 # Power Factor Calculator: cos φ, Correction Capacitor Size and the Utility's Power Factor Charge
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Power Factor Calculator
 
 

@@ -131,6 +131,12 @@
     if (e.op === "or") return e.a.reduce(function (s, x) { var z = size(x); return { w: Math.max(s.w, z.w), h: s.h + z.h }; }, { w: 1, h: 0 });
     return { w: 1, h: 1 };
   }
+  // names under a contact: at most 16 characters, cut between words (the full name is in the list of inputs)
+  function shortName(t) {
+    if (t.length <= 16) return t;
+    var i = t.lastIndexOf(" ", 16);
+    return i > 5 ? t.slice(0, i) : t.slice(0, 15) + "…";
+  }
   function Drawer(mem, label) {
     var out = [];
     var hot = function (b) { return b ? "lh" : "lc"; };
@@ -143,7 +149,7 @@
         (e.op === "edge" ? '<text x="' + (x + 37) + '" y="' + (cy + 4) + '" class="ek">' + e.k + "</text>" : "") + "</g>");
       var nm = e.op === "const" ? (e.v ? "TRUE" : "FALSE") : e.n;
       out.push('<text x="' + (x + 37) + '" y="' + (y + 8) + '" class="vn">' + nm + "</text>");
-      var lb = label(nm); if (lb) out.push('<text x="' + (x + 37) + '" y="' + (y + 50) + '" class="vl">' + (lb.length > 16 ? lb.slice(0, 15) + "…" : lb) + "</text>");
+      var lb = label(nm); if (lb) out.push('<text x="' + (x + 37) + '" y="' + (y + 50) + '" class="vl">' + shortName(lb) + "</text>");
       return on;
     }
     // draws e with its top wire at row y; returns output power
@@ -346,9 +352,9 @@
         D.wire(wOut, cy, coilX, cy, pw);
         var g = '<text x="10" y="' + (cy + 4) + '" class="rn">' + r.no + "</text>";
         if (r.kind === "timer" || r.kind === "counter") {
-          var hh = (r.kind === "counter" ? (z.h + zr.h) : z.h) * RH - 12, info = r.kind === "timer" ? (mem.T[r.n] ? "ET " + mem.T[r.n].et.toFixed(1) + "s" : "") : (mem.C[r.n] ? "CV " + mem.C[r.n].cv : "");
-          g += '<rect x="' + coilX + '" y="' + (y + 4) + '" width="96" height="' + hh + '" rx="4" class="fb ' + (on ? "on" : "") + '"/><text x="' + (coilX + 48) + '" y="' + (y + 20) + '" class="fbt">' + (r.f || "CTU") + " " + r.n + "</text>" +
-            '<text x="' + (coilX + 48) + '" y="' + (y + 36) + '" class="fbs">' + (r.kind === "timer" ? "PT " + (r.pt < 1 ? Math.round(r.pt * 1000) + "ms" : r.pt + "s") : "PV " + r.pv) + " · " + info + "</text>" +
+          var hh = (r.kind === "counter" ? (z.h + zr.h) : z.h) * RH - 12, info = r.kind === "timer" ? (mem.T[r.n] ? "ET " + mem.T[r.n].et.toFixed(1) + " s" : "") : (mem.C[r.n] ? "CV " + mem.C[r.n].cv : "");
+          g += '<rect x="' + coilX + '" y="' + (y + 4) + '" width="96" height="' + hh + '" rx="4" class="fb ' + (on ? "on" : "") + '"/><text x="' + (coilX + 48) + '" y="' + (y + 18) + '" class="fbt">' + (r.f || "CTU") + " " + r.n + "</text>" +
+            '<text x="' + (coilX + 54) + '" y="' + (y + 32) + '" class="fbs">' + (r.kind === "timer" ? "PT " + (r.pt < 1 ? Math.round(r.pt * 1000) + " ms" : r.pt + " s") : "PV " + r.pv) + '</text><text x="' + (coilX + 54) + '" y="' + (y + 46) + '" class="fbs">' + info + "</text>" +
             '<text x="' + (coilX + 4) + '" y="' + (cy + 4 + 0) + '" class="pin">' + (r.kind === "timer" ? "IN" : "CU") + "</text>";
           if (r.kind === "counter") {
             var yr = y + z.h * RH, pr = D.node(r.r, X0, yr, true, Math.max(z.w, zr.w));

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/ge
 
 # History of soil mechanics and foundations: making soil calculable
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Civil Engineering · 2/4
 
 

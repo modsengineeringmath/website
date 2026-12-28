@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-motor-control/
 
 # Motor Control with a PLC: DOL, Reversing, Star–Delta, I/O Lists, Wiring, Hard-Wired Interlocks and Contactor Feedback Monitoring
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.6 · PLC · Motor Control with a PLC
 

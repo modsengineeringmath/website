@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/3-phase-motor-delta-con
 
 # 3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · 3-phase motors
 
 

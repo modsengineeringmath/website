@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/ f
 
 # History of civil engineering: the engineers who built the world, and the theory behind them
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Civil Engineering
 
 

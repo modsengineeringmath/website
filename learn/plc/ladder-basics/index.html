@@ -38,8 +38,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
-<link rel="stylesheet" href="/assets/site.css?v=33acf285">
+<link rel="stylesheet" href="/assets/fonts.css?v=50090887">
+<link rel="stylesheet" href="/assets/site.css?v=50090887">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/learn/plc/ladder-basics/index.html.md" title="Markdown">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://modsengineeringmath.com/learn/plc/ladder-basics/#article","headline":"แลดเดอร์ไดอะแกรมพื้นฐาน: หน้าสัมผัส NO NC คอยล์ AND OR ล็อกตัวเอง SET RESET ขอบสัญญาณ และพีชคณิตบูลีน","description":"เรียนเขียนแลดเดอร์ไดอะแกรม (Ladder Diagram) สำหรับ PLC ตั้งแต่ต้น: อ่านแลดเดอร์เหมือนวงจรรีเลย์ หน้าสัมผัส NO NC คอยล์ วงจร AND OR NOT ตารางความจริง วงจรล็อกตัวเอง ทำไมปุ่ม STOP ที่ต่อ NC ต้องใช้หน้าสัมผัส NO ในโปรแกรม SET RESET ขอบขาขึ้นขาลง คอยล์ซ้ำ ทฤษฎีเดอมอร์แกน และรูปแบบแอดเดรสของ Siemens Mitsubishi Omron IEC พร้อมซิมูเลเตอร์","inLanguage":"th","url":"https://modsengineeringmath.com/learn/plc/ladder-basics/","mainEntityOfPage":"https://modsengineeringmath.com/learn/plc/ladder-basics/","datePublished":"2026-10-14T00:00:00+07:00","dateModified":"2026-10-14T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["Ladder logic","Boolean algebra","Latch (electronics)","Programmable logic controller"],"isPartOf":{"@id":"https://modsengineeringmath.com/learn/plc/#article"},"image":["https://modsengineeringmath.com/images/og/learn-plc-ladder-basics.jpg"],"educationalLevel":["Vocational","Undergraduate"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://modsengineeringmath.com/"},{"@type":"ListItem","position":2,"name":"คลังความรู้","item":"https://modsengineeringmath.com/learn/"},{"@type":"ListItem","position":3,"name":"การควบคุมอัตโนมัติด้วย PLC","item":"https://modsengineeringmath.com/learn/plc/"},{"@type":"ListItem","position":4,"name":"แลดเดอร์ไดอะแกรมพื้นฐาน: หน้าสัมผัส NO NC คอยล์ AND OR ล็อกตัวเอง SET RESET ขอบสัญญาณ และพีชคณิตบูลีน","item":"https://modsengineeringmath.com/learn/plc/ladder-basics/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"หน้าสัมผัส NC ในโปรแกรมกับปุ่ม NC ที่ต่อจริงเหมือนกันไหม?","acceptedAnswer":{"@type":"Answer","text":"ไม่เหมือน หน้าสัมผัสในโปรแกรมตรวจ “ค่าบิต” ไม่ใช่สภาพปุ่ม หน้าสัมผัส NO ในโปรแกรมนำกระแสเมื่อบิตเป็น 1 หน้าสัมผัส NC นำกระแสเมื่อบิตเป็น 0 ปุ่ม STOP ที่ต่อ NC ทำให้บิตเป็น 1 ตอนปกติ จึงต้องใช้หน้าสัมผัส NO ในโปรแกรมเพื่อให้รังทำงานตอนปกติและหยุดเมื่อกด"}},{"@type":"Question","name":"ใช้ SET/RESET แทนวงจรล็อกตัวเองดีไหม?","acceptedAnswer":{"@type":"Answer","text":"ใช้ได้และอ่านง่ายในงานลำดับขั้น แต่ระวังสองเรื่อง: ถ้าทั้ง SET และ RESET เป็นจริงพร้อมกัน ตัวที่อยู่รังล่างกว่าชนะ และบิตที่ SET ไว้อาจคงค่าหลังไฟดับถ้าเป็นหน่วยความจำ retentive ทำให้เครื่องเดินเองเมื่อไฟกลับ งานมอเตอร์ทั่วไปวงจรล็อกตัวเองแบบเดิมปลอดภัยกว่าเพราะหลุดเองเมื่อ STOP"}}]}]}</script>
@@ -110,6 +110,7 @@
           <span class="nav-h">วิศวกรรมไฟฟ้า</span>
           <a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์ · คาปาซิเตอร์</a>
           <a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ. 2569</a>
+          <a href="/tools/root-locus-bode-nyquist/">วาดรูทโลคัส · โบด · ไนควิสต์</a>
           <span class="nav-h">งานเขียนและงานสอน</span>
           <a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG</a>
           <a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX</a>
@@ -144,7 +145,7 @@
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
-    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/learn/en/plc/ladder-basics/" hreflang="en" lang="en" title="This page in English">EN</a></nav>
+    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/learn/en/plc/ladder-basics/" hreflang="en" data-lang="en" title="This page in English">EN</a></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="ค้นหาในเว็บไซต์" aria-haspopup="dialog" aria-controls="searchDlg" title="ค้นหา (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -173,7 +174,7 @@
   <article class="lesson int-page la-page cs-page mc" id="mcArticle">
     <header>
       <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/learn/">คลังความรู้</a></li><li><a href="/learn/plc/">PLC</a></li><li>แลดเดอร์พื้นฐาน</li></ol>
-      <nav class="lang-sw" aria-label="ภาษา"><span aria-current="true" lang="th">TH<small>ภาษาไทย</small></span><a href="/learn/en/plc/ladder-basics/" hreflang="en" lang="en">EN<small>English</small></a></nav>
+      <nav class="lang-sw" aria-label="ภาษา"><span aria-current="true" lang="th">TH<small>ภาษาไทย</small></span><a href="/learn/en/plc/ladder-basics/" hreflang="en" data-lang="en" lang="en">EN<small>English</small></a></nav>
       <nav class="series-nav" aria-label="หน้าย่อยในการควบคุมอัตโนมัติด้วย PLC"><span class="sn-title mono">PLC Automation</span><div class="sn-list"><a href="/learn/plc/"><span class="sn-n">0</span>ภาพรวม</a><a href="/learn/plc/ladder-basics/" aria-current="page"><span class="sn-n">3</span>แลดเดอร์พื้นฐาน</a><a href="/learn/plc/timers-counters/"><span class="sn-n">4</span>ไทเมอร์ · เคาน์เตอร์</a><a href="/learn/plc/iec-languages/"><span class="sn-n">5</span>ภาษา IEC 61131-3</a></div><details class="sn-all"><summary>ดูครบทุกส่วน · 10 หน้า</summary><div class="sn-part"><span class="sn-pt mono">1 · พื้นฐาน PLC และฮาร์ดแวร์</span><div class="sn-list"><a href="/learn/plc/plc-fundamentals/"><span class="sn-n">1</span>PLC คืออะไร · สแกน</a><a href="/learn/plc/io-wiring/"><span class="sn-n">2</span>ต่อสาย I/O · PNP/NPN</a></div></div><div class="sn-part"><span class="sn-pt mono">2 · การเขียนโปรแกรม</span><div class="sn-list"><a href="/learn/plc/ladder-basics/" aria-current="page"><span class="sn-n">3</span>แลดเดอร์พื้นฐาน</a><a href="/learn/plc/timers-counters/"><span class="sn-n">4</span>ไทเมอร์ · เคาน์เตอร์</a><a href="/learn/plc/iec-languages/"><span class="sn-n">5</span>ภาษา IEC 61131-3</a></div></div><div class="sn-part"><span class="sn-pt mono">3 · งานประยุกต์ในโรงงาน</span><div class="sn-list"><a href="/learn/plc/plc-motor-control/"><span class="sn-n">6</span>ควบคุมมอเตอร์ด้วย PLC</a><a href="/learn/plc/sequential-control/"><span class="sn-n">7</span>ควบคุมแบบลำดับขั้น</a><a href="/learn/plc/analog-pid-vfd/"><span class="sn-n">8</span>อนาล็อก · PID · สั่ง VFD</a></div></div><div class="sn-part"><span class="sn-pt mono">4 · ติดตั้ง ความปลอดภัย และแล็บ</span><div class="sn-list"><a href="/learn/plc/commissioning-safety/"><span class="sn-n">9</span>ทดสอบระบบ · ความปลอดภัย</a><a href="/learn/plc/plc-lab/"><span class="sn-n">10</span>ซิมูเลเตอร์แลดเดอร์</a></div></div></details></nav>
       <p class="eyebrow">// บทที่ 22.3 · PLC · Ladder Basics</p>
       <h1>แลดเดอร์ไดอะแกรมพื้นฐาน: หน้าสัมผัส NO NC คอยล์ AND OR ล็อกตัวเอง SET RESET ขอบสัญญาณ และพีชคณิตบูลีน</h1>
@@ -400,8 +401,8 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=33acf285" defer></script>
-<script src="/assets/lesson.js?v=33acf285" defer></script>
-<script src="/assets/plc-sim.js?v=33acf285" defer></script>
+<script src="/assets/site.js?v=50090887" defer></script>
+<script src="/assets/lesson.js?v=50090887" defer></script>
+<script src="/assets/plc-sim.js?v=50090887" defer></script>
 </body>
 </html>

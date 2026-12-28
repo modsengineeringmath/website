@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/inductio
 
 # Three-Phase Induction Motor Principles for Industry: Rotating Field, Slip, Torque–Speed Curve, Starting Current and the Nameplate
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.1 · AC Motor Control · Induction Motor
 

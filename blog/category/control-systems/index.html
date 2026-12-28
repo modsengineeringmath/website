@@ -39,8 +39,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
-<link rel="stylesheet" href="/assets/site.css?v=33acf285">
+<link rel="stylesheet" href="/assets/fonts.css?v=50090887">
+<link rel="stylesheet" href="/assets/site.css?v=50090887">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/blog/category/control-systems/index.html.md" title="Markdown">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://modsengineeringmath.com/blog/category/control-systems/#collection","url":"https://modsengineeringmath.com/blog/category/control-systems/","name":"บทความระบบควบคุมและ PID: หลักการและการจูนตัวควบคุม","description":"รวมบทความระบบควบคุมภาษาไทย PID controller คืออะไร ทำงานอย่างไร และคู่มือจูน PID ฉบับเต็มตั้งแต่ step test และ Ziegler–Nichols ไปจนถึง anti-windup พร้อมผลจำลองที่ตรวจแล้ว","inLanguage":"th","isPartOf":{"@id":"https://modsengineeringmath.com/blog/#blog"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":"Control Systems & PID","mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://modsengineeringmath.com/blog/pid-tuning-guide/","name":"การจูน PID ฉบับสมบูรณ์: จาก Step Test ถึง Ziegler–Nichols, SIMC และ Anti-Windup"},{"@type":"ListItem","position":2,"url":"https://modsengineeringmath.com/blog/what-is-pid-controller/","name":"PID Controller คืออะไร: Kp Ki Kd ทำงานอย่างไร และจูนอย่างไร"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://modsengineeringmath.com/"},{"@type":"ListItem","position":2,"name":"บทความ","item":"https://modsengineeringmath.com/blog/"},{"@type":"ListItem","position":3,"name":"ระบบควบคุมและ PID","item":"https://modsengineeringmath.com/blog/category/control-systems/"}]}]}</script>
 <script>try{var t=localStorage.getItem("mem-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -110,6 +110,7 @@
           <span class="nav-h">วิศวกรรมไฟฟ้า</span>
           <a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์ · คาปาซิเตอร์</a>
           <a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ. 2569</a>
+          <a href="/tools/root-locus-bode-nyquist/">วาดรูทโลคัส · โบด · ไนควิสต์</a>
           <span class="nav-h">งานเขียนและงานสอน</span>
           <a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG</a>
           <a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX</a>
@@ -144,7 +145,7 @@
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
-    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/en/blog/category/control-systems/" hreflang="en" lang="en" title="This page in English">EN</a></nav>
+    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/en/blog/category/control-systems/" hreflang="en" data-lang="en" title="This page in English">EN</a></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="ค้นหาในเว็บไซต์" aria-haspopup="dialog" aria-controls="searchDlg" title="ค้นหา (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -171,7 +172,7 @@
 <header class="page-head">
   <div class="wrap">
     <ol class="crumbs"><li><a href="/">หน้าแรก</a></li><li><a href="/blog/">บทความ</a></li><li>ระบบควบคุมและ PID</li></ol>
-    <nav class="lang-sw" aria-label="ภาษา"><span aria-current="true" lang="th">TH<small>ภาษาไทย</small></span><a href="/en/blog/category/control-systems/" hreflang="en" lang="en">EN<small>English</small></a></nav>
+    <nav class="lang-sw" aria-label="ภาษา"><span aria-current="true" lang="th">TH<small>ภาษาไทย</small></span><a href="/en/blog/category/control-systems/" hreflang="en" data-lang="en" lang="en">EN<small>English</small></a></nav>
     <p class="eyebrow">// หมวดบทความ · 2 เรื่อง</p>
     <h1>บทความระบบควบคุมและ PID: หลักการและการจูนตัวควบคุม</h1>
     <p class="lede">ตัวควบคุม PID อยู่ในเครื่องจักรแทบทุกเครื่อง บทความหมวดนี้อธิบายว่า P I และ D ทำหน้าที่อะไร และสอนจูนค่าจริงทีละขั้นด้วยแบบจำลองที่ตรวจสอบแล้ว</p>
@@ -345,7 +346,7 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=33acf285" defer></script>
+<script src="/assets/site.js?v=50090887" defer></script>
 
 </body>
 </html>

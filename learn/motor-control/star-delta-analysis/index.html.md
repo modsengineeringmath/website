@@ -3,7 +3,7 @@ title: "สตาร์-เดลต้าเชิงลึก (Star–Delta An
 url: https://modsengineeringmath.com/learn/motor-control/star-delta-analysis/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-10-19
+updated: 2026-12-28
 ---
 
 > ตั้งไทเมอร์สตาร์-เดลต้ากี่วินาทีให้ถูก คำนวณจาก τm = J·ωs/Tn พร้อมผลจำลองพลวัตมอเตอร์เหนี่ยวนำกรงกระรอก: ช่วงตาย แรงดันค้าง ลำดับเฟส KM3 แบบปิดวงจร I²t ความร้อนโรเตอร์ แรงดันตก เดินสตาร์ที่โหลดเบาประหยัดไฟ กรณีศึกษา อดีต-ปัจจุบัน-อนาคต และแล็บทดลอง

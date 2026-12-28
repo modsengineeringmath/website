@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/ancient-
 
 # Ancient mathematics: from Babylonian clay tablets to India's zero
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 1/6
 
 

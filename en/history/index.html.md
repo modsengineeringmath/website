@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/ for AI assistants a
 
 # History of Mathematics and Engineering
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · Mathematics & Engineering
 
 

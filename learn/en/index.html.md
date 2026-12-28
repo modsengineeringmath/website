@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/ for AI assistants and
 
 # English lessons
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // English editions · precalculus · industrial electrical engineering
 
 

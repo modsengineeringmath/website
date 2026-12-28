@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/sequential-control
 
 # Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.7 · PLC · Sequential Control
 

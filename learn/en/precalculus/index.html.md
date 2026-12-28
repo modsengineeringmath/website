@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/ for AI as
 
 # Precalculus: Functions and Graphs, a Complete Course with Interactive Labs
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27 · Precalculus · 16 pages
 

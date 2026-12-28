@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/motor-la
 
 # Motor Starter Simulator: DOL, Reversing, Star–Delta, Soft Starter and VFD
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.15 · AC Motor Control · Starter Simulator
 

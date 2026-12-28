@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/ for AI assistants and 
 
 # Engineering Math, Power & Programming Articles: PID, Laplace, Matrices, Python | Ajarn Mod
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Articles · 28 in English · 6 categories
 
 

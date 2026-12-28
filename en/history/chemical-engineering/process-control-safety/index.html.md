@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of process control and safety: from pneumatic controllers to SIL
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Chemical Engineering · 4/4
 
 

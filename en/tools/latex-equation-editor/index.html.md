@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/latex-equation-editor/
 
 # Online LaTeX Equation Editor: Type an Equation, Download It as PNG or SVG
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · LaTeX Equation Editor
 
 

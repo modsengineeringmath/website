@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/ fo
 
 # Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.8 · PLC · Analog, PID & VFD
 

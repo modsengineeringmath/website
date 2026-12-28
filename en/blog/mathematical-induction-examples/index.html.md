@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/mathematical-induction-
 
 # Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

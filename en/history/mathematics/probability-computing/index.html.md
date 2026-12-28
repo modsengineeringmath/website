@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/probabil
 
 # History of probability, statistics and computing: from the gaming table to the computer
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 6/6
 
 

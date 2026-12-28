@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/forward-
 
 # Three-Phase Motor Reversing Circuit: Swapping Two Phases, Electrical, Mechanical and Push-Button Interlocks, and Automatic Reversing with Limit Switches
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.7 · AC Motor Control · Forward–Reverse
 

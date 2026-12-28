@@ -39,8 +39,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
-<link rel="stylesheet" href="/assets/site.css?v=33acf285">
+<link rel="stylesheet" href="/assets/fonts.css?v=50090887">
+<link rel="stylesheet" href="/assets/site.css?v=50090887">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/en/blog/pid-tuning-guide/index.html.md" title="Markdown">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/#article","headline":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","description":"A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the results by simulation, then fix windup and noise.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/","datePublished":"2026-10-16T00:00:00+07:00","dateModified":"2026-10-16T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["PID tuning","Ziegler-Nichols method","Cohen-Coon method","SIMC tuning","Relay feedback","Integrator windup","First-order plus dead time"],"articleSection":"Control Systems & PID","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-pid-tuning-guide.jpg"],"keywords":"PID tuning, PID tuning guide, how to tune a PID controller, Ziegler-Nichols method, Cohen-Coon, SIMC tuning, lambda tuning, relay auto-tuning, step test FOPDT, anti-windup, Kp Ki Kd, control systems"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Control Systems & PID","item":"https://modsengineeringmath.com/en/blog/category/control-systems/"},{"@type":"ListItem","position":4,"name":"PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup","item":"https://modsengineeringmath.com/en/blog/pid-tuning-guide/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the fastest reliable way to tune a PID loop?","acceptedAnswer":{"@type":"Answer","text":"Run one open-loop step test, read the gain K, dead time L and time constant T from the recording, then apply the SIMC rule K_p=T/(K(tau_c+L)), T_i=min(T,4(tau_c+L)) with tau_c=L. It needs one experiment, has one knob, and gives a smooth response with a gain margin near 3."}},{"@type":"Question","name":"Should I use Ziegler–Nichols?","acceptedAnswer":{"@type":"Answer","text":"Use it as a starting point when you have nothing else, and expect 40–80% overshoot and thin stability margins, because it was designed for a quarter-amplitude decay ratio. Most engineers detune it (lower K_p, larger T_i) or use SIMC or Tyreus–Luyben instead."}},{"@type":"Question","name":"Do I always need the D term?","acceptedAnswer":{"@type":"Answer","text":"No. Most industrial loops run PI. Derivative action helps lag-dominant processes with clean measurements (temperature, some position and speed loops) and is of little use when dead time dominates or the signal is noisy. If you use it, always filter it."}},{"@type":"Question","name":"How do I choose the integral time \\(T_i\\)?","acceptedAnswer":{"@type":"Answer","text":"For a self-regulating process a good first value is T_iapprox T (the process time constant), limited to 4(tau_c+L) when that is smaller. A T_i that is too short gives slow, rolling oscillation; too long leaves the error hanging around. The load-disturbance error area is about Delta d/K_i with K_i=K_p/T_i."}},{"@type":"Question","name":"What sample time should the controller use?","acceptedAnswer":{"@type":"Answer","text":"Roughly one tenth of the process time constant or smaller, and no more than about half the dead time when the dead time is small. Sampling adds about T_s/2 of extra delay, so slow sampling forces lower gains."}},{"@type":"Question","name":"Why does my loop oscillate even with small gains?","acceptedAnswer":{"@type":"Answer","text":"Suspect the hardware first: valve stiction, backlash or a dead band produces a limit cycle that no gain setting removes, and a noisy or badly filtered measurement can do the same. Look at the controller output: a sawtooth in the measurement with a square-wave output is the classic sign of stiction."}},{"@type":"Question","name":"What is integral windup and how do I stop it?","acceptedAnswer":{"@type":"Answer","text":"Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterwards. Stop it with anti-windup: clamp the integrator, or use back-calculation dot I=K_ie+(u_{sat}-u)/T_t. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%."}},{"@type":"Question","name":"How can I tell whether a tuning is robust enough?","acceptedAnswer":{"@type":"Answer","text":"Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sensitivity M_s of 1.4–2. A quick field check is to raise K_p by 50% (or let the process gain double) and confirm that the response stays damped."}}]}]}</script>
@@ -103,11 +103,14 @@
           <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
           <a href="/en/tools/ode-solver/">Differential equation solver</a>
           <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
+          <a href="/en/tools/matrix-calculator/">Matrix calculator with steps</a>
           <span class="nav-h">Electrical engineering</span>
           <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
           <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
+          <a href="/en/tools/root-locus-bode-nyquist/">Root locus · Bode · Nyquist plotter</a>
           <span class="nav-h">Writing and teaching</span>
           <a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG</a>
+          <a href="/en/tools/lesson-editor/">Lesson editor · Markdown + LaTeX</a>
         </div>
       </div>
       <a href="/en/blog/" >Articles</a>
@@ -134,7 +137,7 @@
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
-    <nav class="nav-lang" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
+    <nav class="nav-lang" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" data-lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="searchDlg" title="Search (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -154,7 +157,7 @@
     <button class="search-close" type="submit" value="close" aria-label="Close search">Esc</button>
   </form>
   <ul class="search-results" id="searchResults" role="listbox" aria-label="Search results"></ul>
-  <p class="search-status" id="searchStatus" aria-live="polite">Type to search, in English or Thai</p>
+  <p class="search-status" id="searchStatus" aria-live="polite">Type to search the English pages</p>
 </dialog>
 
 <main id="main">
@@ -163,7 +166,7 @@
   <article class="lesson">
     <header>
       <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/control-systems/">Control Systems &amp; PID</a></li><li>PID tuning guide</li></ol>
-      <nav class="lang-sw" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" lang="th">TH<small>ภาษาไทย</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
+      <nav class="lang-sw" aria-label="Language"><a href="/blog/pid-tuning-guide/" hreflang="th" data-lang="th">TH<small>Thai</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
       <p class="eyebrow">// Guide · PID Academy · Control systems</p>
       <h1>PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup</h1>
       <p class="lede">Tuning decides whether a PID loop runs quietly for ten years or rings every shift. This is the whole course in one article: how to read your controller's equation, how to measure the process, seven tuning methods with their formulas and limits, a simulated head-to-head comparison on one plant, the practical fixes that real loops need, and a troubleshooting table you can take to the plant floor. Every number is worked out and checked by simulation.</p>
@@ -692,14 +695,17 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
         <a href="/en/tools/derivative-calculator/">Derivative calculator</a>
         <a href="/en/tools/integral-calculator/">Integral calculator</a>
         <a href="/en/tools/area-calculator/">Area calculator</a>
+        <a href="/en/tools/matrix-calculator/">Matrix calculator</a>
         <a href="/en/tools/laplace-transform-calculator/">Laplace transform calculator</a>
         <a href="/en/tools/inverse-laplace-transform-calculator/">Inverse Laplace calculator</a>
         <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
         <a href="/en/tools/ode-solver/">Differential equation solver</a>
         <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
+        <a href="/en/tools/root-locus-bode-nyquist/">Root locus, Bode, Nyquist</a>
         <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
         <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill</a>
         <a href="/en/tools/latex-equation-editor/">LaTeX equation editor</a>
+        <a href="/en/tools/lesson-editor/">Lesson editor</a>
       </div>
       <div class="foot-col">
         <b class="mono">Articles</b>
@@ -728,7 +734,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   </div>
 </footer>
 
-<script src="/assets/site.js?v=33acf285" defer></script>
+<script src="/assets/site.js?v=50090887" defer></script>
 
 </body>
 </html>

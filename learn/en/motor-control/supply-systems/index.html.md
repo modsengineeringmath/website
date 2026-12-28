@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/supply-s
 
 # The 230/400 V 50 Hz Low-Voltage Supply in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore for Motor Control
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.2 · AC Motor Control · 230/400 V 50 Hz Supply
 

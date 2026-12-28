@@ -1,0 +1,158 @@
+<!--meta
+{
+  "title": "Maths Lesson Editor: Markdown + LaTeX With Live Preview, HTML and PDF Export | Ajarn Mod",
+  "h1": "Maths Lesson Editor: Markdown and LaTeX With Live Preview",
+  "description": "Write maths lessons and handouts in Markdown with LaTeX formulas and see the result as you type. Save .md files, export a standalone HTML page or print to PDF. Free, no sign-up, and your text stays in your browser.",
+  "ogTitle": "Maths lesson editor: Markdown + LaTeX",
+  "lang": "en",
+  "alt": "/tools/lesson-editor/",
+  "nav": "tools",
+  "katex": true,
+  "bodyClass": "editor-page",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "short": "Lesson editor (Markdown + LaTeX)",
+  "keywords": [
+    "Markdown LaTeX editor",
+    "maths lesson editor",
+    "write equations online",
+    "Markdown to HTML with LaTeX",
+    "maths handout",
+    "teacher tools"
+  ],
+  "scripts": [
+    "/assets/vendor/katex.min.js",
+    "/assets/vendor/katex-auto-render.min.js",
+    "/assets/vendor/marked.min.js",
+    "/assets/vendor/purify.min.js",
+    "/assets/editor.js"
+  ],
+  "jsonld": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://modsengineeringmath.com/en/tools/lesson-editor/#app",
+      "name": "Maths Lesson Editor (Markdown + LaTeX)",
+      "url": "https://modsengineeringmath.com/en/tools/lesson-editor/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "THB"
+      },
+      "featureList": [
+        "Markdown + LaTeX editor with live preview",
+        "Save and open .md files",
+        "Export standalone HTML",
+        "Print or save as PDF",
+        "Phone preview",
+        "Autosave draft in the browser"
+      ],
+      "author": {
+        "@id": "https://modsengineeringmath.com/#mod"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://modsengineeringmath.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://modsengineeringmath.com/en/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lesson editor",
+          "item": "https://modsengineeringmath.com/en/tools/lesson-editor/"
+        }
+      ]
+    }
+  ],
+  "og": {
+    "title": "Maths Lesson Editor",
+    "sub": "Markdown + LaTeX · live preview · export HTML or PDF · runs in your browser",
+    "eyebrow": "Tools · Lesson Editor",
+    "sym": "∂"
+  }
+}
+-->
+<header class="app-head">
+  <div class="wrap app-wrap">
+    <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/tools/">Tools</a></li><li>Lesson editor</li></ol>
+    <!--lang-switch-->
+    <div class="app-title">
+      <div>
+        <p class="eyebrow">// Tools · Lesson Editor</p>
+        <h1>Maths lesson editor</h1>
+        <p class="lede">Write in Markdown with LaTeX formulas on the left and read the finished lesson on the right. Save it as an .md file, export a standalone HTML page, or print it to PDF. Everything runs in your browser, and your text is not sent anywhere.</p>
+      </div>
+      <details class="cheat">
+        <summary>How to write formulas and headings</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>For</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>Formula in a line</td><td><code>$x^2 + 1$</code></td></tr>
+              <tr><td>Formula on its own line</td><td><code>$$ \int_0^1 x\,dx $$</code></td></tr>
+              <tr><td>Aligned steps</td><td><code>\begin{aligned} a &amp;= b \\ &amp;= c \end{aligned}</code></td></tr>
+              <tr><td>Headings</td><td><code># Lesson</code> · <code>## Section</code> · <code>### Subsection</code></td></tr>
+              <tr><td>Bold / italic</td><td><code>**bold**</code> · <code>*italic*</code></td></tr>
+              <tr><td>Note box</td><td><code>&gt; text</code></td></tr>
+              <tr><td>List</td><td><code>- item</code> or <code>1. item</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mono">Press Ctrl + S (or ⌘ + S) to save the .md file</p>
+      </details>
+    </div>
+  </div>
+</header>
+
+<div class="editor-app" id="editorApp">
+  <div class="wrap app-wrap">
+    <div class="toolbar" role="toolbar" aria-label="Editor commands">
+      <button class="btn btn-primary btn-sm" type="button" id="saveMd">Save .md</button>
+      <label class="btn btn-ghost btn-sm" for="openMd">Open .md</label>
+      <input id="openMd" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+      <button class="btn btn-ghost btn-sm" type="button" id="exportHtml">Export HTML</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="printPdf">Print / save PDF</button>
+      <span class="tb-gap"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="mobileBtn" aria-pressed="false">Phone preview</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">Start from the sample</button>
+    </div>
+    <div class="workspace" id="workspace">
+      <section class="pane" id="editorPane" aria-label="Source">
+        <div class="panehead"><b>Source</b><span class="mono">Markdown + LaTeX</span></div>
+        <textarea id="source" spellcheck="false" aria-label="Edit the lesson"></textarea>
+      </section>
+      <section class="pane" aria-label="Lesson preview">
+        <div class="panehead"><b>Preview</b><span class="mono">updates as you type</span></div>
+        <article class="preview lesson" id="preview" aria-live="off"></article>
+      </section>
+    </div>
+    <p class="app-status mono" id="status" role="status">Loading…</p>
+  </div>
+</div>
+
+<section class="block band app-more">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div class="sec-head" style="margin:0">
+        <p class="eyebrow">// More for writing and teaching</p>
+        <h2>Need a formula as an image?</h2>
+        <p class="lede">The equation editor turns typed maths or LaTeX into a transparent PNG or an SVG for slides and worksheets, and its image board lays formulas and graphs out for posts and posters.</p>
+      </div>
+      <a class="btn btn-ghost" href="/en/tools/latex-equation-editor/">Open the equation editor →</a>
+    </div>
+  </div>
+</section>

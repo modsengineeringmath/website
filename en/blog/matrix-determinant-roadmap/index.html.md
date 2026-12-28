@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/matrix-determinant-road
 
 # Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Linear algebra
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/determinant-properties/
 
 # 12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Linear algebra
 
 

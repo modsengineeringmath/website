@@ -561,12 +561,19 @@
     (o.hlines || []).forEach(function (v) { if (v.y < ymin || v.y > ymax) return; s += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + f1(sy(v.y)) + '" y2="' + f1(sy(v.y)) + '" stroke="' + (v.color || "var(--ink-3)") + '" stroke-dasharray="' + (v.dash || "5 4") + '" stroke-width="' + (v.width || 1.3) + '"/>' + (v.label ? '<text class="pc-ann" x="' + (W - R - 4) + '" y="' + f1(sy(v.y) - 5) + '" text-anchor="end" fill="' + (v.color || "var(--ink-2)") + '">' + v.label + "</text>" : ""); });
     (o.segs || []).forEach(function (g) { s += '<line x1="' + f1(sx(g.x1)) + '" y1="' + f1(sy(g.y1)) + '" x2="' + f1(sx(g.x2)) + '" y2="' + f1(sy(g.y2)) + '" stroke="' + (g.color || "var(--signal)") + '" stroke-width="' + (g.width || 1.8) + '"' + (g.dash ? ' stroke-dasharray="' + g.dash + '"' : "") + "/>"; });
     s += "</g>";
+    var named = [];
     (o.marks || []).forEach(function (m) {
       if (!isFinite(m.y) || m.y < ymin || m.y > ymax || m.x < xmin || m.x > xmax) return;
       var X = sx(m.x), Y = sy(m.y);
       s += '<circle cx="' + f1(X) + '" cy="' + f1(Y) + '" r="' + (m.r || 4.5) + '" fill="' + (m.open ? "var(--paper)" : (m.color || "var(--accent)")) + '" stroke="' + (m.color || "var(--accent)") + '" stroke-width="2"' + (m.cls ? ' class="' + m.cls + '"' : "") + "/>";
       if (m.label) {
-        var right = X < W - 90, up = Y > T + 18;
+        // usual place first; if that would cover the name of another point, try the other three corners
+        var lw = String(m.label).length * 6.8, right = X < W - 90, up = Y > T + 18, tries = [[right, up], [right, !up], [!right, up], [!right, !up]];
+        for (var q = 0; q < 4; q++) {
+          var bx = tries[q][0] ? X + 7 : X - 7 - lw, by = Y + (tries[q][1] ? -8 : 16), bb = [bx, by - 11, bx + lw, by + 3];
+          if (q && (bb[0] < 2 || bb[2] > W - 2 || bb[1] < 2 || bb[3] > H - 2)) continue;
+          if (named.every(function (b) { return bb[2] < b[0] || bb[0] > b[2] || bb[3] < b[1] || bb[1] > b[3]; })) { right = tries[q][0]; up = tries[q][1]; named.push(bb); break; }
+        }
         s += '<text class="pc-ann pc-mk" x="' + f1(X + (right ? 7 : -7)) + '" y="' + f1(Y + (up ? -8 : 16)) + '" text-anchor="' + (right ? "start" : "end") + '">' + m.label + "</text>";
       }
     });

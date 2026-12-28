@@ -67,7 +67,7 @@ class Plane:
         k = math.ceil(yr[0])
         while k <= yr[1]:
             c.line(x, self.sy(k), x + w, self.sy(k), "mf-g")
-            if labels and k and k % tick == 0:
+            if labels and k and k % tick == 0 and yr[0] < k < yr[1]:  # no label on the panel edge: the title and "jω" are there
                 c.text(self.sx(0) + 3, self.sy(k) + 3, f"{k}j", "mf-k")
             k += 1
         c.line(x, self.sy(0), x + w, self.sy(0), "mf-ax")

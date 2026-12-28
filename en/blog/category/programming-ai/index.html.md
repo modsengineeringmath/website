@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/programming-ai
 
 # Programming & AI Articles for Engineering Students and Engineers
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 1 article
 
 

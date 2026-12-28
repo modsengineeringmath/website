@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/sequences/
 
 # Sequences in Precalculus: Arithmetic Sequences, Geometric Sequences, the nth Term Formula, Recursive Sequences and the Graph of a Sequence
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.12 · Precalculus · Sequences
 

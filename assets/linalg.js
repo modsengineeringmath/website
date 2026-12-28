@@ -1,9 +1,12 @@
 /* Linear algebra pages: formula search, practice mode, step reveal, formula index,
-   matrix-product explainer, 2×2 transformation / eigen lab, and an exact-fraction matrix calculator with steps. */
+   matrix-product explainer, 2×2 transformation / eigen lab, and an exact-fraction matrix calculator with steps.
+   Thai and English side by side in L("ไทย", "English"); the page language comes from <html lang>. The codes in the Thai texts
+   (D1, I4, L6 …) are the formula cards of the Thai lessons, so the English texts name the rule instead. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var art = $("laArticle");
+  var EN = document.documentElement.lang === "en", L = function (th, en) { return EN ? en : th; };
   var MINUS = "−";
   var SUB = "₀₁₂₃₄₅₆₇₈₉";
   var sub = function (n) { return String(n).replace(/\d/g, function (d) { return SUB[+d]; }); };
@@ -270,8 +273,8 @@
       var p = -1;
       for (var i = c; i < n; i++) if (!M[i][c].isZero() && M[i][c].abs().isOne()) { p = i; break; }
       if (p < 0) for (i = c; i < n; i++) if (!M[i][c].isZero()) { p = i; break; }
-      if (p < 0) { steps.push({ ops: ["หลักที่ " + (c + 1) + " ใต้แนวทแยงเป็นศูนย์ทั้งหมด"], M: clone(M), zero: true }); return { det: ZERO, steps: steps, zeroCol: c }; }
-      if (p !== c) { var t = M[p]; M[p] = M[c]; M[c] = t; sign = -sign; steps.push({ ops: [opSwap(c, p) + "  (เครื่องหมายเปลี่ยน)"], M: clone(M), piv: [c, c] }); }
+      if (p < 0) { steps.push({ ops: [L("หลักที่ " + (c + 1) + " ใต้แนวทแยงเป็นศูนย์ทั้งหมด", "column " + (c + 1) + " is all zeros from the diagonal down")], M: clone(M), zero: true }); return { det: ZERO, steps: steps, zeroCol: c }; }
+      if (p !== c) { var t = M[p]; M[p] = M[c]; M[c] = t; sign = -sign; steps.push({ ops: [opSwap(c, p) + L("  (เครื่องหมายเปลี่ยน)", "  (the sign changes)")], M: clone(M), piv: [c, c] }); }
       var ops = [];
       for (i = c + 1; i < n; i++) {
         if (M[i][c].isZero()) continue;
@@ -447,14 +450,14 @@
       var h = "";
       M.forEach(function (r, i) { r.forEach(function (v, j) {
         var on = (kind === "a" && i === sel[0]) || (kind === "b" && j === sel[1]) || (kind === "c" && i === sel[0] && j === sel[1]);
-        h += kind === "c" ? '<button type="button" data-i="' + i + '" data-j="' + j + '"' + (on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="ช่อง ' + (i + 1) + "," + (j + 1) + '">' + v.html() + "</button>" : "<span" + (on ? ' class="on"' : "") + ">" + v.html() + "</span>";
+        h += kind === "c" ? '<button type="button" data-i="' + i + '" data-j="' + j + '"' + (on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + L("ช่อง ", "entry ") + (i + 1) + "," + (j + 1) + '">' + v.html() + "</button>" : "<span" + (on ? ' class="on"' : "") + ">" + v.html() + "</span>";
       }); });
       return '<div class="mxv mxp-' + kind + '" style="--c:' + M[0].length + '">' + h + "</div>";
     }
     function paint() {
       row.innerHTML = '<div class="mxp-cell"><span class="mono">A (' + A.length + "×" + A[0].length + ")</span>" + grid(A, "a") + '</div><span class="mxp-op">×</span><div class="mxp-cell"><span class="mono">B (' + B.length + "×" + B[0].length + ")</span>" + grid(B, "b") + '</div><span class="mxp-op">=</span><div class="mxp-cell"><span class="mono">AB (' + Cm.length + "×" + Cm[0].length + ")</span>" + grid(Cm, "c") + "</div>";
       var i = sel[0], j = sel[1], parts = A[i].map(function (a, k) { return "(" + a.str() + ")(" + B[k][j].str() + ")"; });
-      out.innerHTML = "c" + sub(i + 1) + sub(j + 1) + " = แถว " + (i + 1) + " ของ A · หลัก " + (j + 1) + " ของ B = " + parts.join(" + ") + " = <b>" + Cm[i][j].str() + "</b>";
+      out.innerHTML = "c" + sub(i + 1) + sub(j + 1) + L(" = แถว " + (i + 1) + " ของ A · หลัก " + (j + 1) + " ของ B = ", " = row " + (i + 1) + " of A · column " + (j + 1) + " of B = ") + parts.join(" + ") + " = <b>" + Cm[i][j].str() + "</b>";
     }
     row.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-i]"); if (!b) return;
@@ -470,14 +473,15 @@
     var m0 = (box.getAttribute("data-m") || "2,1;1,2").split(/[;,]/).map(Number);
     var st = { a: m0[0], b: m0[1], c: m0[2], d: m0[3], th: 0.35 };
     var presets = mode === "det"
-      ? [["ตัวอย่าง", [3, 1, 1, 2]], ["หมุน 90°", [0, -1, 1, 0]], ["เฉือน", [1, 1, 0, 1]], ["สะท้อน", [1, 0, 0, -1]], ["ขยาย 2 เท่า", [2, 0, 0, 2]], ["บีบแบน", [2, 1, 4, 2]]]
-      : [["สมมาตร", [2, 1, 1, 2]], ["E-1", [4, 1, 2, 3]], ["หมุน (เชิงซ้อน)", [0, -1, 1, 0]], ["เฉือน (ไม่ครบ)", [1, 1, 0, 1]], ["สะท้อน", [1, 0, 0, -1]], ["ฉาย", [1, 0, 0, 0]]];
+      ? [[L("ตัวอย่าง", "Example"), [3, 1, 1, 2]], [L("หมุน 90°", "Rotate 90°"), [0, -1, 1, 0]], [L("เฉือน", "Shear"), [1, 1, 0, 1]], [L("สะท้อน", "Reflect"), [1, 0, 0, -1]], [L("ขยาย 2 เท่า", "Scale ×2"), [2, 0, 0, 2]], [L("บีบแบน", "Flatten"), [2, 1, 4, 2]]]
+      : [[L("สมมาตร", "Symmetric"), [2, 1, 1, 2]], [L("E-1", "λ = 5, 2"), [4, 1, 2, 3]], [L("หมุน (เชิงซ้อน)", "Rotation (complex)"), [0, -1, 1, 0]], [L("เฉือน (ไม่ครบ)", "Shear (defective)"), [1, 1, 0, 1]], [L("สะท้อน", "Reflect"), [1, 0, 0, -1]], [L("ฉาย", "Project"), [1, 0, 0, 0]]];
     box.innerHTML =
-      '<div class="lab-fig"><svg viewBox="0 0 360 360" role="img" aria-label="การแปลงเชิงเส้น 2 คูณ 2"></svg>' +
-      '<p class="hint">' + (mode === "det" ? "ลากหัวลูกศรสีส้ม (หลัก 1) และสีฟ้า (หลัก 2)" : "ลากจุดดำบนวงกลมเพื่อหมุน v · ลากหัวลูกศรหลักเพื่อเปลี่ยนเมทริกซ์") + "</p></div>" +
+      '<div class="lab-fig"><svg viewBox="0 0 360 360" role="img" aria-label="' + L("การแปลงเชิงเส้น 2 คูณ 2", "2 by 2 linear transformation") + '"></svg>' +
+      '<p class="hint">' + (mode === "det" ? L("ลากหัวลูกศรสีส้ม (หลัก 1) และสีฟ้า (หลัก 2)", "Drag the tips of the orange arrow (column 1) and the blue arrow (column 2)")
+        : L("ลากจุดดำบนวงกลมเพื่อหมุน v · ลากหัวลูกศรหลักเพื่อเปลี่ยนเมทริกซ์", "Drag the black dot on the circle to turn v · drag a column arrow to change the matrix")) + "</p></div>" +
       '<div class="lab-side">' +
       '<div class="lab-mx"><span class="mono">A =</span><div class="lab-in">' +
-      ["a", "b", "c", "d"].map(function (k) { return '<input class="num" type="number" step="0.5" data-k="' + k + '" aria-label="สมาชิก ' + k + '">'; }).join("") +
+      ["a", "b", "c", "d"].map(function (k) { return '<input class="num" type="number" step="0.5" data-k="' + k + '" aria-label="' + L("สมาชิก ", "entry ") + k + '">'; }).join("") +
       "</div></div>" +
       '<div class="lab-pre">' + presets.map(function (p, i) { return '<button type="button" data-p="' + i + '">' + p[0] + "</button>"; }).join("") + "</div>" +
       '<div class="lab-read" aria-live="polite"></div></div>';
@@ -542,21 +546,22 @@
         var hit = el("circle", { cx: hv[0].toFixed(1), cy: hv[1].toFixed(1), r: 18, class: "lg-hit", "data-h": "v" });
         hit.style.cursor = "grab";
       }
-      arrow(a, c, "c-a1", "หลัก 1"); arrow(b, d, "c-a2", "หลัก 2");
+      arrow(a, c, "c-a1", L("หลัก 1", "col 1")); arrow(b, d, "c-a2", L("หลัก 2", "col 2"));
       [["a1", a, c], ["a2", b, d]].forEach(function (h) { var p = toScr(h[1], h[2]); el("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 16, class: "lg-hit", "data-h": h[0] }).style.cursor = "grab"; });
       // readout
       var html = '<div class="lr"><span>det A</span><b>' + fmtNum(dt) + "</b></div><div class=\"lr\"><span>tr A</span><b>" + fmtNum(a + d) + "</b></div>";
       if (mode === "det") {
-        html += '<p class="lr-note">' + (Math.abs(dt) < 1e-9 ? "พื้นที่ถูกบีบเหลือศูนย์ หลักทั้งสองอยู่บนเส้นเดียวกัน เมทริกซ์ไม่มีอินเวอร์ส" : "พื้นที่เพิ่มเป็น " + fmtNum(Math.abs(dt)) + " เท่า " + (dt > 0 ? "ทิศการวางเดิม" : "รูปถูกพลิกกลับด้าน (det ติดลบ)")) + "</p>";
+        html += '<p class="lr-note">' + (Math.abs(dt) < 1e-9 ? L("พื้นที่ถูกบีบเหลือศูนย์ หลักทั้งสองอยู่บนเส้นเดียวกัน เมทริกซ์ไม่มีอินเวอร์ส", "The area is squeezed to zero: both columns lie on one line, so the matrix has no inverse.")
+          : L("พื้นที่เพิ่มเป็น " + fmtNum(Math.abs(dt)) + " เท่า ", "Areas are multiplied by " + fmtNum(Math.abs(dt)) + "; ") + (dt > 0 ? L("ทิศการวางเดิม", "the orientation is kept.") : L("รูปถูกพลิกกลับด้าน (det ติดลบ)", "the picture is flipped (det is negative)."))) + "</p>";
       } else {
-        if (E.complex) html += '<div class="lr"><span>λ</span><b>' + fmtC([E.complex[0], E.complex[1]]) + ", " + fmtC([E.complex[0], -E.complex[1]]) + '</b></div><p class="lr-note">ค่าเฉพาะเชิงซ้อน ไม่มีทิศจริงที่ไม่ถูกหมุน (ไม่มีเส้นสีเขียว)</p>';
-        else if (E.all) html += '<div class="lr"><span>λ</span><b>' + fmtNum(E.l[0]) + ' (ทุกทิศ)</b></div><p class="lr-note">A = kI ทุกเวกเตอร์เป็นเวกเตอร์เฉพาะ</p>';
-        else html += '<div class="lr"><span>λ</span><b>' + E.l.map(fmtNum).join(", ") + "</b></div>" + (E.l.length === 1 ? '<p class="lr-note">ค่าซ้ำแต่มีทิศเฉพาะเดียว (defective)</p>' : "");
+        if (E.complex) html += '<div class="lr"><span>λ</span><b>' + fmtC([E.complex[0], E.complex[1]]) + ", " + fmtC([E.complex[0], -E.complex[1]]) + '</b></div><p class="lr-note">' + L("ค่าเฉพาะเชิงซ้อน ไม่มีทิศจริงที่ไม่ถูกหมุน (ไม่มีเส้นสีเขียว)", "Complex eigenvalues: every real direction is turned, so there is no green line.") + "</p>";
+        else if (E.all) html += '<div class="lr"><span>λ</span><b>' + fmtNum(E.l[0]) + L(" (ทุกทิศ)", " (every direction)") + '</b></div><p class="lr-note">' + L("A = kI ทุกเวกเตอร์เป็นเวกเตอร์เฉพาะ", "A = kI: every vector is an eigenvector.") + "</p>";
+        else html += '<div class="lr"><span>λ</span><b>' + E.l.map(fmtNum).join(", ") + "</b></div>" + (E.l.length === 1 ? '<p class="lr-note">' + L("ค่าซ้ำแต่มีทิศเฉพาะเดียว (defective)", "A repeated eigenvalue with only one eigen-direction (defective).") + "</p>" : "");
         var vx2 = Math.cos(st.th), vy2 = Math.sin(st.th), ax = a * vx2 + b * vy2, ay = c * vx2 + d * vy2, nAv = Math.hypot(ax, ay);
         var cross = vx2 * ay - vy2 * ax, dot = vx2 * ax + vy2 * ay, ang = Math.atan2(cross, dot) * 180 / Math.PI;
         var aligned = nAv < 1e-6 || Math.abs(Math.sin(ang * Math.PI / 180)) < 0.035;
-        html += '<div class="lr"><span>มุมจาก v ไป Av</span><b>' + (nAv < 1e-6 ? "Av = 0" : ang.toFixed(1) + "°") + "</b></div>";
-        html += '<p class="lr-note' + (aligned ? " ok" : "") + '">' + (aligned ? "✓ v อยู่บนทิศเฉพาะ: Av = " + fmtNum(nAv < 1e-6 ? 0 : (dot >= 0 ? 1 : -1) * nAv) + " v" : "Av ไม่ขนานกับ v ลองหมุน v ให้ตรงเส้นสีเขียว") + "</p>";
+        html += '<div class="lr"><span>' + L("มุมจาก v ไป Av", "Angle from v to Av") + '</span><b>' + (nAv < 1e-6 ? "Av = 0" : ang.toFixed(1) + "°") + "</b></div>";
+        html += '<p class="lr-note' + (aligned ? " ok" : "") + '">' + (aligned ? L("✓ v อยู่บนทิศเฉพาะ: Av = ", "✓ v is on an eigen-direction: Av = ") + fmtNum(nAv < 1e-6 ? 0 : (dot >= 0 ? 1 : -1) * nAv) + " v" : L("Av ไม่ขนานกับ v ลองหมุน v ให้ตรงเส้นสีเขียว", "Av is not parallel to v. Turn v onto a green line.")) + "</p>";
       }
       read.innerHTML = html;
       inputs.forEach(function (inp) { if (document.activeElement !== inp) inp.value = +(+st[inp.getAttribute("data-k")]).toFixed(3); });
@@ -587,7 +592,8 @@
   });
 
   // ======================================================================= matrix calculator
-  var MODE_LABEL = { solve: "แก้ระบบ Ax = b", det: "ดีเทอร์มิแนนต์", inv: "อินเวอร์ส", eig: "ค่าเฉพาะ λ" };
+  var MODE_LABEL = { solve: L("แก้ระบบ Ax = b", "Solve Ax = b"), det: L("ดีเทอร์มิแนนต์", "Determinant"), inv: L("อินเวอร์ส", "Inverse"), eig: L("ค่าเฉพาะ λ", "Eigenvalues λ") };
+  var RESULT = L("ผลลัพธ์", "Result"), STEPS = L("ดูวิธีทำทีละขั้น", "Working, step by step");
   var calcs = [];
   document.querySelectorAll(".mx-calc").forEach(function (box) {
     var modes = (box.getAttribute("data-modes") || "solve,det,inv,eig").split(",");
@@ -595,11 +601,11 @@
     var A0 = (box.getAttribute("data-a") || "").split(";").map(function (r) { return r.split(","); });
     var b0 = (box.getAttribute("data-b") || "").split(",");
     box.innerHTML =
-      '<div class="mc-top"><div class="seg mc-modes" role="group" aria-label="เลือกสิ่งที่ต้องการคำนวณ">' +
+      '<div class="mc-top"><div class="seg mc-modes" role="group" aria-label="' + L("เลือกสิ่งที่ต้องการคำนวณ", "What to compute") + '">' +
       modes.map(function (m) { return '<button type="button" data-m="' + m + '" aria-pressed="false">' + MODE_LABEL[m] + "</button>"; }).join("") +
-      '</div><label class="mc-size">ขนาด <select aria-label="ขนาดเมทริกซ์"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option></select></label></div>' +
+      '</div><label class="mc-size">' + L("ขนาด", "Size") + ' <select aria-label="' + L("ขนาดเมทริกซ์", "Matrix size") + '"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option></select></label></div>' +
       '<div class="mc-in"><div class="mc-blk"><span class="mono">A</span><div class="mc-grid"></div></div><div class="mc-blk mc-bb"><span class="mono">b</span><div class="mc-bgrid"></div></div></div>' +
-      '<div class="mc-actions"><button type="button" class="btn btn-ghost btn-sm" data-act="clear">ล้างค่า</button><button type="button" class="btn btn-ghost btn-sm" data-act="rand">สุ่มโจทย์</button><span class="hint">รับ 3, −2, 0.5, 3/4 · วางเมทริกซ์ทั้งก้อนลงช่องแรกได้</span></div>' +
+      '<div class="mc-actions"><button type="button" class="btn btn-ghost btn-sm" data-act="clear">' + L("ล้างค่า", "Clear") + '</button><button type="button" class="btn btn-ghost btn-sm" data-act="rand">' + L("สุ่มโจทย์", "Random problem") + '</button><span class="hint">' + L("รับ 3, −2, 0.5, 3/4 · วางเมทริกซ์ทั้งก้อนลงช่องแรกได้", "Accepts 3, −2, 0.5, 3/4 · you can paste a whole matrix into the first box") + '</span></div>' +
       '<div class="mc-out" aria-live="polite"></div>';
     var grid = box.querySelector(".mc-grid"), bgrid = box.querySelector(".mc-bgrid"), out = box.querySelector(".mc-out"), sel = box.querySelector("select");
     var vals = { A: [], b: [] };
@@ -627,7 +633,7 @@
       return { A: A, b: b, bad: bad };
     }
     function stepsHtml(list, opt) {
-      if (!list.length) return '<p class="hint">ไม่ต้องดำเนินการแถว เมทริกซ์อยู่ในรูปที่ต้องการแล้ว</p>';
+      if (!list.length) return '<p class="hint">' + L("ไม่ต้องดำเนินการแถว เมทริกซ์อยู่ในรูปที่ต้องการแล้ว", "No row operation needed: the matrix already has the required form.") + "</p>";
       return '<ol class="mc-steps">' + list.map(function (s) {
         var hl = {}; if (s.piv) hl[s.piv[0] + "," + s.piv[1]] = "pv";
         return '<li><p class="mc-op">' + s.ops.map(esc).join("<br>") + "</p>" + mxHtml(s.M, { bar: opt && opt.bar, hl: hl }) + "</li>";
@@ -635,20 +641,21 @@
     }
     function compute() {
       var r = readMatrix(), A = r.A, b = r.b, n = st.n, h = "";
-      if (r.bad) { out.innerHTML = '<p class="mc-err">มีช่องที่อ่านค่าไม่ได้ (กรอบสีแดง) ใช้ตัวเลข ทศนิยม หรือเศษส่วนแบบ 3/4</p>'; return; }
+      if (r.bad) { out.innerHTML = '<p class="mc-err">' + L("มีช่องที่อ่านค่าไม่ได้ (กรอบสีแดง) ใช้ตัวเลข ทศนิยม หรือเศษส่วนแบบ 3/4", "An entry cannot be read (red frame). Use whole numbers, decimals or fractions such as 3/4.") + "</p>"; return; }
       try {
         if (st.mode === "det") h = doDet(A);
         else if (st.mode === "inv") h = doInv(A);
         else if (st.mode === "solve") h = doSolve(A, b);
         else h = doEig(A);
-      } catch (e) { h = '<p class="mc-err">คำนวณไม่สำเร็จ: ' + esc(e.message) + "</p>"; }
+      } catch (e) { h = '<p class="mc-err">' + L("คำนวณไม่สำเร็จ: ", "The calculation failed: ") + esc(e.message) + "</p>"; }
       out.innerHTML = h;
     }
     function doDet(A) {
-      var n = A.length, D = det(A), h = '<div class="mc-ans"><span class="mono">ผลลัพธ์</span><div>det A = <b>' + D.html() + "</b>" + (D.isInt() ? "" : ' <span class="hint">≈ ' + fmtNum(D.num()) + "</span>") + '</div><p class="hint">' + (D.isZero() ? "det A = 0 เมทริกซ์เอกฐาน ไม่มีอินเวอร์ส ระบบ Ax = b ไม่มีคำตอบเดียว" : "det A ≠ 0 มีอินเวอร์ส ระบบ Ax = b มีคำตอบเดียว") + "</p></div>";
-      h += '<details class="mc-det" open><summary>ดูวิธีทำทีละขั้น</summary>';
+      var n = A.length, D = det(A), h = '<div class="mc-ans"><span class="mono">' + RESULT + '</span><div>det A = <b>' + D.html() + "</b>" + (D.isInt() ? "" : ' <span class="hint">≈ ' + fmtNum(D.num()) + "</span>") + '</div><p class="hint">' + (D.isZero() ? L("det A = 0 เมทริกซ์เอกฐาน ไม่มีอินเวอร์ส ระบบ Ax = b ไม่มีคำตอบเดียว", "det A = 0: the matrix is singular, has no inverse, and Ax = b does not have a unique solution.")
+        : L("det A ≠ 0 มีอินเวอร์ส ระบบ Ax = b มีคำตอบเดียว", "det A ≠ 0: the matrix has an inverse and Ax = b has exactly one solution.")) + "</p></div>";
+      h += '<details class="mc-det" open><summary>' + STEPS + '</summary>';
       if (n === 2) {
-        h += "<p>สูตร D1: ad − bc</p><p class=\"mc-line\">(" + A[0][0].str() + ")(" + A[1][1].str() + ") " + MINUS + " (" + A[0][1].str() + ")(" + A[1][0].str() + ") = " + A[0][0].mul(A[1][1]).str() + " " + MINUS + " (" + A[0][1].mul(A[1][0]).str() + ") = <b>" + D.str() + "</b></p>";
+        h += "<p>" + L("สูตร D1: ad − bc", "The 2×2 rule: ad − bc") + "</p><p class=\"mc-line\">(" + A[0][0].str() + ")(" + A[1][1].str() + ") " + MINUS + " (" + A[0][1].str() + ")(" + A[1][0].str() + ") = " + A[0][0].mul(A[1][1]).str() + " " + MINUS + " (" + A[0][1].mul(A[1][0]).str() + ") = <b>" + D.str() + "</b></p>";
       } else if (n === 3) {
         // choose the row or column with most zeros
         var best = { z: -1 };
@@ -657,22 +664,23 @@
           if (zr > best.z) best = { z: zr, t: "r", k: k };
           if (zc > best.z) best = { z: zc, t: "c", k: k };
         }
-        h += "<p>กระจายโคแฟกเตอร์ตาม" + (best.t === "r" ? "แถว" : "หลัก") + "ที่ " + (best.k + 1) + (best.z > 0 ? " (มีศูนย์ " + best.z + " ตัว)" : "") + " ด้วยสูตร D4 เครื่องหมายแบบกระดานหมากรุก</p><ul class=\"mc-terms\">";
+        h += "<p>" + L("กระจายโคแฟกเตอร์ตาม" + (best.t === "r" ? "แถว" : "หลัก") + "ที่ " + (best.k + 1) + (best.z > 0 ? " (มีศูนย์ " + best.z + " ตัว)" : "") + " ด้วยสูตร D4 เครื่องหมายแบบกระดานหมากรุก",
+          "Cofactor expansion along " + (best.t === "r" ? "row " : "column ") + (best.k + 1) + (best.z > 0 ? " (it has " + best.z + (best.z === 1 ? " zero)" : " zeros)") : "") + ", with the checkerboard signs") + "</p><ul class=\"mc-terms\">";
         var sum = ZERO;
         for (var t = 0; t < 3; t++) {
           var i = best.t === "r" ? best.k : t, j = best.t === "r" ? t : best.k, a = A[i][j];
           var sg = (i + j) % 2 ? "−" : "+";
-          if (a.isZero()) { h += "<li>" + sg + " a" + sub(i + 1) + sub(j + 1) + " = 0 → พจน์นี้หายไป</li>"; continue; }
+          if (a.isZero()) { h += "<li>" + sg + " a" + sub(i + 1) + sub(j + 1) + L(" = 0 → พจน์นี้หายไป", " = 0 → this term vanishes") + "</li>"; continue; }
           var Mi = minor(A, i, j), md = Mi[0][0].mul(Mi[1][1]).sub(Mi[0][1].mul(Mi[1][0])), term = (i + j) % 2 ? a.mul(md).neg() : a.mul(md);
           sum = sum.add(term);
           h += "<li>" + sg + " (" + a.str() + ") × " + mxHtml(Mi, { vbar: true }) + " = " + sg + " (" + a.str() + ")(" + md.str() + ") = <b>" + term.str() + "</b></li>";
         }
-        h += "</ul><p class=\"mc-line\">รวม: det A = <b>" + sum.str() + "</b></p>";
+        h += "</ul><p class=\"mc-line\">" + L("รวม: ", "Sum: ") + "det A = <b>" + sum.str() + "</b></p>";
       } else {
         var E = detElim(A);
-        h += "<p>ลดแถวให้เป็นสามเหลี่ยมบนด้วยการบวกพหุคูณ (D8 ค่าไม่เปลี่ยน) และสลับแถว (D6 เปลี่ยนเครื่องหมาย)</p>" + stepsHtml(E.steps);
-        if (E.zeroCol != null) h += "<p class=\"mc-line\">มีหลักที่ไม่มีตัวหลัก เมทริกซ์สามเหลี่ยมจะมีศูนย์บนเส้นทแยง จึงได้ det A = <b>0</b></p>";
-        else h += "<p class=\"mc-line\">det A = " + (E.sign < 0 ? "(−1) × " : "") + E.U.map(function (row, i) { return "(" + row[i].str() + ")"; }).join("") + " = <b>" + E.det.str() + "</b> (D10)</p>";
+        h += "<p>" + L("ลดแถวให้เป็นสามเหลี่ยมบนด้วยการบวกพหุคูณ (D8 ค่าไม่เปลี่ยน) และสลับแถว (D6 เปลี่ยนเครื่องหมาย)", "Reduce to upper triangular form. Adding a multiple of a row leaves det unchanged; swapping two rows changes its sign.") + "</p>" + stepsHtml(E.steps);
+        if (E.zeroCol != null) h += "<p class=\"mc-line\">" + L("มีหลักที่ไม่มีตัวหลัก เมทริกซ์สามเหลี่ยมจะมีศูนย์บนเส้นทแยง จึงได้ ", "One column has no pivot, so the triangular matrix has a zero on its diagonal and ") + "det A = <b>0</b></p>";
+        else h += "<p class=\"mc-line\">det A = " + (E.sign < 0 ? "(−1) × " : "") + E.U.map(function (row, i) { return "(" + row[i].str() + ")"; }).join("") + " = <b>" + E.det.str() + "</b>" + L(" (D10)", ", the product of the diagonal") + "</p>";
       }
       return h + "</details>";
     }
@@ -686,28 +694,28 @@
       var n = A.length, D = det(A);
       if (D.isZero()) {
         var aug0 = A.map(function (r, i) { return r.concat(ident(n)[i]); }), G0 = gaussJordan(aug0, n);
-        return '<div class="mc-ans bad"><span class="mono">ผลลัพธ์</span><div>det A = 0 → <b>ไม่มีอินเวอร์ส</b></div><p class="hint">เมทริกซ์เอกฐาน (I1, I10) ลดแถวแล้วครึ่งซ้ายมีแถวศูนย์ ทำให้เป็น I ไม่ได้ (แรงก์ = ' + G0.rank + " &lt; " + n + ')</p></div><details class="mc-det" open><summary>ดูการลดแถว</summary>' + stepsHtml(G0.steps, { bar: n }) + "</details>";
+        return '<div class="mc-ans bad"><span class="mono">' + RESULT + '</span><div>det A = 0 → <b>' + L("ไม่มีอินเวอร์ส", "no inverse") + '</b></div><p class="hint">' + L("เมทริกซ์เอกฐาน (I1, I10) ลดแถวแล้วครึ่งซ้ายมีแถวศูนย์ ทำให้เป็น I ไม่ได้ (แรงก์ = ", "The matrix is singular: row reduction leaves a zero row in the left half, so it cannot become I (rank = ") + G0.rank + " &lt; " + n + ')</p></div><details class="mc-det" open><summary>' + L("ดูการลดแถว", "Row reduction") + '</summary>' + stepsHtml(G0.steps, { bar: n }) + "</details>";
       }
       var aug = A.map(function (r, i) { return r.concat(ident(n)[i]); }), G = gaussJordan(aug, n);
       var inv = G.M.map(function (r) { return r.slice(n); });
       var check = matMul(A, inv), ok = check.every(function (r, i) { return r.every(function (x, j) { return x.eq(i === j ? ONE : ZERO); }); });
-      var h = '<div class="mc-ans"><span class="mono">ผลลัพธ์</span><div class="mc-row">A⁻¹ = ' + factoredMatrix(inv) + "</div>" + (factoredMatrix(inv).indexOf("mc-frac") >= 0 ? '<div class="mc-row hint">= ' + mxHtml(inv) + "</div>" : "") + '<p class="hint">det A = ' + D.str() + (ok ? " · ตรวจแล้ว A·A⁻¹ = I ✓" : "") + "</p></div>";
-      h += '<details class="mc-det" open><summary>ดูวิธีทำทีละขั้น</summary>';
+      var h = '<div class="mc-ans"><span class="mono">' + RESULT + '</span><div class="mc-row">A⁻¹ = ' + factoredMatrix(inv) + "</div>" + (factoredMatrix(inv).indexOf("mc-frac") >= 0 ? '<div class="mc-row hint">= ' + mxHtml(inv) + "</div>" : "") + '<p class="hint">det A = ' + D.str() + (ok ? L(" · ตรวจแล้ว A·A⁻¹ = I ✓", " · checked: A·A⁻¹ = I ✓") : "") + "</p></div>";
+      h += '<details class="mc-det" open><summary>' + STEPS + '</summary>';
       if (n === 2) {
-        h += '<p>สูตร I2: สลับทแยงหลัก เปลี่ยนเครื่องหมายทแยงรอง หารด้วย det = ' + D.str() + "</p><div class=\"mc-row\">A⁻¹ = 1/(" + D.str() + ") × " + mxHtml([[A[1][1], A[0][1].neg()], [A[1][0].neg(), A[0][0]]]) + "</div><p>หรือด้วยเกาส์-จอร์แดน:</p>";
-      } else h += "<p>วิธี I4: ลดแถว [A | I] จนครึ่งซ้ายเป็น I ครึ่งขวาคือ A⁻¹</p>";
+        h += "<p>" + L("สูตร I2: สลับทแยงหลัก เปลี่ยนเครื่องหมายทแยงรอง หารด้วย det = ", "The 2×2 rule: swap the main diagonal, change the signs of the other two entries, divide by det = ") + D.str() + "</p><div class=\"mc-row\">A⁻¹ = 1/(" + D.str() + ") × " + mxHtml([[A[1][1], A[0][1].neg()], [A[1][0].neg(), A[0][0]]]) + "</div><p>" + L("หรือด้วยเกาส์-จอร์แดน:", "Or by Gauss–Jordan elimination:") + "</p>";
+      } else h += "<p>" + L("วิธี I4: ลดแถว [A | I] จนครึ่งซ้ายเป็น I ครึ่งขวาคือ A⁻¹", "Gauss–Jordan: row-reduce [A | I] until the left half is I; the right half is then A⁻¹.") + "</p>";
       h += mxHtml(aug, { bar: n }) + stepsHtml(G.steps, { bar: n });
       return h + "</details>";
     }
     function doSolve(A, b) {
       var n = A.length, aug = A.map(function (r, i) { return r.concat([b[i]]); }), G = gaussJordan(aug, n), M = G.M;
       var incons = M.some(function (r) { return r.slice(0, n).every(function (x) { return x.isZero(); }) && !r[n].isZero(); });
-      var h = '<div class="mc-ans' + (incons ? " bad" : "") + '"><span class="mono">ผลลัพธ์</span>';
+      var h = '<div class="mc-ans' + (incons ? " bad" : "") + '"><span class="mono">' + RESULT + '</span>';
       var names = n <= 3 ? ["x", "y", "z"] : ["x₁", "x₂", "x₃", "x₄"];
-      if (incons) h += "<div><b>ไม่มีคำตอบ</b> (ระบบขัดแย้งกัน)</div><p class=\"hint\">ลดแถวแล้วมีแถว [0 ⋯ 0 | c] ที่ c ≠ 0 แปลว่า 0 = c · rank A = " + G.rank + " &lt; rank [A | b] (L6)</p>";
+      if (incons) h += "<div><b>" + L("ไม่มีคำตอบ</b> (ระบบขัดแย้งกัน)", "No solution</b> (the equations contradict each other)") + "</div><p class=\"hint\">" + L("ลดแถวแล้วมีแถว [0 ⋯ 0 | c] ที่ c ≠ 0 แปลว่า 0 = c", "Row reduction gives a row [0 ⋯ 0 | c] with c ≠ 0, which says 0 = c") + " · rank A = " + G.rank + " &lt; rank [A | b]" + L(" (L6)", "") + "</p>";
       else if (G.rank === n) {
         var x = M.map(function (r) { return r[n]; });
-        h += '<div class="mc-sol">' + x.map(function (v, i) { return "<span>" + names[i] + " = <b>" + v.html() + "</b></span>"; }).join("") + "</div><p class=\"hint\">คำตอบเดียว (rank = " + n + ")" + (x.some(function (v) { return !v.isInt(); }) ? " · ทศนิยม: " + x.map(function (v) { return fmtNum(v.num()); }).join(", ") : "") + "</p>";
+        h += '<div class="mc-sol">' + x.map(function (v, i) { return "<span>" + names[i] + " = <b>" + v.html() + "</b></span>"; }).join("") + "</div><p class=\"hint\">" + L("คำตอบเดียว", "Exactly one solution") + " (rank = " + n + ")" + (x.some(function (v) { return !v.isInt(); }) ? L(" · ทศนิยม: ", " · as decimals: ") + x.map(function (v) { return fmtNum(v.num()); }).join(", ") : "") + "</p>";
       } else {
         var free = []; for (var c = 0; c < n; c++) if (G.pivots.indexOf(c) < 0) free.push(c);
         var tn = free.length === 1 ? ["t"] : free.map(function (_, k) { return "t" + sub(k + 1); });
@@ -716,14 +724,14 @@
         G.pivots.forEach(function (pc, ri) { xp[pc] = M[ri][n]; free.forEach(function (fc, k) { vs[k][pc] = M[ri][fc].neg(); }); });
         free.forEach(function (fc, k) { vs[k][fc] = ONE; });
         var col = function (v) { return mxHtml(v.map(function (x) { return [x]; })); };
-        h += "<div><b>มีคำตอบไม่จำกัด</b> · ตัวแปรอิสระ " + free.map(function (fc, k) { return names[fc] + " = " + tn[k]; }).join(", ") + "</div>";
+        h += "<div><b>" + L("มีคำตอบไม่จำกัด</b> · ตัวแปรอิสระ ", "Infinitely many solutions</b> · free variable" + (free.length > 1 ? "s " : " ")) + free.map(function (fc, k) { return names[fc] + " = " + tn[k]; }).join(", ") + "</div>";
         h += '<div class="mc-row">' + mxHtml(names.slice(0, n).map(function (s) { return [s]; })) + " = " + col(xp) + vs.map(function (v, k) { return " + " + tn[k] + " " + col(v); }).join("") + "</div>";
-        h += '<p class="hint">rank A = rank [A | b] = ' + G.rank + " &lt; " + n + " จึงมีพารามิเตอร์ " + (n - G.rank) + " ตัว (L6, L12)</p>";
+        h += '<p class="hint">rank A = rank [A | b] = ' + G.rank + " &lt; " + n + L(" จึงมีพารามิเตอร์ " + (n - G.rank) + " ตัว (L6, L12)", ", which leaves " + (n - G.rank) + (n - G.rank === 1 ? " parameter" : " parameters")) + "</p>";
       }
-      h += "</div><details class=\"mc-det\" open><summary>ดูวิธีทำทีละขั้น (เกาส์-จอร์แดน)</summary>" + mxHtml(aug, { bar: n }) + stepsHtml(G.steps, { bar: n }) + "</details>";
+      h += "</div><details class=\"mc-det\" open><summary>" + STEPS + L(" (เกาส์-จอร์แดน)", " (Gauss–Jordan)") + "</summary>" + mxHtml(aug, { bar: n }) + stepsHtml(G.steps, { bar: n }) + "</details>";
       var D = det(A);
       if (!D.isZero()) {
-        h += '<details class="mc-det"><summary>ดูวิธีคราเมอร์ (C1)</summary><p>Δ = det A = <b>' + D.str() + '</b></p><ul class="mc-terms">';
+        h += '<details class="mc-det"><summary>' + L("ดูวิธีคราเมอร์ (C1)", "The same by Cramer’s rule") + '</summary><p>Δ = det A = <b>' + D.str() + '</b></p><ul class="mc-terms">';
         for (var i = 0; i < n; i++) {
           var Ai = A.map(function (r, k) { var rr = r.slice(); rr[i] = b[k]; return rr; }), Di = det(Ai), hl = {};
           for (var k = 0; k < n; k++) hl[k + "," + i] = "rep";
@@ -756,29 +764,29 @@
         return f + (g.m > 1 ? "<sup>" + g.m + "</sup>" : "");
       }).join("");
       if (rest.length > 1) fac += "(" + polyHtml(rest.map(function (x) { return x.div(rest[rest.length - 1]); })) + ")" + (rest[rest.length - 1].isOne() ? "" : " × " + rest[rest.length - 1].str());
-      var h = '<div class="mc-ans"><span class="mono">ผลลัพธ์</span><div class="mc-eigs">' + groups.map(function (g) {
+      var h = '<div class="mc-ans"><span class="mono">' + RESULT + '</span><div class="mc-eigs">' + groups.map(function (g) {
         var txt = g.exact ? g.q.html() : g.txt ? esc(g.txt) : fmtC(g.val);
-        return '<span>λ = <b>' + txt + "</b>" + (g.exact || !g.txt || g.txt.indexOf("√") < 0 ? "" : ' <small>≈ ' + fmtC(g.val) + "</small>") + (g.m > 1 ? " <small>(ซ้ำ " + g.m + " ครั้ง)</small>" : "") + "</span>";
+        return '<span>λ = <b>' + txt + "</b>" + (g.exact || !g.txt || g.txt.indexOf("√") < 0 ? "" : ' <small>≈ ' + fmtC(g.val) + "</small>") + (g.m > 1 ? " <small>(" + L("ซ้ำ " + g.m + " ครั้ง", "multiplicity " + g.m) + ")</small>" : "") + "</span>";
       }).join("") + "</div>";
       var sumNum = groups.reduce(function (s, g) { return C.add(s, [g.val[0] * g.m, g.val[1] * g.m]); }, [0, 0]);
-      h += '<p class="hint">ตรวจ (E6): ผลบวก ≈ ' + fmtC(sumNum) + " = tr A = " + tr.str() + " · ผลคูณ = det A = " + D.str() + "</p></div>";
-      h += '<details class="mc-det" open><summary>ดูวิธีทำทีละขั้น</summary>';
-      h += "<p><b>ขั้น 1</b> พหุนามลักษณะเฉพาะ p(λ) = det(λI − A)" + (n === 2 ? " (สูตร E3: λ² − (tr A)λ + det A)" : "") + "</p><p class=\"mc-line\">p(λ) = " + polyHtml(cp) + "</p>";
+      h += '<p class="hint">' + L("ตรวจ (E6): ผลบวก ≈ ", "Check: sum ≈ ") + fmtC(sumNum) + " = tr A = " + tr.str() + L(" · ผลคูณ = det A = ", " · product = det A = ") + D.str() + "</p></div>";
+      h += '<details class="mc-det" open><summary>' + STEPS + '</summary>';
+      h += "<p><b>" + L("ขั้น 1</b> พหุนามลักษณะเฉพาะ", "Step 1</b> characteristic polynomial") + " p(λ) = det(λI − A)" + (n === 2 ? L(" (สูตร E3: ", " (for 2×2: ") + "λ² − (tr A)λ + det A)" : "") + "</p><p class=\"mc-line\">p(λ) = " + polyHtml(cp) + "</p>";
       if (fac && groups.some(function (g) { return g.exact; })) h += '<p class="mc-line">= ' + fac + "</p>";
-      if (rest.length === 3 && restTxt) h += '<p class="hint">ตัวประกอบกำลังสองที่เหลือแก้ด้วยสูตร λ = [−b ± √(b² − 4ac)] / 2a ได้ ' + esc(restTxt) + "</p>";
-      if (rest.length > 3) h += '<p class="hint">ส่วนที่เหลือไม่มีรากตรรกยะ จึงหารากเชิงตัวเลข (Durand–Kerner) ความละเอียดประมาณ 10⁻⁹</p>';
-      h += "<p><b>ขั้น 2</b> แต่ละ λ ลดแถว (A − λI)v = 0 หาเวกเตอร์เฉพาะ</p><ul class=\"mc-terms\">";
+      if (rest.length === 3 && restTxt) h += '<p class="hint">' + L("ตัวประกอบกำลังสองที่เหลือแก้ด้วยสูตร λ = [−b ± √(b² − 4ac)] / 2a ได้ ", "The remaining quadratic factor, by λ = [−b ± √(b² − 4ac)] / 2a, gives ") + esc(restTxt) + "</p>";
+      if (rest.length > 3) h += '<p class="hint">' + L("ส่วนที่เหลือไม่มีรากตรรกยะ จึงหารากเชิงตัวเลข (Durand–Kerner) ความละเอียดประมาณ 10⁻⁹", "The rest has no rational root, so its roots are found numerically (Durand–Kerner), accurate to about 10⁻⁹.") + "</p>";
+      h += "<p><b>" + L("ขั้น 2</b> แต่ละ λ ลดแถว (A − λI)v = 0 หาเวกเตอร์เฉพาะ", "Step 2</b> for each λ, row-reduce (A − λI)v = 0 to find the eigenvectors") + "</p><ul class=\"mc-terms\">";
       groups.forEach(function (g) {
         if (g.exact) {
           var B = A.map(function (row, i2) { return row.map(function (x, j) { return i2 === j ? x.sub(g.q) : x; }); });
           var GJ = gaussJordan(B, n), M = GJ.M, free = [];
           for (var c = 0; c < n; c++) if (GJ.pivots.indexOf(c) < 0) free.push(c);
           var vecs = free.map(function (fc) { var v = []; for (var k = 0; k < n; k++) v.push(ZERO); v[fc] = ONE; GJ.pivots.forEach(function (pc, ri) { v[pc] = M[ri][fc].neg(); }); return intVec(v); });
-          h += "<li><b>λ = " + g.q.str() + "</b>: A − λI " + mxHtml(B) + " → RREF " + mxHtml(M) + "<br>เวกเตอร์เฉพาะ: " + vecs.map(function (v) { return mxHtml(v.map(function (x) { return [x]; })); }).join(" , ") +
-            ' <span class="hint">ภาวะซ้ำเชิงพีชคณิต ' + g.m + " · เชิงเรขาคณิต " + vecs.length + (vecs.length < g.m ? " → ไม่ครบ (defective) ทำเป็นทแยงมุมไม่ได้" : "") + "</span></li>";
+          h += "<li><b>λ = " + g.q.str() + "</b>: A − λI " + mxHtml(B) + " → RREF " + mxHtml(M) + "<br>" + L("เวกเตอร์เฉพาะ: ", vecs.length > 1 ? "eigenvectors: " : "eigenvector: ") + vecs.map(function (v) { return mxHtml(v.map(function (x) { return [x]; })); }).join(" , ") +
+            ' <span class="hint">' + L("ภาวะซ้ำเชิงพีชคณิต ", "algebraic multiplicity ") + g.m + L(" · เชิงเรขาคณิต ", " · geometric ") + vecs.length + (vecs.length < g.m ? L(" → ไม่ครบ (defective) ทำเป็นทแยงมุมไม่ได้", " → defective: cannot be diagonalised") : "") + "</span></li>";
         } else {
           var vs = nullVecNumeric(A, g.val);
-          h += "<li><b>λ ≈ " + fmtC(g.val) + "</b>: " + (vs ? "เวกเตอร์เฉพาะ (ปรับให้สมาชิกที่ใหญ่สุดเป็น 1) " + vs.map(function (v) { return mxHtml(v.map(function (x) { return [fmtC(x)]; })); }).join(" , ") : "หาเวกเตอร์เชิงตัวเลขไม่สำเร็จ") + (g.val[1] ? ' <span class="hint">ค่าเชิงซ้อนมาเป็นคู่สังยุค เวกเตอร์ก็สังยุคกัน (E8)</span>' : "") + "</li>";
+          h += "<li><b>λ ≈ " + fmtC(g.val) + "</b>: " + (vs ? L("เวกเตอร์เฉพาะ (ปรับให้สมาชิกที่ใหญ่สุดเป็น 1) ", "eigenvector (largest entry scaled to 1) ") + vs.map(function (v) { return mxHtml(v.map(function (x) { return [fmtC(x)]; })); }).join(" , ") : L("หาเวกเตอร์เชิงตัวเลขไม่สำเร็จ", "no eigenvector found numerically")) + (g.val[1] ? ' <span class="hint">' + L("ค่าเชิงซ้อนมาเป็นคู่สังยุค เวกเตอร์ก็สังยุคกัน (E8)", "complex eigenvalues come in conjugate pairs, and so do their eigenvectors") + "</span>" : "") + "</li>";
         }
       });
       return h + "</ul></details>";
@@ -830,15 +838,17 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".calc-go"); if (!b) return;
     var box = calcs[0];
-    if (!box) { location.href = "/learn/linear-algebra/matrix-lab/#calc=" + encodeURIComponent(b.getAttribute("data-calc")); return; }
+    if (!box) { location.href = L("/learn/linear-algebra/matrix-lab/", "/en/tools/matrix-calculator/") + "#calc=" + encodeURIComponent(b.getAttribute("data-calc")); return; }
     box._load(b.getAttribute("data-calc"));
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   // a link to …/matrix-lab/#calc=mode=inv&A=… opens the matrix lab with that problem loaded
-  (function () {
+  function fromHash() {
     var m = /^#calc=(.+)$/.exec(location.hash);
     if (!m || !calcs[0]) return;
     try { calcs[0]._load(decodeURIComponent(m[1])); } catch (e) { return; }
     setTimeout(function () { calcs[0].scrollIntoView({ block: "start" }); }, 60);
-  })();
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 })();

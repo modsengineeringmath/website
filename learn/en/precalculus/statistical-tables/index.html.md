@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/statistica
 
 # Statistical Tables: the z Table for the Standard Normal Distribution, the t Table, the Chi-Square Table, the F Table and a p-Value Calculator
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.16 · Precalculus · Statistical Tables
 

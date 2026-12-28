@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/inverse-laplace-transf
 
 # Inverse Laplace Transform Calculator: Partial Fractions, Step by Step
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Inverse Laplace Calculator
 
 

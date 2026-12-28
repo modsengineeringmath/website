@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of industrial engineering: engineers who design systems, people and processes
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Industrial Engineering
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/inverse-fu
 
 # Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.6 · Precalculus · Inverse Functions
 

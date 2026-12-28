@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/fourier-series-calcula
 
 # Fourier Series Calculator: Find a₀, aₙ, bₙ and Watch the Partial Sums Converge
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Fourier Series Calculator
 
 

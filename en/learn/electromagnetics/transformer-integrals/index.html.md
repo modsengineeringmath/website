@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/trans
 
 # Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Lesson 29.9 · Electromagnetics through integrals ⑨
 
 

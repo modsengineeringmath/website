@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/design-i
 
 # Motor Circuit Design and Installation: Device Selection, Cable Size, Starting Voltage Drop, Control Panels, Testing and a Troubleshooting Table
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.14 · AC Motor Control · Design, Installation & Troubleshooting
 

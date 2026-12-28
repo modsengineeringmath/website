@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/convolution-calculator
 
 # Discrete Convolution Calculator: Multiplication Table, Exact Fractions and Plots
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tools · Convolution Calculator
 
 

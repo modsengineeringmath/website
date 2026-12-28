@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-pid-controller/
 
 # What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Control systems
 
 

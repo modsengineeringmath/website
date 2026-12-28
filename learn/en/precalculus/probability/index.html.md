@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/probabilit
 
 # Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.14 · Precalculus · Counting & Probability
 

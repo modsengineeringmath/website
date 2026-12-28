@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/commissioning-safe
 
 # PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.9 · PLC · Commissioning & Safety
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of electromagnetism: from lodestones to Maxwell's equations
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering · 1/5
 
 

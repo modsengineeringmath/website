@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/pid-tuning-guide/ for A
 
 # PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Guide · PID Academy · Control systems
 
 

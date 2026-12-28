@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/graphs/ fo
 
 # Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.3 · Precalculus · Graphs & Transformations
 

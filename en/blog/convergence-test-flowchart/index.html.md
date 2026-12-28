@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/convergence-test-flowch
 
 # How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

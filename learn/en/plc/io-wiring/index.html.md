@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/io-wiring/ for AI 
 
 # PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.2 · PLC · I/O Wiring
 

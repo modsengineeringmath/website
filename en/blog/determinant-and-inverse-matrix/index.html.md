@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/determinant-and-inverse
 
 # How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Linear algebra
 
 

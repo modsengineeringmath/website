@@ -3,7 +3,7 @@ title: "Star–Delta Analysis: How Many Seconds to Set the Timer, Star or Delta 
 url: https://modsengineeringmath.com/learn/en/motor-control/star-delta-analysis/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-28
 ---
 
 > How many seconds to set a star–delta timer, from τm = J·ωs/Tn, with dynamic simulations of a squirrel-cage induction motor: dead time, residual voltage, KM3 phase order, closed transition, I²t, rotor heat, voltage dip, running in star at light load, case studies, past, present and future, and a lab.
@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/star-del
 
 # Star–Delta Analysis: How Many Seconds to Set the Timer, Star or Delta Operation, Currents, Energy and Numerical Research on Squirrel-Cage Motors
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.9 · AC Motor Control · Star–Delta Analysis & Research
 

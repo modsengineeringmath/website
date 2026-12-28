@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/ladder-basics/ for
 
 # Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.3 · PLC · Ladder Basics
 

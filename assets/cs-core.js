@@ -1,11 +1,13 @@
 /* Control systems core (no DOM): complex numbers, polynomials, root finding, transfer-function parser,
    frequency response, margins, Nyquist winding, step response (state space + matrix exponential), root locus tracking,
    and the quantities used by the root-locus sketching rules.
-   Polynomials are arrays of real coefficients, highest power first.  Exposed as window.CS and as a CommonJS module for tests. */
+   Polynomials are arrays of real coefficients, highest power first.  Exposed as window.CS and as a CommonJS module for tests.
+   Error messages are in Thai and English, chosen by <html lang>. */
 (function (global) {
   "use strict";
   var CS = {};
   var PI = Math.PI, TAU = 2 * Math.PI, D2R = PI / 180, R2D = 180 / PI;
+  var EN = typeof document !== "undefined" && document.documentElement.lang === "en", L = function (th, en) { return EN ? en : th; };
 
   /* ---------------------------------------------------------------- complex */
   function cx(re, im) { return { re: re, im: im || 0 }; }
@@ -141,7 +143,8 @@
   /* --------------------------------------------------- transfer-function parser */
   /* Accepts e.g.  10(s+2)/(s(s+1)(s^2+2s+5))   K*(s+1)/(s^2+3s+2)   1/(s*(0.1s+1))   e^(-0.5s)/(s+1)  */
   function tokenise(src) {
-    var str = String(src).replace(/−/g, "-").replace(/[×·]/g, "*").replace(/²/g, "^2").replace(/³/g, "^3").replace(/⁴/g, "^4");
+    var str = String(src).replace(/−/g, "-").replace(/[×·]/g, "*")
+      .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (m) { return "^" + m.split("").map(function (c) { return c === "⁻" ? "-" : "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join(""); });
     var toks = [], i = 0, m;
     while (i < str.length) {
       var ch = str[i];
@@ -152,7 +155,7 @@
       }
       if ((m = /^(exp|[a-zA-Z])/.exec(str.slice(i)))) { toks.push({ t: "id", v: m[0] }); i += m[0].length; continue; }
       if ("+-*/^()".indexOf(ch) >= 0) { toks.push({ t: ch }); i++; continue; }
-      throw new Error("อักขระที่ไม่รู้จัก: " + ch);
+      throw new Error(L("อักขระที่ไม่รู้จัก: ", "unknown character: ") + ch);
     }
     return toks;
   }
@@ -160,14 +163,14 @@
   function rmul(a, b) { return rat(pmul(a.n, b.n), pmul(a.d, b.d)); }
   function radd(a, b) { return rat(padd(pmul(a.n, b.d), pmul(b.n, a.d)), pmul(a.d, b.d)); }
   function rinv(a) {
-    if (trim(a.n).length === 1 && a.n[a.n.length - 1] === 0) throw new Error("หารด้วยศูนย์");
+    if (trim(a.n).length === 1 && a.n[a.n.length - 1] === 0) throw new Error(L("หารด้วยศูนย์", "division by zero"));
     return rat(a.d, a.n);
   }
   function parseTF(src, opts) {
     opts = opts || {};
     var toks = tokenise(src), pos = 0, delay = 0, K = opts.K == null ? 1 : opts.K;
     function peek() { return toks[pos]; }
-    function expect(t) { if (!toks[pos] || toks[pos].t !== t) throw new Error("ไวยากรณ์ผิด: คาดว่าจะเป็น " + t); return toks[pos++]; }
+    function expect(t) { if (!toks[pos] || toks[pos].t !== t) throw new Error(L("ไวยากรณ์ผิด: คาดว่าจะเป็น ", "syntax: expected ") + t); return toks[pos++]; }
     function expr() {
       var v = term();
       while (peek() && (peek().t === "+" || peek().t === "-")) {
@@ -202,7 +205,8 @@
         var neg = false;
         if (peek() && peek().t === "-") { neg = true; pos++; }
         var tk = expect("num"), e = tk.v;
-        if (e !== Math.round(e)) throw new Error("เลขชี้กำลังต้องเป็นจำนวนเต็ม");
+        if (e !== Math.round(e)) throw new Error(L("เลขชี้กำลังต้องเป็นจำนวนเต็ม", "exponents must be whole numbers"));
+        if (e > 40) throw new Error(L("เลขชี้กำลังใหญ่เกินไป", "the exponent is too large"));
         var r = rat([1]);
         for (var i = 0; i < e; i++) r = rmul(r, b);
         return neg ? rinv(r) : r;
@@ -211,7 +215,7 @@
     }
     function atom() {
       var t = peek();
-      if (!t) throw new Error("นิพจน์ไม่สมบูรณ์");
+      if (!t) throw new Error(L("นิพจน์ไม่สมบูรณ์", "the expression is incomplete"));
       if (t.t === "num") { pos++; return rat([t.v]); }
       if (t.t === "(") { pos++; var v = expr(); expect(")"); return v; }
       if (t.t === "id") {
@@ -223,20 +227,20 @@
           if (t.v === "exp") { expect("("); inner = expr(); expect(")"); }
           else { expect("^"); if (peek() && peek().t === "(") { pos++; inner = expr(); expect(")"); } else inner = unary(); }
           var N = trim(inner.n), Dn = trim(inner.d);
-          if (Dn.length !== 1 || N.length > 2 || (N.length === 2 && Math.abs(N[1]) > 1e-12)) throw new Error("รองรับเฉพาะหน่วงเวลา e^(−T·s)");
+          if (Dn.length !== 1 || N.length > 2 || (N.length === 2 && Math.abs(N[1]) > 1e-12)) throw new Error(L("รองรับเฉพาะหน่วงเวลา e^(−T·s)", "only a time delay e^(−T·s) is supported"));
           var a1 = N.length === 2 ? N[0] / Dn[0] : 0; // coefficient of s
-          if (a1 > 1e-12) throw new Error("หน่วงเวลาต้องเป็น e^(−T·s) ที่ T ≥ 0");
+          if (a1 > 1e-12) throw new Error(L("หน่วงเวลาต้องเป็น e^(−T·s) ที่ T ≥ 0", "a delay must be e^(−T·s) with T ≥ 0"));
           delay += -a1;
           return rat([1]);
         }
-        throw new Error("ตัวแปรที่รู้จักมีแค่ s และ K (พบ " + t.v + ")");
+        throw new Error(L("ตัวแปรที่รู้จักมีแค่ s และ K (พบ ", "only the variables s and K are known (found ") + t.v + ")");
       }
-      throw new Error("ไวยากรณ์ผิด");
+      throw new Error(L("ไวยากรณ์ผิด", "syntax error"));
     }
     var v = expr();
-    if (pos < toks.length) throw new Error("มีส่วนเกินท้ายนิพจน์");
+    if (pos < toks.length) throw new Error(L("มีส่วนเกินท้ายนิพจน์", "something is left over at the end"));
     var N = trim(v.n, 1e-300), D = trim(v.d, 1e-300);
-    if (D.length === 1 && D[0] === 0) throw new Error("ตัวส่วนเป็นศูนย์");
+    if (D.length === 1 && D[0] === 0) throw new Error(L("ตัวส่วนเป็นศูนย์", "the denominator is zero"));
     var tf = { N: N, D: D, delay: delay };
     return cancelCommon(tf);
   }
@@ -373,7 +377,7 @@
   function toSS(N, D) {
     N = trim(N); D = trim(D);
     var n = D.length - 1;
-    if (N.length - 1 > n) throw new Error("ฟังก์ชันถ่ายโอนไม่เป็น proper");
+    if (N.length - 1 > n) throw new Error(L("ฟังก์ชันถ่ายโอนไม่เป็น proper", "the transfer function is not proper"));
     if (n === 0) return { A: [], B: [], C: [], Dd: N[0] / D[0], n: 0 };
     var a = D.map(function (x) { return x / D[0]; }), b = new Array(n + 1 - N.length).fill(0).concat(N).map(function (x) { return x / D[0]; });
     var dd = b[0], cn = [];
@@ -425,6 +429,20 @@
     return { N: KN, D: padd(t.D, KN) };
   }
   CS.closedLoop = closedLoop;
+  /* gains K > 0 for which the closed loop D + K·N is stable. Stability can only change where the locus crosses the jω axis (or a pole
+     passes through infinity), so one test between each pair of these gains is enough. [[from, to], …]; to = Infinity: no upper limit.
+     (Until 2026-12-28 the lab wrote "0 < K < first crossing", which is wrong for loops that need a minimum gain.) */
+  CS.stableRanges = function (tf) {
+    var N = trim(tf.N), D = trim(tf.D), ks = lociRules(tf, 1).cross.map(function (c) { return c.K; }), e = [0], out = [];
+    if (N.length === D.length && D[0] / N[0] < 0) ks.push(-D[0] / N[0]);
+    ks.sort(function (a, b) { return a - b; }).forEach(function (k) { if (k > e[e.length - 1] * (1 + 1e-6) + 1e-9) e.push(k); });
+    e.push(Infinity);
+    for (var i = 0; i < e.length - 1; i++) {
+      var a = e[i], b = e[i + 1], k = b === Infinity ? (a ? 2 * a : 1) : a ? Math.sqrt(a * b) : b / 2;
+      if (roots(padd(D, pscale(N, k))).every(function (p) { return p.re < -1e-9; })) out.push([a, b]);
+    }
+    return out;
+  };
   /* step response of N/D.  Returns {t, y, info}.  tEnd chosen automatically from the poles unless given. */
   function stepResponse(N, D, tEnd, nPts) {
     nPts = nPts || 600;
@@ -661,11 +679,16 @@
   CS.nyquist = nyquist;
 
   /* -------------------------------------------------------------- misc helpers */
+  /* 1230000 → 1.23×10⁶ */
+  CS.sci = function (x, digits) {
+    var p = x.toExponential(digits == null ? 2 : digits).split("e"), e = String(+p[1]);
+    return String(+p[0]).replace("-", "−") + "×10" + e.split("").map(function (c) { return c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; }).join("");
+  };
   CS.fmt = function (x, d) {
     if (!isFinite(x)) return x > 0 ? "∞" : x < 0 ? "−∞" : "—";
     d = d == null ? 3 : d;
     var ax = Math.abs(x);
-    if (ax !== 0 && (ax < 1e-3 || ax >= 1e5)) return x.toExponential(2).replace("-", "−").replace("e", "×10^").replace("+", "");
+    if (ax !== 0 && (ax < 1e-3 || ax >= 1e5)) return CS.sci(x);
     var s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toString();
     return s.replace("-", "−");
   };

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/laplace-transform-calc
 
 # Laplace Transform Calculator with Step-by-Step Working and a Built-in Check
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Laplace Transform Calculator
 
 

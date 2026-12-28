@@ -20,7 +20,7 @@ const geotab = (en) => {
     legend: en
       ? [["f1", "DC < 12 %: 1.5 %/yr"], ["f3", "DC ≥ 12 %, ≤ 100 kW: 2.2 %/yr"], ["f2", "DC ≥ 12 %, high power: 3.0 %/yr"]]
       : [["f1", "ชาร์จ DC < 12 %: 1.5 %/ปี"], ["f3", "DC ≥ 12 % ไม่เกิน 100 kW: 2.2 %/ปี"], ["f2", "DC ≥ 12 % กำลังสูง: 3.0 %/ปี"]],
-    hlines: [{ y: 70, cls: "hl red", label: en ? "typical warranty threshold 70 %" : "เกณฑ์รับประกันที่พบบ่อย 70 %" }],
+    hlines: [{ y: 70, cls: "hl red", left: true, label: en ? "typical warranty threshold 70 %" : "เกณฑ์รับประกันที่พบบ่อย 70 %" }],
     marks: [{ x: 8, y: 88, label: "88.0 %", cls: "dot" }, { x: 8, y: 76, label: "76.0 %", dx: -10, dy: 4, anchor: "end", cls: "dot red" }],
   });
 };

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/series/ fo
 
 # Series in Precalculus: Sigma Notation, Arithmetic Series, Geometric Series, Infinite Geometric Series, and Savings and Loan Payments
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.13 · Precalculus · Series
 

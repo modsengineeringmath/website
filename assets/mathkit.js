@@ -121,6 +121,13 @@
     return out;
   };
 
+  // axis numbers: 20000000 → 2×10⁷ (the exponent form "2.00e+7" is long and hard to read)
+  MK.tick = function (t) {
+    return MK.fmt(t, 3).replace(/^([^e]+)e([+\-−]?)(\d+)$/, function (_, m, sg, ex) {
+      return (m.indexOf(".") >= 0 ? m.replace(/\.?0+$/, "") : m) + "×10" + (sg === "-" || sg === "−" ? "⁻" : "") + ex.replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; });
+    });
+  };
+
   var COLORS = { a: "var(--accent)", b: "var(--signal)", c: "var(--ok)", d: "#9b59b6", e: "#d4a017", ink: "var(--ink)", mute: "var(--ink-3)" };
   MK.COLORS = COLORS;
   MK.plot = function (o) {
@@ -137,10 +144,11 @@
       if (ymin == null) ymin = lo - pad;
       if (ymax == null) ymax = hi + pad;
     }
+    var xt = MK.niceTicks(xmin, xmax, o.xticks || 8), yt = MK.niceTicks(ymin, ymax, o.yticks || 5);
+    if (!o.left) L = Math.max(L, Math.min(96, 11 + 6.7 * Math.max.apply(null, [0].concat(yt.map(function (t) { return MK.tick(t).length; })))));  // room for long numbers
     var sx = function (x) { return L + (x - xmin) / (xmax - xmin) * (W - L - R); };
     var sy = function (y) { return T + (ymax - y) / (ymax - ymin) * (H - T - B); };
     var s = '<svg class="mk-plot" viewBox="0 0 ' + W + " " + H + '" role="img"' + (o.label ? ' aria-label="' + o.label.replace(/"/g, "") + '"' : "") + ">";
-    var xt = MK.niceTicks(xmin, xmax, o.xticks || 8), yt = MK.niceTicks(ymin, ymax, o.yticks || 5);
     s += '<g class="mk-grid">';
     xt.forEach(function (t) { s += '<line x1="' + sx(t).toFixed(1) + '" x2="' + sx(t).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/>'; });
     yt.forEach(function (t) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(t).toFixed(1) + '" y2="' + sy(t).toFixed(1) + '"/>'; });
@@ -148,8 +156,8 @@
     if (ymin < 0 && ymax > 0) s += '<line class="mk-axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(0).toFixed(1) + '" y2="' + sy(0).toFixed(1) + '"/>';
     if (xmin < 0 && xmax > 0) s += '<line class="mk-axis" x1="' + sx(0).toFixed(1) + '" x2="' + sx(0).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
     s += '<g class="mk-tick">';
-    xt.forEach(function (t) { s += '<text x="' + sx(t).toFixed(1) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + MK.fmt(t, 3) + "</text>"; });
-    yt.forEach(function (t) { s += '<text x="' + (L - 6) + '" y="' + (sy(t) + 4).toFixed(1) + '" text-anchor="end">' + MK.fmt(t, 3) + "</text>"; });
+    xt.forEach(function (t) { s += '<text x="' + sx(t).toFixed(1) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + MK.tick(t) + "</text>"; });
+    yt.forEach(function (t) { s += '<text x="' + (L - 6) + '" y="' + (sy(t) + 4).toFixed(1) + '" text-anchor="end">' + MK.tick(t) + "</text>"; });
     s += "</g>";
     if (o.xlabel) s += '<text class="mk-lab" x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + o.xlabel + "</text>";
     if (o.ylabel) s += '<text class="mk-lab" x="' + (L + 4) + '" y="' + (T + 11) + '">' + o.ylabel + "</text>";

@@ -573,7 +573,8 @@
         if (Math.abs(B.w / B.h - 1) < 0.01 || Math.abs(B.w / B.h - 0.8) < 0.01) { // Instagram profile grid shows a 3:4 centre crop
           var cw = Math.min(W, H * 0.75), cx = (W - cw) / 2, ch = Math.min(H, W * 4 / 3), cy = (H - ch) / 2;
           u += '<rect x="' + r2(cx) + '" y="' + r2(cy) + '" width="' + r2(cw) + '" height="' + r2(ch) + '" fill="none" stroke="#8e24aa" stroke-opacity="0.55" stroke-width="' + r2(1.5 * k) + '" stroke-dasharray="' + r2(10 * k) + " " + r2(6 * k) + '"/>';
-          u += '<text x="' + r2(cx + 8 * k) + '" y="' + r2(cy + 20 * k) + '" font-size="' + r2(13 * k) + '" fill="#8e24aa" font-family="sans-serif">' + esc(L("กรอบที่เห็นในตารางโปรไฟล์ Instagram (3:4)", "Visible in the Instagram profile grid (3:4)")) + "</text>";
+          var gf = Math.min(13 * k, W * 0.029); // smaller on a phone, clear of the picture's own heading
+          u += '<text x="' + r2(cx + 8 * k) + '" y="' + r2(cy + Math.min(20 * k, 1.3 * gf)) + '" font-size="' + r2(gf) + '" fill="#8e24aa" font-family="sans-serif">' + esc(L("กรอบที่เห็นในตารางโปรไฟล์ Instagram (3:4)", "Visible in the Instagram profile grid (3:4)")) + "</text>";
         }
       }
       snapLines.forEach(function (s) { u += '<path d="' + (s.v ? "M" + s.p + " 0V" + H : "M0 " + s.p + "H" + W) + '" stroke="#e91e63" stroke-width="' + r2(1.2 * k) + '"/>'; });

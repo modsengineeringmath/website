@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/soft-sta
 
 # Soft Starters, Autotransformers and Motor Starting Methods Compared: Current, Torque, Voltage Dip and Cost
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.10 · AC Motor Control · Soft Starters & Autotransformers
 

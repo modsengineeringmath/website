@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of fluid mechanics and flight: from Bernoulli's principle to the jet engine
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mechanical Engineering · 3/4
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/exponentia
 
 # Exponential Functions: Graphs, Growth and Decay, Compound Interest, the Number e, Half-Life and Exponential Equations
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.7 · Precalculus · Exponential Functions
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/ode-solver/ for AI ass
 
 # Differential Equation Solver (ODE Solver): First and Second Order, With Every Step
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tools · Differential Equation Solver
 
 

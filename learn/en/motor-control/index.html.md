@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/ for AI 
 
 # AC Motor Control with Magnetic Contactors and VFDs
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21 · AC Motor Control · electrician → student → engineer
 

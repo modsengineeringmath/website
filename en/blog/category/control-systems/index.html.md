@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/control-system
 
 # Control Systems & PID Articles: How PID Works and How to Tune It
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 2 articles
 
 

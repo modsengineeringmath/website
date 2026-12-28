@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/applied-
 
 # Applied Motor Control Circuits in Practice: Sequence Starting, Float-Switch Pumps, Pump Alternation, Pressure-Switch Compressors, Two-Speed Motors and Phase Protection Relays
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.11 · AC Motor Control · Applied Circuits
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/fourier-
 
 # History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 4/6
 
 

@@ -3,7 +3,7 @@ title: "ตั้งไทเมอร์สตาร์-เดลต้าก�
 url: https://modsengineeringmath.com/blog/star-delta-timer-setting/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-10-19
+updated: 2026-12-28
 ---
 
 > ตั้งไทเมอร์สตาร์-เดลต้ากี่วินาที? บทความวิจัยจำลองพลวัตมอเตอร์กรงกระรอก 7.5 kW: สูตร t = c·τm ตาราง c ตามชนิดโหลด ช่วงตาย ลำดับเฟส KM3 กระแสกระชาก I²t พลังงาน และกรณีศึกษา

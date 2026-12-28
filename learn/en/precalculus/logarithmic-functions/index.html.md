@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/logarithmi
 
 # Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Logarithmic Scales
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.8 · Precalculus · Logarithmic Functions
 

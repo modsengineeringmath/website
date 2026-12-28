@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trig-table
 
 # Trigonometric Table 0°–360° for All Six Functions: sin, cos, tan, cot, sec and csc with Radians, Exact Values and an Angle Finder
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.11 · Precalculus · Trigonometric Table 0°–360°
 

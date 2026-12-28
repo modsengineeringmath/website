@@ -29,9 +29,12 @@ The owner should only have to say what to write. Every addition goes through the
    and go after the day's content entries.
 3. **Build and test:** `npm install` (first time), `node build.mjs`, then the tests that apply — `node scripts/test-blog.mjs`
    (articles, both languages), `node scripts/test-solutions.mjs` (solutions), `node scripts/test-en.mjs` (always: header switch and
-   English edition), and the series tests in `scripts/test-*.mjs`.
+   English edition), `node scripts/test-geo.mjs` (after touching `functions/index.js`), and the series tests in `scripts/test-*.mjs`.
+   After changing a widget or a figure on English pages also run `python3 scripts/sweep_en.py` (see "Checking what the browser really shows").
 4. **Share images** for new pages: `python3 scripts/og.py --prefix <key>` then `node build.mjs` again (needs Playwright and
-   Chromium; if they are missing, say so instead of skipping silently).
+   Chromium; if they are missing, say so instead of skipping silently). The script shrinks a long symbol or title until it fits and rewrites a
+   picture only when it looks different; a title over 60 characters is cut at its first colon (the rest becomes the second line) unless the
+   page has its own `"og": {"title"}`.
 5. **Commit sources and generated files together and push to `main`**; Cloudflare Pages deploys in about a minute.
 
 Automatic, nothing to edit by hand: sitemap.xml, llms.txt, llms-full.txt, the Markdown copy (`index.html.md`), search-index.json,
@@ -41,7 +44,9 @@ mcp-index.json (so the `/mcp` connector in Claude finds the page), feed.xml, JSO
 Hub `src/pages/tools/index.html` + 9 tool pages, each with an English twin of the same slug in `src/pages/en/tools/` (paired by
 `"alt"` in the meta block → reciprocal hreflang, TH/EN switch, og:locale): `latex-equation-editor`, `laplace-transform-calculator`,
 `inverse-laplace-transform-calculator`, `fourier-series-calculator`, `derivative-calculator`, `integral-calculator`, `area-calculator`,
-`power-factor-calculator`, `electricity-bill-calculator`. The pages are ordinary hand-edited sources: explanations, tables, FAQ and
+`power-factor-calculator`, `electricity-bill-calculator`; added since: `ode-solver`, `convolution-calculator` (ms-lab.js), and on 2026-12-28
+`root-locus-bode-nyquist` (cs-ui.js), `lesson-editor` in English (editor.js, one draft per language) and `/en/tools/matrix-calculator/` (linalg.js;
+its Thai twin is the lesson page `/learn/linear-algebra/matrix-lab/`, listed in `TH_TWIN` of test-tools.mjs). The pages are ordinary hand-edited sources: explanations, tables, FAQ and
 `"keywords"` are written per language; the widget is one line, `<div class="mt-tool" data-tool="…">`, and takes its language from `<html lang>`.
 - `assets/mt-core.js` (`window.MTCore`, no DOM): expression parser → tree, simplifier, TeX/plain printers, exact differentiation,
   rule-based integration (table, linear and u-substitution, by parts, partial fractions, trig powers), Gauss–Kronrod quadrature,
@@ -77,6 +82,10 @@ Hub `src/pages/tools/index.html` + 9 tool pages, each with an English twin of th
 - Check: `node build.mjs && node scripts/test-tools.mjs` (engine cases, the bill examples printed on the pages, TH⇄EN pairing, JSON-LD,
   sitemap/llms.txt, internal links, no Thai text in the English pages). Social images: `python3 scripts/og.py --prefix tools` and `--prefix en-tools`.
 - The nav "เครื่องมือ" list is in `src/layout.html`; its English labels and `/en/tools/` links are the `EN_CHROME` pairs in build.mjs.
+- **A new calculator** goes into: both hub pages (card + `ItemList` entry + `numberOfItems`), the menu line in `src/layout.html` with its
+  `EN_CHROME` pair, `EN_TOOLS` (English footer), `SLUGS` in test-tools.mjs. **The English hub lists only tools that work in English**: until a
+  Thai-only tool is translated (today: the sequence and series calculators, the solar design lab) it is not linked there.
+- Money on English pages is written THB, not ฿ (test-en.mjs checks it). Large and small axis numbers go through `MK.tick` (mathkit.js): 2×10⁷, not 2.00e+7.
   Short URLs (`/calculators`, `/bill`, `/latex`, `/rai`, `/pf-calculator` …) are in `_redirects`.
 
 ## History of mathematics & engineering: /history/ and /en/history/ (added 2026-11-12)
@@ -130,8 +139,10 @@ Run the build occasionally so the pre-rendered copy (for search engines) matches
   A browser GET shows a Thai help page. It reads only static files through `env.ASSETS`, so it needs no bindings, secrets or database.
 - **`mcp-index.json`** (build output) is the search index in flat arrays for the function: a cold Worker parses it in a few ms
   (Workers Free allows 10 ms CPU per request). `search-index.json` stays the format for the header search.
-- **`_routes.json`** limits Functions to `/mcp` and `/mcp/*`: every other request is a plain static file and never counts toward the
-  Workers Free quota (100,000 requests/day). If `/mcp` ever hits the quota, only `/mcp` stops; the site keeps working.
+- **`_routes.json`** limits Functions to the home page `/` (see "Visitors from abroad") and `/mcp`, `/mcp/*`: every other request is a plain
+  static file and never counts toward the Workers Free quota (100,000 requests/day, shared by the two). If the quota is ever used up, `/mcp`
+  stops until midnight UTC and `/` depends on one setting: Cloudflare Pages → Settings → Runtime → **Fail open** serves the static Thai home
+  page, "Fail closed" shows an error page. Keep it on Fail open.
 - Local test: `npx wrangler pages dev .` then POST JSON-RPC to `http://localhost:8788/mcp`
   (`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_site","arguments":{"query":"bode"}}}`).
   Delete the `.wrangler/` folder it creates (it is in `.gitignore`).
@@ -198,6 +209,33 @@ Goal: a reader who came for English stays in English. Everything below runs at b
   block the site); `node scripts/test-en.mjs` does fail on it, and also checks the pairs, the switch on every page, the "Thai" tags and that every
   English page can be reached from `/en/` through English pages only.
 - Share images: `python3 scripts/og.py --key en` and `--prefix en-about`.
+
+- The switch inside the page reads "TH Thai | EN English" on English pages (no Thai script there). When a Thai page has no English edition, the EN
+  switch leads to the English list of that kind with `#thai-only`, which shows one line, "The page you came from is only in Thai for now" (`THAI_ONLY`,
+  `thaiOnlyNote` in build.mjs; hidden without the hash). The search panel on English pages lists English results; Thai ones wait behind "Show N more in
+  Thai", and the 5.6 MB Thai full-text file is not downloaded there.
+
+## Visitors from abroad: `/` sends them to `/en/` (added 2026-12-28)
+`functions/index.js` (Pages Function, runs for `/` only) answers 302 → `/en/` when **all** of this is true, otherwise the static Thai home page is served:
+the country (`CF-IPCountry`) is known and is not TH; `Accept-Language` names languages and Thai is not among them; the request is a person opening a page
+(`Sec-Fetch-Mode: navigate`, `Sec-Fetch-Dest: document`); and it does not come from a page of this site (`Sec-Fetch-Site`, `Referer`). So:
+- Search engines, link previews and the IndexNow check name no language or send no `Sec-Fetch-*` headers and always get the Thai page; `hreflang` tells
+  them about the English one. The answer is never cached (`private, no-store`) and nothing is stored: no cookie, no log (said on `/privacy/`).
+- The TH switch, the site name on Thai pages and every link to `/` keep working from abroad, because they come from this site.
+- **Only `/` does this.** A visitor who opens a Thai lesson from a search result stays there and has the TH | EN switch.
+- A Thai reader abroad has Thai in the browser's language list and stays on the Thai page; a foreigner in Thailand gets the Thai page and the switch.
+- Test: `node scripts/test-geo.mjs` (26 cases). In the emulator: `npx wrangler pages dev .` and
+  `curl -i localhost:8788/ -H 'CF-IPCountry: US' -H 'Accept-Language: en-US' -H 'Sec-Fetch-Mode: navigate' -H 'Sec-Fetch-Dest: document'`.
+- To switch it off: remove `"/"` from `_routes.json`.
+
+## Checking what the browser really shows (added 2026-12-28)
+The build and test-en.mjs read HTML; widgets write their text later. `python3 scripts/sweep_en.py [regex]` (Playwright + Chrome) opens every English page,
+presses every button, moves every slider, tries every option, types odd values, hovers over the drawings and records any Thai letter that ever appears in
+the page, on a canvas, in the clipboard or in a dialog, JavaScript errors, and labels in SVG drawings that collide or run out of the picture. It serves
+the built site itself; about five minutes for all pages, `--phone` for a 390 px screen.
+- Labels on curves: charts from the figure scripts carry `xf-plot` (mc_figs.py) or `mf-halo` (roc_figs.py), which draws the text with an outline in the
+  card colour. Move a label off the line first; the outline is for what still crosses a grid line. Figures are drawn by `scripts/*_figs.py`: change the
+  script and redraw, never the SVG in the page. (`int_adv_figs.py --all` does not reproduce its pages any more: do not run it with `--all`.)
 
 ## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
 Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;
@@ -342,7 +380,10 @@ nonlinear-robust U, mechatronics K, robotics A, power-electronics-control H, exa
   - `assets/cs-core.js` — math engine: TF parser (`1/(s(s+1)(s+2))`, `e^(-0.5s)/(s+1)`), roots, Bode, margins, root locus
     with all sketching-rule quantities, Nyquist counting, step response, state space, ZOH. Verified against python-control.
   - `assets/cs-ui.js` — `<div class="cs-lab" data-tf="…" data-views="rl,bode,nyq,step" data-k="2" data-kmax="12"
-    data-zeta="0.5,0.7" data-rules data-neg data-edit="false" data-presets='[{"n":"…","tf":"…","k":1}]'>`.
+    data-zeta="0.5,0.7" data-rules data-neg data-edit="false" data-presets='[{"n":"…","tf":"…","k":1}]'>`. Thai and English (from `<html lang>`);
+    laid out for the width it gets, so the letters stay readable on phones. Rule 7 (stable range of K) comes from `CS.stableRanges(tf)`, which tests
+    between the jω crossings; until 2026-12-28 it always said "0 < K < first crossing", wrong for loops that need a minimum gain such as (s+1)²/s³.
+    Its own page: `/tools/root-locus-bode-nyquist/` and `/en/tools/root-locus-bode-nyquist/`.
   - `assets/cs-routh.js` — `<div class="rh-calc" data-p="1+K/(s(s+1)(s+2))" data-presets='[{"n":"…","p":"…"}]'>`;
     a `<button class="wx-btn" data-rh="s^3+3s^2+2s+K">` in a worked example fills it.
   - `assets/cs-pid.js` (needs cs-ui.js) — `<div class="pid-lab" data-presets='[{"n":"…","plant":"…","kp":1,"ki":0,"kd":0,"tend":20,"umax":2}]'>`.

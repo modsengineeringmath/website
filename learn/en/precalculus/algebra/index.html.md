@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/algebra/ f
 
 # Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.1 · Precalculus · Algebra Review
 

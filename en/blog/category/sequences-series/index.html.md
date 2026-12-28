@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/sequences-seri
 
 # Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 8 articles
 
 

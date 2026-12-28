@@ -71,7 +71,7 @@
         s += '<polyline class="' + se.cls + '" points="' + se.pts.map(function (p) { return f1(X(p[0])) + "," + f1(Y(p[1], se.axis)); }).join(" ") + '"/>';
       }
     });
-    (o.hlines || []).forEach(function (h) { s += '<line class="' + (h.cls || "hl") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(h.y, h.axis)) + '" y2="' + f1(Y(h.y, h.axis)) + '"/>' + (h.label ? '<text class="ml sm" x="' + (W - R - 4) + '" y="' + f1(Y(h.y, h.axis) - 5) + '" text-anchor="end">' + h.label + "</text>" : ""); });
+    (o.hlines || []).forEach(function (h) { s += '<line class="' + (h.cls || "hl") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(h.y, h.axis)) + '" y2="' + f1(Y(h.y, h.axis)) + '"/>' + (h.label ? '<text class="ml sm" x="' + (h.left ? L + 6 : W - R - 4) + '" y="' + f1(Y(h.y, h.axis) - 5) + '" text-anchor="' + (h.left ? "start" : "end") + '">' + h.label + "</text>" : ""); });
     (o.vlines || []).forEach(function (v) { s += '<line class="' + (v.cls || "hl") + '" x1="' + f1(X(v.x)) + '" x2="' + f1(X(v.x)) + '" y1="' + T + '" y2="' + (H - B) + '"/>' + (v.label ? '<text class="ml sm" x="' + f1(X(v.x) + 4) + '" y="' + (T + 12) + '">' + v.label + "</text>" : ""); });
     s += '<line class="ax" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(y0)) + '" y2="' + f1(Y(y0)) + '"/>';
     s += '<line class="ax" x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '"/>';
@@ -85,7 +85,7 @@
     });
     if (o.legend) {
       var lx = L;
-      o.legend.forEach(function (g) { s += '<rect class="' + g[0] + ' lg" x="' + lx + '" y="8" width="14" height="10" rx="2"/><text class="tk lgt" x="' + (lx + 18) + '" y="17">' + g[1] + "</text>"; lx += 26 + g[1].length * 6.4; });
+      o.legend.forEach(function (g) { s += '<rect class="' + g[0] + ' lg" x="' + lx + '" y="8" width="14" height="10" rx="2"/><text class="tk lgt" x="' + (lx + 18) + '" y="17">' + g[1] + "</text>"; lx += 34 + g[1].replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length * 6.3; });  // Thai vowel and tone marks take no width
     }
     return s + "</svg>";
   }

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/laurent-series-vs-taylo
 
 # What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

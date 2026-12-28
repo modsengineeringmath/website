@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd-appl
 
 # VFD Setup and Applications: Basic Parameters, Multi-Step Speeds, 0–10 V / 4–20 mA, Constant-Pressure PID Pumps and Energy Savings from the Affinity Laws
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.13 · AC Motor Control · VFD Setup & Applications
 

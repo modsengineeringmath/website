@@ -81,6 +81,9 @@ h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
 .nav-lang [aria-current]{background:var(--ink);color:var(--paper)}
 .nav-lang a:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
 .nav-lang a:focus-visible{outline-offset:-3px}
+/* shown at the top of an English list to a reader who pressed EN on a page that has no English edition (the link ends in #thai-only) */
+.only-th{display:none}
+.only-th:target{display:block;margin:18px 0 0;padding:10px 16px;border:1px solid var(--rule);border-left:4px solid var(--signal);border-radius:10px;background:var(--card);color:var(--ink);scroll-margin-top:96px}
 /* small tag after a link that leads from an English page to a page written in Thai (linksEn() in build.mjs) */
 .th-only::after{content:"Thai";display:inline-block;margin-left:5px;padding:0 4px;border:1px solid var(--rule);border-radius:4px;font:500 .64rem/1.5 var(--mono);color:var(--ink-3);vertical-align:.12em;white-space:nowrap}
 /* ---------- main menu (reworked 2026-12-18) ----------
@@ -229,6 +232,8 @@ h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
 .search-subs a{padding:5px 10px;font-size:.88rem;color:var(--ink-2)}
 .search-subs a::before{content:"# ";color:var(--ink-3);font-family:var(--mono)}
 .search-status{margin:0;padding:9px 16px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--rule)}
+.search-more{font:600 .8rem var(--sans);margin-left:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--signal);cursor:pointer}
+.search-more:hover{border-color:var(--signal)}
 .search-results:empty + .search-status{border-top:0;padding:14px 16px}
 @media (max-width:600px){.search-dlg{margin-top:12px;max-height:calc(100dvh - 24px)}}
 
@@ -277,7 +282,8 @@ section.block{padding:72px 0}
 .hero-meta span::before{content:"▸ ";color:var(--accent)}
 
 .scope{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:16px 16px 12px;margin:0}
-.scope-head{display:flex;justify-content:space-between;color:var(--ink-3);margin-bottom:8px}
+.scope-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 18px;color:var(--ink-3);margin-bottom:8px}
+.scope-head span:last-child{flex:none}
 .scope-head b{color:var(--ink);font-weight:500}
 .scope svg{width:100%;height:auto}
 .scope .axis{stroke:var(--ink-3);stroke-width:1}
@@ -1830,6 +1836,7 @@ table.meas tr.ph td{white-space:normal}
 .cs-tk{font:500 10.5px var(--mono);fill:var(--ink-3)}
 .cs-ax-t{font:600 11px var(--mono);fill:var(--ink-2)}
 .cs-hv-t{font:500 11px var(--mono);fill:var(--ink-2)}
+.cs-ax-t,.cs-hv-t,.cs-zt,.cs-nytxt,.cs-svg .cs-tk{paint-order:stroke;stroke:var(--paper);stroke-width:3.4px;stroke-linejoin:round}
 .cs-br{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cs-br.neg{stroke-dasharray:6 3}
 .cs-pz path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
@@ -1917,7 +1924,7 @@ table.meas tr.ph td{white-space:normal}
 .csfig .mkg{fill:var(--b3);stroke:var(--paper);stroke-width:1}
 .csfig .shade{fill:color-mix(in srgb,var(--bad) 8%,transparent);stroke:none}
 .csfig .shadeg{fill:color-mix(in srgb,var(--b3) 10%,transparent);stroke:none}
-@media (max-width:560px){.cs-lab{padding:10px}.cs-views{grid-template-columns:minmax(0,1fr)}.cs-rd{font-size:.82rem}}
+@media (max-width:560px){.cs-lab{padding:10px}.cs-views{grid-template-columns:minmax(0,1fr)}.cs-rd{font-size:.82rem}.cs-rd-w{flex-wrap:wrap}}
 @media print{.cs-lab .cs-bar,.cs-lab .cs-bar2{display:none}}
 /* static Routh tables in lessons */
 .rt-wrap{overflow-x:auto;margin:10px 0}
@@ -2889,6 +2896,8 @@ figure.lt-wide figcaption,.wx figure figcaption{font-size:.86rem;color:var(--ink
 .xf .xf-k{font:10.5px var(--mono);fill:var(--ink-3)}
 .xf .xf-m{font:11.5px var(--mono);fill:var(--ink-2)}
 .xf .xf-ta{fill:var(--signal)}.xf .xf-tb{fill:var(--accent)}.xf .xf-tc{fill:var(--c3)}
+/* charts: names sit close to the curves, so they get a halo in the background colour (class set by scripts/mc_figs.py for every plot) */
+.xf.xf-plot text{paint-order:stroke;stroke:var(--card);stroke-width:3.6px;stroke-linejoin:round}
 .sx figure.xfig{margin:18px 0;padding:10px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
 .sx figure.xfig figcaption{margin-top:6px}
 .sx .sx-seg{padding:1px 4px;border-radius:4px;margin-right:2px}
@@ -3891,6 +3900,7 @@ svg.mf.lnf-fig{max-width:560px;margin:0 auto}
 .mf-node0{fill:var(--accent)} .mf-node1{fill:var(--signal)} .mf-node2{fill:var(--ok)}
 .mf-nodet{font:700 11px var(--mono);fill:var(--paper)}
 .mf-s{font:11px var(--sans);fill:var(--ink-2)}
+.mf .mf-halo{paint-order:stroke;stroke:var(--paper);stroke-width:3.6px;stroke-linejoin:round}
 
 /* ==========================================================================
    SEQUENCE CALCULATORS (26.11, assets/seq-calc.js) · STRONG INDUCTION (26.12, assets/strong-ind.js)

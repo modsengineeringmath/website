@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/power-motors/ 
 
 # Power Systems & Motors Articles: Power Factor, Delta Connection and Star–Delta
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 6 articles
 
 

@@ -97,15 +97,17 @@
   // site search: header button, "/" or Ctrl/⌘+K opens a dialog over /search-index.json (written by build.mjs, loaded on first open).
   // Also: /search-synonyms.json (spelling variants, Thai⇄English terms), /search-body.json (Thai body text, loaded only when the
   // index finds few pages), ?search=<words> on any URL opens the dialog with that query.
+  // On an English page the English pages are listed; pages in Thai come behind a button ("Show 12 more in Thai").
   // Order of attempts: words as typed (+ synonyms) → Thai compounds split into known terms → Thai without tone marks.
   var dlg = document.getElementById("searchDlg"), sBtn = document.getElementById("searchBtn");
   if (dlg && sBtn && dlg.showModal) {
     var sIn = document.getElementById("searchInput"), sList = document.getElementById("searchResults"), sStat = document.getElementById("searchStatus");
     var EN = root.lang === "en", pages = null, loading = null, hits = [], act = -1, timer;
-    var syn = [], synOf = {}, body = null, bodyLoading = null;
+    var syn = [], synOf = {}, body = null, bodyLoading = null, showTh = !EN;
     var T = EN
-      ? { hint: sStat.textContent, load: "Loading the index…", fail: "Could not load the search index. Please try again.", none: function (q) { return "No results for “" + q + "”"; }, n: function (n) { return n + " results"; }, th: "Thai", en: "English",
-          near: "No exact match — showing close matches", deep: "Searching the full text of every page…", inText: "found in the text", google: "Search this site on Google" }
+      ? { hint: sStat.textContent, load: "Loading the index…", fail: "Could not load the search index. Please try again.", none: function (q) { return "No results for “" + q + "”"; }, n: function (n) { return n + (n === 1 ? " result" : " results"); }, th: "Thai", en: "English",
+          near: "No exact match — showing close matches", deep: "Searching the full text of every page…", inText: "found in the text", google: "Search this site on Google",
+          onlyTh: "Nothing in English yet. These pages are in Thai", moreTh: function (n) { return "Show " + n + " more in Thai"; } }
       : { hint: sStat.textContent, load: "กำลังโหลดดัชนี…", fail: "โหลดดัชนีค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง", none: function (q) { return "ไม่พบผลลัพธ์สำหรับ “" + q + "”"; }, n: function (n) { return "พบ " + n + " หน้า"; }, th: "ไทย", en: "English",
           near: "ไม่พบคำนี้ตรงตัว แสดงผลที่ใกล้เคียง", deep: "กำลังค้นในเนื้อหาทุกหน้า…", inText: "พบในเนื้อหา", google: "ลองค้นเว็บนี้ด้วย Google" };
     var norm = function (x) { return (x || "").normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, ""); };
@@ -242,7 +244,12 @@
         if (split.length > words.length) { r = search(split, false); near = r.list.length > 0; }
       }
       if (!r.list.length && hasThai(q)) { r = search([].concat.apply([], words.map(splitWord)), true); folded = near = r.list.length > 0; }
-      if (r.list.length < 8 && !body) loadBody();
+      var thai = 0, onlyTh = false;
+      if (!showTh) {
+        var enL = r.list.filter(function (h) { return h.x.p.l === "en"; });
+        if (enL.length) { thai = r.list.length - enL.length; r.list = enL; } else onlyTh = r.list.length > 0;
+      }
+      if (r.list.length < 8 && !body && showTh) loadBody();
       var alts = [];
       r.ms.forEach(function (m) { m.alts.forEach(function (v) { if (v && alts.indexOf(v) < 0) alts.push(v); }); });
       var re = folded ? null : new RegExp(alts.map(escR).sort(function (a, b) { return b.length - a.length; }).join("|"), "gi");
@@ -263,9 +270,15 @@
           }).join("") + "</ul>" : "") + "</li>";
       }).join("");
       var g = '<a href="https://www.google.com/search?q=' + encodeURIComponent("site:modsengineeringmath.com " + q) + '" target="_blank" rel="noopener">' + T.google + "</a>";
-      if (total) sStat.textContent = (near ? T.near + " · " : "") + T.n(total) + (bodyLoading && !body ? " · " + T.deep : "");
+      if (total) sStat.textContent = (near ? T.near + " · " : "") + (onlyTh ? T.onlyTh + " · " : "") + T.n(total) + (bodyLoading && !body ? " · " + T.deep : "");
       else if (bodyLoading && !body) sStat.textContent = T.deep;
       else sStat.innerHTML = escH(T.none(q)) + " · " + g;
+      if (thai) {
+        var more = document.createElement("button");
+        more.type = "button"; more.className = "search-more"; more.textContent = T.moreTh(thai);
+        more.addEventListener("click", function () { showTh = true; run(); sIn.focus(); });
+        sStat.append(" ", more);
+      }
       setAct(0);
     };
     var openS = function () {
@@ -277,7 +290,7 @@
       load();
     };
     sBtn.addEventListener("click", openS);
-    sIn.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 90); });
+    sIn.addEventListener("input", function () { showTh = !EN; clearTimeout(timer); timer = setTimeout(run, 90); });
     sIn.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setAct(act + (e.key === "ArrowDown" ? 1 : -1)); }
       else if (e.key === "Enter") {
@@ -343,7 +356,7 @@
   // copy buttons: <button data-copy="#targetId">
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
-    if (!b) return;
+    if (!b || b.getAttribute("data-copy").charAt(0) !== "#") return; // the calculators keep the text itself in data-copy and copy it on their own
     var el = document.querySelector(b.getAttribute("data-copy"));
     if (!el) return;
     var text = el.innerText.trim();

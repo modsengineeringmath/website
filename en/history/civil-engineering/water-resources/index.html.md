@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/wa
 
 # History of water resources, hydraulics and sanitation engineering
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Civil Engineering · 3/4
 
 

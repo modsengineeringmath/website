@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/geometric-series-formul
 
 # Geometric Series: Formula, Examples and How to Find the Sum
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/laplace-transform-table
 
 # Laplace Transform Table: The Most Commonly Used Pairs
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Laplace Transform Table
 
 

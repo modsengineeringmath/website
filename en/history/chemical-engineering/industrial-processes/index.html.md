@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # Chemical processes that changed the world: Haber–Bosch, oil refining, plastics and antibiotics
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Chemical Engineering · 3/4
 
 

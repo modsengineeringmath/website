@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/statistics
 
 # Statistics: Measures of Center and Spread, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.15 · Precalculus · Statistics
 

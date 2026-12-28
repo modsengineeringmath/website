@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/inverse-laplace-transfo
 
 # How to Find the Inverse Laplace Transform: 3 Partial-Fraction Cases with Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Inverse Laplace Transform
 
 

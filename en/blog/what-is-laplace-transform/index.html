@@ -39,8 +39,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
-<link rel="stylesheet" href="/assets/site.css?v=33acf285">
+<link rel="stylesheet" href="/assets/fonts.css?v=50090887">
+<link rel="stylesheet" href="/assets/site.css?v=50090887">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/en/blog/what-is-laplace-transform/index.html.md" title="Markdown">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://modsengineeringmath.com/en/blog/what-is-laplace-transform/#article","headline":"What Is the Laplace Transform and What Is It Used For?","description":"The Laplace transform turns differential equations into algebraic equations. See the definition, the 3-step method, a worked y′ + 3y = 6 example and an RC circuit calculated line by line.","inLanguage":"en","url":"https://modsengineeringmath.com/en/blog/what-is-laplace-transform/","mainEntityOfPage":"https://modsengineeringmath.com/en/blog/what-is-laplace-transform/","datePublished":"2026-10-16T00:00:00+07:00","dateModified":"2026-11-25T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["Laplace transform","Differential equations","RC circuit"],"articleSection":"Laplace Transform","isPartOf":{"@id":"https://modsengineeringmath.com/en/blog/#blog"},"image":["https://modsengineeringmath.com/images/og/en-blog-what-is-laplace-transform.jpg"],"keywords":"Laplace transform, what is the Laplace transform, solving differential equations with Laplace, RC circuit step response, transfer function, s-domain"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://modsengineeringmath.com/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://modsengineeringmath.com/en/blog/"},{"@type":"ListItem","position":3,"name":"Laplace Transform","item":"https://modsengineeringmath.com/en/blog/category/laplace-transform/"},{"@type":"ListItem","position":4,"name":"What Is the Laplace Transform and What Is It Used For?","item":"https://modsengineeringmath.com/en/blog/what-is-laplace-transform/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the Laplace transform differ from the Fourier transform?","acceptedAnswer":{"@type":"Answer","text":"Laplace uses the complex variable s = sigma + jomega, so it can handle signals that grow or decay exponentially, and initial conditions. Fourier uses only jomega. If the region of convergence (ROC) includes the jomega axis, the Fourier transform is the Laplace transform with s = jomega."}},{"@type":"Question","name":"What is the unilateral Laplace transform, and why integrate from 0?","acceptedAnswer":{"@type":"Answer","text":"In circuits and control we usually care about events from t = 0 onward, and the effect of earlier conditions is captured in the initial conditions. The unilateral transform therefore integrates from 0 to infinity. The bilateral transform integrates from -infty and is used in signals and systems when the ROC must be analysed in full."}},{"@type":"Question","name":"Do I always have to transform back to a function of time?","acceptedAnswer":{"@type":"Answer","text":"Not always. If you only want stability or the shape of the response, the pole locations of F(s) tell you directly. But to get y(t) at a specific time you must invert the transform, usually with partial fractions and a table."}},{"@type":"Question","name":"What are the units and meaning of the variable s?","acceptedAnswer":{"@type":"Answer","text":"s has units of frequency (1/second). The real part sigma gives the exponential growth or decay rate, and the imaginary part omega is the oscillation frequency. For example, a pole at s = -10 means a signal decaying as e^{-10t}."}}]}]}</script>
@@ -103,11 +103,14 @@
           <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
           <a href="/en/tools/ode-solver/">Differential equation solver</a>
           <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
+          <a href="/en/tools/matrix-calculator/">Matrix calculator with steps</a>
           <span class="nav-h">Electrical engineering</span>
           <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
           <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator</a>
+          <a href="/en/tools/root-locus-bode-nyquist/">Root locus · Bode · Nyquist plotter</a>
           <span class="nav-h">Writing and teaching</span>
           <a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG</a>
+          <a href="/en/tools/lesson-editor/">Lesson editor · Markdown + LaTeX</a>
         </div>
       </div>
       <a href="/en/blog/" >Articles</a>
@@ -134,7 +137,7 @@
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
-    <nav class="nav-lang" aria-label="Language"><a href="/blog/what-is-laplace-transform/" hreflang="th" lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
+    <nav class="nav-lang" aria-label="Language"><a href="/blog/what-is-laplace-transform/" hreflang="th" data-lang="th" title="This page in Thai">TH</a><span lang="en" aria-current="true">EN</span></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="searchDlg" title="Search (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -154,7 +157,7 @@
     <button class="search-close" type="submit" value="close" aria-label="Close search">Esc</button>
   </form>
   <ul class="search-results" id="searchResults" role="listbox" aria-label="Search results"></ul>
-  <p class="search-status" id="searchStatus" aria-live="polite">Type to search, in English or Thai</p>
+  <p class="search-status" id="searchStatus" aria-live="polite">Type to search the English pages</p>
 </dialog>
 
 <main id="main">
@@ -163,7 +166,7 @@
   <article class="lesson">
     <header>
       <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/blog/">Articles</a></li><li><a href="/en/blog/category/laplace-transform/">Laplace Transform</a></li><li>What is Laplace</li></ol>
-      <nav class="lang-sw" aria-label="Language"><a href="/blog/what-is-laplace-transform/" hreflang="th" lang="th">TH<small>ภาษาไทย</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
+      <nav class="lang-sw" aria-label="Language"><a href="/blog/what-is-laplace-transform/" hreflang="th" data-lang="th">TH<small>Thai</small></a><span aria-current="true" lang="en">EN<small>English</small></span></nav>
       <p class="eyebrow">// Article · Laplace Transform</p>
       <h1>What Is the Laplace Transform and What Is It Used For?</h1>
       <p class="lede">The Laplace transform is a tool that turns a hard differential equation into an easy algebraic equation, then converts the answer back into a function of time. This article explains the idea, the definition and an RC circuit example you can follow line by line.</p>
@@ -342,14 +345,17 @@
         <a href="/en/tools/derivative-calculator/">Derivative calculator</a>
         <a href="/en/tools/integral-calculator/">Integral calculator</a>
         <a href="/en/tools/area-calculator/">Area calculator</a>
+        <a href="/en/tools/matrix-calculator/">Matrix calculator</a>
         <a href="/en/tools/laplace-transform-calculator/">Laplace transform calculator</a>
         <a href="/en/tools/inverse-laplace-transform-calculator/">Inverse Laplace calculator</a>
         <a href="/en/tools/fourier-series-calculator/">Fourier series calculator</a>
         <a href="/en/tools/ode-solver/">Differential equation solver</a>
         <a href="/en/tools/convolution-calculator/">Convolution calculator</a>
+        <a href="/en/tools/root-locus-bode-nyquist/">Root locus, Bode, Nyquist</a>
         <a href="/en/tools/power-factor-calculator/">Power factor calculator</a>
         <a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill</a>
         <a href="/en/tools/latex-equation-editor/">LaTeX equation editor</a>
+        <a href="/en/tools/lesson-editor/">Lesson editor</a>
       </div>
       <div class="foot-col">
         <b class="mono">Articles</b>
@@ -378,7 +384,7 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=33acf285" defer></script>
+<script src="/assets/site.js?v=50090887" defer></script>
 
 </body>
 </html>

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-lab/ for AI as
 
 # PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.10 · PLC · Ladder Simulator
 

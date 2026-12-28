@@ -3,7 +3,7 @@ title: "Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and o
 url: https://modsengineeringmath.com/en/learn/laplace-transform/why-re-s-positive/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-28
 ---
 
 > Why do L{c} = c/s and L{u(t)} = 1/s only hold for s > 0, and why does it become Re{s} > 0 once s is complex? A step-by-step proof with Euler's formula |e^(−st)| = e^(−σt), what goes wrong on the jω axis, the half-plane ROC, 1/s as a complex function, the two-sided transform, the Bromwich line and the final value theorem, with interactive labs.
@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/laplace-transform/why-
 
 # Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and of the Unit Step (1/s)
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Lesson 8.6 · Laplace transform · Why Re s > 0
 
 

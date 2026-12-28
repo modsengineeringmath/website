@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/star-del
 
 # Star–Delta Starter in Detail: Power Circuit, Control Circuit, 0.58 In Contactor Sizing, Overload Setting, Timer and Changeover Timing
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.8 · AC Motor Control · Star–Delta Starter
 

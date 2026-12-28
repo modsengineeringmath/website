@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/why-laplace-transform-n
 
 # Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Laplace Transform
 
 

@@ -37,6 +37,7 @@ class F:
     def __init__(self, w, h, label, key):
         self.w, self.h, self.label, self.key = w, h, label, key + ("-en" if LANG[0] == "en" else "")
         self.p = []
+        self.plot = False  # True for charts: their labels get a halo so that curves behind them never strike the text
 
     def add(self, s):
         self.p.append(s)
@@ -46,7 +47,7 @@ class F:
         m = (f'<defs><marker id="{self.key}-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">'
              f'<path class="xf-ah" d="M0 0 L10 5 L0 10z"/></marker></defs>')
         lab = esc(self.label).replace('"', "&quot;")
-        return f'<svg class="xf" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{lab}">' + m + "".join(self.p) + "</svg>"
+        return f'<svg class="xf{" xf-plot" if self.plot else ""}" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{lab}">' + m + "".join(self.p) + "</svg>"
 
     def line(self, x1, y1, x2, y2, c="xf-ln", arrow=None):
         m = ""
@@ -503,8 +504,9 @@ def n_fuse(f, x, y, w=NW, tag="FU", wn=None, **_):
     _wn(f, x, y, wn)
 
 
-def n_coil(f, x, y, w=NW, tag="M", wn=None, **_):
-    """Coil of a starter (M), control relay (CR) or timer (TR): a circle with the letters inside."""
+def n_coil(f, x, y, w=NW, tag="M", wn=None, refside=False, **_):
+    """Coil of a starter (M), control relay (CR) or timer (TR): a circle with the letters inside.
+    refside: print the rung numbers beside the coil instead of under it (when the next rung has a contact name there)."""
     m = x + w / 2
     f.line(x, y, m - 17, y); f.line(m + 17, y, x + w, y)
     f.circ(m, y, 17, "xf-coil")
@@ -514,12 +516,12 @@ def n_coil(f, x, y, w=NW, tag="M", wn=None, **_):
     if ref:
         items = [(r, False) for r in ref["no"]] + [(r, True) for r in ref["nc"]]
         items.sort(key=lambda t: (t[0], t[1]))
-        x0 = m - (len(items) * 15 - 3) / 2
+        x0, yr = (m + 22, y + 14) if refside else (m - (len(items) * 15 - 3) / 2, y + 36)
         for i, (r, nc) in enumerate(items):
             xx = x0 + i * 15
-            f.text(xx + 5, y + 36, str(r), "xf-k", "middle")
+            f.text(xx + 5, yr, str(r), "xf-k", "middle")
             if nc:
-                f.line(xx - 1, y + 39, xx + 11, y + 39, "xf-ln")
+                f.line(xx - 1, yr + 3, xx + 11, yr + 3, "xf-ln")
 
 
 def n_lamp(f, x, y, w=NW, tag="G", wn=None, name=None, **_):
@@ -673,12 +675,12 @@ def n_disc(f, xs, y, tag="DISC", h=50, fuses=True):
         f.circ(x, a, 2.2, "xf-dotk")
     f.line(xs[0] - 6, (a + b) / 2, xs[-1] - 6, (a + b) / 2, "xf-dash")
     if tag:
-        f.text(xs[0] - 26, (a + b) / 2 + 4, tag, "xf-tag", "end")
+        f.text(xs[0] - 18, (a + b) / 2 + 4, tag, "xf-tag", "end")
     if fuses:
         for x in xs:
             f.line(x, y + h, x, y + h + 34)
             f.rect(x - 6, y + h + 8, 12, 18, "xf-box", 1)
-        f.text(xs[0] - 26, y + h + 21, "FU", "xf-tag", "end")
+        f.text(xs[0] - 18, y + h + 21, "FU", "xf-tag", "end")
     return y + h + (34 if fuses else 0)
 
 
@@ -726,6 +728,7 @@ IN, TN, _ = motor(S_RATED)
 class Plot:
     def __init__(self, f, x, y, w, h, xr, yr, y2r=None):
         self.f, self.x, self.y, self.w, self.h, self.xr, self.yr, self.y2r = f, x, y, w, h, xr, yr, y2r
+        f.plot = True
 
     def X(self, v):
         return self.x + (v - self.xr[0]) / (self.xr[1] - self.xr[0]) * self.w
@@ -785,9 +788,10 @@ def _():
     f.dot(pl.X(nm), pl.Y(tm / TN), 4, "xf-dot")
     f.text(pl.X(nm) - 6, pl.Y(tm / TN) - 10, T(f"แรงบิดสูงสุด {tm / TN:.1f}·Tn", f"Breakdown {tm / TN:.1f}·Tn"), "xf-tb", "end")
     f.dot(pl.X(1471), pl.Y(1), 4, "xf-dot")
-    f.text(pl.X(1471) - 6, pl.Y(1) + 18, T("จุดพิกัด 1471 rpm", "Rated 1471 rpm"), "xf-k", "end")
+    f.line(pl.X(1471), pl.Y(1), pl.X(1471), pl.Y(0), "xf-dash")
+    f.text(pl.X(1471) - 6, pl.Y(0) - 8, T("จุดพิกัด 1471 rpm", "Rated 1471 rpm"), "xf-k", "end")
     f.text(pl.X(0) + 8, pl.Y(i0 / IN, 2) - 8, T(f"กระแสสตาร์ท {i0 / IN:.1f}·In", f"Starting current {i0 / IN:.1f}·In"), "xf-ta")
-    f.text(pl.X(900), pl.Y(0.15 + 0.85 * (900 / 1471) ** 2) - 8, T("โหลดปั๊ม/พัดลม T ∝ n²", "Pump/fan load T ∝ n²"), "xf-tc", "middle")
+    f.text(pl.X(840), pl.Y(0.15 + 0.85 * (840 / 1471) ** 2) - 10, T("โหลดปั๊ม/พัดลม T ∝ n²", "Pump/fan load T ∝ n²"), "xf-tc", "end")
     f.text(pl.X(300), pl.Y(1) - 6, T("โหลดแรงบิดคงที่ (สายพาน)", "Constant-torque load (conveyor)"), "xf-k")
     f.text(pl.X(1500) - 4, pl.y + 12, T("n_s = 1500", "n_s = 1500"), "xf-k", "end")
     f.text(380, 352, T("ส่วนต่างระหว่างแรงบิดมอเตอร์กับแรงบิดโหลดคือแรงบิดเร่ง — ยิ่งต่างมากยิ่งเร่งถึงความเร็วเร็ว",
@@ -1042,7 +1046,7 @@ def _():
     f = F(760, 330, T("โครงสร้างแมกเนติกคอนแทกเตอร์: คอยล์พันรอบขาตรงกลางของแกนเหล็กรูปตัว E วงแหวนบังเงาอยู่ที่ขาด้านนอก อาร์เมเจอร์ สปริงดึงกลับ สะพานหน้าสัมผัสหลักและหน้าสัมผัสคงที่",
                       "Magnetic contactor construction: coil wound on the centre leg of an E-core, shading rings on the outer legs, armature, return spring, moving contact bridge and fixed contacts"), "mc-contactor")
     # contacts (top)
-    f.line(160, 36, 500, 36, "xf-rail"); f.text(150, 40, T("หน้าสัมผัสคงที่ (ขั้ว 1/L1 3/L2 5/L3)", "Fixed contacts (1/L1 3/L2 5/L3)"), "xf-k", "end")
+    f.line(160, 36, 500, 36, "xf-rail"); f.text(150, 34, T("หน้าสัมผัสคงที่", "Fixed contacts"), "xf-k", "end"); f.text(150, 48, T("ขั้ว 1/L1 3/L2 5/L3", "1/L1 3/L2 5/L3"), "xf-k", "end")
     for x in (270, 330, 390):
         f.rect(x - 9, 40, 18, 8, "xf-metal", 2)
     f.rect(250, 52, 160, 18, "xf-boxa", 3)
@@ -1067,7 +1071,7 @@ def _():
     f.text(X, 232, T("คอยล์ A1–A2 (เช่น 230 VAC / 24 VDC)", "Coil A1–A2 (e.g. 230 VAC / 24 VDC)"), "xf-k"); f.line(398, 230, X - 5, 228, "xf-thin")
     f.text(X, 262, T("ขาตรงกลางสั้นกว่าเล็กน้อย: ช่องอากาศเหลือ", "Centre leg slightly shorter: residual gap"), "xf-k"); f.line(348, 252, X - 5, 258, "xf-thin")
     f.text(14, 196, T("1. จ่ายไฟคอยล์ → เกิดฟลักซ์แม่เหล็ก", "1. Coil on → magnetic flux"), "xf-k")
-    f.text(14, 214, T("2. ดูดอาร์เมเจอร์ลง (ช่องอากาศปิด)", "2. Armature pulled down (gap closes)"), "xf-k")
+    f.text(14, 214, T("2. ดูดอาร์เมเจอร์ลง (ช่องอากาศปิด)", "2. Armature pulls in, gap shuts"), "xf-k")
     f.text(14, 232, T("3. NO ปิด · NC เปิด", "3. NO closes · NC opens"), "xf-k")
     f.text(14, 250, T("4. ตัดไฟ → สปริงดันกลับ", "4. Coil off → spring returns"), "xf-k")
     f.text(380, 312, T("ดูดติด (pick-up) 85–110 % Us · ปล่อย (drop-out) ≤ 75 % Us (ผู้ผลิตมักให้ 30–60 %) — IEC 60947-4-1",
@@ -1158,6 +1162,7 @@ def s_xfmr(f, x, y):
 def _():
     f = F(760, 346, T("กราฟเวลาตัดของโอเวอร์โหลดรีเลย์คลาส 10A 10 20 30 ตาม IEC 60947-4-1 (สเกลลอการิทึม) เทียบกับกระแสเป็นเท่าของค่าตั้ง",
                       "Overload relay tripping curves, classes 10A 10 20 30 (IEC 60947-4-1, log scale) versus multiple of the setting"), "mc-trip-class")
+    f.plot = True
     x0, y0, w, h = 80, 20, 560, 260
     lx = lambda m: x0 + (math.log10(m) - 0) / (math.log10(10) - 0) * w
     ly = lambda t: y0 + h - (math.log10(t) - math.log10(1)) / (math.log10(1000) - math.log10(1)) * h
@@ -1181,11 +1186,11 @@ def _():
             m *= 1.03
         f.poly(pts, c)
         tt = tau * math.log(10 * 10 / (100 - 1.44))
-        f.text(lx(10) + 4, ly(tt) + 4, T(f"คลาส {name}", f"Class {name}"), "xf-k")
+        f.text(lx(10) + 4, ly(tt) + {"10A": 8, "10": 3}.get(name, 4), T(f"คลาส {name}", f"Class {name}"), "xf-k")
     f.line(lx(7.2), y0, lx(7.2), y0 + h, "xf-dash")
-    f.text(lx(7.2) + 4, y0 + 12, T("7.2 × Ir: คลาส = เวลาตัดสูงสุด (s)", "7.2 × Ir: class = max trip time (s)"), "xf-k")
-    f.text(lx(1.05), ly(700), T("1.05 Ir: ไม่ตัดใน 2 ชม.", "1.05 Ir: no trip within 2 h"), "xf-k")
-    f.text(lx(1.2) + 8, ly(300), T("1.2 Ir: ตัดภายใน 2 ชม.", "1.2 Ir: trips within 2 h"), "xf-k")
+    f.text(lx(7.2) - 6, y0 + 12, T("7.2 × Ir: คลาส = เวลาตัดสูงสุด (s)", "7.2 × Ir: class = max trip time (s)"), "xf-k", "end")
+    f.text(lx(1.05), ly(12) + 4, T("1.05 × Ir: ไม่ตัดใน 2 ชม.", "1.05 × Ir: no trip within 2 h"), "xf-k")
+    f.text(lx(1.05), ly(12) + 20, T("1.2 × Ir: ตัดภายใน 2 ชม.", "1.2 × Ir: trips within 2 h"), "xf-k")
     f.text(380, 338, T("โหลดสตาร์ทหนัก (พัดลมใหญ่ เครื่องบด) ใช้คลาส 20/30 · ปั๊มและสายพานทั่วไปใช้คลาส 10",
                        "Heavy starts (large fans, crushers) need class 20/30 · ordinary pumps and conveyors use class 10"), "xf-m", "middle")
     return f.svg()
@@ -1202,7 +1207,7 @@ def _():
         (lambda x, y: el_nc(f, x, y, "push"), T("ปุ่มกด NC (STOP)", "Push-button NC"), "-S0"),
         (lambda x, y: el_nc(f, x, y, "estop"), T("หยุดฉุกเฉิน", "Emergency stop"), "-S0"),
         (lambda x, y: el_coil(f, x, y), T("คอยล์คอนแทกเตอร์", "Contactor coil"), "-K1 A1-A2"),
-        (lambda x, y: el_coil(f, x, y, kind="ton"), T("คอยล์ไทเมอร์หน่วงเปิด", "On-delay timer coil"), "-K4T"),
+        (lambda x, y: el_coil(f, x, y, kind="ton"), T("คอยล์ไทเมอร์หน่วงเปิด", "On-delay coil"), "-K4T"),
         (lambda x, y: el_no(f, x, y, "ton"), T("NO หน่วงเวลาเปิด", "On-delay NO"), "-K4T 17-18"),
         (lambda x, y: el_nc(f, x, y, "ton"), T("NC หน่วงเวลาเปิด", "On-delay NC"), "-K4T 15-16"),
         (lambda x, y: el_nc(f, x, y, "th"), T("โอเวอร์โหลด NC", "Overload NC"), "-F2 95-96"),
@@ -1212,7 +1217,7 @@ def _():
         (lambda x, y: el_no(f, x, y, "press"), T("สวิตช์ความดัน", "Pressure switch"), "-B3"),
         (lambda x, y: el_fuse(f, x, y), T("ฟิวส์", "Fuse"), "-F3"),
         (lambda x, y: s_cb(f, x, y), T("เบรกเกอร์ (I>>)", "Circuit-breaker"), "-Q1"),
-        (lambda x, y: s_iso(f, x, y), T("สวิตช์ตัดต่อ", "Switch-disconnector"), "-Q0"),
+        (lambda x, y: s_iso(f, x, y), T("สวิตช์ตัดต่อ", "Switch-\ndisconnector"), "-Q0"),
         (lambda x, y: s_kmain(f, x, y), T("ขั้วกำลังคอนแทกเตอร์", "Contactor pole"), "-K1 1-2"),
         (lambda x, y: s_therm(f, x, y), T("โอเวอร์โหลดรีเลย์", "Overload relay"), "-F2 1-2"),
         (lambda x, y: s_motor(f, x, y), T("มอเตอร์ 3 เฟส", "3-phase motor"), "-M1 U1 V1 W1"),
@@ -1222,7 +1227,8 @@ def _():
         col, row = i % 7, i // 7
         x, y = 80 + col * 104, 26 + row * 130
         fn(x, y)
-        f.text(x, y + 76, lab, "xf-k", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 76 - 12 * k, part, "xf-k", "middle")
         f.text(x, y + 92, tag, "xf-tagk", "middle")
     f.text(390, 408, T("-K คอนแทกเตอร์/รีเลย์ · -S สวิตช์ที่คนกด · -B เซนเซอร์ · -F อุปกรณ์ป้องกัน", "-K contactor/relay · -S manual switch · -B sensor · -F protection"), "xf-m", "middle")
     f.text(390, 426, T("-Q สวิตช์ตัดต่อกำลัง · -P ไฟแสดง · -M มอเตอร์ · -X เทอร์มินัล · เส้นประ = ตัวต่อกลไก", "-Q power switching · -P indicator · -M motor · -X terminal · dashed = mechanical link"), "xf-m", "middle")
@@ -1455,7 +1461,7 @@ def _():
     f.text(pl.X(10), pl.Y(i0 / IN, 2) - 6, T(f"DOL/Δ {i0 / IN:.1f}·In", f"DOL/Δ {i0 / IN:.1f}·In"), "xf-k")
     f.text(pl.X(10), pl.Y(i0 / IN / 3, 2) - 6, T(f"Y {i0 / IN / 3:.1f}·In", f"Y {i0 / IN / 3:.1f}·In"), "xf-ta")
     f.text(pl.X(10), pl.Y(t0 / TN / 3) + 16, T(f"แรงบิด Y {t0 / TN / 3:.2f}·Tn", f"Y torque {t0 / TN / 3:.2f}·Tn"), "xf-tb")
-    f.text(pl.X(700), pl.Y(0.12 + 0.6 * (700 / 1471) ** 2) + 18, T("โหลดปั๊ม (เบา)", "Pump load (light)"), "xf-tc", "middle")
+    f.text(pl.X(640), pl.Y(0.12 + 0.6 * (640 / 1471) ** 2) - 8, T("โหลดปั๊ม (เบา)", "Pump load (light)"), "xf-tc", "end")
     f.text(380, 352, T("เส้นประ = เดลต้า (เท่ากับ DOL) · เส้นทึบ = สตาร์ · ถ้าเปลี่ยนเร็วเกินไป กระแสกระชากเกือบเท่า DOL",
                        "Dashed = delta (same as DOL) · solid = star · changing over too early gives a peak almost as high as DOL"), "xf-m", "middle")
     return f.svg()
@@ -1476,10 +1482,10 @@ def _():
             pts += [(X(a), y + 10), (X(a), y - 8), (X(b), y - 8), (X(b), y + 10)]
         pts.append((X(9), y + 10))
         f.poly(pts, ["xf-d", "xf-e", "xf-a", "xf-c", "xf-b"][i])
-    f.line(X(6.0), 26, X(6.0), 230, "xf-dash"); f.line(X(6.25), 26, X(6.25), 230, "xf-dash")
-    f.text(X(6.12), 238, T("ช่วงตาย", "dead time"), "xf-k", "middle")
+    f.line(X(6.0), 26, X(6.0), 226, "xf-dash"); f.line(X(6.25), 26, X(6.25), 226, "xf-dash")
+    f.text(X(6.12), 240, T("ช่วงตาย", "dead time"), "xf-k", "middle")
     f.line(X(0.5), 222, X(6.0), 222, "xf-thin", "both"); f.text(X(3.2), 216, T("t = 5–15 s (ตั้งให้ถึง ~85–90 % ความเร็ว)", "t = 5–15 s (set to reach ~85–90 % speed)"), "xf-k", "middle")
-    f.text(X(8.6) + 4, 210, T("STOP", "STOP"), "xf-k")
+    f.text(X(8.6), 219, T("STOP", "STOP"), "xf-k", "middle")
     f.text(380, 262, T("ช่วงตายจำเป็นเพื่อให้อาร์กใน K2 ดับก่อน K3 ปิด มิฉะนั้นเกิดลัดวงจรผ่านอาร์ก · ใช้ไทเมอร์สตาร์-เดลต้าเฉพาะที่มีช่วงตายในตัว",
                        "The dead time lets the arc in K2 clear before K3 closes, otherwise the arc short-circuits the supply · use a dedicated Y–Δ timer with built-in dead time"), "xf-m", "middle")
     return f.svg()
@@ -1615,7 +1621,8 @@ def _():
     pl.curve([(0, 20), (50, 400), (80, 400)], "xf-a")
     pl.curve([(0, 0), (50, 400)], "xf-dash")
     pl.curve([(2, 1.0), (50, 1.0)] + [(f_, 50 / f_) for f_ in range(50, 81, 2)], "xf-b", 2)
-    f.text(pl.X(3), pl.Y(30) - 6, T("บูสต์แรงดันชดเชย R₁ ที่ความถี่ต่ำ", "Voltage boost for R₁ at low frequency"), "xf-k")
+    f.line(pl.X(1.4), pl.Y(23), pl.X(12.6), pl.Y(38), "xf-thin")
+    f.text(pl.X(13), pl.Y(38) + 4, T("บูสต์แรงดันชดเชย R₁ ที่ความถี่ต่ำ", "Voltage boost for R₁ at low frequency"), "xf-k")
     f.text(pl.X(25), pl.Y(1.0, 2) - 8, T("แรงบิดคงที่ (V/f = 8 V/Hz)", "Constant torque (V/f = 8 V/Hz)"), "xf-tb", "middle")
     f.text(pl.X(66), pl.Y(0.85, 2) - 8, T("ฟลักซ์ลด T ∝ 1/f", "Field weakening T ∝ 1/f"), "xf-tb", "middle")
     f.line(pl.X(50), pl.y, pl.X(50), pl.y + pl.h, "xf-dash"); f.text(pl.X(50) + 4, pl.y + 12, T("ความถี่ฐาน 50 Hz", "Base 50 Hz"), "xf-k")
@@ -1663,16 +1670,16 @@ def _():
     pl = Plot(f, 60, 30, 290, 220, (0, 100), (0, 100))
     pl.frame([0, 25, 50, 75, 100], [0, 25, 50, 75, 100], xl=T("ความเร็ว (%)", "Speed (%)"), yl="%")
     pl.curve([(n, n) for n in range(0, 101, 5)], "xf-a"); pl.curve([(n, n * n / 100) for n in range(0, 101, 5)], "xf-c"); pl.curve([(n, n ** 3 / 1e4) for n in range(0, 101, 5)], "xf-b")
-    f.text(pl.X(62), pl.Y(68), "Q ∝ n", "xf-ta"); f.text(pl.X(78), pl.Y(48), "H ∝ n²", "xf-tc"); f.text(pl.X(90), pl.Y(30), "P ∝ n³", "xf-tb")
+    f.text(pl.X(62), pl.Y(70), "Q ∝ n", "xf-ta", "end"); f.text(pl.X(55), pl.Y(36), "H ∝ n²", "xf-tc", "end"); f.text(pl.X(76), pl.Y(24), "P ∝ n³", "xf-tb")
     p2 = Plot(f, 440, 30, 290, 220, (40, 100), (0, 110))
     p2.frame([40, 55, 70, 85, 100], [0, 25, 50, 75, 100], xl=T("อัตราไหล (%)", "Flow (%)"), yl=T("กำลังไฟฟ้า (%)", "Input power (%)"))
     p2.curve([(q, 100 * (0.55 + 0.45 * q / 100)) for q in range(40, 101, 2)], "xf-dash")
     p2.curve([(q, 100 * (0.08 + 0.92 * (q / 100) ** 3) / 0.97) for q in range(40, 101, 2)], "xf-b")
-    f.text(p2.X(46), p2.Y(84), T("หรี่วาล์ว/แดมเปอร์", "Throttling valve/damper"), "xf-k")
+    f.text(p2.X(44), p2.Y(95), T("หรี่วาล์ว/แดมเปอร์", "Throttling valve/damper"), "xf-k")
     f.text(p2.X(62), p2.Y(18), T("VFD ลดรอบ", "VFD speed control"), "xf-tb")
     q = 80
     a = 100 * (0.55 + 0.45 * q / 100); b = 100 * (0.08 + 0.92 * (q / 100) ** 3) / 0.97
-    f.line(p2.X(q), p2.Y(a), p2.X(q), p2.Y(b), "xf-e", "both"); f.text(p2.X(q) + 6, p2.Y((a + b) / 2), T(f"ประหยัด ≈ {a - b:.0f} %", f"saves ≈ {a - b:.0f} %"), "xf-k")
+    f.line(p2.X(q), p2.Y(a), p2.X(q), p2.Y(b), "xf-e", "both"); f.text(p2.X(q) - 7, p2.Y((a + b) / 2) + 4, T(f"ประหยัด ≈ {a - b:.0f} %", f"saves ≈ {a - b:.0f} %"), "xf-k", "end")
     f.text(380, 310, T("ระบบที่มีหัวสถิต (ยกน้ำขึ้นที่สูง) ประหยัดน้อยกว่ากฎ n³ — ต้องคำนวณจากจุดทำงานบนกราฟระบบ",
                        "Systems with static head (lifting water) save less than the n³ law — work from the operating point on the system curve"), "xf-m", "middle")
     return f.svg()
@@ -1732,9 +1739,9 @@ def _():
     f = F(780, 300, T("โครงสร้าง PLC: แหล่งจ่ายไฟ CPU หน่วยความจำ โมดูลอินพุต-เอาต์พุต การสื่อสาร และอุปกรณ์ภาคสนาม",
                       "PLC architecture: power supply, CPU, memory, input and output modules, communications and field devices"), "plc-architecture")
     f.rect(220, 60, 340, 170, "xf-box", 10)
-    f.rect(235, 75, 70, 140, "xf-boxc", 6); f.text(270, 140, "PSU", "xf-h", "middle"); f.text(270, 158, "24 VDC", "xf-k", "middle")
-    f.rect(315, 75, 110, 140, "xf-boxa", 6); f.text(370, 120, "CPU", "xf-h", "middle")
-    f.text(370, 142, T("โปรแกรม · ข้อมูล", "Program · data"), "xf-k", "middle"); f.text(370, 160, T("ไทเมอร์ · เคาน์เตอร์", "Timers · counters"), "xf-k", "middle"); f.text(370, 178, T("พอร์ตสื่อสาร", "Comm ports"), "xf-k", "middle")
+    f.rect(231, 75, 64, 140, "xf-boxc", 6); f.text(263, 140, "PSU", "xf-h", "middle"); f.text(263, 158, "24 VDC", "xf-k", "middle")
+    f.rect(302, 75, 126, 140, "xf-boxa", 6); f.text(365, 120, "CPU", "xf-h", "middle")
+    f.text(365, 142, T("โปรแกรม · ข้อมูล", "Program · data"), "xf-k", "middle"); f.text(365, 160, T("ไทเมอร์ · เคาน์เตอร์", "Timers · counters"), "xf-k", "middle"); f.text(365, 178, T("พอร์ตสื่อสาร", "Comm ports"), "xf-k", "middle")
     f.rect(435, 75, 55, 140, "xf-boxb", 6); f.text(462, 150, "DI", "xf-h", "middle")
     f.rect(495, 75, 55, 140, "xf-boxb", 6); f.text(522, 150, "DO", "xf-h", "middle")
     ins = [T("ปุ่มกด · ซีเลกเตอร์", "Push-buttons · selectors"), T("ลิมิตสวิตช์", "Limit switches"), T("พร็อกซิมิตี PNP/NPN", "PNP/NPN proximity"), T("หน้าสัมผัสโอเวอร์โหลด", "Overload contacts"), T("ทรานสมิตเตอร์ 4–20 mA", "4–20 mA transmitters")]
@@ -1746,7 +1753,7 @@ def _():
         y = 70 + i * 34
         f.rect(590, y - 14, 170, 26, "xf-box", 6); f.text(675, y + 3, s, "xf-k", "middle"); f.line(560, y, 590, y, "xf-ln", "end")
     f.rect(300, 250, 180, 34, "xf-boxc", 6); f.text(390, 272, T("HMI · SCADA · โปรแกรมเมอร์", "HMI · SCADA · programmer"), "xf-k", "middle")
-    f.line(370, 230, 370, 250, "xf-ln", "both")
+    f.line(390, 230, 390, 250, "xf-ln", "both")
     f.text(390, 30, T("อินพุต → ตัดสินใจตามโปรแกรม → เอาต์พุต", "Inputs → decide by program → outputs"), "xf-h", "middle")
     return f.svg()
 
@@ -1756,15 +1763,17 @@ def _():
     f = F(760, 300, T("วงรอบการสแกนของ PLC: อ่านอินพุตเข้าอิมเมจ ประมวลผลโปรแกรมจากบนลงล่าง เขียนเอาต์พุต และงานระบบ วนซ้ำทุก 1–50 ms",
                       "PLC scan cycle: read inputs into the image table, execute the program top to bottom, write outputs, housekeeping — repeated every 1–50 ms"), "plc-scan")
     cx, cy, R = 190, 150, 102
-    steps = [(T("1 อ่านอินพุต", "1 Read inputs"), T("ขั้ว → อิมเมจ I", "terminals → I image")), (T("2 รันโปรแกรม", "2 Run program"), T("บน → ล่าง, ซ้าย → ขวา", "top → bottom, left → right")),
+    steps = [(T("1 อ่านอินพุต", "1 Read inputs"), T("ขั้ว → อิมเมจ I", "terminals → I image")), (T("2 รันโปรแกรม", "2 Run program"), T("บน → ล่าง, ซ้าย → ขวา", "top-down, left-right")),
              (T("3 เขียนเอาต์พุต", "3 Write outputs"), T("อิมเมจ Q → ขั้ว", "Q image → terminals")), (T("4 งานระบบ", "4 Housekeeping"), T("สื่อสาร · ตรวจตัวเอง", "comms · self-test"))]
     for i, (a, b) in enumerate(steps):
         ang = math.radians(90 - i * 90)
         x, y = cx + R * math.cos(ang), cy - R * math.sin(ang)
-        f.rect(x - 78, y - 22, 156, 44, ["xf-boxa", "xf-boxb", "xf-boxc", "xf-box"][i], 8)
+        x += (0, 6, 0, -6)[i]  # a little more room for the text in the middle
+        f.rect(x - 75, y - 22, 150, 44, ["xf-boxa", "xf-boxb", "xf-boxc", "xf-box"][i], 8)
         f.text(x, y - 3, a, "xf-h", "middle"); f.text(x, y + 14, b, "xf-k", "middle")
-    for i in range(4):
-        a1, a2 = math.radians(90 - i * 90 - 28), math.radians(90 - i * 90 - 62)
+    for i in range(4):  # each arrow runs from the edge of one box to the edge of the next
+        o1, o2 = [(42, 74), (16, 48)][i % 2]
+        a1, a2 = math.radians(90 - i * 90 - o1), math.radians(90 - i * 90 - o2)
         f.path(f"M {f1(cx + R * math.cos(a1))} {f1(cy - R * math.sin(a1))} A {R} {R} 0 0 1 {f1(cx + R * math.cos(a2))} {f1(cy - R * math.sin(a2))}", "xf-ln", "end")
     f.text(cx, cy + 4, T("1 สแกน", "1 scan"), "xf-h", "middle")
     f.text(605, 60, T("เวลาตอบสนองแย่ที่สุด ≈ 2 × สแกน + หน่วงอินพุต", "Worst case ≈ 2 × scan + input filter"), "xf-k", "middle")
@@ -1779,6 +1788,7 @@ def _():
         pl.f.poly(pts, ["xf-d", "xf-a", "xf-b"][k])
         f.text(pl.x - 6, pl.Y(base) - 2, n, "xf-k", "end")
     f.text(605, 266, T("สแกน → · ปุ่มเปลี่ยนกลางสแกน PLC เห็นสแกนถัดไป", "scans → · a mid-scan change is seen next scan"), "xf-k", "middle")
+    f.plot = False  # mostly text in tinted boxes: no halo
     return f.svg()
 
 
@@ -2049,7 +2059,7 @@ def _():
 
 @fig("plc-scaling")
 def _():
-    f = F(760, 280, T("การสเกลค่าแอนะล็อก: ค่าดิบ 0–27648 (4–20 mA ของ Siemens) แปลงเป็น 0–10 bar ด้วยสมการเส้นตรง และค่าต่ำกว่า 4 mA ใช้ตรวจสายขาด",
+    f = F(760, 290, T("การสเกลค่าแอนะล็อก: ค่าดิบ 0–27648 (4–20 mA ของ Siemens) แปลงเป็น 0–10 bar ด้วยสมการเส้นตรง และค่าต่ำกว่า 4 mA ใช้ตรวจสายขาด",
                       "Analog scaling: raw 0–27648 (4–20 mA on Siemens) mapped to 0–10 bar with a straight line; below 4 mA flags a broken wire"), "plc-scaling")
     pl = Plot(f, 70, 25, 380, 200, (0, 27648 * 1.1), (-1, 11))
     pl.frame([0, 6912, 13824, 20736, 27648], [0, 2.5, 5, 7.5, 10], xl=T("ค่าดิบจาก ADC", "Raw ADC value"), yl="bar", yf=lambda v: f"{v:g}")
@@ -2063,7 +2073,7 @@ def _():
     for i, (a, b, c) in enumerate(rows):
         y = 100 + i * 24
         f.text(490, y, a, "xf-k"); f.text(570, y, b, "xf-k"); f.text(660, y, c, "xf-k")
-    f.text(380, 270, T("ยี่ห้ออื่น: Mitsubishi 0–4000 หรือ 0–32000 · Omron 0–4000/0–8000 · ดูคู่มือโมดูล ตั้งช่วงให้ตรงกับทรานสมิตเตอร์", "Other brands: Mitsubishi 0–4000 or 0–32000 · Omron 0–4000/0–8000 · check the module manual and match the transmitter range"), "xf-m", "middle")
+    f.text(380, 281, T("ยี่ห้ออื่น: Mitsubishi 0–4000 หรือ 0–32000 · Omron 0–4000/0–8000 · ดูคู่มือโมดูล ตั้งช่วงให้ตรงกับทรานสมิตเตอร์", "Other brands: Mitsubishi 0–4000 or 0–32000 · Omron 0–4000/0–8000 · check the module manual and match the transmitter range"), "xf-m", "middle")
     return f.svg()
 
 
@@ -2073,11 +2083,11 @@ def _():
                       "Constant-pressure loop: the PLC reads pressure from a 4–20 mA transmitter, runs PID and sends a frequency to the VFD driving the pump"), "plc-pid-loop")
     f.text(40, 104, "SP", "xf-h", "middle"); f.line(55, 100, 105, 100, "xf-ln", "end")
     f.circ(118, 100, 13, "xf-box"); f.text(118, 105, "Σ", "xf-k", "middle"); f.text(106, 92, "+", "xf-k"); f.text(110, 128, "−", "xf-k")
-    blocks = [(150, "PID", "Kp Ti Td"), (300, "VFD", "0–50 Hz"), (450, T("ปั๊ม + ท่อ", "Pump + pipe"), T("ความดัน", "pressure")), (600, "PT", "4–20 mA")]
+    blocks = [(150, "PID", "Kp Ti Td"), (330, "VFD", "0–50 Hz"), (468, T("ปั๊ม + ท่อ", "Pump + pipe"), T("ความดัน", "pressure")), (606, "PT", "4–20 mA")]
     for x, a, b in blocks:
-        f.rect(x, 74, 110, 52, "xf-boxa" if x < 300 else "xf-box", 8); f.text(x + 55, 97, a, "xf-h", "middle"); f.text(x + 55, 115, b, "xf-k", "middle")
-    f.line(131, 100, 150, 100, "xf-ln", "end"); f.line(260, 100, 300, 100, "xf-ln", "end"); f.text(280, 92, "AO/Modbus", "xf-k", "middle")
-    f.line(410, 100, 450, 100, "xf-ln", "end"); f.line(560, 100, 600, 100, "xf-ln", "end")
+        f.rect(x, 74, 104, 52, "xf-boxa" if x < 300 else "xf-box", 8); f.text(x + 52, 97, a, "xf-h", "middle"); f.text(x + 52, 115, b, "xf-k", "middle")
+    f.line(131, 100, 150, 100, "xf-ln", "end"); f.line(254, 100, 330, 100, "xf-ln", "end"); f.text(290, 92, "AO/Modbus", "xf-k", "middle")
+    f.line(434, 100, 468, 100, "xf-ln", "end"); f.line(572, 100, 606, 100, "xf-ln", "end")
     f.line(710, 100, 750, 100); f.line(750, 100, 750, 180); f.line(750, 180, 118, 180); f.line(118, 180, 118, 113, "xf-ln", "end")
     f.text(430, 196, T("PV (ค่าวัด) ผ่านอินพุตแอนะล็อก + การสเกล", "PV (measured) via analog input + scaling"), "xf-k", "middle")
     f.rect(150, 20, 260, 36, "xf-boxc", 6); f.text(280, 43, T("PLC: สเกล → PID → จำกัด → เอาต์พุต", "PLC: scale → PID → limit → output"), "xf-k", "middle")
@@ -2098,7 +2108,7 @@ def _():
     f.line(430, 150, 520, 150); f.line(430, 170, 520, 170)
     f.rect(520, 130, 60, 60, "xf-boxa", 6); f.text(550, 165, "PLC Q", "xf-k", "middle")
     f.line(580, 160, 640, 160); f.rect(640, 140, 50, 40, "xf-coil", 2); f.text(665, 165, "-K1", "xf-k", "middle")
-    f.text(570, 214, T("13-14 อนุกรมกับเอาต์พุต PLC → ตัดคอยล์ได้เสมอ", "13-14 in series with the PLC output → always cuts the coil"), "xf-k", "middle")
+    f.text(605, 92, T("13-14 อนุกรมกับเอาต์พุต PLC", "13-14 in series with the PLC output"), "xf-k", "middle"); f.text(605, 108, T("→ ตัดคอยล์ได้เสมอ", "→ always cuts the coil"), "xf-k", "middle")
     f.line(430, 190, 470, 190); f.line(470, 190, 470, 260); f.line(470, 260, 520, 260); f.text(528, 264, T("I1.0 สถานะ (ไม่ใช่ทางเซฟตี้)", "I1.0 status (not the safety path)"), "xf-k")
     f.text(390, 306, T("หมวดหยุด 0 (IEC 60204-1): ตัดพลังงานทันที · ระดับ PL ต้องประเมินตาม ISO 13849-1 · ห้ามใช้ PLC ทั่วไปเป็นทางเดียวของ E-stop",
                        "Stop category 0 (IEC 60204-1): remove power immediately · assess the PL to ISO 13849-1 · never make a standard PLC the only E-stop path"), "xf-m", "middle")
@@ -2118,9 +2128,9 @@ def _():
     n_heaters(f, xs, yo + 30, link="OL")
     ym = yo + 30 + 44
     p_wires(f, xs, ym, ym + 36)
-    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=36)
+    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(190, ym + 36 + 2 * 58 + 2, "MTR", "xf-tag")
-    p_pe(f, 36, 44, ym + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym + 36 + 58, label="GND")
     x1, y1, x2, y2 = _nema_ct(f, xs, yb)
     # control: X1 through FU3 to the left rail, X2 (grounded) to the right rail
     xL, xR, yt = 500, 830, 150
@@ -2134,7 +2144,7 @@ def _():
     yb2, ys = nema_ladder(f, rungs, xL, xR, yt, "X1", "X2")
     f.line(x2, y2, x2, yb2 + 28); f.line(x2, yb2 + 28, xR, yb2 + 28); f.line(xR, yb2 + 28, xR, yb2)
     f.dot(x2, y2 + 40); f.line(x2, y2 + 40, x2 + 22, y2 + 40); p_earth(f, x2 + 22, y2 + 40)
-    f.text(x2 + 32, y2 + 66, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
+    f.text(x2 + 10, y2 + 72, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
     f.text(430, f.h - 22, T("ตัวเลขใต้คอยล์ M = เลขแลดเดอร์ที่มีหน้าสัมผัสของ M (ขีดเส้นใต้ = NC) · ตัวเลขบนเส้น = เลขสาย (wire number)", "Numbers under coil M = rungs that carry its contacts (underlined = NC) · numbers on the wires = wire numbers"), "xf-m", "middle")
     f.text(430, f.h - 6, T("จุดต่อทางไฟฟ้าเดียวกันใช้เลขสายเดียวกัน · สีสาย (NFPA 79): แดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน", "One number per electrical node · wire colours (NFPA 79): red = 120 V AC control, black = power, white = grounded X2"), "xf-k", "middle")
     return f.svg()
@@ -2152,9 +2162,9 @@ def _():
     n_heaters(f, xs, yo + 30, link="OL")
     ym = yo + 30 + 44
     p_wires(f, xs, ym, ym + 36)
-    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=36)
+    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(190, ym + 36 + 2 * 58 + 2, "MTR", "xf-tag")
-    p_pe(f, 36, 44, ym + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym + 36 + 58, label="GND")
     x1, y1, x2, y2 = _nema_ct(f, xs, yb)
     # control: X1 through FU3 to the left rail, X2 (grounded) to the right rail
     xL, xR, yt = 500, 830, 150
@@ -2187,9 +2197,9 @@ def _():
     n_heaters(f, xs, yo + 30, link="OL")
     ym = yo + 30 + 44
     p_wires(f, xs, ym, ym + 36)
-    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=36)
+    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(190, ym + 36 + 2 * 58 + 2, "MTR", "xf-tag")
-    p_pe(f, 36, 44, ym + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym + 36 + 58, label="GND")
     x1, y1, x2, y2 = _nema_ct(f, xs, yb)
     # control: X1 through FU3 to the left rail, X2 (grounded) to the right rail
     xL, xR, yt = 480, 820, 150
@@ -2222,9 +2232,9 @@ def _():
     n_heaters(f, xs, yo + 30, link="OL")
     ym = yo + 30 + 44
     p_wires(f, xs, ym, ym + 36)
-    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=36)
+    p_motor(f, 120, ym + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(190, ym + 36 + 2 * 58 + 2, "MTR", "xf-tag")
-    p_pe(f, 36, 44, ym + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym + 36 + 58, label="GND")
     x1, y1, x2, y2 = _nema_ct(f, xs, yb)
     # control: X1 through FU3 to the left rail, X2 (grounded) to the right rail
     xL, xR, yt = 480, 820, 150
@@ -2257,14 +2267,14 @@ def _nema_ct(f, xs, yb, xt=330, y=214):
     xv = xt - 36                     # vertical run of the L2 tap
     # L1 → H1 (top primary lead) and L2 → H4 (bottom lead); each tap at its own height, L1 lowest, so the wires never touch
     f.line(xs[0], yb + 30, xt, yb + 30); f.dot(xs[0], yb + 30); f.line(xt, yb + 30, xt, y)
-    f.rect(xt - 96, yb + 24, 24, 12, "xf-box", 1); f.text(xt - 84, yb + 17, "FU1", "xf-tagk", "middle")
+    f.rect(xt - 96, yb + 24, 24, 12, "xf-box", 1); f.text(xt - 84, yb + 48, "FU1", "xf-tagk", "middle")
     f.line(xs[1], yb + 16, xv, yb + 16); f.dot(xs[1], yb + 16)
     f.line(xv, yb + 16, xv, y + 84); f.line(xv, y + 84, xt, y + 84); f.line(xt, y + 84, xt, y + 64)
     f.rect(xv - 6, y + 30, 12, 24, "xf-box", 1); f.text(xv - 12, y + 46, "FU2", "xf-tagk", "end")
     n_xfmr(f, xt, y, tag="CT")
     f.text(xt - 9, y + 5, "H1", "xf-k", "end"); f.text(xt - 9, y + 60, "H4", "xf-k", "end")
     f.text(xt + 52, y + 5, "X1", "xf-k"); f.text(xt + 52, y + 60, "X2", "xf-k")
-    f.text(xt + 20, y - 8, "480 : 120 V", "xf-k", "middle")
+    f.text(xt + 52, y - 10, "480 : 120 V", "xf-k")
     return xt + 40, y, xt + 40, y + 64
 
 
@@ -2296,9 +2306,9 @@ def _():
     n_heaters(f, xs, yo + 60, link="OL")
     ym2 = yo + 60 + 44
     p_wires(f, xs, ym2, ym2 + 36)
-    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(180, ym2 + 36 + 2 * 58, "MTR", "xf-tag")
-    p_pe(f, 30, 44, ym2 + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym2 + 36 + 58, label="GND")
     f.text(xr[-1] + 20, ym2 - 20, T("R สลับ L1↔L3", "R swaps L1↔L3"), "xf-k")
     xL, xR, yt = 470, 880, 150
     rungs = [NS(NE(n_pb, nc=True, tag="STOP", wn=1),
@@ -2341,9 +2351,9 @@ def _():
     n_heaters(f, xs, yo + 60, link="OL")
     ym2 = yo + 60 + 44
     p_wires(f, xs, ym2, ym2 + 36)
-    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(180, ym2 + 36 + 2 * 58, "MTR", "xf-tag")
-    p_pe(f, 30, 44, ym2 + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym2 + 36 + 58, label="GND")
     f.text(xr[-1] + 20, ym2 - 20, T("R สลับ L1↔L3", "R swaps L1↔L3"), "xf-k")
     xL, xR, yt = 470, 880, 150
     rungs = [NS(NE(n_pb, nc=True, tag="STOP", wn=1),
@@ -2386,9 +2396,9 @@ def _():
     n_heaters(f, xs, yo + 60, link="OL")
     ym2 = yo + 60 + 44
     p_wires(f, xs, ym2, ym2 + 36)
-    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, 110, ym2 + 36, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(180, ym2 + 36 + 2 * 58, "MTR", "xf-tag")
-    p_pe(f, 30, 44, ym2 + 36 + 58, label="GND")
+    p_pe(f, 16, 44, ym2 + 36 + 58, label="GND")
     f.text(xr[-1] + 20, ym2 - 20, T("R สลับ L1↔L3", "R swaps L1↔L3"), "xf-k")
     xL, xR, yt = 470, 880, 150
     rungs = [NS(NE(n_pb, nc=True, tag="STOP", wn=1),
@@ -2428,7 +2438,7 @@ def _():
     p_wires(f, xs, ym, ym + 30)
     xc, r = 110, 58
     mt = ym + 30
-    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(xc + r - 12, mt + 2 * r + 4, "MTR", "xf-tag") if False else f.text(xc + r + 8, mt + 20, "MTR", "xf-tag")
     yc = mt + r
     bot = []
@@ -2448,10 +2458,10 @@ def _():
     for x in xs:
         f.line(x, ys_ + 46, x, ys_ + 46 + 16)
     f.dot(xs[1], ys_ + 46 + 16)
-    p_pe(f, 30, 44, mt + r, label="GND")
+    p_pe(f, 16, 44, mt + r, label="GND")
     xL, xR, yt = 470, 880, 150
     rungs = [NRN(1, NS(NE(n_pb, nc=True, tag="STOP", wn=1), NP(NE(n_pb, tag="START", wn=2), NE(n_contact, tag="1M", wn=2)),
-                       NP(NE(n_coil, tag="TR", R=True, wn=3),
+                       NP(NE(n_coil, tag="TR", R=True, wn=3, refside=True),
                           NRN(2, NS(NE(n_contact, nc=True, tag="TR", note="NCTO", wn=3), NE(n_contact, nc=True, tag="2M", wn=4), NE(n_coil, tag="1S", R=True, wn=5))),
                           NRN(3, NS(NP(NE(n_contact, tag="1S", wn=3), NE(n_contact, tag="1M", wn=3)), NE(n_coil, tag="1M", R=True, wn=6))),
                           NRN(4, NS(NE(n_contact, tag="TR", note="NOTC", wn=3), NE(n_contact, nc=True, tag="1S", wn=7), NE(n_coil, tag="2M", R=True, wn=8)))),
@@ -2500,7 +2510,7 @@ def _():
     p_wires(f, xs, ym, ym + 30)
     xc, r = 110, 58
     mt = ym + 30
-    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(xc + r - 12, mt + 2 * r + 4, "MTR", "xf-tag") if False else f.text(xc + r + 8, mt + 20, "MTR", "xf-tag")
     yc = mt + r
     bot = []
@@ -2520,10 +2530,10 @@ def _():
     for x in xs:
         f.line(x, ys_ + 46, x, ys_ + 46 + 16)
     f.dot(xs[1], ys_ + 46 + 16)
-    p_pe(f, 30, 44, mt + r, label="GND")
+    p_pe(f, 16, 44, mt + r, label="GND")
     xL, xR, yt = 470, 880, 150
     rungs = [NRN(1, NS(NE(n_pb, nc=True, tag="STOP", wn=1), NP(NE(n_pb, tag="START", wn=2), NE(n_contact, tag="1M", wn=2)),
-                       NP(NE(n_coil, tag="TR", R=True, wn=3),
+                       NP(NE(n_coil, tag="TR", R=True, wn=3, refside=True),
                           NRN(2, NS(NE(n_contact, nc=True, tag="TR", note="NCTO", wn=3), NE(n_contact, nc=True, tag="2M", wn=4), NE(n_coil, tag="1S", R=True, wn=5))),
                           NRN(3, NS(NP(NE(n_contact, tag="1S", wn=3), NE(n_contact, tag="1M", wn=3)), NE(n_coil, tag="1M", R=True, wn=6))),
                           NRN(4, NS(NE(n_contact, tag="TR", note="NOTC", wn=3), NE(n_contact, nc=True, tag="1S", wn=7), NE(n_coil, tag="2M", R=True, wn=8)))),
@@ -2572,7 +2582,7 @@ def _():
     p_wires(f, xs, ym, ym + 30)
     xc, r = 110, 58
     mt = ym + 30
-    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=30)
+    p_motor(f, xc, mt, 40, labels=("T1", "T2", "T3"), tag=None, xs=xs, pe_x=16)
     f.text(xc - r - 34, mt + 24, "MTR", "xf-tag")
     yc = mt + r
     bot = []
@@ -2592,10 +2602,10 @@ def _():
     for x in xs:
         f.line(x, ys_ + 46, x, ys_ + 46 + 16)
     f.dot(xs[1], ys_ + 46 + 16)
-    p_pe(f, 30, 44, mt + r, label="GND")
+    p_pe(f, 16, 44, mt + r, label="GND")
     xL, xR, yt = 470, 880, 150
     rungs = [NRN(1, NS(NE(n_pb, nc=True, tag="STOP", wn=1), NP(NE(n_pb, tag="START", wn=2), NE(n_contact, tag="1M", wn=2)),
-                       NP(NE(n_coil, tag="TR", R=True, wn=3),
+                       NP(NE(n_coil, tag="TR", R=True, wn=3, refside=True),
                           NRN(2, NS(NE(n_contact, nc=True, tag="TR", note="NCTO", wn=3), NE(n_contact, nc=True, tag="2M", wn=4), NE(n_coil, tag="1S", R=True, wn=5))),
                           NRN(3, NS(NP(NE(n_contact, tag="1S", wn=3), NE(n_contact, tag="1M", wn=3)), NE(n_coil, tag="1M", R=True, wn=6))),
                           NRN(4, NS(NE(n_contact, tag="TR", note="NOTC", wn=3), NE(n_contact, nc=True, tag="1S", wn=7), NE(n_coil, tag="2M", R=True, wn=8)))),
@@ -2641,7 +2651,7 @@ def _():
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light (letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2656,11 +2666,15 @@ def _():
         col, row = i % 6, i // 6
         x, y = 66 + col * cw, 14 + row * rh
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     for i, (fn, lab, tag) in enumerate(pw):
         x, y = 66 + i * cw, 14 + 2 * rh + 6
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()
@@ -2681,7 +2695,7 @@ def _():
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light (letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2696,11 +2710,15 @@ def _():
         col, row = i % 6, i // 6
         x, y = 66 + col * cw, 14 + row * rh
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     for i, (fn, lab, tag) in enumerate(pw):
         x, y = 66 + i * cw, 14 + 2 * rh + 6
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()
@@ -2721,7 +2739,7 @@ def _():
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light (letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2736,11 +2754,15 @@ def _():
         col, row = i % 6, i // 6
         x, y = 66 + col * cw, 14 + row * rh
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     for i, (fn, lab, tag) in enumerate(pw):
         x, y = 66 + i * cw, 14 + 2 * rh + 6
         fn(x, y)
-        f.text(x, y + 82, lab, "xf-k", "middle"); f.text(x, y + 98, tag, "xf-tagk", "middle")
+        for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
+            f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
+        f.text(x, y + 98, tag, "xf-tagk", "middle")
     f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()

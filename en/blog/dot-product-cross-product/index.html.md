@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/dot-product-cross-produ
 
 # Dot Product vs Cross Product: Formulas, Meaning and Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Vectors
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/laplace-transf
 
 # Laplace Transform Articles: Meaning, Table and Inverse Laplace
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 4 articles
 
 

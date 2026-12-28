@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/learn-programming-ai-er
 
 # Learning to Program in the AI Era: Why Start with Python
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Programming & AI
 
 

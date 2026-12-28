@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/derivative-calculator/
 
 # Derivative Calculator: f′(x) with the Rules Used, Tangent Line and Graph
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Derivative Calculator
 
 

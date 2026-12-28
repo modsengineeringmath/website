@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/timers-counters/ f
 
 # Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.4 · PLC · Timers & Counters
 

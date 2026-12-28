@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/functions/
 
 # Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.2 · Precalculus · Functions
 

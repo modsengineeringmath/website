@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of communications, signals and control: from the telegraph to the Kalman filter
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering · 5/5
 
 

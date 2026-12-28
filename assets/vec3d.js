@@ -144,7 +144,8 @@
     var self = this, W = this.W, H = this.H;
     this._b = this.basis();
     this._s = (Math.min(W, H) / 2) * 0.82 * this.zoom / this.range;
-    var bg = [], list = [];
+    var bg = [], list = [], ticks = [];
+    this._names = [];  // boxes of the names drawn so far: names avoid each other, axis numbers give way to names
     var f1 = function (v) { return v.toFixed(1); };
     var line = function (p, q, cls, extra) { var a = self.P(p), b = self.P(q); return '<line class="' + cls + '" x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '"' + (extra || "") + "/>"; };
     var R = this.range, step = niceStep(R), L = R * 1.12;
@@ -171,7 +172,7 @@
           var n = Math.floor(R / step);
           for (var k = 1; k <= n; k++) {
             var p = self.P(m.sc(e, k * step));
-            bg.push('<text class="v3-tk" x="' + f1(p[0] + (i === 1 ? 0 : 4)) + '" y="' + f1(p[1] + (i === 1 ? 14 : 4)) + '">' + num(k * step, 3) + "</text>");
+            ticks.push([p[0] + (i === 1 ? 0 : 4), p[1] + (i === 1 ? 14 : 4), num(k * step, 3)]);
           }
         }
       });
@@ -226,10 +227,41 @@
       list.push({ z: z, s: s });
     });
     list.sort(function (a, b) { return a.z - b.z; });
-    this.svg.innerHTML = '<rect class="v3-bg" x="0" y="0" width="' + W + '" height="' + H + '"/>' + bg.join("") + list.map(function (x) { return x.s; }).join("") +
+    ticks.forEach(function (t) {
+      var bb = [t[0] - 2, t[1] - 10, t[0] + t[2].length * 6.8 + 2, t[1] + 3];
+      if (!hits(self._names, bb)) bg.push('<text class="v3-tk" x="' + f1(t[0]) + '" y="' + f1(t[1]) + '">' + t[2] + "</text>");
+    });
+    var names = [], body = (bg.join("") + list.map(function (x) { return x.s; }).join("")).replace(/<text class="v3-(?:lb|axl)[^>]*>[^<]*<\/text>/g, function (t) { names.push(t); return ""; }); // names lie on top of arrows
+    this.svg.innerHTML = '<rect class="v3-bg" x="0" y="0" width="' + W + '" height="' + H + '"/>' + body + names.join("") +
       (this.dim === 3 ? '<text class="v3-hint" x="' + (W - 8) + '" y="' + (H - 8) + '" text-anchor="end">' + (EN ? "drag to rotate" : "ลากเพื่อหมุน") + ' · az ' + Math.round(((this.az % 360) + 540) % 360 - 180) + "° el " + Math.round(this.el) + "°</text>" : "");
   };
+  // size of a name; the letters are larger in the phone layout (see .v3-lb, .v3-axl and .v3-sm in site.css)
+  var ruler = null, narrow = typeof matchMedia === "function" ? matchMedia("(max-width:560px)") : { matches: false }; // the tests run without a browser
+  function nameSize(cls) { return cls.indexOf("v3-axl") >= 0 ? (narrow.matches ? 21 : 15) : cls.indexOf("v3-sm") >= 0 ? (narrow.matches ? 17 : 12.5) : narrow.matches ? 19 : 14; }
+  function nameWidth(t, cls) {
+    if (!ruler) { var cv = document.createElement("canvas"); ruler = cv.getContext && cv.getContext("2d"); }
+    if (!ruler) return t.length * nameSize(cls) * 0.6;
+    ruler.font = "600 " + nameSize(cls) + "px 'IBM Plex Sans',sans-serif";
+    return ruler.measureText(t).width + 3;
+  }
+  function covered(boxes, b) {   // area of b that lies on the boxes
+    return boxes.reduce(function (sum, q) { return sum + Math.max(0, Math.min(b[2], q[2]) - Math.max(b[0], q[0])) * Math.max(0, Math.min(b[3], q[3]) - Math.max(b[1], q[1])); }, 0);
+  }
+  function hits(boxes, b) { return boxes.some(function (q) { return b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]; }); }
   View.prototype.text = function (x, y, t, cls, anchor) {
+    if (this._names) {
+      // a name that would cover another one moves to the nearest free place: a line up or down, then beside it
+      var w = nameWidth(String(t), cls), h = nameSize(cls), up = h + 1, best = null, W = this.W, H = this.H, names = this._names;
+      var side = w / 2 + 2.2 * h, dir = [[0, 0], [0, -up], [0, up], [side, 0], [-side, 0], [0, -2 * up], [0, 2 * up], [side, -up], [-side, -up], [side, up], [-side, up], [0, -3 * up], [0, 3 * up], [side, -2 * up], [-side, -2 * up], [side, 2 * up], [-side, 2 * up]];
+      for (var i = 0; i < dir.length; i++) {
+        var xx = x + dir[i][0], yy = y + dir[i][1], x0 = xx - (anchor === "middle" ? w / 2 : anchor === "end" ? w : 0), bb = [x0, yy - 0.78 * h, x0 + w, yy + 0.22 * h];
+        if (i && (yy < h || yy > H - 4 || x0 < 2 || x0 + w > W - 2)) continue;
+        var c = covered(names, bb);
+        if (!best || c < best.c) best = { c: c, x: xx, y: yy, bb: bb };
+        if (!c) break;
+      }
+      x = best.x; y = best.y; names.push(best.bb);
+    }
     return '<text class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(t) + "</text>";
   };
   View.prototype.arrowSvg = function (a3, b3, cls, label, w, lcls, lpos) {
@@ -651,6 +683,15 @@
       out.innerHTML = r.out || "";
       note.textContent = r.note || ""; note.hidden = !r.note || compact;
     }
+    // a typed value may leave the slider's range, but only ten ranges far (a count of 1e99 would freeze the page)
+    function limit(k, v) {
+      var c = S.ctl.filter(function (x) { return x.k === k; })[0]; if (!c || c.max == null) return v;
+      var w = 10 * (c.max - c.min);
+      return Math.max(c.min > 0 ? Math.min(c.min, 1e-3 * c.max) : c.min - w, Math.min(c.max + w, v));
+    }
+    ctl.addEventListener("change", function (e) {
+      var lab = e.target.closest(".v3-c"); if (lab && e.target.type === "number") e.target.value = p[lab.dataset.k];
+    });
     ctl.addEventListener("input", function (e) {
       var lab = e.target.closest(".v3-c"); if (!lab) return;
       var k = lab.dataset.k, t = e.target;
@@ -658,7 +699,7 @@
       else if (t.tagName === "SELECT") p[k] = t.value;
       else {
         var v = parseFloat(t.value); if (!isFinite(v)) return;
-        p[k] = v;
+        p[k] = v = limit(k, v);
         var other = lab.querySelector(t.type === "range" ? 'input[type="number"]' : 'input[type="range"]'); if (other && other !== t) other.value = v;
       }
       run();

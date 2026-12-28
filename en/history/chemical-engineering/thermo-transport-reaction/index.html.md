@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of chemical thermodynamics, transport phenomena and reaction engineering
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Chemical Engineering · 2/4
 
 

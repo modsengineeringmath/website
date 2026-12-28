@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of the Toyota Production System and lean: from a loom to Industry 4.0
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Industrial Engineering · 4/4
 
 

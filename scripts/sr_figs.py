@@ -340,17 +340,17 @@ def disc(lang):
     cx, cy, sc = 200, 150, 95
     c.add(f'<rect class="mf-bg" x="10" y="10" width="380" height="280" rx="8"/>')
     c.line(20, cy, 380, cy, "mf-ax")
-    c.line(cx, 20, cx, 280, "mf-ax")
+    c.line(cx, 20, cx, 262, "mf-ax")
     c.add(f'<circle class="mf-roc" cx="{cx}" cy="{cy}" r="{sc}"/><circle class="mf-rocb" fill="none" cx="{cx}" cy="{cy}" r="{sc}"/>')
     c.add(f'<line class="mf-brom" x1="{cx - sc}" y1="{cy}" x2="{cx + sc}" y2="{cy}"/>')
     for yy, lab in ((-1, "i"), (1, "−i")):
         px, py = cx, cy + yy * sc
         c.path(f"M{px - 7} {py - 7}L{px + 7} {py + 7}M{px + 7} {py - 7}L{px - 7} {py + 7}", "mf-pole")
         c.text(px + 14, py + 14, lab, "mf-h")
-    c.text(cx - sc, cy + 18, "−1", "mf-k", "middle")
-    c.text(cx + sc, cy + 18, "1", "mf-k", "middle")
+    c.text(cx - sc - 5, cy + 15, "−1", "mf-k", "end")
+    c.text(cx + sc + 5, cy + 15, "1", "mf-k")
     c.line(cx, cy, cx + sc * 0.7, cy - sc * 0.7, "mf-thin")
-    c.text(cx + sc * 0.38, cy - sc * 0.48, "R = 1", "mf-h")
+    c.text(cx + sc * 0.4, cy - sc * 0.17, "R = 1", "mf-h")
     c.text(372, cy - 8, "Re", "mf-l", "end")
     c.text(cx + 6, 30, "Im", "mf-l")
     c.text(20, 278, T("green segment: (−1, 1) on the real axis", "เส้นเขียว: ช่วง (−1, 1) บนแกนจริง", lang), "mf-l")
@@ -397,7 +397,7 @@ def annulus(lang):
     for k in (1, 2):
         px = cx + k * sc
         c.path(f"M{px - 7} {cy - 7}L{px + 7} {cy + 7}M{px + 7} {cy - 7}L{px - 7} {cy + 7}", "mf-pole")
-        c.text(px, cy + 20, str(k), "mf-h", "middle")
+        c.text(px + 7, cy + 20, str(k), "mf-h")
     c.text(cx - 26, cy - 20, T("(a)", "(ก)", lang), "mf-h", "middle")
     c.text(cx - 26, cy - sc - 24, T("(b)", "(ข)", lang), "mf-h", "middle")
     c.text(58, 44, T("(c) |z| > 2", "(ค) |z| > 2", lang), "mf-h")

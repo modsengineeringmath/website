@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/ev-battery-myths/ for A
 
 # EV Battery Myths: 12 Beliefs That Research Has Already Answered
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Electric vehicle batteries
 
 

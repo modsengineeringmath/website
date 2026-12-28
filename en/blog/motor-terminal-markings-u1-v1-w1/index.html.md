@@ -3,7 +3,7 @@ title: "Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire 
 url: https://modsengineeringmath.com/en/blog/motor-terminal-markings-u1-v1-w1/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-11-14
+updated: 2026-12-28
 ---
 
 > U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours, reversing, single-phase U1 U2 Z1 Z2 and finding leads.
@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/motor-terminal-markings
 
 # Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · 3-phase motors
 
 

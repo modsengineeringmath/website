@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-explained/
 
 # What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Power Factor
 
 

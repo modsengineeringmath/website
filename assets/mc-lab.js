@@ -217,32 +217,33 @@
     function svgPower() {
       var m = st.mode, n = st.now || { conn: "off" };
       var c = function (on) { return on ? "mcl-hot" : "mcl-cold"; };
-      var s = '<svg viewBox="0 0 360 250" class="mcl-sv" role="img" aria-label="' + L("สถานะวงจรกำลัง", "Power circuit state") + '">';
+      var s = '<svg viewBox="0 0 360 292" class="mcl-sv" role="img" aria-label="' + L("สถานะวงจรกำลัง", "Power circuit state") + '">';
       s += '<text x="10" y="18" class="mcl-t">L1 L2 L3 · 400 V 50 Hz</text><line x1="10" y1="26" x2="350" y2="26" class="mcl-rail"/>';
-      var box = function (x, y, w, h, on, t, sub) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" class="mcl-box ' + (on ? "on" : "") + '"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 1) + '" class="mcl-bt">' + t + '</text>' + (sub ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 15) + '" class="mcl-bs">' + sub + "</text>" : ""); };
+      var box = function (x, y, w, h, on, t, sub) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" class="mcl-box ' + (on ? "on" : "") + '"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + (sub ? -2 : 4)) + '" class="mcl-bt">' + t + '</text>' + (sub ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 11) + '" class="mcl-bs">' + sub + "</text>" : ""); };
       var k1 = (m === "fr") ? st.K1 : st.K1;
       s += '<line x1="70" y1="26" x2="70" y2="44" class="' + c(true) + '"/>' + box(30, 44, 80, 34, !st.trip, "-Q1", "MPCB");
       s += '<line x1="70" y1="78" x2="70" y2="96" class="' + c(true) + '"/>';
       if (m === "fr") {
         s += '<line x1="70" y1="96" x2="200" y2="96" class="' + c(true) + '"/>' + box(30, 96, 80, 40, st.K1, "-K1", L("เดินหน้า", "FWD")) + box(160, 96, 80, 40, st.KR, "-K2", L("ถอยหลัง", "REV"));
         s += '<line x1="70" y1="136" x2="70" y2="160" class="' + c(st.K1 || st.KR) + '"/><line x1="200" y1="136" x2="200" y2="150" class="' + c(st.KR) + '"/><line x1="200" y1="150" x2="70" y2="150" class="' + c(st.KR) + '"/>';
-        s += '<text x="250" y="122" class="mcl-bs" text-anchor="start">L1⇄L3</text>';
+        s += '<text x="264" y="120" class="mcl-bs">L1⇄L3</text>';
       } else if (m === "soft" || m === "vfd") {
         var on = st.K1;
         s += box(30, 96, 80, 40, on, "-K1", L("ไฟเข้า", "Line"));
         s += '<line x1="70" y1="136" x2="70" y2="146" class="' + c(on) + '"/>' + box(20, 146, 100, 34, on, m === "soft" ? L("ซอฟต์สตาร์ท", "Soft starter") : "VFD", m === "soft" ? (st.softDone ? L("บายพาส", "bypassed") : "α " + Math.round((1 - (st.vfrac || 0)) * 150) + "°") : fmt(st.f, 1) + " Hz");
       } else {
-        s += box(30, 96, 80, 40, st.K1, "-K1", L("หลัก", "Main"));
+        s += box(30, 96, 80, 40, st.K1, "-K1", L("หลัก", "Main")) + '<line x1="70" y1="136" x2="70" y2="160" class="' + c(st.K1) + '"/>';
       }
       var yO = m === "soft" || m === "vfd" ? 180 : 160;
-      s += '<line x1="70" y1="' + yO + '" x2="70" y2="' + (yO + 8) + '" class="' + c(n.conn !== "off" && n.conn !== "open") + '"/>' + box(30, yO + 8, 80, 26, st.trip, "-F2", st.trip ? L("ทริป!", "TRIP!") : "OL " + Math.round(st.theta / 1.44 * 100) + "%");
+      s += '<line x1="70" y1="' + yO + '" x2="70" y2="' + (yO + 8) + '" class="' + c(n.conn !== "off" && n.conn !== "open") + '"/>' + box(30, yO + 8, 80, 32, st.trip, "-F2", st.trip ? L("ทริป!", "TRIP!") : "OL " + Math.round(st.theta / 1.44 * 100) + "%");
       // motor
-      var cx = 70, cy = yO + 34 + 40;
+      var cx = 70, cy = yO + 78;
+      s += '<line x1="70" y1="' + (yO + 40) + '" x2="70" y2="' + (cy - 26) + '" class="' + c(n.conn !== "off" && n.conn !== "open") + '"/>';
       if (m === "yd") {
         s += box(160, 96, 70, 36, st.K3, "-K3", "Δ") + box(250, 96, 70, 36, st.K2, "-K2", "Y");
         s += '<line x1="110" y1="113" x2="160" y2="113" class="' + c(st.K1) + '"/>';
       }
-      s += '<circle cx="' + cx + '" cy="' + Math.min(cy, 215) + '" r="26" class="mcl-motor ' + (Math.abs(st.w) > 1 ? "spin" : "") + '"/><text x="' + cx + '" y="' + (Math.min(cy, 215) + 5) + '" class="mcl-bt">M 3~</text>';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="26" class="mcl-motor ' + (Math.abs(st.w) > 1 ? "spin" : "") + '"/><text x="' + cx + '" y="' + (cy + 5) + '" class="mcl-bt">M 3~</text>';
       // winding indicator
       var wx = 270, wy = 200;
       if (n.conn === "Y") s += '<g class="mcl-hot"><line x1="' + wx + '" y1="' + wy + '" x2="' + wx + '" y2="' + (wy - 30) + '"/><line x1="' + wx + '" y1="' + wy + '" x2="' + (wx - 26) + '" y2="' + (wy + 15) + '"/><line x1="' + wx + '" y1="' + wy + '" x2="' + (wx + 26) + '" y2="' + (wy + 15) + '"/></g>';
@@ -285,7 +286,7 @@
       g.strokeStyle = css("--rule"); g.fillStyle = css("--ink-3"); g.font = "11px monospace"; g.lineWidth = 1;
       for (var v = 0; v <= ymax; v += 20) { var y = T0 + ph - v / ymax * ph; g.beginPath(); g.moveTo(L0, y); g.lineTo(W - R0, y); g.stroke(); g.fillText(String(v), 8, y + 4); }
       var t1 = Math.max(span, st.t), t0 = t1 - span;
-      for (var t = Math.ceil(t0); t <= t1; t += 2) { var x = L0 + (t - t0) / span * pw; g.fillText(t.toFixed(0) + "s", x - 8, H - 8); }
+      for (var t = Math.ceil(t0); t <= t1; t += 2) { var x = L0 + (t - t0) / span * pw; var tt = t.toFixed(0) + "s"; g.fillText(tt, Math.min(x - 8, W - g.measureText(tt).width - 2), H - 8); }
       var line = function (key, color, sc) {
         g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
         var first = true;

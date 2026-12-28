@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of mechanical engineering: from the steam engine to robots and 3D printing
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mechanical Engineering
 
 

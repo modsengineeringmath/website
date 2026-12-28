@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/dol-star
 
 # Direct-On-Line (DOL) Motor Starter: Power Circuit, Self-Holding Control Circuit, Two-Location Control, Jogging and Step-by-Step Device Selection
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.6 · AC Motor Control · Direct-On-Line Starter
 

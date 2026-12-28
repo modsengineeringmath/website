@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/ for AI 
 
 # History of mathematics: the mathematicians behind the theories engineers use every day
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics
 
 

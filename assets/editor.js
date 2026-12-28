@@ -1,9 +1,68 @@
 /* Mathematics Lesson Editor — Markdown + LaTeX with live preview.
-   Runs entirely in the browser. Libraries (self-hosted): marked, DOMPurify, KaTeX auto-render. */
+   Runs entirely in the browser. Libraries (self-hosted): marked, DOMPurify, KaTeX auto-render.
+   Thai and English side by side; the language comes from <html lang>. Each language keeps its own draft. */
 (function () {
-  var DRAFT_KEY = "mem-lesson-draft";
+  var EN = document.documentElement.lang === "en", L = function (th, en) { return EN ? en : th; };
+  var DRAFT_KEY = L("mem-lesson-draft", "mem-lesson-draft-en"), LOCALE = L("th-TH", "en-GB");
 
-  var SAMPLE = String.raw`# การหาปริพันธ์เบื้องต้น
+  var SAMPLE_EN = String.raw`# Introduction to Integration
+
+> Engineering Mathematics 1 — class notes
+
+## Learning objective
+
+After this lesson, students can integrate polynomial functions.
+
+## 1. Key idea
+
+Indefinite integration looks for an antiderivative, so it undoes differentiation:
+
+$$
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C,\qquad n\ne -1
+$$
+
+where $C$ is the constant of integration.
+
+## 2. Worked example
+
+**Problem.** Find
+
+$$
+\int (3x^2+4x-5)\,dx
+$$
+
+**Solution.** Integrate term by term:
+
+$$
+\begin{aligned}
+\int (3x^2+4x-5)\,dx
+&=3\int x^2\,dx+4\int x\,dx-5\int 1\,dx \\
+&=3\left(\frac{x^3}{3}\right)+4\left(\frac{x^2}{2}\right)-5x+C \\
+&=\boxed{x^3+2x^2-5x+C}
+\end{aligned}
+$$
+
+## 3. Exercise
+
+Integrate and show each step.
+
+$$
+\int 5x^4\,dx
+$$
+
+## 4. Link to electrical engineering
+
+If the current $i(t)$ is known, the charge that flows between $t_1$ and $t_2$ is
+
+$$
+\Delta q=\int_{t_1}^{t_2} i(t)\,dt
+$$
+
+---
+
+*Note for teachers: add explanations and examples for your own class in the source pane.*`;
+
+  var SAMPLE = EN ? SAMPLE_EN : String.raw`# การหาปริพันธ์เบื้องต้น
 
 > คณิตศาสตร์วิศวกรรม 1 — เอกสารประกอบการสอน
 
@@ -103,19 +162,19 @@ $$
   function render() {
     preview.innerHTML = toHtml(input.value);
     typeset(preview);
-    var n = input.value.length.toLocaleString("th-TH");
-    status.textContent = n + " ตัวอักษร · " + (lastSaved ? "บันทึกร่างในเบราว์เซอร์นี้แล้ว " + lastSaved : "ร่างจะถูกบันทึกในเบราว์เซอร์นี้อัตโนมัติ");
+    var n = input.value.length.toLocaleString(LOCALE);
+    status.textContent = n + L(" ตัวอักษร · ", " characters · ") + (lastSaved ? L("บันทึกร่างในเบราว์เซอร์นี้แล้ว ", "draft saved in this browser ") + lastSaved : L("ร่างจะถูกบันทึกในเบราว์เซอร์นี้อัตโนมัติ", "the draft is saved in this browser automatically"));
   }
   function saveDraft() {
     try {
       localStorage.setItem(DRAFT_KEY, input.value);
-      lastSaved = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+      lastSaved = new Date().toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
     } catch (e) { lastSaved = ""; }
   }
 
   function title() {
     var m = input.value.match(/^#\s+(.+)$/m);
-    return m ? m[1].trim() : "บทเรียนคณิตศาสตร์";
+    return m ? m[1].trim() : L("บทเรียนคณิตศาสตร์", "Mathematics lesson");
   }
   function fileBase() {
     var t = title().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-").slice(0, 60);
@@ -131,14 +190,14 @@ $$
   function documentHtml() {
     var end = "</" + "script>";
     var k = "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/";
-    return '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    return '<!doctype html><html lang="' + L("th", "en") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       "<title>" + esc(title()) + "</title>" +
       '<link rel="stylesheet" href="' + k + 'katex.min.css">' +
       "<style>body{max-width:820px;margin:35px auto;padding:0 18px;font:18px/1.9 system-ui,sans-serif;color:#172033}h1,h2{line-height:1.45}h2{margin-top:1.6em}" +
       ".katex-display{overflow-x:auto;overflow-y:hidden;padding:12px 0}blockquote{border-left:4px solid #b3c3db;padding:5px 16px;background:#f7f9fd;margin:16px 0}" +
       "table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:6px 10px}footer{margin-top:48px;font-size:13px;color:#667}</style></head><body><article>" +
       toHtml(input.value) +
-      '</article><footer>สร้างด้วยเครื่องมือเขียนบทเรียนจาก <a href="https://modsengineeringmath.com/tools/lesson-editor/">modsengineeringmath.com</a></footer>' +
+      '</article><footer>' + L("สร้างด้วยเครื่องมือเขียนบทเรียนจาก ", "Made with the lesson editor at ") + '<a href="https://modsengineeringmath.com' + L("/tools/lesson-editor/", "/en/tools/lesson-editor/") + '">modsengineeringmath.com</a></footer>' +
       '<script defer src="' + k + 'katex.min.js">' + end +
       '<script defer src="' + k + "contrib/auto-render.min.js\" onload=\"renderMathInElement(document.body,{delimiters:" +
       esc(JSON.stringify(MATH_DELIMS)) + ',throwOnError:false})">' + end + "</body></html>";
@@ -165,11 +224,11 @@ $$
   mobileBtn.addEventListener("click", function () {
     var on = app.classList.toggle("is-mobile");
     mobileBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    mobileBtn.textContent = on ? "กลับมุมมองปกติ" : "ดูแบบมือถือ";
+    mobileBtn.textContent = on ? L("กลับมุมมองปกติ", "Back to normal view") : L("ดูแบบมือถือ", "Phone preview");
   });
 
   document.getElementById("resetBtn").addEventListener("click", function () {
-    if (input.value === SAMPLE || confirm("แทนที่เนื้อหาปัจจุบันด้วยตัวอย่างเริ่มต้น?")) {
+    if (input.value === SAMPLE || confirm(L("แทนที่เนื้อหาปัจจุบันด้วยตัวอย่างเริ่มต้น?", "Replace the current text with the sample lesson?"))) {
       input.value = SAMPLE; saveDraft(); render();
     }
   });
@@ -177,7 +236,7 @@ $$
   document.getElementById("openMd").addEventListener("change", function (e) {
     var f = e.target.files[0];
     if (!f) return;
-    if (input.value !== SAMPLE && input.value.trim() && !confirm("เปิดไฟล์ “" + f.name + "” แทนเนื้อหาปัจจุบัน?")) { e.target.value = ""; return; }
+    if (input.value !== SAMPLE && input.value.trim() && !confirm(L("เปิดไฟล์ “" + f.name + "” แทนเนื้อหาปัจจุบัน?", "Open “" + f.name + "” in place of the current text?"))) { e.target.value = ""; return; }
     f.text().then(function (t) { input.value = t; saveDraft(); render(); e.target.value = ""; });
   });
 
@@ -185,6 +244,6 @@ $$
   var draft = null;
   try { draft = localStorage.getItem(DRAFT_KEY); } catch (e) {}
   input.value = draft && draft.trim() ? draft : SAMPLE;
-  if (draft && draft.trim() && draft !== SAMPLE) lastSaved = "(ร่างล่าสุด)";
+  if (draft && draft.trim() && draft !== SAMPLE) lastSaved = L("(ร่างล่าสุด)", "(latest draft)");
   render();
 })();

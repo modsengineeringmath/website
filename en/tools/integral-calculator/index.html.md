@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/integral-calculator/ f
 
 # Integral Calculator: Indefinite and Definite Integrals, Checked by Differentiation
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Integral Calculator
 
 

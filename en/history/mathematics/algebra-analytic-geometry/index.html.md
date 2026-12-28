@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/algebra-
 
 # Algebra and analytic geometry: from al-Khwarizmi to Descartes and Galois
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 2/6
 
 

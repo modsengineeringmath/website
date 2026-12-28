@@ -109,7 +109,7 @@ def spiral():
     c.circle(sx(z.real), sy(z.imag), 4.5, "mf-dot")
     c.circle(sx(1), sy(0), 4, "mf-zero")
     c.text(sx(1) - 4, sy(0) + 16, "t = 0", "mf-k", "end")
-    c.text(sx(z.real) + 8, sy(z.imag) + 12, "ความยาว e^(−σt)", "mf-k")
+    c.text(sx(z.real) + 8, sy(z.imag) + 12, "ความยาว e^(−σt)", "mf-k mf-halo")
     c.text(x0 + 4, y0 - 8, "e^(−st) = e^(−σt)·e^(−jωt)", "mf-h")
     c.text(x0 + W - 4, y0 + W - 8, "วงประ = วงกลมหนึ่งหน่วย", "mf-k", "end")
     c.text(sx(0) - 5, y0 + 13, "Im", "mf-l", "end")
@@ -135,9 +135,10 @@ def spiral_t():
     c.path(poly([(t, math.exp(-sig * t) * math.cos(om * t)) for t in ts], tx, ty), "mf-sig")
     c.path(poly([(t, -math.exp(-sig * t) * math.sin(om * t)) for t in ts], tx, ty), "mf-sig2")
     c.text(X + 4, Y - 8, "เทียบเวลา (s = 0.25 + 2j)", "mf-h")
-    c.text(X + w - 6, Y + 16, "e^(−σt)cos ωt (ส่วนจริง)", "mf-l", "end")
-    c.text(X + w - 6, Y + 31, "−e^(−σt)sin ωt (ส่วนจินตภาพ)", "mf-l", "end")
-    c.add(f'<rect x="{X + w - 196}" y="{Y + 11}" width="12" height="3" style="fill:var(--accent)"/><rect x="{X + w - 214}" y="{Y + 26}" width="12" height="3" style="fill:var(--signal)"/>')
+    lx = X + w - 232  # the legend starts here in both languages: line sample, then the name
+    c.text(lx, Y + 16, "e^(−σt)cos ωt (ส่วนจริง)", "mf-l")
+    c.text(lx, Y + 31, "−e^(−σt)sin ωt (ส่วนจินตภาพ)", "mf-l")
+    c.add(f'<rect x="{lx - 20}" y="{Y + 11}" width="14" height="3" style="fill:var(--accent)"/><rect x="{lx - 20}" y="{Y + 26}" width="14" height="3" style="fill:var(--signal)"/>')
     c.text(X + w - 6, Y + h - 8, "เส้นประ ±e^(−σt) = ขอบเขต (envelope)", "mf-k", "end")
     return c.svg()
 
@@ -240,8 +241,8 @@ def bromwich():
     c.add(f'<path class="mf-arrow" d="M{f1(p.sx(g) - 6)} {f1(p.sy(0.9))} L{f1(p.sx(g))} {f1(p.sy(1.3))} L{f1(p.sx(g) + 6)} {f1(p.sy(0.9))} Z"/>')
     p.pole(0, 0)
     c.text(p.sx(g) + 6, p.sy(2.2), "γ = 1", "mf-lab")
-    c.text(p.sx(-1.6), p.sy(2.0), "t > 0 ปิดทางซ้าย", "mf-l", "middle")
-    c.text(p.sx(-1.6), p.sy(2.0) + 14, "Res = 1 ⇒ f(t) = 1", "mf-l", "middle")
+    c.text(p.x + 8, p.y + 20, "t > 0 ปิดทางซ้าย", "mf-l")
+    c.text(p.x + 8, p.y + 36, "Res = 1 ⇒ f(t) = 1", "mf-l")
     return c.svg()
 
 
@@ -273,7 +274,7 @@ EN = [
     ("1.5j ✗ บนขอบ", "1.5j ✗ on the edge"),
     ("ทุก ω ได้หมด", "any ω works"),
     ("ขอให้ σ > 0", "as long as σ > 0"),
-    ("t > 0 ปิดทางซ้าย", "t > 0: close on the left"),
+    ("t > 0 ปิดทางซ้าย", "t > 0: close on left"),
     ("e⁻ᵗ หดลง", "e⁻ᵗ decays"),
     ("e⁰ = 1 คงที่", "e⁰ = 1, constant"),
     ("e⁰·⁵ᵗ โต", "e⁰·⁵ᵗ grows"),

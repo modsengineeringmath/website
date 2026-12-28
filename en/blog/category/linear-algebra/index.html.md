@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/linear-algebra
 
 # Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article category · 7 articles
 
 

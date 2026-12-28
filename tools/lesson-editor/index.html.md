@@ -12,6 +12,8 @@ updated: 2026-12-09
 
 # เครื่องมือเขียนบทเรียนคณิตศาสตร์ออนไลน์ Markdown + LaTeX | Mod's Engineering Mathematics
 
+THภาษาไทยENEnglish
+
 // เครื่องมือ · Lesson Editor
 
 

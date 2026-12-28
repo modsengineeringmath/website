@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/rational-f
 
 # Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.5 · Precalculus · Rational Functions
 

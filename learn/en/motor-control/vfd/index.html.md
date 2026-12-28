@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd/ for
 
 # Variable-Frequency Drives (VFDs) for Motors: Rectifier, DC Bus, IGBT PWM, V/f and Vector Control, and Correct Wiring
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 21.12 · AC Motor Control · VFD Principles
 

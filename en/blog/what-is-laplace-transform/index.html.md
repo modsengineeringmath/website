@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-laplace-transfo
 
 # What Is the Laplace Transform and What Is It Used For?
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Laplace Transform
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/matrix-rank/ for AI ass
 
 # What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Linear algebra
 
 

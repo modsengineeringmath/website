@@ -3,7 +3,7 @@ title: "ทำไม s > 0 และ Re{s} > 0: ลาปลาซของค�
 url: https://modsengineeringmath.com/learn/laplace-transform/why-re-s-positive/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-11-25
+updated: 2026-12-28
 ---
 
 > ทำไม L{c} = c/s และ L{u(t)} = 1/s ใช้ได้เฉพาะ s > 0 และเมื่อ s เป็นจำนวนเชิงซ้อนทำไมต้องเป็น Re{s} > 0 พิสูจน์ทีละขั้นด้วยเอกลักษณ์ออยเลอร์ |e^(−st)| = e^(−σt) กรณีบนแกน jω ที่แกว่งไม่ลู่เข้า ROC ครึ่งระนาบขวา 1/s ในฐานะฟังก์ชันเชิงซ้อน การแปลงสองด้าน อินทิกรัลบรอมวิช และความหมายในระบบควบคุม พร้อมแล็บโต้ตอบ

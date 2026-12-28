@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-correction
 
 # How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Power Factor Correction
 
 

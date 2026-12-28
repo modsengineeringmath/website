@@ -3,7 +3,9 @@
 Usage (after `npm install` and `node build.mjs`, which writes src/og-manifest.json):
     python3 scripts/og.py && node build.mjs
 Needs Python Playwright with Chromium. Fonts come from node_modules/@fontsource (no network).
-Output: images/og/<key>.jpg — build.mjs picks these up automatically.
+Output: images/og/<key>.jpg — build.mjs picks these up automatically. A page picture is written only when it looks different from
+the one that is there, so a run over many pages does not fill the repository with new copies of the same pictures (needs Pillow;
+without it every picture is written).
 Solution pages (/solutions/) also get images/solutions/<slug>.jpg (1080×1350, for posting as a picture):
     python3 scripts/og.py --prefix solutions- && node build.mjs
 """
@@ -11,12 +13,18 @@ import argparse
 import html
 import functools
 import http.server
+import io
 import threading
 import json
 import pathlib
 import shutil
 
 from playwright.sync_api import sync_playwright
+
+try:
+    from PIL import Image, ImageChops
+except ImportError:
+    Image = None
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FS = (ROOT / "node_modules/@fontsource").as_uri()
@@ -43,6 +51,7 @@ body{{background:#172029;color:#ece8df;font-family:Plex,sans-serif;position:rela
 .wave{{position:absolute;right:-40px;bottom:-30px;width:760px;opacity:.9}}
 .sym{{position:absolute;right:70px;top:70px;font:700 230px/1 Trirong,serif;color:#f07a3e;opacity:.95;white-space:nowrap}}
 .wrap{{position:absolute;left:84px;top:66px;right:340px;bottom:60px;display:flex;flex-direction:column}}
+.wrap > *{{flex-shrink:0}}
 .brand{{display:flex;align-items:center;gap:14px;font:600 26px Plex}}
 .mark{{width:46px;height:46px;border-radius:10px;background:#0d1318;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12)}}
 .eyebrow{{margin-top:44px;font:500 24px Mono,monospace;color:#f07a3e;letter-spacing:.02em}}
@@ -62,6 +71,27 @@ h1{{margin-top:14px;font:700 {size}px/1.22 Trirong,serif;color:#fff}}
   <div class="foot"><b>modsengineeringmath.com</b><span>{foot}</span></div>
 </div>
 </body></html>"""
+
+
+# The title gets smaller, then the line under it shorter, until everything fits above the bottom margin.
+FIT = """(() => {
+  const h = document.querySelector('h1'), sub = document.querySelector('.sub'), foot = document.querySelector('.foot');
+  const over = () => foot.getBoundingClientRect().bottom > 571;
+  for (let f = parseFloat(getComputedStyle(h).fontSize); over() && f > 34; f -= 2) h.style.fontSize = f + 'px';
+  if (over()) sub.style.webkitLineClamp = 1;
+  if (over()) sub.style.display = 'none';
+})()"""
+
+
+def looks_same(path, data):
+    """True if the picture at path already looks like data (JPEG bytes differ between browser versions)."""
+    if Image is None or not path.is_file():
+        return False
+    old, new = Image.open(path).convert("L"), Image.open(io.BytesIO(data)).convert("L")
+    if old.size != new.size:
+        return False
+    small = ImageChops.difference(old.resize((300, 158), Image.BOX), new.resize((300, 158), Image.BOX))
+    return sum(n for v, n in enumerate(small.histogram()) if v > 40) < 40
 
 
 # Solution pages (/solutions/…, "kind": "solution" in the manifest) get two images from the same data:
@@ -190,6 +220,7 @@ def main():
                 out.parent.mkdir(parents=True, exist_ok=True)
                 pg.screenshot(path=str(out), type="jpeg", quality=90)
 
+            same = 0
             for e in pages:
                 if e.get("kind") == "solution":
                     v = dict(origin=origin, fonts=fonts, key=e["key"], label=html.escape(e["label"]),
@@ -230,9 +261,16 @@ def main():
                 # long symbols ("z t χ²", "f(x−h)") shrink until they fit the 270 px corner instead of running into the title
                 pg.evaluate("(() => { const s = document.querySelector('.sym'); let f = 230; while (s.getBoundingClientRect().width > 270 && f > 80) { f -= 10; s.style.fontSize = f + 'px'; } })()")
                 pg.wait_for_function("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
-                pg.screenshot(path=str(OUT / f"{e['key']}.jpg"), type="jpeg", quality=86)
+                pg.evaluate(FIT)
+                out, data = OUT / f"{e['key']}.jpg", pg.screenshot(type="jpeg", quality=86)
+                if looks_same(out, data):
+                    same += 1
+                    continue
+                out.write_bytes(data)
                 print("og", e["key"])
             b.close()
+            if same:
+                print(same, "pictures already look right, not written again")
     finally:
         tmp.unlink(missing_ok=True)
         server.shutdown()

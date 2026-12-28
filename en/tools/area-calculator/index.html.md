@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/area-calculator/ for A
 
 # Area Calculator: Shapes, Area Under and Between Curves, Polygons from Coordinates, Rai–Ngan–Wa
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Area Calculator
 
 

@@ -5,7 +5,8 @@
 //
 // Data comes from the static files that build.mjs already writes, read through the ASSETS binding (no database, no AI
 // model, no secrets): mcp-index.json, the Markdown copy of every page (<route>index.html.md), llms.txt and
-// data/updates.json. Only /mcp runs this code (_routes.json), so the rest of the site stays plain static hosting.
+// data/updates.json. Only /mcp runs this code (_routes.json); besides it only the home page has a function (index.js), and
+// every other page is plain static hosting.
 
 const SITE = "https://modsengineeringmath.com";
 const SERVER = { name: "modsengineeringmath", title: "Mod's Engineering Mathematics (อาจารย์มด)", version: "1.0.0" };

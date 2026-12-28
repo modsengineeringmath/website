@@ -152,7 +152,8 @@ def rank_idea(lang):
         (366, [[1.6, 0.1, 0.0], [0.1, 1.5, 0.2], [0.2, 0.3, 1.6]], "box", "rank 3", T("fill 3-D space", "กางเต็ม 3 มิติ", lang)),
     ]
     for cx, vecs, extra, title, sub in panels:
-        P = projector(cx, 92, 30, yaw=-35, tilt=20)
+        # the box of the third panel is wide: draw it a little smaller and further left so it stays inside the picture
+        P = projector(cx - 20 if extra == "box" else cx, 92, 26 if extra == "box" else 30, yaw=-35, tilt=20)
         pp = lambda p: (P(p)[0], P(p)[1])
         o = pp([0, 0, 0])
         for ax, lab in (([2.1, 0, 0], "x"), ([0, 2.1, 0], "y"), ([0, 0, 2.1], "z")):
@@ -249,7 +250,7 @@ def iter_conv(lang):
     p.poly(pg, "mf-sig")
     for k, v in pg:
         c.circle(p.X(k), p.Y(v), 2.6, "mf-dot")
-    lx, ly = p.X(6.4), p.Y(0.7)
+    lx, ly = p.X(6.4), p.Y(-0.8)  # below the axis line, above both curves
     c.line(lx, ly, lx + 24, ly, "mf-sigd")
     c.text(lx + 30, ly + 4, T("Jacobi ρ ≈ 0.335", "จาโคบี ρ ≈ 0.335", lang), "mf-t")
     c.line(lx, ly + 18, lx + 24, ly + 18, "mf-sig")

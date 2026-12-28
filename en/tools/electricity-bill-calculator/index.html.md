@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/tools/electricity-bill-calcu
 
 # Thailand Electricity Bill Calculator (MEA and PEA): Every Customer Category, Rates from September 2026
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Tool · Electricity Bill Calculator
 
 

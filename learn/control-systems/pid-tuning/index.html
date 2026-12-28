@@ -36,8 +36,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=33acf285">
-<link rel="stylesheet" href="/assets/site.css?v=33acf285">
+<link rel="stylesheet" href="/assets/fonts.css?v=50090887">
+<link rel="stylesheet" href="/assets/site.css?v=50090887">
 <link rel="stylesheet" href="/assets/katex/katex.min.css?v=0.16.22">
 <link rel="alternate" type="text/markdown" href="https://modsengineeringmath.com/learn/control-systems/pid-tuning/index.html.md" title="Markdown">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://modsengineeringmath.com/learn/control-systems/pid-tuning/#article","headline":"การจูน PID: Ziegler–Nichols, Cohen–Coon, IMC และงานจริง","description":"วิธีจูน PID เมื่อไม่มีแบบจำลอง Ziegler–Nichols แบบเกนวิกฤต (ultimate gain) และแบบกราฟตอบสนองขั้นบันได (reaction curve) Tyreus–Luyben Cohen–Coon การจูนแบบ IMC/Lambda และ SIMC ของ Skogestad relay auto-tune ของ Åström–Hägglund ระบุแบบจำลอง FOPDT จากกราฟ เปรียบเทียบผลจำลองจริง และขั้นตอนจูนด้วยมือหน้างาน","inLanguage":"th","url":"https://modsengineeringmath.com/learn/control-systems/pid-tuning/","mainEntityOfPage":"https://modsengineeringmath.com/learn/control-systems/pid-tuning/","datePublished":"2026-10-12T00:00:00+07:00","dateModified":"2026-11-30T00:00:00+07:00","author":{"@id":"https://modsengineeringmath.com/#mod"},"publisher":{"@id":"https://modsengineeringmath.com/#mod"},"about":["PID tuning","Ziegler–Nichols method","Cohen–Coon method","Internal model control","Lambda tuning","SIMC tuning","Relay feedback","First-order plus dead time"],"isPartOf":{"@id":"https://modsengineeringmath.com/learn/control-systems/#article"},"image":["https://modsengineeringmath.com/images/og/learn-control-systems-pid-tuning.jpg"],"educationalLevel":["Undergraduate","Graduate"],"citation":["https://www.youtube.com/playlist?list=PLAJhR5azwWpK04F2C2Vp6h3v82Wvqn9ka"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://modsengineeringmath.com/"},{"@type":"ListItem","position":2,"name":"คลังความรู้","item":"https://modsengineeringmath.com/learn/"},{"@type":"ListItem","position":3,"name":"ระบบควบคุม (Control Systems Engineering)","item":"https://modsengineeringmath.com/learn/control-systems/"},{"@type":"ListItem","position":4,"name":"การจูน PID: Ziegler–Nichols, Cohen–Coon, IMC และเรื่องที่ใช้งานจริง","item":"https://modsengineeringmath.com/learn/control-systems/pid-tuning/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ziegler–Nichols ยังใช้ได้ไหมในปัจจุบัน?","acceptedAnswer":{"@type":"Answer","text":"ใช้เป็นจุดเริ่มต้นได้ดีและเร็ว แต่ค่าที่ได้ดุดัน ออกแบบให้ลดทอนการแกว่งหนึ่งในสี่ต่อรอบ overshoot มักเกิน 40% และเฟสมาร์จินต่ำ ในงานจริงนิยมลดเกนลง หรือใช้กฎใหม่กว่า เช่น Tyreus–Luyben, SIMC หรือ AMIGO ที่ทนทานกว่า"}},{"@type":"Question","name":"FOPDT คืออะไร ทำไมกฎจูนส่วนใหญ่ใช้?","acceptedAnswer":{"@type":"Answer","text":"First-Order Plus Dead Time คือแบบจำลอง K e^{-Ls}/(Ts + 1) ที่มีแค่สามพารามิเตอร์ เกน K หน่วงเวลา L และค่าคงเวลา T กระบวนการส่วนใหญ่ (อุณหภูมิ ระดับ การไหล) ประมาณด้วยรูปนี้ได้ดีจากการทดลองขั้นบันไดครั้งเดียว จึงเป็นฐานของกฎจูนเกือบทั้งหมด"}},{"@type":"Question","name":"ทำการทดลองหาเกนวิกฤตกับระบบจริงอันตรายไหม?","acceptedAnswer":{"@type":"Answer","text":"อาจอันตราย เพราะต้องดันให้ระบบแกว่งค้างที่ขอบเสถียร ซึ่งเครื่องจักรหรือกระบวนการบางอย่างทนไม่ได้ วิธีที่ปลอดภัยกว่าคือ relay test ที่ควบคุมขนาดการแกว่งได้ หรือใช้การทดลองขั้นบันไดแบบวงเปิด"}},{"@type":"Question","name":"ควรจูนอะไรก่อนระหว่าง P I D?","acceptedAnswer":{"@type":"Answer","text":"เริ่มจาก P อย่างเดียวจนได้ความเร็วที่พอใจโดยยังไม่แกว่งมาก จากนั้นเพิ่ม I ช้า ๆ จนความผิดพลาดค้างหายในเวลาที่ยอมรับได้ (ลด K_P ลงเล็กน้อยถ้าเริ่มแกว่ง) สุดท้ายเพิ่ม D ถ้าต้องการลด overshoot และสัญญาณวัดสะอาดพอ"}}]}]}</script>
@@ -108,6 +108,7 @@
           <span class="nav-h">วิศวกรรมไฟฟ้า</span>
           <a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์ · คาปาซิเตอร์</a>
           <a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ. 2569</a>
+          <a href="/tools/root-locus-bode-nyquist/">วาดรูทโลคัส · โบด · ไนควิสต์</a>
           <span class="nav-h">งานเขียนและงานสอน</span>
           <a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG</a>
           <a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX</a>
@@ -142,7 +143,7 @@
       <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
-    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/learn/en/" hreflang="en" lang="en" title="Not translated yet: go to the English pages">EN</a></nav>
+    <nav class="nav-lang" aria-label="ภาษา · Language"><span lang="th" aria-current="true">TH</span><a href="/learn/en/#thai-only" hreflang="en" data-lang="en" title="Not translated yet: go to the English pages">EN</a></nav>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="ค้นหาในเว็บไซต์" aria-haspopup="dialog" aria-controls="searchDlg" title="ค้นหา (/)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     </button>
@@ -519,9 +520,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   </div>
 </footer>
 
-<script src="/assets/site.js?v=33acf285" defer></script>
-<script src="/assets/cs-core.js?v=33acf285" defer></script>
-<script src="/assets/cs-ui.js?v=33acf285" defer></script>
-<script src="/assets/cs-pid.js?v=33acf285" defer></script>
+<script src="/assets/site.js?v=50090887" defer></script>
+<script src="/assets/cs-core.js?v=50090887" defer></script>
+<script src="/assets/cs-ui.js?v=50090887" defer></script>
+<script src="/assets/cs-pid.js?v=50090887" defer></script>
 </body>
 </html>

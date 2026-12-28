@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/linear-a
 
 # History of linear algebra and vectors: from Chinese counting boards to the QR algorithm
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 5/6
 
 

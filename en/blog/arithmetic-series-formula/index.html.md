@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/arithmetic-series-formu
 
 # Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

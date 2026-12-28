@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of thermodynamics and engines: from mine pumps to power stations and air conditioning
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mechanical Engineering · 2/4
 
 

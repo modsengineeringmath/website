@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of power systems: the war of the currents and the birth of the grid
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering · 3/5
 
 

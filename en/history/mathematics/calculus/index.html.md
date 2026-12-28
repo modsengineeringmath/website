@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/calculus
 
 # History of calculus: Newton, Leibniz and the two centuries it took to define a limit
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Mathematics · 3/6
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # The birth of chemical engineering: from soda ash works to unit operations
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Chemical Engineering · 1/4
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/iec-languages/ for
 
 # PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.5 · PLC · IEC 61131-3 Languages
 

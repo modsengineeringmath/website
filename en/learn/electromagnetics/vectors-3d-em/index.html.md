@@ -3,7 +3,7 @@ title: "3D Vectors and Coordinate Systems for Electromagnetics: the Part Textboo
 url: https://modsengineeringmath.com/en/learn/electromagnetics/vectors-3d-em/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 > A slow, visual explanation of the 3D vectors used in Physics 2 and engineering electromagnetics: source point r′ and field point r, the distance vector R = r − r′ and its unit vector, what dot and cross do in field integrals, Cartesian, cylindrical (ρ, φ, z) and spherical (r, θ, φ) coordinates, unit vectors that change with position, the elements dl, dS and dV = ρ dρ dφ dz = r² sin θ dr dθ dφ, and a five-step recipe for setting up any field integral, with 3D labs you can rotate.
@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/vecto
 
 # 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Lesson 29.2 · Electromagnetics through integrals ②
 
 

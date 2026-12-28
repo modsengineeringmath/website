@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-taylor-series/ 
 
 # What Is a Taylor Series, What Is It Used For, with Examples
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

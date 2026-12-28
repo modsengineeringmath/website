@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of Electrical Engineering: who worked out what, branch by branch
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Electrical Engineering
 
 

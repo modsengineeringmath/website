@@ -3,7 +3,7 @@ title: "How Many Seconds Should a Star–Delta Timer Be Set To? Numerical Experi
 url: https://modsengineeringmath.com/en/blog/star-delta-timer-setting/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-28
 ---
 
 > How many seconds for a star–delta timer? Research simulating a 7.5 kW squirrel-cage motor: t = c·τm, a c table by load, dead time, KM3 phase order, surge current, I²t, energy and case studies.

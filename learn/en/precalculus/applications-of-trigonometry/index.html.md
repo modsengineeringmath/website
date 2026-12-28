@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/applicatio
 
 # Applications of Trigonometry: the Law of Sines, the Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trigonometric Equations
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.10 · Precalculus · Applications of Trigonometry
 

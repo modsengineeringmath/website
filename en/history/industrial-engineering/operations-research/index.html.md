@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of operations research: the mathematics of the best decision
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Industrial Engineering · 2/4
 
 

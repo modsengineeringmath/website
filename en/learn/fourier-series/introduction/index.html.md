@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/fourier-series/introdu
 
 # What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Fourier series · Lesson 1 · What Is a Fourier Series?
 
 

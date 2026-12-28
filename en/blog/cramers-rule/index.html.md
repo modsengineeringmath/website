@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/cramers-rule/ for AI as
 
 # Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Linear algebra
 
 

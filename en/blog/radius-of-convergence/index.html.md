@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/radius-of-convergence/ 
 
 # How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // Article · Sequences & series
 
 

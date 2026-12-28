@@ -28,10 +28,11 @@ for (const p of pages) {
   if (bar.length !== 1) continue;
   const l = links(bar[0]);
   ok(l.length === 1 && /aria-current="true">(TH|EN)</.test(bar[0]), `${p}: header switch should have one current language and one link`);
-  const to = l[0]?.href || "";
+  const [to, note] = (l[0]?.href || "").split("#"); // #thai-only: the list opens with a line saying that the page has no English edition
   ok(isEn(to) !== isEn(p) && fs.existsSync(file(to)), `${p}: header switch leads to ${to}`);
   const twin = isEn(p) ? hreflang(html.get(p)).th : enOf.get(p);
-  if (twin) ok(to === twin, `${p}: header switch leads to ${to}, its twin is ${twin}`);
+  if (twin) ok(to === twin && !note, `${p}: header switch leads to ${l[0]?.href}, its twin is ${twin}`);
+  else ok(isEn(p) || (note === "thai-only" && html.get(to)?.includes('id="thai-only"')), `${p}: header switch leads to ${l[0]?.href} without the note`);
 }
 
 // 2. pairs: every English page has a Thai twin that points back
@@ -41,9 +42,9 @@ for (const p of en) {
   ok(a.en === p && a.th && enOf.get(a.th) === p, `${p}: hreflang pair is not reciprocal (th: ${a.th})`);
 }
 
-// 3. nothing in Thai on an English page (the switches, <code> samples and the baht sign are fine)
+// 3. nothing in Thai on an English page, menus and switches included (<code> samples are fine; amounts say THB or baht, not ฿)
 for (const p of en) {
-  const left = html.get(p).replace(/<nav class="(?:lang-sw|nav-lang)"[\s\S]*?<\/nav>|<code>[\s\S]*?<\/code>/g, " ").match(/[^<>"]*[\u0E01-\u0E3A\u0E40-\u0E7F][^<>"]*/g) || [];
+  const left = html.get(p).replace(/<code>[\s\S]*?<\/code>/g, " ").match(/[^<>"]*[\u0E01-\u0E7F][^<>"]*/g) || [];
   ok(!left.length, `${p}: Thai text: ${left.slice(0, 2).map((x) => x.trim().slice(0, 60)).join(" | ")}`);
 }
 

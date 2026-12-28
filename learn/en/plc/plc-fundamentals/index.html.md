@@ -3,7 +3,7 @@ title: "What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 6113
 url: https://modsengineeringmath.com/learn/en/plc/plc-fundamentals/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-28
 ---
 
 > PLC (Programmable Logic Controller) fundamentals for industry: the history from relay panels to PLCs, the architecture — power supply, CPU, memory, input and output modules — the read-inputs, run-program, write-outputs scan cycle, the I/O image, scan time and response time, the shortest pulse a PLC can catch, compact, modular and safety PLCs, comparison with relays and microcontrollers, and how to choose a PLC.
@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-fundamentals/ 
 
 # What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 61131 Standard and Choosing a PLC
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22.1 · PLC · What Is a PLC
 

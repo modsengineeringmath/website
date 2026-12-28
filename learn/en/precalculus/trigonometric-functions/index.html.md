@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trigonomet
 
 # Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and the Basic Identities
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 27.9 · Precalculus · Trigonometric Functions
 

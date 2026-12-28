@@ -140,18 +140,18 @@ def rvec():
     c = S(720, 300, "จุดกำเนิด O ตำแหน่งประจุ r′ ตำแหน่งจุดที่วัด r และเวกเตอร์ระยะทาง R = r − r′ ชี้จากประจุไปหาจุดที่วัด")
     ox, oy, s = 230, 220, 42
     # axes
-    for (v, lab) in [((3.2, 0, 0), "x"), ((0, 5.2, 0), "y"), ((0, 0, 4.2), "z")]:
+    for (v, lab) in [((3.2, 0, 0), "x"), ((0, 4.9, 0), "y"), ((0, 0, 4.2), "z")]:
         X, Y = P3(*v, ox, oy, s)
         arrow(c, ox, oy, X, Y, "k", 8)
         c.text(X + (6 if lab != "x" else -12), Y + (4 if lab != "z" else -4), lab, "mf-h")
     Sx = (1, 2, -1)
     Px = (3, -1, 5)
     # draw with friendlier numbers on the sketch (positions only, labels carry the real numbers)
-    sp = P3(0.6, 1.6, 0.9, ox, oy, s)
+    sp = P3(0.6, 2.0, -0.8, ox, oy, s)
     pp = P3(0.2, 3.9, 3.6, ox, oy, s)
     c.line(ox, oy, sp[0], sp[1], "mf-dash")
     c.line(ox, oy, pp[0], pp[1], "mf-dash")
-    c.text((ox + sp[0]) / 2 - 18, (oy + sp[1]) / 2 + 12, "r′", "mf-h")
+    c.text((ox + sp[0]) / 2 + 3, (oy + sp[1]) / 2 - 4, "r′", "mf-h")
     c.text((ox + pp[0]) / 2 - 14, (oy + pp[1]) / 2 - 4, "r", "mf-h")
     arrow(c, sp[0], sp[1], pp[0], pp[1], "r", 11)
     charge(c, sp[0], sp[1], 9)
@@ -160,7 +160,7 @@ def rvec():
     c.text(pp[0] - 8, pp[1] + 6, "(จุดที่วัด)", "mf-l", "end")
     c.text(sp[0] + 12, sp[1] + 18, "q (ต้นเหตุ)", "mf-h")
     c.text((sp[0] + pp[0]) / 2 + 12, (sp[1] + pp[1]) / 2 + 10, "R = r − r′", "mf-h")
-    c.text(ox - 10, oy + 16, "O", "mf-h")
+    c.text(ox - 6, oy - 6, "O", "mf-h", "end")
     # side box: numbers
     c.rect(460, 30, 250, 240, "mf-bg", 8)
     lines = ["ตัวอย่าง V1", "ประจุที่ r′ = (1, 2, −1)", "จุดที่วัด r = (3, −1, 5)", "R = (3−1, −1−2, 5−(−1))", "   = (2, −3, 6)", "|R| = √(4 + 9 + 36) = 7", "R̂ = (2, −3, 6)/7", "ชี้จาก q ไปหา P เสมอ"]
@@ -192,7 +192,10 @@ def coords():
             for v, lab, kind in [((0.9, 0, 0), "a_x", "r"), ((0, 0.9, 0), "a_y", "e"), ((0, 0, 0.9), "a_z", "n")]:
                 Q = P3(p[0] + v[0], p[1] + v[1], p[2] + v[2], ox, oy, s)
                 arrow(c, P[0], P[1], Q[0], Q[1], kind, 7)
-                c.text(Q[0] + 3, Q[1] - 3, lab, "mf-l")
+                if lab == "a_x":  # this arrow points to the lower left: its name goes beyond the head
+                    c.text(Q[0] - 2, Q[1] + 11, lab, "mf-l", "end")
+                else:
+                    c.text(Q[0] + 3, Q[1] - 3, lab, "mf-l")
         elif k == 1:
             ph = math.radians(50)
             rho = 2.0
@@ -203,7 +206,7 @@ def coords():
             F = P3(p[0], p[1], 0, ox, oy, s)
             c.line(ox, oy, F[0], F[1], "mf-line")
             c.line(F[0], F[1], P[0], P[1], "mf-dash")
-            c.text((ox + F[0]) / 2 + 2, (oy + F[1]) / 2 + 14, "ρ", "mf-h")
+            c.text(ox + 3, oy + 17, "ρ", "mf-h")
             er = (math.cos(ph), math.sin(ph), 0)
             ef = (-math.sin(ph), math.cos(ph), 0)
             for v, lab, kind in [(er, "a_ρ", "r"), (ef, "a_φ", "e"), ((0, 0, 1), "a_z", "n")]:
@@ -259,7 +262,7 @@ def dv():
             A = pt((r1 + r2) / 2, a1, 0)
             c.text(A[0], A[1] + 16, "dρ", "mf-h", "middle")
             A = pt(r2, (a1 + a2) / 2, 0)
-            c.text(A[0] + 8, A[1] + 12, "ρ dφ", "mf-h")
+            c.text(A[0] + 6, A[1] - h - 6, "ρ dφ", "mf-h")
             A = pt(r2, a1, h / 2)
             c.text(A[0] + 6, A[1], "dz", "mf-h")
             c.text(cx - 6, cy + 16, "แกน z", "mf-k", "middle")
@@ -283,10 +286,10 @@ def dv():
             c.text(A[0] - 18, A[1] - 2, "dr", "mf-h")
             A = sp(r2, (th1 + th2) / 2)
             c.text(A[0] + 8, A[1], "r dθ", "mf-h")
-            c.text(x0 + 255, 90, "ด้านที่สาม", "mf-t", "middle")
-            c.text(x0 + 255, 110, "r sin θ dφ", "mf-h", "middle")
-            c.text(x0 + 255, 132, "(วงกลมละติจูด", "mf-l", "middle")
-            c.text(x0 + 255, 150, "รัศมี r sin θ)", "mf-l", "middle")
+            c.text(x0 + 270, 90, "ด้านที่สาม", "mf-t", "middle")
+            c.text(x0 + 270, 110, "r sin θ dφ", "mf-h", "middle")
+            c.text(x0 + 270, 132, "(วงกลมละติจูด", "mf-l", "middle")
+            c.text(x0 + 270, 150, "รัศมี r sin θ)", "mf-l", "middle")
             c.text(ox + 12, oy - R + 34, "θ", "mf-h")
             c.text(x0 + 170, 228, "ใกล้ขั้ว (θ → 0) วงละติจูดเล็กลง ชิ้นจึงแคบลงตาม sin θ", "mf-l", "middle")
     return c.svg()
@@ -612,7 +615,7 @@ def inrush():
         c.line(ox, oy - 2 * h - 8, ox + w, oy - 2 * h - 8, "emf-b")
         c.text(ox + w - 2, oy - 2 * h - 12, "2Φm", "mf-k", "end")
         c.line(ox, oy - h * 1.35, ox + w, oy - h * 1.35, "mf-dash")
-        c.text(ox + 2, oy - h * 1.35 - 4, "Φ อิ่มตัว", "mf-k")
+        c.text(ox + w / 2, oy - h * 1.35 - 4, "Φ อิ่มตัว", "mf-k", "middle")
         a = math.pi / 2 if k == 0 else 0.0
         pv, pf = [], []
         for i in range(201):
@@ -679,9 +682,9 @@ EN = {
     "พิกัดฉาก (x, y, z)": "Cartesian (x, y, z)", "กล่อง · แผ่น · เส้นตรง": "boxes · sheets · straight lines", "ทรงกระบอก (ρ, φ, z)": "Cylindrical (ρ, φ, z)",
     "ลวด · สายโคแอก · โซลินอยด์": "wires · coax · solenoids", "ทรงกลม (r, θ, φ)": "Spherical (r, θ, φ)", "ประจุจุด · ทรงกลม · เปลือก": "point charges · spheres · shells",
     "ชิ้นปริมาตรในพิกัดทรงกระบอกมีด้าน dρ, ρ dφ และ dz ส่วนในพิกัดทรงกลมมีด้าน dr, r dθ และ r sin θ dφ": "The cylindrical volume element has edges dρ, ρ dφ and dz; the spherical one has edges dr, r dθ and r sin θ dφ",
-    "ทรงกระบอก: dV = ρ dρ dφ dz": "Cylindrical: dV = ρ dρ dφ dz", "แกน z": "z axis", "ด้านโค้งยาว ρ dφ (ความยาวส่วนโค้ง = รัศมี × มุม)": "The curved edge is ρ dφ long (arc length = radius × angle)",
+    "ทรงกระบอก: dV = ρ dρ dφ dz": "Cylindrical: dV = ρ dρ dφ dz", "แกน z": "z axis", "ด้านโค้งยาว ρ dφ (ความยาวส่วนโค้ง = รัศมี × มุม)": "Curved edge = ρ dφ (arc = radius × angle)",
     "ทรงกลม: dV = r² sin θ dr dθ dφ": "Spherical: dV = r² sin θ dr dθ dφ", "ด้านที่สาม": "Third edge", "(วงกลมละติจูด": "(a latitude circle", "รัศมี r sin θ)": "of radius r sin θ)",
-    "ใกล้ขั้ว (θ → 0) วงละติจูดเล็กลง ชิ้นจึงแคบลงตาม sin θ": "Near the pole (θ → 0) latitude circles shrink, so the element narrows as sin θ",
+    "ใกล้ขั้ว (θ → 0) วงละติจูดเล็กลง ชิ้นจึงแคบลงตาม sin θ": "Near the pole (θ → 0) it narrows as sin θ",
     "หม้อแปลงแกนเหล็กแบบหน้าต่าง ขดปฐมภูมิ N₁ รอบและทุติยภูมิ N₂ รอบ ฟลักซ์ Φ วิ่งวนในแกนผ่านทั้งสองขด": "Core-type transformer with an N₁-turn primary and an N₂-turn secondary; the flux Φ circulates in the core through both windings",
     "Φ(t) ในแกน": "Φ(t) in the core", "ความยาวเส้นทางเฉลี่ย ℓ_c": "mean path length ℓ_c", "พื้นที่หน้าตัด A": "cross-section A",
     "เปรียบเทียบการสับสวิตช์ ถ้าสับตอนแรงดันสูงสุด ฟลักซ์สมมาตรรอบศูนย์ ถ้าสับตอนแรงดันผ่านศูนย์ ฟลักซ์เลื่อนขึ้นไปถึงสองเท่า แกนอิ่มตัว เกิดกระแสพุ่งเข้า": "Switching at the voltage peak gives a flux symmetric about zero; switching at a voltage zero shifts the flux up to twice its peak, saturates the core and causes inrush current",

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of quality control: from a one-page control chart to Six Sigma
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Industrial Engineering · 3/4
 
 

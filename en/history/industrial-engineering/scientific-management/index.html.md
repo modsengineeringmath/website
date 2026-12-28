@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # Scientific management and work study: where industrial engineering began
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 // History · History of Industrial Engineering · 1/4
 
 

@@ -12,7 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/ for AI assistants
 
 # PLC Automation
 
-THภาษาไทยENEnglish
+THThaiENEnglish
 
 // Chapter 22 · PLC Automation · electrician → student → engineer
 
