@@ -2556,13 +2556,14 @@ function footerEn() {
 // link, gets hreflang="th" and, unless the text already says so, a small "Thai" tag (class th-only, site.css). Links with lang="th"
 // (the TH/EN switch) are left alone.
 const SAYS_THAI = /\bthai\b/i, THAI_NOTE = /\s*\((?:in )?Thai(?: interface)?\)/i;
+const WANTS_THAI = /\bThai (?:library|edition|version|page|home page)\b/i; // the words promise the Thai page, so the link keeps going there
 function linksEn(html) {
   return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>(\s*\((?:in )?Thai[^)]{0,20}\))?/g, (all, attrs, inner, note = "") => {
     const href = attrs.match(/\shref="(\/[^"]*)"/)?.[1];
     if (!href || /\s(?:data-)?lang="th"/.test(attrs)) return all;
     const [, p, rest] = href.match(/^([^?#]*)(.*)$/), id = rest.match(/#(.+)$/)?.[1];
     if (isEnRoute(p) || /\.\w+$/.test(p)) return all;
-    const to = EN_OF.get(p);
+    const to = !WANTS_THAI.test(stripTags(inner)) && EN_OF.get(p);
     if (to && (!id || EN_RAW.get(to)?.includes(`id="${id}"`)))
       return `<a${attrs.replace(`href="${href}"`, `href="${to}${rest}"`).replace(/\shreflang="th"/, "")}>${inner.replace(THAI_NOTE, "")}</a>`;
     let a = /\shreflang=/.test(attrs) ? attrs : attrs + ' hreflang="th"';

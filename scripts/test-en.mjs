@@ -7,6 +7,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, ".."), SITE = "https://modsengineeringmath.com";
 let n = 0, bad = 0;
 const ok = (c, msg) => { n++; if (!c) { bad++; console.error("✗ " + msg); } };
+const WANTS_THAI = /\bThai (?:library|edition|version|page|home page)\b/i; // as in build.mjs: such a link must lead to the Thai page
 const isEn = (p) => /^\/(?:en|learn\/en)(?:\/|$)/.test(p);
 const file = (p) => path.join(ROOT, p, p.endsWith("/") ? "index.html" : "");
 const read = (p) => fs.readFileSync(file(p), "utf8");
@@ -52,6 +53,7 @@ for (const p of en) {
 for (const p of en) {
   const h = html.get(p);
   for (const m of h.matchAll(/<a class="(?:brand|nav-home)" href="([^"]*)"/g)) ok(m[1] === "/en/", `${p}: site name / Home leads to ${m[1]}`);
+  for (const l of links(h)) if (WANTS_THAI.test(l.text)) ok(!isEn(l.href), `${p}: "${l.text.slice(0, 40)}" leads to the English page ${l.href}`);
   for (const l of links(h)) if (l.href === "/") ok(/hreflang="th"/.test(l.attrs), `${p}: "${l.text}" leads to the Thai home page`);
   const ld = read(p).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   for (const g of ld ? JSON.parse(ld[1])["@graph"] : []) if (g["@type"] === "BreadcrumbList") ok(g.itemListElement[0].item !== SITE + "/", `${p}: breadcrumb JSON-LD starts at the Thai home page`);
@@ -65,7 +67,7 @@ for (const p of en) {
     if (!base.startsWith("/") || isEn(base) || /\.\w+$/.test(base)) continue;
     ok(/hreflang="th"/.test(l.attrs) && (/class="[^"]*\bth-only\b/.test(l.attrs) || /\bthai\b/i.test(l.text)), `${p}: link to ${l.href} ("${l.text.slice(0, 40)}") does not say it is in Thai`);
     const e = enOf.get(base);
-    ok(!e || (id && !html.get(e)?.includes(`id="${id}"`)), `${p}: link to ${l.href} although ${e} exists`);
+    ok(!e || WANTS_THAI.test(l.text) || (id && !html.get(e)?.includes(`id="${id}"`)), `${p}: link to ${l.href} although ${e} exists`);
   }
 }
 
