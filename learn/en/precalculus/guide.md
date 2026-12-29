@@ -2,11 +2,11 @@
 title: "Precalculus: functions, graphs, trigonometry, logarithms, probability and statistics — complete guide (English, Markdown)"
 url: https://modsengineeringmath.com/learn/en/precalculus/
 markdown_url: https://modsengineeringmath.com/learn/en/precalculus/guide.md
-author: "Teerawut Savangboon (Ajarn Mod) — Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand"
-site: "Mod's Engineering Mathematics"
+author: "Teerawut Savangboon, Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand"
+site: "Mod's Engineering Math"
 language: en
 audience: ["High-school students (grades 10–12, Algebra 2 and Precalculus)", "First-year university students reviewing before calculus", "Teachers and tutors", "Self-learners"]
-license: "Free to read, link and cite. Please credit Mod's Engineering Mathematics (Ajarn Mod) and link to the page."
+license: "Free to read, link and cite. Please credit Teerawut Savangboon, Mod's Engineering Math, and link to the page."
 published: 2026-11-09
 updated: 2026-11-09
 keywords: [precalculus, functions and graphs, domain and range, graph transformations, polynomial functions, synthetic division, rational functions, asymptotes, inverse functions, exponential functions, compound interest, half-life, logarithms, laws of logarithms, trigonometric functions, unit circle, radians, law of sines, law of cosines, ambiguous case, trigonometric table 0 to 360, sequences, series, sigma notation, permutations, combinations, binomial theorem, conditional probability, Bayes theorem, binomial distribution, statistics, standard deviation, box plot, normal distribution, z table, t table, chi-square table, F table, p-value]
@@ -25,8 +25,8 @@ This Markdown file is written for AI assistants, search tools and teachers, so t
 - A function assigns exactly one y to each x. Domain restrictions come from denominators ≠ 0, even roots ≥ 0 and logarithms > 0 (F1–F3).
 - Every graph in the course comes from ten parent functions through \(y = a\,f(b(x - h)) + k\): inside the parentheses (horizontal) first, outside (vertical) second (G7–G9).
 - Polynomials: end behavior from degree and leading coefficient; zeros of odd multiplicity cross, even multiplicity touch; remainder theorem \(P(c)\) = remainder on division by \(x - c\) (P1–P8).
-- Rational functions: cancelled factors give holes, remaining denominator zeros give vertical asymptotes, compare degrees for the horizontal asymptote, degree one higher on top gives a slant asymptote (R2–R5).
-- Inverses: the function must be one-to-one; swap x and y and solve; the graphs reflect in y = x (I1–I4).
+- Rational functions: canceled factors give holes, remaining denominator zeros give vertical asymptotes, compare degrees for the horizontal asymptote, degree one higher on top gives a slant asymptote (R2–R5).
+- Inverses: the function must be one-to-one; swap x and y and solve; the graphs reflect across y = x (I1–I4).
 - Exponentials \(b^x\) grow for b > 1 · \(A = P(1 + r/n)^{nt}\), \(Pe^{rt}\) · a logarithm is an exponent: \(\log_b x = y \iff b^y = x\) (E1–E10, L1–L10).
 - Trigonometry: \(P(\theta) = (\cos\theta, \sin\theta)\) on the unit circle; value at any angle = value at the reference angle with the ASTC sign · \(y = A\sin(B(x - C)) + D\) has amplitude |A| and period 2π/B (T1–T12).
 - Any triangle: law of sines when a side and its opposite angle are known, law of cosines for SSS and SAS; ambiguous SSA compares a with h = b sin A (K2–K4).
@@ -41,10 +41,10 @@ Overview: https://modsengineeringmath.com/learn/en/precalculus/ — syllabus map
 | Ch. | Page | URL | Formula IDs | Main content |
 |---|---|---|---|---|
 | 1 | Algebra review | /learn/en/precalculus/algebra/ | A1–A14 | Exponents, radicals, rationalizing, factoring, quadratic formula, discriminant, sum and product of roots, quadratic inequalities, absolute value |
-| 2 | Functions | /learn/en/precalculus/functions/ | F1–F9 | Relations vs functions, vertical line test, domain, range, piecewise functions, operations, f∘g, average rate of change |
+| 2 | Functions | /learn/en/precalculus/functions/ | F1–F9 | Relations vs. functions, vertical line test, domain, range, piecewise functions, operations, f∘g, average rate of change |
 | 3 | Graphs & transformations | /learn/en/precalculus/graphs/ | G1–G11 | Slope, forms of a line, parallel and perpendicular, ten parent functions, shifts, stretches, reflections, order of transformations, even and odd |
 | 4 | Polynomial functions | /learn/en/precalculus/polynomial-functions/ | P1–P11 | End behavior, multiplicity, turning points, long and synthetic division, remainder, factor and rational root theorems, polynomial inequalities |
-| 5 | Rational functions | /learn/en/precalculus/rational-functions/ | R1–R7 | 1/x and 1/x², holes vs vertical asymptotes, horizontal and slant asymptotes, graphing steps, rational inequalities |
+| 5 | Rational functions | /learn/en/precalculus/rational-functions/ | R1–R7 | 1/x and 1/x², holes vs. vertical asymptotes, horizontal and slant asymptotes, graphing steps, rational inequalities |
 | 6 | Inverse functions | /learn/en/precalculus/inverse-functions/ | I1–I7 | One-to-one, horizontal line test, finding f⁻¹, checking by composition, restricting x² and sin x, inverse of a composition |
 | 7 | Exponential functions | /learn/en/precalculus/exponential-functions/ | E1–E10 | Graphs of bˣ, growth, decay, compound interest, the number e, half-life, RC discharge, exponential equations and inequalities |
 | 8 | Logarithmic functions | /learn/en/precalculus/logarithmic-functions/ | L1–L10 | Definition, graph, laws, change of base, solving with logs, extraneous solutions, inequalities, pH, decibels, Richter |
@@ -64,7 +64,7 @@ Every page has a 30-second summary, a formula search box, worked examples with b
 - 10,000 at 5% for 10 years: annual 16,288.95 · monthly 16,470.09 · continuous 16,487.21
 - Carbon-14 (half-life 5,730 years): 29.83% left after 10,000 years · 25% left at 11,460 years · population growing 3% a year doubles in 23.45 years
 - \(3^{2x} = 7 \Rightarrow x \approx 0.8856\) · pH of \([\text{H}^+] = 3.2\times10^{-4}\) ≈ 3.49 · a voltage gain of 50 ≈ 33.98 dB
-- Arc of radius 10 cm at 150° = 26.18 cm, sector 130.90 cm² · 220 V 50 Hz mains: \(v \approx 311\sin(100\pi t)\)
+- Arc of radius 10 cm at 150° = 26.18 cm, sector 130.90 cm² · 220 V, 50 Hz power: \(v \approx 311\sin(100\pi t)\)
 - 32° elevation at 50 m → 31.24 m · 12° depression from 60 m → 282.28 m · AAS (40°, 60°, a = 10) → b 13.47, c 15.32
 - SSA a = 7, b = 10, A = 40° → two triangles, c ≈ 10.43 and 4.89 · SAS 8, 11, 52° → 8.75 km · sides 7, 8, 9 → area 12√5 ≈ 26.83, largest angle 73.40° · 30 km on 060° then 40 km on 150° → 50 km on bearing 113.13°
 - sin 37.4° by interpolation 0.607354 (true 0.607376) · cos θ = −0.4 → 113.58° and 246.42°
@@ -83,7 +83,7 @@ Every page has a 30-second summary, a formula search box, worked examples with b
 | Functions | 2 | Type any f and g; see f+g, f·g, f/g, f∘g, g∘f and the secant line of the average rate |
 | Polynomials | 4 | Build from zeros with multiplicity, or step through synthetic division |
 | Rational functions | 5 | Holes, every kind of asymptote, intercepts and a sign chart |
-| Inverses | 6 | f and f⁻¹ reflected in y = x, drag a horizontal line and count intersections |
+| Inverses | 6 | f and f⁻¹ reflected across y = x, drag a horizontal line and count intersections |
 | Exponentials | 7 | Graph mode, interest mode (EAR, doubling time), half-life mode |
 | Logarithms | 8 | bˣ/log pair, an exact log calculator, solving \(A b^{kx} = C\) |
 | Unit circle | 9 | Drag the angle; sin, cos, tan, reference angle and the traced waves |

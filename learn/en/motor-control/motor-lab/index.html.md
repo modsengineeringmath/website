@@ -1,27 +1,27 @@
 ---
-title: "Motor Starter Simulator: DOL, Reversing, Star–Delta, Soft Starter and VFD"
+title: "Motor Starter Simulator: DOL, Star–Delta, Soft Starter, VFD"
 url: https://modsengineeringmath.com/learn/en/motor-control/motor-lab/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A free in-browser starting simulator for a 7.5 kW 400 V 50 Hz induction motor: press START and STOP and watch contactors pull in, timers count down, the control-circuit state and real-time plots of current, speed and torque, all from a double-cage equivalent-circuit model and the equation of motion. Change between pump, conveyor and fan loads, set timers and dead time, inject phase-loss and overload faults, and work through 6 worksheets.
+> A free online motor starting simulator: press START and watch contactors, timers, current, speed and torque for DOL, star–delta, soft starter and VFD.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/motor-lab/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Motor Starter Simulator: DOL, Reversing, Star–Delta, Soft Starter and VFD
+# Motor Starter Simulator: DOL, Star–Delta, Soft Starter, VFD
 
-// AC Motor Control · Chapter 15 · Starter Simulator
+// AC motor control · Chapter 15
 
 
 A virtual lab for trying things you cannot or should not do on a real machine: starting a heavy load in star–delta, setting the timer too short, letting a phase drop out, or reversing while the motor is still turning. Every number comes from the same motor model used throughout the course.
 
 How to use it
 
-- Pick a starting method from the tabs · press START/STOP like real push-buttons (you can hold them)
+- Pick a starting method from the tabs · press START/STOP like real push buttons (you can hold them)
 
-- Left: the power circuit — energised contactors turn green, live conductors turn red — plus the control-circuit state step by step
+- Left: the power circuit — energized contactors turn green, live conductors turn red — plus the control-circuit state step by step
 
 - Right: meters and a plot of the last 20 seconds · below: load, settings and faults
 
@@ -50,23 +50,23 @@ Set the timer to 0.5 s and repeat worksheet 2. How much does the changeover surg
 Change to a conveyor at 1.0 Tn. What speed does the motor reach in the Y stage, and why? Try a soft starter limited to 3 In and a VFD on the same load. Which method suits it?
 
 ### 5 · Phase loss
-Run DOL at 0.7 Tn, then tick “phase loss”. Watch the current, the speed and the time until the overload trips. Then stop and try to restart with the phase still missing.
+Run DOL at 0.7 Tn, then check “phase loss”. Watch the current, the speed and the time until the overload trips. Then stop and try to restart with the phase still missing.
 Expect: no start, current stays high
 
 ### 6 · Reversing while turning
-On the reversing tab, tick “no interlock via STOP”. Run forward to full speed, then press reverse. Record the peak current and the time to pass through zero speed, and calculate the energy with R5.
+On the reversing tab, check “no interlock via STOP”. Run forward to full speed, then press reverse. Record the peak current and the time to pass through zero speed, and calculate the energy with R5.
 
 ## Frequently asked questions
 
 How accurate is this simulator?
-The model is the per-phase equivalent circuit of a 7.5 kW 4-pole double-cage motor, tuned to typical catalogue data (In ≈ 14 A, Ia/In ≈ 6.5, Ta/Tn ≈ 2.2, Tk/Tn ≈ 3.0). It computes the steady state at each speed and combines it with the equation of motion, so it is good for learning trends and comparing methods. It does not model detailed electrical transients (except the current surge at the changeover, which is approximated).
+The model is the per-phase equivalent circuit of a 7.5 kW 4-pole double-cage motor, tuned to typical catalog data (In ≈ 14 A, Ia/In ≈ 6.5, Ta/Tn ≈ 2.2, Tk/Tn ≈ 3.0). It computes the steady state at each speed and combines it with the equation of motion, so it is good for learning trends and comparing methods. It does not model detailed electrical transients (except the current surge at the changeover, which is approximated).
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **How accurate is this simulator?**
-The model is the per-phase equivalent circuit of a 7.5 kW 4-pole double-cage motor, tuned to typical catalogue data (In ≈ 14 A, Ia/In ≈ 6.5, Ta/Tn ≈ 2.2, Tk/Tn ≈ 3.0). It computes the steady state at each speed and combines it with the equation of motion, so it is good for learning trends and comparing methods. It does not model detailed electrical transients (except the current surge at the changeover, which is approximated).
+The model is the per-phase equivalent circuit of a 7.5 kW 4-pole double-cage motor, tuned to typical catalog data (In ≈ 14 A, Ia/In ≈ 6.5, Ta/Tn ≈ 2.2, Tk/Tn ≈ 3.0). It computes the steady state at each speed and combines it with the equation of motion, so it is good for learning trends and comparing methods. It does not model detailed electrical transients (except the current surge at the changeover, which is approximated).

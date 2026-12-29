@@ -1,16 +1,16 @@
 ---
-title: "What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them"
+title: "What Is a PID Controller? Kp, Ki and Kd Explained"
 url: https://modsengineeringmath.com/en/blog/what-is-pid-controller/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A PID controller adds proportional, integral and derivative action on the error. See what Kp, Ki and Kd do, the step-response table, a Ziegler–Nichols example and field problems.
+> How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/what-is-pid-controller/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them
+# What Is a PID Controller? Kp, Ki and Kd Explained
 
 // Article · Control systems
 
@@ -116,21 +116,21 @@ No. The closed-loop method requires letting the system oscillate continuously at
 ## More articles worth reading
 
 Control systems
-PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
-A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the…
-16 Oct 2026Read the article →
+PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
+Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
+Oct 16, 2026Read the article →
 
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
-25 Nov 2026Read the article →
+Nov 25, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
-All 2 articles in Control Systems & PID → · All articles
+All 2 articles in Control systems and PID → · All articles
 
 ## Frequently asked questions
 

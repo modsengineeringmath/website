@@ -1,21 +1,21 @@
 ---
-title: "Lessons in engineering mathematics and electrical engineering"
+title: "Lessons in Engineering Math and Electrical Engineering"
 url: https://modsengineeringmath.com/learn/en/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Free courses and lessons by Ajarn Mod: a 16-page precalculus course built around functions and graphs, with a 0°–360° trig table and z, t, chi-square and F tables, plus industrial electrical courses on AC motor control with magnetic contactors, star–delta starters, soft starters and VFDs, and PLC automation with ladder logic, timers, sequential control, analog PID and VFD control, and single lessons on the Fourier series, the Laplace transform, 3D vectors and transformers.
+> Free courses with diagrams, worked examples and interactive labs: precalculus, AC motor control and PLC automation, plus lessons on Fourier and Laplace.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Lessons in engineering mathematics and electrical engineering
+# Lessons in Engineering Math and Electrical Engineering
 
-// Lessons · mathematics · industrial electrical engineering
+// Lessons
 
 
-Complete courses and single lessons with diagrams, numbered formulas, worked examples, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. In the electrical courses, every example uses the 230/400 V 50 Hz low-voltage supply shared by Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore, so the device ratings and settings apply directly in all of these countries.
+Complete courses and single lessons with diagrams, numbered formulas, worked examples, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. The electrical courses use the 230/400 V, 50 Hz supply found in Europe and much of Asia, Africa and Oceania, and draw the main motor starters the North American way as well, at 480 V and 60 Hz.
 
 ## Courses
 
@@ -27,8 +27,8 @@ Open the course Trig table z · t · χ² · F tables Unit circle
 
 Course · 15 pages
 
-### AC Motor Control with Magnetic Contactors and VFDs
-Induction motor principles and nameplates, the 400 V 50 Hz supply and earthing, star and delta connections, contactors and overload relays, IEC symbols, DOL and reversing starters, a detailed star–delta starter, soft starters, applied circuits, VFD principles and set-up, design, installation and troubleshooting, plus a starting simulator.
+### AC Motor Control With Contactors and VFDs
+Induction motor principles and nameplates, the 400 V 50 Hz supply and grounding, star and delta connections, contactors and overload relays, IEC symbols, DOL and reversing starters, a detailed star–delta starter, soft starters, applied circuits, VFD principles and setup, design, installation and troubleshooting, plus a starting simulator.
 Open the course Star–delta VFD Simulator
 
 Course · 10 pages
@@ -42,7 +42,7 @@ Open the course Ladder basics Ladder simulator
 Lesson · Fourier series
 
 ### What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
-Periodic signals, the fundamental and its harmonics, the line spectrum, a square wave built from sine waves, reading coefficients without integrating, and why 50 Hz mains carries 150 Hz and 250 Hz, with worked examples.
+Periodic signals, the fundamental and its harmonics, the line spectrum, a square wave built from sine waves, reading coefficients without integrating, and why a 50 Hz power line carries 150 Hz and 250 Hz, with worked examples.
 Open the lesson Fourier series calculator
 
 Lesson · Electromagnetics
@@ -53,7 +53,7 @@ Open the lesson R = r − r′ lab Five-step recipe
 
 Lesson · Electromagnetics
 
-### Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
+### Transformers Through Integrals: Flux, Inrush and Core Loss
 The core flux is the integral of the applied voltage: why DC burns a transformer, how to choose the number of turns for a sine or a square wave, how the constant of integration causes inrush current, and hysteresis and eddy-current loss as integrals, with a saturating-core lab.
 Open the lesson Core lab Inrush current
 

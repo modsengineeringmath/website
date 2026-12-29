@@ -1,18 +1,18 @@
 ---
-title: "What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series"
+title: "Sequences and Series: The Whole Chapter on One Page"
 url: https://modsengineeringmath.com/en/blog/sequences-and-series-roadmap/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and convergence tests to Taylor and Laurent series.
+> What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/sequences-and-series-roadmap/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
+# Sequences and Series: The Whole Chapter on One Page
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
 Many students meet sequences and series as dozens of separate formulas and never see that they are one story. This article draws the map first: the whole chapter answers a single question that keeps getting deeper, “what do you get when you add infinitely many numbers?” Each stop on the way has its own question, its main tool and the kind of exam question you will see.
@@ -21,7 +21,7 @@ In 30 seconds
 
 - Sequences → series (limit of partial sums) → does it converge? → series with x (power series) → coefficients from derivatives (Taylor) → negative powers allowed (Laurent)
 
-- Two yardsticks to memorise: the geometric series $\sum r^n$ and the p-series $\sum 1/n^p$
+- Two yardsticks to memorize: the geometric series $\sum r^n$ and the p-series $\sum 1/n^p$
 
 - High school stops at the infinite geometric series · Calculus 2 goes to Taylor · engineering mathematics goes to Laurent and the z-transform
 
@@ -36,7 +36,7 @@ Think of filling a bucket one glass at a time. Each glass is a term $a_n$; the w
 1 · SequencesWhat do the terms approach?Arithmetic $a_1 + (n-1)d$ · geometric $a_1r^{n-1}$ · ε–N limits · $(1 + \tfrac{x}{n})^n \to e^x$
 2 · SeriesWhat is the total?$\sum ar^n = \tfrac{a}{1-r}$ · telescoping · the harmonic series diverges
 3 · TestsDoes it converge (when you cannot sum it)?n-th term · integral · comparison · ratio · root
-4 · AlternatingWhat happens with ± signs?Leibniz · $|S - S_N| \le b_{N+1}$ · absolute vs conditional
+4 · AlternatingWhat happens with ± signs?Leibniz · $|S - S_N| \le b_{N+1}$ · absolute vs. conditional
 5 · Power seriesFor which x does it work?$\sum c_n(x-a)^n$ · radius R · check the endpoints
 6 · TaylorCan a function be a polynomial?$c_n = f^{(n)}(a)/n!$ · table of eˣ, sin, cos · remainder
 7 · LaurentWhat about where the function blows up?Negative powers · annulus · residue $a_{-1}$
@@ -46,7 +46,7 @@ Stops 1–2 are high-school material; university entrance exams ask for terms, s
 
 ## Two rulers that measure every series
 
-Almost every convergence test compares an unknown series with one whose behaviour is already known, and there are only two families:
+Almost every convergence test compares an unknown series with one whose behavior is already known, and there are only two families:
 
 - The geometric series $\sum r^n$ converges ⇔ $|r| < 1$ — the yardstick of the ratio and root tests (if the terms shrink faster than some geometric series, the series converges).
 
@@ -66,9 +66,9 @@ Know these two well and the remaining tests become a matter of “finding which 
 
 ## Why engineers should care about series
 
-- The formulas you memorised are first terms of series — $T = 2\pi\sqrt{L/g}$ comes from $\sin\theta \approx \theta$; at a 60° amplitude the true period is 7.3 % longer.
+- The formulas you memorized are first terms of series — $T = 2\pi\sqrt{L/g}$ comes from $\sin\theta \approx \theta$; at a 60° amplitude the true period is 7.3% longer.
 
-- All of analogue electronics uses small-signal models — a first-degree Taylor polynomial, $r_d = V_T/I_D$.
+- All of analog electronics uses small-signal models — a first-degree Taylor polynomial, $r_d = V_T/I_D$.
 
 - A chip computes sin with additions and multiplications — after range reduction a degree-11 polynomial is enough for float32.
 
@@ -82,7 +82,7 @@ Know these two well and the remaining tests become a matter of “finding which 
 
 - “If a function is smooth on the real line, its Taylor series converges everywhere.” $\tfrac{1}{1+x^2}$ has radius 1 because of the complex singularities ±i (read Radius of convergence).
 
-- “A function has one Laurent series.” It has one per annulus (read Laurent vs Taylor).
+- “A function has one Laurent series.” It has one per annulus (read Laurent vs. Taylor).
 
 ## Keep learning
 
@@ -103,29 +103,29 @@ How do power series, Taylor series and Laurent series differ?
 A power series is any series of the form $\sum c_n (x-a)^n$. A Taylor series is the power series whose coefficients are $f^{(n)}(a)/n!$, so that it represents a function f. A Laurent series also allows negative powers and represents a function around a singularity, on an annulus.
 
 Why do engineers need sequences and series?
-To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyse digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
+To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyze digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
 
-Where can I practise sequences and series problems with solutions?
-The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the working and try each one yourself first.
+Where can I practice sequences and series problems with solutions?
+The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the solution and try each one yourself first.
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
-Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root,…
-24 Oct 2026Read the article →
+Sequences and series
+How to Choose a Convergence Test: 8-Step Flowchart
+Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
+Oct 24, 2026Read the article →
 
-Sequences & series
-What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
-Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to…
-24 Oct 2026Read the article →
+Sequences and series
+Laurent Series vs. Taylor Series, Explained With Pictures
+How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step…
+Oct 24, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 
@@ -136,7 +136,7 @@ The parts where you can find the sum (arithmetic, geometric, sigma notation) are
 A power series is any series of the form $\sum c_n (x-a)^n$. A Taylor series is the power series whose coefficients are $f^{(n)}(a)/n!$, so that it represents a function f. A Laurent series also allows negative powers and represents a function around a singularity, on an annulus.
 
 **Why do engineers need sequences and series?**
-To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyse digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
+To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyze digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
 
-**Where can I practise sequences and series problems with solutions?**
-The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the working and try each one yourself first.
+**Where can I practice sequences and series problems with solutions?**
+The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the solution and try each one yourself first.

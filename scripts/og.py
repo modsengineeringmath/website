@@ -16,6 +16,7 @@ import http.server
 import io
 import threading
 import json
+import re
 import pathlib
 import shutil
 
@@ -64,7 +65,7 @@ h1{{margin-top:14px;font:700 {size}px/1.22 Trirong,serif;color:#fff}}
 <svg class="wave" viewBox="0 0 760 260"><path d="M0 200 C90 200 110 40 210 40 S330 170 420 130 S560 90 760 90" fill="none" stroke="#e8692c" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/></svg>
 <div class="sym">{sym}</div>
 <div class="wrap">
-  <div class="brand"><span class="mark"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span>Mod's Engineering Mathematics</div>
+  <div class="brand"><span class="mark"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M8 46 C16 46 18 14 27 14 S35 40 42 34 S50 30 56 30" fill="none" stroke="#e8692c" stroke-width="6" stroke-linecap="round"/></svg></span>{brand}</div>
   <div class="eyebrow">{eyebrow}</div>
   <h1>{title}</h1>
   <div class="sub">{sub}</div>
@@ -234,9 +235,14 @@ def main():
                     continue
                 t = e["title"]
                 size = 66 if len(t) <= 22 else 56 if len(t) <= 40 else 48
-                doc = TEMPLATE.format(fonts=fonts, sym=html.escape(e["sym"]), eyebrow=html.escape(e["eyebrow"]),
-                                      title=html.escape(t), sub=html.escape(e["sub"]), size=size,
-                                      foot="Taught by Ajarn Mod · Free" if e["key"] == "en" or e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
+                en = e["key"] == "en" or e["key"].startswith(("en-", "learn-en"))
+                curly = lambda x: re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "’", x) if en else x  # as on the page (curly() in build.mjs)
+                doc = TEMPLATE.format(fonts=fonts, sym=html.escape(e["sym"]), eyebrow=html.escape(curly(e["eyebrow"])),
+                                      title=html.escape(curly(t)), sub=html.escape(curly(e["sub"])), size=size,
+                                      brand="Mod’s Engineering Math" if en else "Mod's Engineering Mathematics",
+                                      foot="By Teerawut Savangboon · Free" if en else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
+                if en:
+                    doc = doc.replace("</head>", "<style>h1{text-wrap:balance}</style></head>")  # no single word on the last line
                 # any card can carry an illustration: images/og-art/<key>.svg replaces the big symbol (added 2026-12-02, first used by the integral hub)
                 art_file = ROOT / "images/og-art" / f"{e['key']}.svg"
                 if art_file.is_file() and not e["key"].startswith("learn-vector-algebra"):
@@ -255,7 +261,7 @@ def main():
                 # Each key needs a distinct URL: Last-Modified has one-second
                 # resolution, so reusing a URL can return the preceding card.
                 pg.goto(origin + "/images/og/_tmp.html?key=" + e["key"])
-                if pg.locator("h1").text_content() != t:
+                if pg.locator("h1").text_content() != curly(t):
                     raise RuntimeError(f"Rendered title does not match {e['key']}")
                 pg.evaluate("document.fonts.ready")
                 # long symbols ("z t χ²", "f(x−h)") shrink until they fit the 270 px corner instead of running into the title

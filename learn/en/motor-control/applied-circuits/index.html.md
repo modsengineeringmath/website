@@ -1,18 +1,18 @@
 ---
-title: "Applied Motor Control Circuits in Practice: Sequence Starting, Float-Switch Pumps, Pump Alternation, Pressure-Switch Compressors, Two-Speed Motors and Phase Protection Relays"
+title: "Applied Motor Control Circuits: Pumps, Conveyors and Compressors"
 url: https://modsengineeringmath.com/learn/en/motor-control/applied-circuits/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Contactor circuits used in real buildings and factories: timed sequence starting of conveyors, automatic water pumps with float switches or electrodes, Hand-Off-Auto selector switches, duty/standby pump alternation, air compressors with pressure switches, Dahlander two-speed motors, phase-failure, phase-reversal and voltage relays, and the formula for a pump's starts per hour.
+> Contactor circuits from real plants: sequence starting, float-switch pumps, pump alternation, Hand-Off-Auto, compressors, two-speed motors, phase relays.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/applied-circuits/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Applied Motor Control Circuits in Practice: Sequence Starting, Float-Switch Pumps, Pump Alternation, Pressure-Switch Compressors, Two-Speed Motors and Phase Protection Relays
+# Applied Motor Control Circuits: Pumps, Conveyors and Compressors
 
-// AC Motor Control · Chapter 11 · Applied Circuits
+// AC motor control · Chapter 11
 
 
 Once you understand self-holding, interlocking and timers, almost every circuit in buildings and factories is just these three ideas combined with sensors. This page collects the circuits electricians meet most often, with the reason behind each point in the circuit.
@@ -29,9 +29,9 @@ In 30 seconds
 
 ## Sequence starting (cascaded conveyors) Basic
 
-Conveyors that feed one another must start from the discharge end back towards the feed end, and stop from the feed end towards the discharge end; otherwise material piles up on a stopped conveyor. The circuit uses an NO contact of the previous contactor (K1) in series in the circuit of the next (K2), plus a timer so that the next one starts by itself once the previous one has run for the set time — which also spreads out the starting currents so they do not occur together.
+Conveyors that feed one another must start from the discharge end back toward the feed end, and stop from the feed end toward the discharge end; otherwise material piles up on a stopped conveyor. The circuit uses an NO contact of the previous contactor (K1) in series in the circuit of the next (K2), plus a timer so that the next one starts by itself once the previous one has run for the set time — which also spreads out the starting currents so they do not occur together.
 
-Figure 1 · K2 can pull in only while K1 is energised and timer K3T has timed out. If K1 stops or trips, K2 stops immediately (F2 and F4 are in series in the common path)
+Figure 1 · K2 can pull in only while K1 is energized and timer K3T has timed out. If K1 stops or trips, K2 stops immediately (F2 and F4 are in series in the common path)
 
 A1 Sequence interlock
 
@@ -99,13 +99,13 @@ A phase monitoring relay measures all three phases and has an output contact wir
 
 | Phase loss | Motor runs on two phases at ~1.7 × current, overheats and burns out; cannot restart | Instant detection |
 
-| Phase reversal | Pump or compressor runs backwards and is damaged; lifts/hoists become dangerous | Checked at power-up |
+| Phase reversal | Pump or compressor runs backward and is damaged; lifts/hoists become dangerous | Checked at power-up |
 
-| Under/overvoltage | Insufficient torque, high current, or stressed insulation | ±10–15 %, delay 2–10 s |
+| Under/overvoltage | Insufficient torque, high current, or stressed insulation | ±10–15%, delay 2–10 s |
 
-| Unbalance | Rotor overheating (see S4–S5) | 5–10 % |
+| Unbalance | Rotor overheating (see S4–S5) | 5–10% |
 
-Automatic restart after a power failure: a circuit using a float switch or pressure switch in Auto mode will start by itself when power returns. That is acceptable for a water pump but not for a machine with people working near it. Assess the risk according to IEC 60204-1 and fit a warning sign “May start automatically without warning” on the machine. Where a building has several motors, give them different restart delays so their starting currents do not add up when power returns.
+Automatic restart after a power failure: a circuit using a float switch or pressure switch in Auto mode will start by itself when power returns. That is acceptable for a water pump but not for a machine with people working near it. Assess the risk according to IEC 60204-1 and fit a warning sign “May start automatically without warning” on the machine. Where a building has several motors, give them different restart delays so that their starting currents do not add up when power returns.
 
 ## Frequently asked questions
 
@@ -113,11 +113,11 @@ Why does a float-switch pump keep switching on and off rapidly?
 The distance between the float's on and off levels (the differential) is too small for the flow rate. Use formula A2 to find the volume needed between the two levels, or use a two-level float or two-level electrodes. A pump that starts more often than allowed overheats and wears out its contactor quickly.
 
 How does Hand-Off-Auto differ from Local-Remote?
-Hand-Off-Auto selects whether the motor runs by hand (bypassing the automatic system), stops, or is commanded by an automatic device (a float switch or PLC). Local-Remote selects where commands come from, such as the push-buttons at the machine or the control room. Neither may bypass the protective devices or the emergency stop.
+Hand-Off-Auto selects whether the motor runs by hand (bypassing the automatic system), stops, or is commanded by an automatic device (a float switch or PLC). Local-Remote selects where commands come from, such as the push buttons at the machine or the control room. Neither may bypass the protective devices or the emergency stop.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -126,4 +126,4 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 The distance between the float's on and off levels (the differential) is too small for the flow rate. Use formula A2 to find the volume needed between the two levels, or use a two-level float or two-level electrodes. A pump that starts more often than allowed overheats and wears out its contactor quickly.
 
 **How does Hand-Off-Auto differ from Local-Remote?**
-Hand-Off-Auto selects whether the motor runs by hand (bypassing the automatic system), stops, or is commanded by an automatic device (a float switch or PLC). Local-Remote selects where commands come from, such as the push-buttons at the machine or the control room. Neither may bypass the protective devices or the emergency stop.
+Hand-Off-Auto selects whether the motor runs by hand (bypassing the automatic system), stops, or is commanded by an automatic device (a float switch or PLC). Local-Remote selects where commands come from, such as the push buttons at the machine or the control room. Neither may bypass the protective devices or the emergency stop.

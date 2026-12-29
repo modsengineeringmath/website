@@ -1,23 +1,23 @@
 ---
-title: "History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT"
+title: "History of the Fourier and Laplace Transforms: From Heat to the FFT"
 url: https://modsengineeringmath.com/en/history/mathematics/fourier-laplace-transforms/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Where the Fourier series came from in the theory of heat, how the Laplace transform grew from probability through Heaviside's operational calculus, the Gibbs phenomenon, the z-transform and the Cooley–Tukey FFT.
+> How the Fourier series grew out of the theory of heat and the Laplace transform out of probability, with Heaviside, the Gibbs phenomenon and the FFT.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/fourier-laplace-transforms/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT
+# History of the Fourier and Laplace Transforms: From Heat to the FFT
 
-// History · History of Mathematics · 4/6
+// History of mathematics · Part 4 of 6
 
 
 The two tools electrical students use most were not invented for circuits at all. Fourier was thinking about heat, Laplace about probability. The person who turned them on real circuits was a telegraph engineer the mathematicians would not take seriously.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## Heat in an iron bar
 
@@ -43,7 +43,7 @@ The memoir he submitted in 1807 met objections from Lagrange, because it claimed
 
 - 1880s–1890sHeaviside solves circuit and transmission-line problems with operational calculus, without proof.
 
-- 1898–1899Michelson's harmonic analyser shows an overshoot that will not go away; Gibbs explains it in 1899 (Wilbraham had found it in 1848).
+- 1898–1899Michelson's harmonic analyzer shows an overshoot that will not go away; Gibbs explains it in 1899 (Wilbraham had found it in 1848).
 
 - 1916–1926Bromwich and Carson put Heaviside's method on a firm footing with the inversion integral and the Laplace transform.
 
@@ -55,7 +55,7 @@ The memoir he submitted in 1807 met objections from Lagrange, because it claimed
 
 ## An overshoot that would not go away
 
-In 1898 Albert Michelson built a mechanical harmonic analyser that could sum 80 Fourier terms. When he synthesised a square wave he saw a spike at each edge that did not shrink as he added terms. He suspected the machine. Josiah Willard Gibbs explained in 1899 that the spike is a real mathematical feature and always about 9 per cent of the jump. It later emerged that Henry Wilbraham had described it in 1848, unnoticed.
+In 1898 Albert Michelson built a mechanical harmonic analyzer that could sum 80 Fourier terms. When he synthesized a square wave he saw a spike at each edge that did not shrink as he added terms. He suspected the machine. Josiah Willard Gibbs explained in 1899 that the spike is a real mathematical feature and always about 9 percent of the jump. It later emerged that Henry Wilbraham had described it in 1848, unnoticed.
 
 ## Laplace did not invent the Laplace transform we use
 
@@ -65,7 +65,7 @@ It took mathematicians about forty years to explain why Heaviside's method worke
 
 ## The digital era: the z-transform and the FFT
 
-When control systems began to use sampled data, Ragazzini and Zadeh at Columbia developed the z-transform in 1952. Computing spectra became routine after Cooley and Tukey published the FFT in 1965. Historians later found that Gauss had used a similar idea to compute asteroid orbits around 1805, but recorded it in Latin in papers not published in his lifetime. Today an FFT runs inside every phone, power-quality analyser and digital oscilloscope.
+When control systems began to use sampled data, Ragazzini and Zadeh at Columbia developed the z-transform in 1952. Computing spectra became routine after Cooley and Tukey published the FFT in 1965. Historians later found that Gauss had used a similar idea to compute asteroid orbits around 1805, but recorded it in Latin in papers not published in his lifetime. Today an FFT runs inside every phone, power-quality analyzer and digital oscilloscope.
 
 ## Key people
 
@@ -116,7 +116,7 @@ Why did Fourier invent Fourier series?
 To solve the equation of heat conduction in solids. He first presented the idea in 1807 and published the full theory in the Théorie analytique de la chaleur in 1822.
 
 Who is the Gibbs phenomenon named after?
-Josiah Willard Gibbs, who explained it in 1899 after Michelson saw it on his harmonic analyser. Henry Wilbraham had described it in 1848, so it is sometimes called the Gibbs–Wilbraham phenomenon.
+Josiah Willard Gibbs, who explained it in 1899 after Michelson saw it on his harmonic analyzer. Henry Wilbraham had described it in 1848, so it is sometimes called the Gibbs–Wilbraham phenomenon.
 
 When was the FFT invented?
 James Cooley and John Tukey published it in 1965, but Carl Friedrich Gauss had used a similar idea around 1805 in work not published in his lifetime.
@@ -135,7 +135,7 @@ James Cooley and John Tukey published it in 1965, but Carl Friedrich Gauss had u
 
 - Gardner, M. F., and Barnes, J. L. Transients in Linear Systems. Wiley, 1942.
 
-← PreviousCalculusNext →Linear algebra & vectors
+← PreviousCalculusNext →Linear algebra and vectors
 
 ## Frequently asked questions
 
@@ -146,7 +146,7 @@ Integrals of this form appear in eighteenth-century work by Euler and Laplace, b
 To solve the equation of heat conduction in solids. He first presented the idea in 1807 and published the full theory in the Théorie analytique de la chaleur in 1822.
 
 **Who is the Gibbs phenomenon named after?**
-Josiah Willard Gibbs, who explained it in 1899 after Michelson saw it on his harmonic analyser. Henry Wilbraham had described it in 1848, so it is sometimes called the Gibbs–Wilbraham phenomenon.
+Josiah Willard Gibbs, who explained it in 1899 after Michelson saw it on his harmonic analyzer. Henry Wilbraham had described it in 1848, so it is sometimes called the Gibbs–Wilbraham phenomenon.
 
 **When was the FFT invented?**
 James Cooley and John Tukey published it in 1965, but Carl Friedrich Gauss had used a similar idea around 1805 in work not published in his lifetime.

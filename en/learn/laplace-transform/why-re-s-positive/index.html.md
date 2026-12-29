@@ -1,18 +1,18 @@
 ---
-title: "Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and of the Unit Step (1/s)"
+title: "Why Re{s} > 0? The Laplace Transform of a Constant and the Unit Step"
 url: https://modsengineeringmath.com/en/learn/laplace-transform/why-re-s-positive/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Why do L{c} = c/s and L{u(t)} = 1/s only hold for s > 0, and why does it become Re{s} > 0 once s is complex? A step-by-step proof with Euler's formula |e^(−st)| = e^(−σt), what goes wrong on the jω axis, the half-plane ROC, 1/s as a complex function, the two-sided transform, the Bromwich line and the final value theorem, with interactive labs.
+> Why ℒ{c} = c/s and ℒ{u(t)} = 1/s hold only for Re{s} > 0: a step-by-step proof with Euler's formula, the jω axis, the region of convergence and labs.
 
 Markdown copy of https://modsengineeringmath.com/en/learn/laplace-transform/why-re-s-positive/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and of the Unit Step (1/s)
+# Why Re{s} > 0? The Laplace Transform of a Constant and the Unit Step
 
-// Laplace transform · Why Re s > 0
+// Lesson · Laplace transform
 
 
 The first pair everyone learns is $\mathcal{L}\{c\} = c/s$ and $\mathcal{L}\{u(t)\} = 1/s$, usually followed by a small condition: $s > 0$, or $\operatorname{Re}\{s\} > 0$. This page explains where that condition comes from, why it is the real part that matters, why ω has nothing to do with it, why the inequality has to be strict, and how this small condition leads straight to the ROC, complex functions, the Bromwich integral and the final value theorem in control. Euler's formula does most of the work. There are labs where you can drag $s$ around and watch the integral either home in on the answer or run away.
@@ -25,7 +25,7 @@ The 30-second version
 
 - ω only rotates; it never shrinks or stretches. So the ROC is the right half-plane, with its edge the vertical line through the pole at $s = 0$.
 
-- On the edge $\sigma = 0$: $s = 0$ gives $cT \to \infty$, and $s = j\omega$ goes round a circle for ever. Hence “greater than”, not “greater than or equal to”.
+- On the edge $\sigma = 0$: $s = 0$ gives $cT \to \infty$, and $s = j\omega$ goes around a circle forever. Hence “greater than”, not “greater than or equal to”.
 
 - “s > 0” only makes sense while s is real. Complex numbers have no order. The condition that is always right is $\operatorname{Re}s > 0$.
 
@@ -87,21 +87,21 @@ $$\lim_{T\to\infty} e^{-sT} = \begin{cases} 0, & s > 0 \\ \infty, & s < 0 \end{c
 
 $\mathcal{L}\{c\} = \dfrac{c}{s}$ only for $s > 0$. For $s \le 0$ the integral has no value. $\mathcal{L}\{u(t)\}$ is the case $c = 1$: $1/s$ for $s > 0$.
 
-s > 0 · converges$e^{-st}$ decays exponentially and the total area is finite, $c/s$. The smaller $s$, the longer the tail and the bigger the area.
+s > 0 · converges$e^{-st}$ decays exponentially, and the total area is finite, $c/s$. The smaller $s$, the longer the tail and the bigger the area.
 
-s = 0 · diverges$e^{0} = 1$: a flat line. The area $cT$ grows linearly for ever.
+s = 0 · diverges$e^{0} = 1$: a flat line. The area $cT$ grows linearly forever.
 
 s < 0 · diverges$e^{-st} = e^{|s|t}$ grows exponentially, so the area runs away even faster than at $s = 0$.
 
 The area under $e^{-st}$ from 0 to infinity is finite only for $s > 0$. At $s = 0$ and $s < 0$ the accumulated area never stops growing.
 
-In the lab below, bring $s$ down towards zero from above, say $s = 0.05$. The area still converges, but you have to wait a very long $T$ (watch the $A(T)$ column). The moment you touch $s = 0$ the area turns into a straight line that keeps climbing.
+In the lab below, bring $s$ down toward zero from above, say $s = 0.05$. The area still converges, but you have to wait a very long $T$ (watch the $A(T)$ column). The moment you touch $s = 0$ the area turns into a straight line that keeps climbing.
 
 U4 How fast it converges
 
 $$\left|\frac{I(T) - c/s}{c/s}\right| = e^{-\sigma T}\quad\Rightarrow\quad T > \frac{\ln(1/\varepsilon)}{\sigma}\ \text{ keeps the error below } \varepsilon$$
 
-This holds for complex $s$ too (proved in section 5). With $\sigma = 0.1$ and a 1 % error you need $T > \ln 100/0.1 \approx 46.05$.
+This holds for complex $s$ too (proved in section 5). With $\sigma = 0.1$ and a 1% error you need $T > \ln 100/0.1 \approx 46.05$.
 
 Many textbooks substitute $u = -st$ instead and get the same answer. The limits change from $t: 0 \to \infty$ to $u: 0 \to -\infty$, and that step only works because $s > 0$. If $s < 0$ the upper limit would become $u \to +\infty$ and $e^{u}$ would not vanish. The same condition is hiding in the change of limits.
 
@@ -133,9 +133,9 @@ $$|e^{-st}| = |e^{-\sigma t}|\cdot|e^{-j\omega t}| = e^{-\sigma t}\cdot 1 = e^{-
 
 This is the key line of the whole page: ω drops out of the size completely. Whatever ω is, the function shrinks or grows at the rate σ and nothing else.
 
-Picture the point $e^{-st}$ in the complex plane as time runs. ω spins it round the origin at ω radians per second, while σ pulls its distance from the origin down to $e^{-\sigma t}$. Put the two together and you get a spiral. With $\sigma > 0$ it winds in to zero; with $\sigma = 0$ it goes round the unit circle for ever; with $\sigma < 0$ it winds outwards. Project it onto the real and imaginary axes and you get cos and −sin squeezed by the envelope $\pm e^{-\sigma t}$, the same picture electrical engineers see on an oscilloscope every day.
+Picture the point $e^{-st}$ in the complex plane as time runs. ω spins it around the origin at ω radians per second, while σ pulls its distance from the origin down to $e^{-\sigma t}$. Put the two together and you get a spiral. With $\sigma > 0$ it winds in to zero; with $\sigma = 0$ it goes around the unit circle forever; with $\sigma < 0$ it winds outward. Project it onto the real and imaginary axes, and you get cos and −sin squeezed by the envelope $\pm e^{-\sigma t}$, the same picture electrical engineers see on an oscilloscope every day.
 
-Left: $e^{-st}$ with $s = 0.25 + 2j$ in the complex plane, a spiral winding inwards. Right: its shadows on the real and imaginary axes against time, sinusoids squeezed by $e^{-0.25t}$.
+Left: $e^{-st}$ with $s = 0.25 + 2j$ in the complex plane, a spiral winding inward. Right: its shadows on the real and imaginary axes against time, sinusoids squeezed by $e^{-0.25t}$.
 
 ## ℒ{c} with complex s, step by step: Re{s} > 0 Intermediate
 
@@ -166,7 +166,7 @@ U9 Key lemma
 
 $$\lim_{T\to\infty} e^{-sT} = 0 \iff \operatorname{Re}s > 0$$
 
-(⇐) $|e^{-sT}| = e^{-\sigma T} \to 0$ when $\sigma > 0$. (⇒) If $\sigma < 0$ the size $e^{-\sigma T} \to \infty$. If $\sigma = 0$ the size stays at 1, so it cannot go to zero (and for $\omega \ne 0$ there is no limit at all, since the point keeps going round the circle; at $T = k\pi/\omega$ it alternates between $+1$ and $-1$).
+(⇐) $|e^{-sT}| = e^{-\sigma T} \to 0$ when $\sigma > 0$. (⇒) If $\sigma < 0$ the size $e^{-\sigma T} \to \infty$. If $\sigma = 0$ the size stays at 1, so it cannot go to zero (and for $\omega \ne 0$ there is no limit at all, since the point keeps going around the circle; at $T = k\pi/\omega$ it alternates between $+1$ and $-1$).
 
 Example U-3 · With actual numbers
 
@@ -180,7 +180,7 @@ $$\frac{5}{2 + 3j} = \frac{5\,(2 - 3j)}{(2 + 3j)(2 - 3j)} = \frac{10 - 15j}{4 + 
 
 $$5\int_0^{\infty} e^{-2t}\cos 3t\,dt = 5\cdot\frac{2}{13} = \frac{10}{13},\qquad -5\int_0^{\infty} e^{-2t}\sin 3t\,dt = -5\cdot\frac{3}{13} = -\frac{15}{13}$$
 
-- How far do you have to integrate for a 0.1 % error? U4 gives $e^{-2T} < 10^{-3}$, so $T > \ln 1000/2 \approx 3.45$.
+- How far do you have to integrate for a 0.1% error? U4 gives $e^{-2T} < 10^{-3}$, so $T > \ln 1000/2 \approx 3.45$.
 
 $\mathcal{L}\{5\}\big|_{s = 2+3j} = \dfrac{10}{13} - \dfrac{15}{13}j$. Both methods agree (and so does numerical integration).
 
@@ -220,7 +220,7 @@ $$I_c - jI_s = \frac{\sigma - j\omega}{\sigma^2 + \omega^2} = \frac{\overline{s}
 
 The same $1/s$ as the direct method. The real part of $1/s$ is the area under a damped cosine, the imaginary part is minus the area under a damped sine, and the condition $\sigma > 0$ turns up every time we put in the upper limit.
 
-A side note: take the table entry $\mathcal{L}\{\cos\omega t\} = s/(s^2+\omega^2)$ and set $s \to \sigma$ (keeping the same ω) and you get U10 straight away. In other words U10 and U11 are just the Laplace transforms of cos and sin evaluated at the real point $s = \sigma$. It all hangs together.
+A side note: take the table entry $\mathcal{L}\{\cos\omega t\} = s/(s^2+\omega^2)$ and set $s \to \sigma$ (keeping the same ω) and you get U10 right away. In other words U10 and U11 are just the Laplace transforms of cos and sin evaluated at the real point $s = \sigma$. It all hangs together.
 
 ## On the edge Re{s} = 0: why “greater than” and not “greater than or equal to” Intermediate
 
@@ -236,7 +236,7 @@ U13 At s = jω, ω ≠ 0
 
 $$I(T) = \frac{1 - e^{-j\omega T}}{j\omega} = \frac{\sin\omega T}{\omega} - j\,\frac{1 - \cos\omega T}{\omega}$$
 
-$|I(T) - \tfrac{1}{j\omega}| = \tfrac{1}{|\omega|}$ is constant, so $I(T)$ keeps going round a circle of radius $1/|\omega|$ about $1/(j\omega)$. Bounded, but no limit.
+$|I(T) - \tfrac{1}{j\omega}| = \tfrac{1}{|\omega|}$ is constant, so $I(T)$ keeps going around a circle of radius $1/|\omega|$ about $1/(j\omega)$. Bounded, but no limit.
 
 Example U-5 · On the jω axis
 
@@ -246,13 +246,13 @@ Example U-5 · On the jω axis
 
 - $T = \pi/6$: $3T = \pi/2$, so $I = \tfrac13 - \tfrac13 j$. $T = \pi/3$: $3T = \pi$, so $I = 0 - \tfrac23 j$. $T = 2\pi/3$: $3T = 2\pi$, so $I = 0$, back where it started.
 
-- All three points lie on the circle with centre $1/(3j) = -\tfrac13 j$ and radius $\tfrac13$, and every $2\pi/3$ the values repeat.
+- All three points lie on the circle with center $1/(3j) = -\tfrac13 j$ and radius $\tfrac13$, and every $2\pi/3$ the values repeat.
 
 $I(T)$ never approaches anything, so the Laplace integral at $s = 3j$ has no value, even though $|I(T)| \le \tfrac23$ the whole time.
 
-The path of $I(T)$ as $T$ grows from 0: for σ > 0 it spirals in to ★ = 1/s; for σ = 0 it goes round a circle about 1/(jω); for σ < 0 it spirals out for ever.
+The path of $I(T)$ as $T$ grows from 0: for σ > 0 it spirals in to ★ = 1/s; for σ = 0 it goes around a circle about 1/(jω); for σ < 0 it spirals out forever.
 
-There is something nice hiding here. The centre of the circle in U13 is $1/(j\omega)$, which is what you get by plugging $s = j\omega$ straight into $1/s$. And if you slide σ down from positive values towards zero, the limit point $1/(\sigma + j\omega)$ lands exactly on that centre. In mathematical terms the integral has an “average” value (a Cesàro or Abel sum) of $1/(j\omega)$, but no value in the ordinary sense. That is why the Fourier transform of $u(t)$ contains a $1/(j\omega)$ term but needs something extra added (see section 13).
+There is something nice hiding here. The center of the circle in U13 is $1/(j\omega)$, which is what you get by plugging $s = j\omega$ straight into $1/s$. And if you slide σ down from positive values toward zero, the limit point $1/(\sigma + j\omega)$ lands exactly on that center. In mathematical terms the integral has an “average” value (a Cesàro or Abel sum) of $1/(j\omega)$, but no value in the ordinary sense. That is why the Fourier transform of $u(t)$ contains a $1/(j\omega)$ term but needs something extra added (see section 13).
 
 σ > 0 · inside the ROC$|e^{-st}| = e^{-\sigma t} \to 0$. Spirals in; the integral equals $c/s$.
 
@@ -272,9 +272,9 @@ Try these one at a time:
 
 - , very close to the edge. In ④ the spiral winds in very slowly and needs a long $T$ (U4).
 
-- , right on the edge. ④ becomes a circle with centre c/(jω), and there is no ★ (U13).
+- , right on the edge. ④ becomes a circle with center c/(jω), and there is no ★ (U13).
 
-- has left the ROC. The spiral winds outwards; the lab cuts the time short for you because the numbers blow up.
+- has left the ROC. The spiral winds outward; the lab cuts the time short for you because the numbers blow up.
 
 - Drag $s$ straight up and down (changing ω only) and watch the verdict. It either converges or fails along the whole vertical line, which is why the ROC has a vertical edge.
 
@@ -344,15 +344,15 @@ Analytic functions that agree on an open set (the right half-plane) have only on
 
 The edge of the ROC always passes through a pole. The ROC of $1/s$ stops at $\sigma = 0$ not by accident but because the pole $s = 0$ sits there. If the ROC could reach further left, the integral would be finite near $s = 0$, which contradicts $|1/s| \to \infty$. The general rule for the one-sided transform is that the ROC lies to the right of the rightmost pole. For $1/s$ the rightmost pole is 0, so we get $\operatorname{Re}s > 0$, exactly what Euler's formula told us.
 
-The map w = 1/s. A vertical line $\operatorname{Re}s = \sigma_0$ is sent to a circle through the origin, with centre $1/(2\sigma_0)$ and radius $1/(2\sigma_0)$. Since $\operatorname{Re}(1/s) = \sigma/|s|^2$ has the same sign as σ, the right half-plane is sent to the right half-plane: the whole ROC becomes the right half of the w-plane.
+The map w = 1/s. A vertical line $\operatorname{Re}s = \sigma_0$ is sent to a circle through the origin, with center $1/(2\sigma_0)$ and radius $1/(2\sigma_0)$. Since $\operatorname{Re}(1/s) = \sigma/|s|^2$ has the same sign as σ, the right half-plane is sent to the right half-plane: the whole ROC becomes the right half of the w-plane.
 
-w = 1/s sends the vertical lines Re s = σ₀ in the ROC (left) to circles through the origin with centre 1/(2σ₀) (right, same colours). The smaller σ₀, the bigger the circle, and because Re(1/s) = σ/(σ² + ω²) > 0 whenever σ > 0, the right half-plane maps to the right half-plane.
+w = 1/s sends the vertical lines Re s = σ₀ in the ROC (left) to circles through the origin with center 1/(2σ₀) (right, same colors). The smaller σ₀, the bigger the circle, and because Re(1/s) = σ/(σ² + ω²) > 0 whenever σ > 0, the right half-plane maps to the right half-plane.
 
-## Constant vs step in the two-sided transform: a clear difference Advanced
+## Constant vs. step in the two-sided transform: a clear difference Advanced
 
 Signals and systems courses use the two-sided transform, which integrates from $-\infty$. The part $t < 0$ now counts too, and its condition points the other way: as $t \to -\infty$, the factor $e^{-\sigma t}$ only shrinks if $\sigma < 0$.
 
-U18 Right vs left step
+U18 Right vs. left step
 
 $$u(t) \leftrightarrow \frac1s,\ \operatorname{Re}s > 0 \qquad -u(-t) \leftrightarrow \frac1s,\ \operatorname{Re}s < 0$$
 
@@ -388,11 +388,11 @@ The Bromwich line $\operatorname{Re}s = \gamma$ must lie in the ROC (to the righ
 
 ## Why you can't just put s = jω into 1/s to get the Fourier transform Advanced
 
-The Fourier transform is the two-sided Laplace transform on the jω axis, provided the jω axis is inside the ROC. For $u(t)$ the jω axis is the edge of the ROC, not inside it (U13), so the Fourier integral of $u(t)$ does not converge in the ordinary sense. Using distributions (generalised functions) you get
+The Fourier transform is the two-sided Laplace transform on the jω axis, provided the jω axis is inside the ROC. For $u(t)$ the jω axis is the edge of the ROC, not inside it (U13), so the Fourier integral of $u(t)$ does not converge in the ordinary sense. Using distributions (generalized functions) you get
 
 $$\mathcal{F}\{u(t)\} = \pi\,\delta(\omega) + \frac{1}{j\omega}$$
 
-The $1/(j\omega)$ term is the centre of the circle from section 7. The $\pi\delta(\omega)$ has to be added because $u(t)$ has a non-zero average (a DC part); it is the price of working on the edge of the ROC. For signals whose ROC already contains the jω axis, such as $e^{-2t}u(t)$ (ROC $\operatorname{Re}s > -2$), you can substitute $s = j\omega$ directly: $\mathcal{F} = 1/(j\omega + 2)$.
+The $1/(j\omega)$ term is the center of the circle from section 7. The $\pi\delta(\omega)$ has to be added because $u(t)$ has a non-zero average (a DC part); it is the price of working on the edge of the ROC. For signals whose ROC already contains the jω axis, such as $e^{-2t}u(t)$ (ROC $\operatorname{Re}s > -2$), you can substitute $s = j\omega$ directly: $\mathcal{F} = 1/(j\omega + 2)$.
 
 ## Re{s} > 0 in control systems: step inputs and the final value theorem Intermediate
 
@@ -449,7 +449,7 @@ No. $\operatorname{Re}s = -2 < 0$ and $|e^{-sT}| = e^{2T} \to \infty$. The $5j$ 
 4. Find $|e^{-sT}|$ for $s = 0.5 + 10j,\ T = 4$
 $e^{-0.5\cdot 4} = e^{-2} \approx 0.1353$ (the $10j$ is irrelevant)
 
-5. With $\sigma = 0.2$, how far must you integrate for $I(T)$ to be within 0.1 % of $c/s$?
+5. With $\sigma = 0.2$, how far must you integrate for $I(T)$ to be within 0.1% of $c/s$?
 U4: $e^{-0.2T} < 10^{-3}$, so $T > \ln 1000 / 0.2 \approx 34.54$
 
 6. Find $\mathcal{L}\{e^{3t}\}$ and its value at $s = 4$
@@ -487,10 +487,10 @@ Why do some books write s > 0 and others Re{s} > 0?
 Introductory books treat s as a real number, so s > 0 makes sense there. In the real Laplace transform $s = \sigma + j\omega$ is complex, and complex numbers cannot be ordered. The correct condition is $\operatorname{Re}s = \sigma > 0$, which reduces to s > 0 when s happens to be real.
 
 Does the imaginary part ω play no role in convergence at all?
-None, as far as absolute convergence goes. By Euler's formula $e^{-st} = e^{-\sigma t}(\cos\omega t - j\sin\omega t)$ and $|e^{-j\omega t}| = \sqrt{\cos^2\omega t + \sin^2\omega t} = 1$, so $|e^{-st}| = e^{-\sigma t}$. The size depends on σ only; ω just turns the point round. That is why the ROC is a half-plane bounded by a vertical line.
+None, as far as absolute convergence goes. By Euler's formula $e^{-st} = e^{-\sigma t}(\cos\omega t - j\sin\omega t)$ and $|e^{-j\omega t}| = \sqrt{\cos^2\omega t + \sin^2\omega t} = 1$, so $|e^{-st}| = e^{-\sigma t}$. The size depends on σ only; ω just rotates the point. That is why the ROC is a half-plane bounded by a vertical line.
 
 If s lies exactly on the imaginary axis, say s = jω, why doesn't the integral converge?
-Because $\int_0^T e^{-j\omega t}dt = (1 - e^{-j\omega T})/(j\omega)$ keeps going round a circle of radius $1/|\omega|$ centred at $1/(j\omega)$. It stays bounded but never settles on a value. At s = 0 the area is cT, which grows without bound. So the condition has to be strictly greater than zero, not greater than or equal to.
+Because $\int_0^T e^{-j\omega t}dt = (1 - e^{-j\omega T})/(j\omega)$ keeps going around a circle of radius $1/|\omega|$ centered at $1/(j\omega)$. It stays bounded but never settles on a value. At s = 0 the area is cT, which grows without bound. So the condition has to be strictly greater than zero, not greater than or equal to.
 
 How do a constant c and the step c·u(t) differ in the Laplace transform?
 In the one-sided transform (integrating from 0) both give c/s, since they only differ for t 0, while a constant c for all time would need Re s > 0 (for the right half) and Re s
@@ -499,7 +499,7 @@ A step input R(s) = 1/s is valid in the ROC Re s > 0. Multiplying by G(s) gives 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
 
 ## Frequently asked questions
@@ -511,10 +511,10 @@ Because the definition is an integral out to infinity: $\int_0^\infty c\,e^{-st}
 Introductory books treat s as a real number, so s > 0 makes sense there. In the real Laplace transform $s = \sigma + j\omega$ is complex, and complex numbers cannot be ordered. The correct condition is $\operatorname{Re}s = \sigma > 0$, which reduces to s > 0 when s happens to be real.
 
 **Does the imaginary part ω play no role in convergence at all?**
-None, as far as absolute convergence goes. By Euler's formula $e^{-st} = e^{-\sigma t}(\cos\omega t - j\sin\omega t)$ and $|e^{-j\omega t}| = \sqrt{\cos^2\omega t + \sin^2\omega t} = 1$, so $|e^{-st}| = e^{-\sigma t}$. The size depends on σ only; ω just turns the point round. That is why the ROC is a half-plane bounded by a vertical line.
+None, as far as absolute convergence goes. By Euler's formula $e^{-st} = e^{-\sigma t}(\cos\omega t - j\sin\omega t)$ and $|e^{-j\omega t}| = \sqrt{\cos^2\omega t + \sin^2\omega t} = 1$, so $|e^{-st}| = e^{-\sigma t}$. The size depends on σ only; ω just rotates the point. That is why the ROC is a half-plane bounded by a vertical line.
 
 **If s lies exactly on the imaginary axis, say s = jω, why doesn't the integral converge?**
-Because $\int_0^T e^{-j\omega t}dt = (1 - e^{-j\omega T})/(j\omega)$ keeps going round a circle of radius $1/|\omega|$ centred at $1/(j\omega)$. It stays bounded but never settles on a value. At s = 0 the area is cT, which grows without bound. So the condition has to be strictly greater than zero, not greater than or equal to.
+Because $\int_0^T e^{-j\omega t}dt = (1 - e^{-j\omega T})/(j\omega)$ keeps going around a circle of radius $1/|\omega|$ centered at $1/(j\omega)$. It stays bounded but never settles on a value. At s = 0 the area is cT, which grows without bound. So the condition has to be strictly greater than zero, not greater than or equal to.
 
 **How do a constant c and the step c·u(t) differ in the Laplace transform?**
 In the one-sided transform (integrating from 0) both give c/s, since they only differ for t  0, while a constant c for all time would need Re s > 0 (for the right half) and Re s < 0 (for the left half) at the same time. That ROC is empty, so it has no two-sided Laplace transform.

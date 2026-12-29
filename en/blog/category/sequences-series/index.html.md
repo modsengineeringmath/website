@@ -1,65 +1,65 @@
 ---
-title: "Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series"
+title: "Articles on Sequences and Series"
 url: https://modsengineeringmath.com/en/blog/category/sequences-series/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Articles on sequences and series: a convergence-test flowchart, the geometric series formula, radius of convergence, Taylor and Laurent series and mathematical induction, with checked examples.
+> Short articles on sequences and series: how to choose a convergence test, the geometric series formula, radius of convergence, Taylor and Laurent series.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/category/sequences-series/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series
+# Articles on Sequences and Series
 
 // Article category · 8 articles
 
 
-Short articles that answer one question about sequences and series at a time, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering. Each has worked numbers and links to the full lessons.
+Each article answers one question about sequences and series, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering, with worked numbers and a link to the lesson.
 
-✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
+✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
 
-## All articles in Sequences & Series
+## All articles in Sequences and series
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
-Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root,…
-24 Oct 2026Read the article →
+Sequences and series
+How to Choose a Convergence Test: 8-Step Flowchart
+Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
+Oct 24, 2026Read the article →
 
-Sequences & series
-What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
-Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to…
-24 Oct 2026Read the article →
+Sequences and series
+Laurent Series vs. Taylor Series, Explained With Pictures
+How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step…
+Oct 24, 2026Read the article →
 
-Sequences & series
-How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
-Three ways to find the radius of convergence of a power series (ratio test, root test, nearest complex singularity), plus the endpoint checks for…
-24 Oct 2026Read the article →
+Sequences and series
+How to Find the Radius of Convergence: 3 Methods
+Three ways to find the radius of convergence of a power series: the ratio test, the root test and the nearest singularity, plus how to check the…
+Oct 24, 2026Read the article →
 
-Sequences & series
-What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
-The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and…
-24 Oct 2026Read the article →
+Sequences and series
+Sequences and Series: The Whole Chapter on One Page
+What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
+Oct 24, 2026Read the article →
 
-Sequences & series
-Geometric Series: Formula, Examples and How to Find the Sum
-Geometric series formula for the sum of n terms and the infinite sum a₁/(1 − r) when |r| < 1, with the derivation, step-by-step examples, common…
-17 Oct 2026Read the article →
+Sequences and series
+Geometric Series Formula: Finite and Infinite Sums
+The geometric series formula for n terms and for an infinite sum when |r| < 1, with the derivation, step-by-step examples and common mistakes.
+Oct 17, 2026Read the article →
 
-Sequences & series
-Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction
-14 worked proof-by-induction examples: writing the induction statement P(n), sums, divisibility, inequalities, recurrences and strong induction,…
-17 Oct 2026Read the article →
+Sequences and series
+14 Mathematical Induction Examples With Solutions
+14 proof-by-induction examples with full solutions: sums, divisibility, inequalities, recurrences and strong induction, plus a four-step template.
+Oct 17, 2026Read the article →
 
-Sequences & series
-What Is a Taylor Series, What Is It Used For, with Examples
-What a Taylor series is, the Maclaurin series table to memorise, and 8 worked examples: approximation, expanding about other points, how many…
-17 Oct 2026Read the article →
+Sequences and series
+What Is a Taylor Series? Formula and 8 Worked Examples
+What a Taylor series is, the Maclaurin series table to remember, and 8 worked examples: approximation, error bounds, integrals, limits and…
+Oct 17, 2026Read the article →
 
 // Keep reading
 

@@ -6,6 +6,7 @@
   "use strict";
   var K = window.EEKit, n = K.n, ok = K.ok, warn = K.warn, EN = K.EN();
   var L = function (th, en) { return EN ? en : th; };
+  var PC = EN ? "%" : " %"; // English pages write 50%, Thai pages 50 %
   var S3 = Math.sqrt(3);
   var CABLE = [[1.5, 15.5], [2.5, 21], [4, 28], [6, 36], [10, 50], [16, 68], [25, 89], [35, 110], [50, 134], [70, 171], [95, 207], [120, 239], [150, 275], [185, 314], [240, 370]];
   var MPCB = [[0.1, 0.16], [0.16, 0.25], [0.25, 0.4], [0.4, 0.63], [0.63, 1], [1, 1.6], [1.6, 2.5], [2.5, 4], [4, 6.3], [6, 10], [9, 14], [13, 18], [17, 23], [20, 25], [24, 32], [30, 40], [37, 50], [48, 65], [63, 80]];
@@ -38,7 +39,7 @@
       ins: [["f", L("ความถี่", "Frequency"), "Hz", "50"], ["p", L("จำนวนขั้ว p", "Poles p"), "sel", "4", ["2", "4", "6", "8"]], ["n", L("ความเร็วจากแผ่นป้าย", "Nameplate speed"), "rpm", "1470"], ["kw", L("กำลัง", "Power"), "kW", "7.5"]],
       f: function (x) {
         var p = +x.p, ns = 120 * x.f / p, s = (ns - x.n) / ns, T = 9550 * x.kw / x.n, fr = s * x.f;
-        return { rows: [["n_s = 120 f / p", "<b>" + n(ns, 0) + " rpm</b>"], [L("สลิป s = (n_s − n)/n_s", "Slip s = (n_s − n)/n_s"), n(s * 100, 2) + " %"], [L("ความถี่กระแสโรเตอร์ f_r = s·f", "Rotor frequency f_r = s·f"), n(fr, 2) + " Hz"],
+        return { rows: [["n_s = 120 f / p", "<b>" + n(ns, 0) + " rpm</b>"], [L("สลิป s = (n_s − n)/n_s", "Slip s = (n_s − n)/n_s"), n(s * 100, 2) + PC], [L("ความถี่กระแสโรเตอร์ f_r = s·f", "Rotor frequency f_r = s·f"), n(fr, 2) + " Hz"],
           [L("แรงบิดพิกัด T = 9550·P/n", "Rated torque T = 9550·P/n"), "<b>" + n(T, 1) + " N·m</b>"], [L("ความเร็วเชิงมุม ω", "Angular speed ω"), n(x.n * 2 * Math.PI / 60, 1) + " rad/s"]],
           note: s < 0 || s > 0.15 ? warn(L("สลิปผิดปกติ ตรวจจำนวนขั้วหรือความเร็ว", "Unusual slip — check poles or speed")) : "" };
       }
@@ -58,9 +59,9 @@
           ["KM1 " + L("หลัก", "main") + " ≥ 0.58·In (AC-3)", n(0.58 * x.in, 1) + " A → " + (km1 || "—") + " A"], ["KM3 Δ ≥ 0.58·In (AC-3)", n(0.58 * x.in, 1) + " A → " + (km3 || "—") + " A"],
           ["KM2 Y ≥ 0.33·In (AC-3)", n(0.33 * x.in, 1) + " A → " + (km2 || "—") + " A"],
           [L("กระแสสตาร์ทสาย DOL → Y", "Starting line current DOL → Y"), n(x.in * x.kis, 0) + " → <b>" + n(x.in * x.kis / 3, 0) + " A</b>"],
-          [L("แรงบิดเริ่มที่ Y", "Starting torque in Y"), n(ty, 0) + " % Tn"],
+          [L("แรงบิดเริ่มที่ Y", "Starting torque in Y"), n(ty, 0) + PC + " Tn"],
           [L("เร่งได้ไหม", "Can it accelerate?"), ty > x.load * 1.3 ? ok(true, L("ได้ (Ty > 1.3 × โหลด)", "Yes (Ty > 1.3 × load)")) : ok(false, L("เสี่ยง: แรงบิด Y ไม่พอ", "Risky: not enough Y torque"))],
-          [L("ไทเมอร์เริ่มต้น", "Timer start value"), L("5–10 s แล้วปรับให้เปลี่ยนที่ ~ 85–90 % ความเร็ว", "5–10 s, then adjust to change at ~85–90 % speed")]],
+          [L("ไทเมอร์เริ่มต้น", "Timer start value"), L("5–10 s แล้วปรับให้เปลี่ยนที่ ~ 85–90 % ความเร็ว", "5–10 s, then adjust to change at ~85–90% speed")]],
           note: L("ขนาดคอนแทกเตอร์เป็นขนาดมาตรฐานที่ใกล้ที่สุด (ตาม AC-3 ที่ 400 V) — ตรวจตารางผู้ผลิตชุดสตาร์-เดลต้าที่ประสานแล้ว (Type 2) เสมอ",
             "Contactor sizes are the next standard AC-3 rating at 400 V — always check the manufacturer's coordinated (Type 2) star–delta tables.") };
       }
@@ -70,16 +71,16 @@
       ins: [["kw", L("มอเตอร์", "Motor"), "kW", "37"], ["in", "In", "A", "66"], ["kis", "Is/In", "", "7"], ["kts", "Ts/Tn", "", "2.3"],
         ["str", L("หม้อแปลง", "Transformer"), "kVA", "500"], ["uk", L("อิมพีแดนซ์ uk", "Impedance uk"), "%", "4"], ["load", L("แรงบิดโหลดตอนเริ่ม", "Load starting torque"), "% Tn", "30"]],
       f: function (x) {
-        var Ssc = x.str / (x.uk / 100), ms = [["DOL", 1], [L("สตาร์-เดลต้า", "Star–delta"), 1 / 3], [L("ออโต้ทรานส์ 65 %", "Autotransf. 65 %"), 0.4225], [L("ซอฟต์สตาร์ท 3·In", "Soft starter 3·In"), 3 / x.kis]];
+        var Ssc = x.str / (x.uk / 100), ms = [["DOL", 1], [L("สตาร์-เดลต้า", "Star–delta"), 1 / 3], [L("ออโต้ทรานส์ 65 %", "Autotransf. 65%"), 0.4225], [L("ซอฟต์สตาร์ท 3·In", "Soft starter 3·In"), 3 / x.kis]];
         var rows = [];
         ms.forEach(function (m) {
           var I = x.in * x.kis * m[1], T = x.kts * m[1] * 100, dip = 100 * (S3 * 400 * I / 1e3) / (Ssc + S3 * 400 * I / 1e3);
-          rows.push([m[0], n(I, 0) + " A · " + n(T, 0) + " % Tn · " + L("ตก ", "dip ") + n(dip, 1) + " % " + (T > x.load * 1.3 ? ok(true, "") : ok(false, ""))]);
+          rows.push([m[0], n(I, 0) + " A · " + n(T, 0) + PC + " Tn · " + L("ตก ", "dip ") + n(dip, 1) + PC + " " + (T > x.load * 1.3 ? ok(true, "") : ok(false, ""))]);
         });
-        rows.push(["VFD", n(x.in * 1.5, 0) + " A · 150 % Tn · " + L("ตก ", "dip ") + n(100 * (S3 * 400 * x.in * 0.6 / 1e3) / (Ssc), 1) + " % " + ok(true, "")]);
+        rows.push(["VFD", n(x.in * 1.5, 0) + " A · 150" + PC + " Tn · " + L("ตก ", "dip ") + n(100 * (S3 * 400 * x.in * 0.6 / 1e3) / (Ssc), 1) + PC + " " + ok(true, "")]);
         rows.unshift([L("กำลังลัดวงจรที่ขั้วหม้อแปลง S_sc = S/uk", "Short-circuit power S_sc = S/uk"), n(Ssc / 1000, 1) + " MVA"]);
         return { rows: rows, note: L("แรงดันตก ≈ S_start/(S_sc + S_start) ไม่รวมสาย เป้าหมายทั่วไป ≤ 10–15 % ขณะสตาร์ท ✓ = แรงบิดสตาร์ท > 1.3 × แรงบิดโหลด",
-          "Dip ≈ S_start/(S_sc + S_start), cable not included; a common limit is ≤ 10–15 % while starting. ✓ = starting torque > 1.3 × load torque.") };
+          "Dip ≈ S_start/(S_sc + S_start), cable not included; a common limit is ≤ 10–15% while starting. ✓ = starting torque > 1.3 × load torque.") };
       }
     },
     cable: {
@@ -96,7 +97,7 @@
         if (!res) return { rows: [[L("ไม่พบขนาดในตาราง (≤ 240 mm²)", "No size found (≤ 240 mm²)"), "—"]] };
         var dvs = S3 * x.in * x.kis * x.len * (res.R * 0.3 + res.X * Math.sin(Math.acos(0.3))) / 400 * 100;
         return { rows: [[L("ขนาดสายที่เลือก", "Selected size"), "<b>" + res.A + " mm²</b>"], [L("พิกัดกระแสหลังลดพิกัด Iz", "Derated ampacity Iz"), n(res.Iz, 1) + " A ≥ " + n(x.in, 1) + " A"],
-          [L("แรงดันตกขณะเดิน", "Running voltage drop"), n(res.pct, 2) + " %"], [L("แรงดันตกขณะสตาร์ท DOL (cos φ ≈ 0.3)", "Drop during DOL start (cos φ ≈ 0.3)"), n(dvs, 1) + " % " + (dvs <= 10 ? ok(true, "≤ 10 %") : ok(false, "> 10 %"))],
+          [L("แรงดันตกขณะเดิน", "Running voltage drop"), n(res.pct, 2) + PC], [L("แรงดันตกขณะสตาร์ท DOL (cos φ ≈ 0.3)", "Drop during DOL start (cos φ ≈ 0.3)"), n(dvs, 1) + PC + " " + (dvs <= 10 ? ok(true, "≤ 10" + PC) : ok(false, "> 10" + PC))],
           ["ΔV = √3·I·L·(R cos φ + X sin φ)", "R = " + n(res.R * 1000, 3) + " mΩ/m · X ≈ 0.08 mΩ/m"]],
           note: L("ค่าพิกัดสายเป็นค่าสอนโดยประมาณตาม IEC 60364-5-52 วิธี B2 ที่ 30 °C — การออกแบบจริงในไทยใช้ตารางมาตรฐานการติดตั้งทางไฟฟ้า วสท. (ฐาน 40 °C) และวิธีเดินสายจริง",
             "Ampacities are approximate teaching values (IEC 60364-5-52 method B2, 30 °C) — real designs use your national wiring code tables (Thailand: EIT, 40 °C base) and the actual installation method.") };
@@ -110,22 +111,22 @@
         var V = x.f <= x.fb ? x.vb * (x.boost / 100 + (1 - x.boost / 100) * x.f / x.fb) : x.vb, ns = 120 * x.f / +x.p, nr = ns * (1 - x.s / 100 * (x.fb / Math.max(x.f, 1)) * (x.f / x.fb));
         var tq = x.f <= x.fb ? 1 : x.fb / x.f;
         return { rows: [[L("แรงดันออก", "Output voltage"), "<b>" + n(V, 0) + " V</b>"], ["V/f", n(V / Math.max(x.f, 0.1), 2) + " V/Hz"], [L("ความเร็วซิงโครนัส", "Synchronous speed"), n(ns, 0) + " rpm"],
-          [L("ความเร็วโดยประมาณที่โหลดพิกัด", "Approx. speed at rated load"), n(nr, 0) + " rpm"], [L("แรงบิดต่อเนื่องสูงสุด (ทางไฟฟ้า)", "Max continuous torque (electrical)"), n(tq * 100, 0) + " % Tn" + (x.f > x.fb ? L(" — ย่านฟลักซ์ลด", " — field weakening") : "")],
+          [L("ความเร็วโดยประมาณที่โหลดพิกัด", "Approx. speed at rated load"), n(nr, 0) + " rpm"], [L("แรงบิดต่อเนื่องสูงสุด (ทางไฟฟ้า)", "Max continuous torque (electrical)"), n(tq * 100, 0) + PC + " Tn" + (x.f > x.fb ? L(" — ย่านฟลักซ์ลด", " — field weakening") : "")],
           [L("ระบายความร้อนพัดลมบนเพลา", "Shaft-fan cooling"), x.f < 25 ? warn(L("ต่ำกว่า 25 Hz: ลดโหลดหรือเพิ่มพัดลมแยก", "below 25 Hz: derate or add a separate fan")) : ok(true, L("เพียงพอ", "adequate"))]],
           note: L("ที่ความถี่สลิปคงที่ (Hz) ความเร็วตก ณ โหลดพิกัดเกือบเท่าเดิมทุกความถี่ จึงตั้งค่าชดเชยสลิปใน VFD ได้", "At constant slip frequency the speed drop at rated load is nearly the same at every frequency — set slip compensation in the drive.") };
       }
     },
     energy: {
       t: L("การประหยัดพลังงานปั๊ม/พัดลมด้วย VFD เทียบการหรี่วาล์ว", "Pump/fan energy savings with a VFD vs throttling"), ref: "P3–P8",
-      ins: [["kw", L("กำลังไฟฟ้าที่ 100 % อัตราไหล", "Input power at 100 % flow"), "kW", "30"], ["q", L("อัตราไหลเฉลี่ยที่ต้องการ", "Average required flow"), "%", "75"], ["h0", L("หัวสถิตเทียบหัวที่พิกัด", "Static head share at rated point"), "%", "0"],
+      ins: [["kw", L("กำลังไฟฟ้าที่ 100 % อัตราไหล", "Input power at 100% flow"), "kW", "30"], ["q", L("อัตราไหลเฉลี่ยที่ต้องการ", "Average required flow"), "%", "75"], ["h0", L("หัวสถิตเทียบหัวที่พิกัด", "Static head share at rated point"), "%", "0"],
         ["hr", L("ชั่วโมงเดินต่อปี", "Running hours per year"), "h", "6000"], ["tar", L("ค่าไฟเฉลี่ย", "Energy price"), L("฿/kWh", "per kWh"), "4.5"], ["cost", L("ราคา VFD ติดตั้ง", "Installed VFD cost"), "", "180000"]],
       f: function (x) {
         var q = x.q / 100, h0 = x.h0 / 100;
         var pThr = x.kw * (0.55 + 0.45 * q);
         var nsp = Math.sqrt(h0 + (1 - h0) * q * q), pV = x.kw * (q * (h0 + (1 - h0) * q * q)) / 0.97 + x.kw * 0.02;
         var save = Math.max(0, pThr - pV), kwh = save * x.hr, money = kwh * x.tar;
-        return { rows: [[L("ความเร็วที่ต้องใช้ (ตามกราฟระบบ)", "Speed needed (system curve)"), n(nsp * 100, 1) + " %"], [L("กำลังเมื่อหรี่วาล์ว", "Power with throttling"), n(pThr, 1) + " kW"],
-          [L("กำลังเมื่อใช้ VFD (รวมสูญเสียไดรฟ์ ~3 %)", "Power with VFD (incl. ~3 % drive loss)"), n(pV, 1) + " kW"], [L("ลดลง", "Reduction"), "<b>" + n(save, 1) + " kW</b> (" + n(save / pThr * 100, 0) + " %)"],
+        return { rows: [[L("ความเร็วที่ต้องใช้ (ตามกราฟระบบ)", "Speed needed (system curve)"), n(nsp * 100, 1) + PC], [L("กำลังเมื่อหรี่วาล์ว", "Power with throttling"), n(pThr, 1) + " kW"],
+          [L("กำลังเมื่อใช้ VFD (รวมสูญเสียไดรฟ์ ~3 %)", "Power with VFD (incl. ~3% drive loss)"), n(pV, 1) + " kW"], [L("ลดลง", "Reduction"), "<b>" + n(save, 1) + " kW</b> (" + n(save / pThr * 100, 0) + PC + ")"],
           [L("พลังงานที่ประหยัดต่อปี", "Energy saved per year"), n(kwh, 0) + " kWh"], [L("เงินที่ประหยัดต่อปี", "Money saved per year"), n(money, 0)], [L("ระยะคืนทุน", "Payback"), money > 0 ? n(x.cost / money, 1) + L(" ปี", " years") : "—"]],
           note: L("กฎแอฟฟินิตี P ∝ n³ ใช้ได้ตรงเมื่อไม่มีหัวสถิต ระบบที่ต้องยกน้ำขึ้นที่สูงต้องใช้ความเร็วสูงกว่า จึงประหยัดน้อยลง — ใส่สัดส่วนหัวสถิตเพื่อดูผล",
             "The affinity law P ∝ n³ holds only without static head. Lifting systems need more speed and save less — enter the static-head share to see the effect.") };
@@ -137,7 +138,7 @@
         ["emin", L("หน่วยวิศวกรรมต่ำสุด", "Eng. min"), "", "0"], ["emax", L("หน่วยวิศวกรรมสูงสุด", "Eng. max"), "", "10"]],
       f: function (x) {
         var y = x.emin + (x.raw - x.rmin) * (x.emax - x.emin) / (x.rmax - x.rmin), ma = 4 + 16 * (x.raw - x.rmin) / (x.rmax - x.rmin);
-        return { rows: [[L("ค่าทางวิศวกรรม", "Engineering value"), "<b>" + n(y, 3) + "</b>"], [L("เทียบเป็นกระแส", "Equivalent current"), n(ma, 2) + " mA"], [L("เปอร์เซ็นต์ช่วง", "Percent of span"), n((x.raw - x.rmin) / (x.rmax - x.rmin) * 100, 1) + " %"],
+        return { rows: [[L("ค่าทางวิศวกรรม", "Engineering value"), "<b>" + n(y, 3) + "</b>"], [L("เทียบเป็นกระแส", "Equivalent current"), n(ma, 2) + " mA"], [L("เปอร์เซ็นต์ช่วง", "Percent of span"), n((x.raw - x.rmin) / (x.rmax - x.rmin) * 100, 1) + PC],
           [L("สถานะสาย", "Wire status"), ma < 3.6 ? ok(false, L("ต่ำกว่า 3.6 mA: สายขาด/ทรานสมิตเตอร์เสีย (NE 43)", "below 3.6 mA: wire break / failed transmitter (NE 43)")) : ma > 21 ? ok(false, L("เกิน 21 mA: ผิดปกติ", "above 21 mA: fault")) : ok(true, L("ปกติ", "normal"))]] };
       }
     },

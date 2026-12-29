@@ -1,23 +1,23 @@
 ---
-title: "History of thermodynamics and engines: from mine pumps to power stations and air conditioning"
+title: "History of Thermodynamics and Engines: From Steam to Air Conditioning"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/thermodynamics-engines/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of Newcomen's and Watt's steam engines, Carnot's theory, Joule's experiments, Clausius's second law and entropy, the Rankine cycle, the Otto and Diesel engines, Parsons' steam turbine and Carrier's air conditioning.
+> Newcomen's and Watt's steam engines, Carnot, Joule, Clausius and entropy, the Rankine cycle, Otto, Diesel, Parsons' steam turbine and air conditioning.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineering/thermodynamics-engines/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of thermodynamics and engines: from mine pumps to power stations and air conditioning
+# History of Thermodynamics and Engines: From Steam to Air Conditioning
 
-// History · History of Mechanical Engineering · 2/4
+// History of mechanical engineering · Part 2 of 4
 
 
-Thermodynamics is the one science born directly from machines. People built steam engines before they knew what heat was, and science then followed to explain why no engine can ever be 100 per cent efficient.
+Thermodynamics is the one science born directly from machines. People built steam engines before they knew what heat was, and science then followed to explain why no engine can ever be 100 percent efficient.
 
-Mechanical Engineering1. Mechanics & machines2. Thermodynamics & engines3. Fluid mechanics & flight4. Manufacturing & automation
+Mechanical Engineering1. Mechanics and machines2. Thermodynamics and engines3. Fluid mechanics and flight4. Manufacturing and automation
 
 ## Flooded mines
 
@@ -59,13 +59,13 @@ Carnot still believed heat was an indestructible fluid, which was wrong, but his
 
 ## Engines and turbines
 
-An internal combustion engine burns its fuel inside the cylinder, so it is much smaller and lighter than a steam engine. Otto built the four-stroke engine in 1876; Karl Benz put one in a tricycle and patented the motor car in 1886. Diesel wanted an engine as close to the Carnot cycle as possible, so he compressed air until it was hot enough to ignite the fuel unaided. Diesels became the prime movers of ships, lorries and standby generators.
+An internal combustion engine burns its fuel inside the cylinder, so it is much smaller and lighter than a steam engine. Otto built the four-stroke engine in 1876; Karl Benz put one in a tricycle and patented the automobile in 1886. Diesel wanted an engine as close to the Carnot cycle as possible, so he compressed air until it was hot enough to ignite the fuel unaided. Diesels became the prime movers of ships, trucks and standby generators.
 
 For power stations, a reciprocating piston is a poor match for a generator that wants fast, steady rotation. Parsons solved that with the multi-stage steam turbine in 1884, letting steam expand gradually through many rows of blades. Coal, nuclear and combined-cycle plants still use steam turbines on his principle, alongside gas turbines.
 
 ## Cooling: thermodynamics in reverse
 
-A refrigerator is a heat engine run backwards, using work to move heat from cold to hot. Jacob Perkins patented a vapour-compression refrigerator in 1834 and Carl von Linde made refrigeration an industry in the 1870s. Willis Carrier built an air-conditioning system that controlled both temperature and humidity in 1902. In a tropical country like Thailand, air conditioning is the largest electrical load in homes and buildings, and the place where mechanical and electrical engineers work together, from inverter compressors to solar PV.
+A refrigerator is a heat engine run backward, using work to move heat from cold to hot. Jacob Perkins patented a vapor-compression refrigerator in 1834 and Carl von Linde made refrigeration an industry in the 1870s. Willis Carrier built an air-conditioning system that controlled both temperature and humidity in 1902. In a tropical country like Thailand, air conditioning is the largest electrical load in homes and buildings, and the place where mechanical and electrical engineers work together, from inverter compressors to solar PV.
 
 ## Key people
 
@@ -75,7 +75,7 @@ Instrument maker to Glasgow University, given a Newcomen model to repair. He saw
 
 ### Sadi Carnot
 1796–1832 · France
-A young army engineer who published a single book at 28, asking how much work a heat engine can possibly produce. His answer: it depends only on the temperatures of the hot and cold reservoirs, not on the working substance. The book did not sell, and he died of cholera at 36 before anyone recognised its value.
+A young army engineer who published a single book at 28, asking how much work a heat engine can possibly produce. His answer: it depends only on the temperatures of the hot and cold reservoirs, not on the working substance. The book did not sell, and he died of cholera at 36 before anyone recognized its value.
 
 ### James Prescott Joule
 1818–1889 · England
@@ -87,11 +87,11 @@ Reconciled Carnot's work with Joule's conservation of energy by separating them 
 
 ### Rudolf Diesel
 1858–1913 · Germany
-A student of Carl von Linde who wanted an engine as close to the Carnot cycle as possible, so he compressed air until it was hot enough to ignite the fuel with no spark plug. The diesel engine is far more efficient than the petrol engine. He vanished from a cross-Channel ferry in 1913.
+A student of Carl von Linde who wanted an engine as close to the Carnot cycle as possible, so he compressed air until it was hot enough to ignite the fuel with no spark plug. The diesel engine is far more efficient than the gasoline engine. He vanished from a cross-Channel ferry in 1913.
 
 ### Willis Carrier
 1876–1950 · United States
-A young engineer asked to stop paper in a printing plant from swelling with humidity and spoiling colour registration. His 1902 system controlled both temperature and humidity, and the psychrometric chart he published in 1911 is still used to design air conditioning, the largest electrical load in Thai buildings.
+A young engineer asked to stop paper in a printing plant from swelling with humidity and spoiling color registration. His 1902 system controlled both temperature and humidity, and the psychrometric chart he published in 1911 is still used to design air conditioning, the largest electrical load in Thai buildings.
 
 ## Where this continues on the site
 
@@ -126,7 +126,7 @@ Willis Carrier, an American engineer, designed the first system controlling both
 
 - Ingels, M. Willis Haviland Carrier: Father of Air Conditioning. Country Life Press, 1952.
 
-← PreviousMechanics & machinesNext →Fluid mechanics & flight
+← PreviousMechanics and machinesNext →Fluid mechanics and flight
 
 ## Frequently asked questions
 

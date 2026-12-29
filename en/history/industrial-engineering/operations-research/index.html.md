@@ -1,18 +1,18 @@
 ---
-title: "History of operations research: the mathematics of the best decision"
+title: "History of Operations Research: The Mathematics of Decisions"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/operations-research/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of operations research: Erlang's queueing theory, the EOQ formula, wartime operational research teams, Kantorovich's and Dantzig's linear programming, the simplex method, Bellman's dynamic programming, CPM, PERT and Little's law.
+> Erlang's queueing theory, the EOQ formula, wartime research teams, Kantorovich, Dantzig and the simplex method, Bellman, CPM, PERT and Little's law.
 
 Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineering/operations-research/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of operations research: the mathematics of the best decision
+# History of Operations Research: The Mathematics of Decisions
 
-// History · History of Industrial Engineering · 2/4
+// History of industrial engineering · Part 2 of 4
 
 
 Operations research was born in war, when scientists were asked to get the most out of the radar, aircraft and convoys that already existed. After the war the same mathematics moved on to planning factories, airlines and supply chains.
@@ -23,7 +23,7 @@ Industrial Engineering1. Scientific management2. Operations research3. Quality c
 
 One of the first problems to use mathematics for management decisions again came from a telephone company. Erlang in Copenhagen had to decide how many circuits an exchange needed. Calls arrive at random: too few circuits and callers wait or are blocked, too many and capital is wasted. In 1909 he showed that call arrivals follow a Poisson distribution and found the probability that a call is blocked. Queueing theory, which grew from this, is now used for everything from supermarket checkouts to computer networks.
 
-In 1913 Ford Harris, an engineer at Westinghouse, asked how many parts to order at a time. Order few and you pay set-up costs often; order many and you pay to store them. The answer is the EOQ formula $Q^* = \sqrt{2DS/H}$, a minimisation by derivative that a first-year student can do.
+In 1913 Ford Harris, an engineer at Westinghouse, asked how many parts to order at a time. Order few and you pay setup costs often; order many and you pay to store them. The answer is the EOQ formula $Q^* = \sqrt{2DS/H}$, a minimization by derivative that a first-year student can do.
 
 ## Timeline
 
@@ -41,7 +41,7 @@ In 1913 Ford Harris, an engineer at Westinghouse, asked how many parts to order 
 
 - 1956Ford and Fulkerson give the maximum-flow algorithm for networks.
 
-- 1957–1958DuPont's critical path method (CPM) and the US Navy's PERT for the Polaris missile programme.
+- 1957–1958DuPont's critical path method (CPM) and the US Navy's PERT for the Polaris missile program.
 
 - 1961John Little proves Little's law, L = λW.
 
@@ -51,25 +51,25 @@ In 1913 Ford Harris, an engineer at Westinghouse, asked how many parts to order 
 
 ## War creates a new discipline
 
-By the late 1930s Britain had radar but did not know how to use it well within an air defence system. Scientists were sent to work with the forces to study real operations, hence operational research. During the war Blackett's team found several counter-intuitive results: large convoys were safer than small ones, because the perimeter escorts had to guard grew more slowly than the number of ships, and depth charges should be set shallower, because most submarines were caught just as they dived.
+By the late 1930s Britain had radar but did not know how to use it well within an air defense system. Scientists were sent to work with the forces to study real operations, hence operational research. During the war Blackett's team found several counter-intuitive results: large convoys were safer than small ones, because the perimeter escorts had to guard grew more slowly than the number of ships, and depth charges should be set shallower, because most submarines were caught just as they dived.
 
-After the war Dantzig, at the US Air Force, was given a resource allocation problem with hundreds of variables. He wrote it as maximising a linear function under linear constraints and devised the simplex method in 1947, which walks along the edges of the feasible region from corner to corner until it reaches the answer. It later emerged that Kantorovich in the Soviet Union had written about the same problem in 1939; neither knew of the other.
+After the war Dantzig, at the US Air Force, was given a resource allocation problem with hundreds of variables. He wrote it as maximizing a linear function under linear constraints and devised the simplex method in 1947, which walks along the edges of the feasible region from corner to corner until it reaches the answer. It later emerged that Kantorovich in the Soviet Union had written about the same problem in 1939; neither knew of the other.
 
 ## Projects, networks and multi-stage decisions
 
-The 1950s were when operations research branched fastest. Bellman created dynamic programming for multi-stage decisions; Ford and Fulkerson gave the maximum-flow method for networks; and in 1957–1958 two project-planning methods appeared at once. DuPont used CPM to plan chemical plant shutdowns, and the US Navy used PERT on the Polaris missile programme with its thousands of contractors. Civil and electrical engineers managing construction projects use the same critical path today.
+The 1950s were when operations research branched fastest. Bellman created dynamic programming for multi-stage decisions; Ford and Fulkerson gave the maximum-flow method for networks; and in 1957–1958 two project-planning methods appeared at once. DuPont used CPM to plan chemical plant shutdowns, and the US Navy used PERT on the Polaris missile program with its thousands of contractors. Civil and electrical engineers managing construction projects use the same critical path today.
 
-In 1961 John Little proved that the average number in a system equals the arrival rate times the average time in the system, $L = \lambda W$, which holds for almost any system, from production lines to computer jobs. Karmarkar's interior-point method of 1984 made problems with millions of variables solvable; airlines and logistics firms use it daily, and it is a close relative of the optimisation methods used to train AI models.
+In 1961 John Little proved that the average number in a system equals the arrival rate times the average time in the system, $L = \lambda W$, which holds for almost any system, from production lines to computer jobs. Karmarkar's interior-point method of 1984 made problems with millions of variables solvable; airlines and logistics firms use it daily, and it is a close relative of the optimization methods used to train AI models.
 
 ## Key people
 
 ### Agner Krarup Erlang
 1878–1929 · Denmark
-An engineer with the Copenhagen Telephone Company who had to work out how many circuits an exchange needed so that callers did not wait too long. He modelled randomly arriving calls with probability theory. His formulas still size call centres and networks, and the unit of traffic, the erlang, is named after him.
+An engineer with the Copenhagen Telephone Company who had to work out how many circuits an exchange needed so that callers did not wait too long. He modeled randomly arriving calls with probability theory. His formulas still size call centers and networks, and the unit of traffic, the erlang, is named after him.
 
 ### Patrick Blackett
 1897–1974 · England
-A physicist and later Nobel laureate who led a team of physicists, physiologists and mathematicians, known as Blackett's Circus, analysing combat data to get the most out of existing resources, such as the depth setting of depth charges and the best size for convoys.
+A physicist and later Nobel laureate who led a team of physicists, physiologists and mathematicians, known as Blackett's Circus, analyzing combat data to get the most out of existing resources, such as the depth setting of depth charges and the best size for convoys.
 
 ### George Dantzig
 1914–2005 · United States
@@ -96,7 +96,7 @@ A RAND mathematician who invented dynamic programming, breaking multi-stage deci
 ## Frequently asked questions
 
 When did operations research begin?
-As a discipline, in Britain from the late 1930s through the Second World War, when scientific teams were asked to analyse radar use and military operations. Pioneering work such as Erlang's queueing theory (1909) and the EOQ formula (1913) came earlier.
+As a discipline, in Britain from the late 1930s through the Second World War, when scientific teams were asked to analyze radar use and military operations. Pioneering work such as Erlang's queueing theory (1909) and the EOQ formula (1913) came earlier.
 
 Who invented linear programming?
 Leonid Kantorovich in the Soviet Union wrote it down in 1939, and George Dantzig in the United States developed it independently, with the simplex method, in 1947, which made linear programming widely usable.
@@ -121,7 +121,7 @@ CPM (DuPont, 1957) uses a single duration per activity and focuses on trading ti
 ## Frequently asked questions
 
 **When did operations research begin?**
-As a discipline, in Britain from the late 1930s through the Second World War, when scientific teams were asked to analyse radar use and military operations. Pioneering work such as Erlang's queueing theory (1909) and the EOQ formula (1913) came earlier.
+As a discipline, in Britain from the late 1930s through the Second World War, when scientific teams were asked to analyze radar use and military operations. Pioneering work such as Erlang's queueing theory (1909) and the EOQ formula (1913) came earlier.
 
 **Who invented linear programming?**
 Leonid Kantorovich in the Soviet Union wrote it down in 1939, and George Dantzig in the United States developed it independently, with the simplex method, in 1947, which made linear programming widely usable.

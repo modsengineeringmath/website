@@ -1,18 +1,18 @@
 ---
-title: "3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through"
+title: "3D Vectors and Coordinate Systems for Electromagnetics"
 url: https://modsengineeringmath.com/en/learn/electromagnetics/vectors-3d-em/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A slow, visual explanation of the 3D vectors used in Physics 2 and engineering electromagnetics: source point r′ and field point r, the distance vector R = r − r′ and its unit vector, what dot and cross do in field integrals, Cartesian, cylindrical (ρ, φ, z) and spherical (r, θ, φ) coordinates, unit vectors that change with position, the elements dl, dS and dV = ρ dρ dφ dz = r² sin θ dr dθ dφ, and a five-step recipe for setting up any field integral, with 3D labs you can rotate.
+> A visual guide to 3D vectors for electromagnetics: source and field points, unit vectors, cylindrical and spherical coordinates, dl, dS and dV, with labs.
 
 Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/vectors-3d-em/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
+# 3D Vectors and Coordinate Systems for Electromagnetics
 
-// Electromagnetics through integrals · 3D vectors
+// Lesson · Electromagnetics
 
 
 Ask students what confuses them most in electromagnetics and the answer is rarely Maxwell's equations. It is the first few lines of every problem: $\mathbf R = \mathbf r - \mathbf r'$, $\hat{\mathbf R}$, $\mathbf a_\rho$, $\rho\,d\phi$, which most books pass over in a sentence. This page has one job: make those symbols readable and visible, with labs you can turn around in 3D, and finish with a five-step recipe that sets up any field integral.
@@ -83,7 +83,7 @@ $$\mathbf E = 0.9173\cdot\tfrac17(2, -3, 6) = (0.262,\ -0.393,\ 0.786)\ \mathrm{
 
 $\mathbf E \approx 0.262\,\mathbf a_x - 0.393\,\mathbf a_y + 0.786\,\mathbf a_z$ N/C · check: $\sqrt{0.262^2 + 0.393^2 + 0.786^2} = 0.917$ ✓
 
-Subtract the wrong way round and you get $\mathbf r' - \mathbf r$, which points the other way: the field of a positive charge would point into it, which is wrong. Memory aid: R is born at the source and ends at the point you asked about, like light travelling from a lamp to your eye.
+Subtract in the wrong order, and you get $\mathbf r' - \mathbf r$, which points the other way: the field of a positive charge would point into it, which is wrong. Memory aid: R is born at the source and ends at the point you asked about, like light traveling from a lamp to your eye.
 
 ## 3D lab: move the charge and the point P, watch R change
 
@@ -155,7 +155,7 @@ Example V-3 · why you convert to x, y, z first
 
 $$\int_0^{2\pi}\big(\cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y\big)d\phi = \big[\sin\phi\big]_0^{2\pi}\mathbf a_x + \big[-\cos\phi\big]_0^{2\pi}\mathbf a_y = \mathbf 0$$
 
-$\mathbf 0$ · arrows pointing outward all round the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part
+$\mathbf 0$ · arrows pointing outward all around the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part
 
 See it in the lab: choose cylindrical coordinates and drag the angle φ. The arrows $\mathbf a_\rho$ (blue) and $\mathbf a_\phi$ (green) turn with the point P, yet stay perpendicular to each other everywhere, while $\mathbf a_z$ never moves.
 
@@ -219,7 +219,7 @@ $Q = \tfrac{4\pi}{9}\rho_0R^3$ · one third of the constant-density case (the av
 
 This is what electromagnetics textbooks do every time, even when they do not number the steps. Follow it and the field of a ring, a disk, a loop or a straight wire all look the same on paper.
 
-- Draw and place the axes for maximum symmetry, for example a ring in the xy plane centred at O, with the axis through the point you are asked about
+- Draw and place the axes for maximum symmetry, for example a ring in the xy plane centered at O, with the axis through the point you are asked about
 
 - Write r for the field point and r′ for a general piece in Cartesian components; the general piece contains the integration variable (x′, φ′, z′)
 
@@ -311,14 +311,14 @@ Why does dV in spherical coordinates contain r² sin θ?
 Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
 
 Why can't I pull a_ρ out of an integral?
-Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
+Because $\mathbf a_\rho$ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components $\mathbf a_x, \mathbf a_y, \mathbf a_z$, which point the same way everywhere.
 
 Which coordinate system should I use?
 Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
 
 ## Frequently asked questions
@@ -333,7 +333,7 @@ Always from the source to the field point, because r′ + R = r. Its length is t
 Because the small volume has edges dr, r dθ and r sin θ dφ. The second and third are arc lengths (radius times angle), and the circle around the z axis at angle θ has radius r sin θ. Multiplying the three edges gives r² sin θ dr dθ dφ.
 
 **Why can't I pull a_ρ out of an integral?**
-Because a_ρ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components a_x, a_y, a_z, which point the same way everywhere.
+Because $\mathbf a_\rho$ is not constant. Its direction depends on the angle φ of each point: at φ = 0 it points along +x, at φ = 180° along −x. Before integrating a vector, write it in Cartesian components $\mathbf a_x, \mathbf a_y, \mathbf a_z$, which point the same way everywhere.
 
 **Which coordinate system should I use?**
 Use the one that matches the shape. Boxes and sheets use Cartesian coordinates; wires, coaxial cables, solenoids and anything symmetric about an axis use cylindrical; point charges, spheres and shells use spherical. The right choice makes the limits of the integral constants.

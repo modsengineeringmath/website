@@ -1,30 +1,30 @@
 ---
-title: "Programming & AI Articles for Engineering Students and Engineers"
+title: "Articles on Programming and AI for Engineers"
 url: https://modsengineeringmath.com/en/blog/category/programming-ai/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Articles on programming for engineering students and engineers in the AI era: start with Python, master the core concepts, give AI clear instructions and verify its code with engineering knowledge.
+> Programming for engineering students in the AI era: why to start with Python, the core concepts to learn, and how to check the code that AI writes for you.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/category/programming-ai/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Programming & AI Articles for Engineering Students and Engineers
+# Articles on Programming and AI for Engineers
 
 // Article category · 1 article
 
 
-Now that AI can write code in any language, the skills that still matter are thinking in steps, reading code and checking results against engineering knowledge. This category starts with Python and connects it to circuits, numerical computing and PLCs.
+AI can write code in any language, but thinking in steps, reading code and checking the result against engineering knowledge still matter. Start with Python and connect it to circuits, numerical computing and PLCs.
 
-✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
+✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
 
-## All articles in Programming & AI
+## All articles in Programming and AI
 
 Python · AI
-Learning to Program in the AI Era: Why Start with Python
-AI writes code in any language, but if you cannot read code you cannot tell whether it is right. Why Python is the best first language, six core…
-25 Oct 2026Read the article →
+Learning to Program in the AI Era: Start With Python
+AI can write code, but you still need to read it. Why Python is the best first language, six core concepts to learn and a four-week plan to start…
+Oct 25, 2026Read the article →
 
 // Keep reading
 

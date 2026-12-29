@@ -1,18 +1,18 @@
 ---
-title: "Motor Control with a PLC: DOL, Reversing, Star–Delta, I/O Lists, Wiring, Hard-Wired Interlocks and Contactor Feedback Monitoring"
+title: "Motor Control With a PLC: DOL, Reversing and Star–Delta"
 url: https://modsengineeringmath.com/learn/en/plc/plc-motor-control/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Convert contactor circuits into PLC programs correctly and safely: what must stay in hardware (emergency stop, overload, K2/K3 interlocks), I/O lists, wiring the PLC to contactor coils, ladder and Structured Text for DOL, reversing and star–delta with a dead time, detecting welded contactors with feedback contacts, and a simulator to try it.
+> Convert contactor circuits to PLC programs safely: I/O lists, wiring, hard-wired interlocks, DOL, reversing and star–delta code, and contactor feedback.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-motor-control/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Motor Control with a PLC: DOL, Reversing, Star–Delta, I/O Lists, Wiring, Hard-Wired Interlocks and Contactor Feedback Monitoring
+# Motor Control With a PLC: DOL, Reversing and Star–Delta
 
-// PLC · Chapter 6 · Motor Control with a PLC
+// PLC automation · Chapter 6
 
 
 Moving the logic from a relay panel into a PLC gains flexibility, status display and fault detection — but the safety of the original circuit must not be lost. This page draws a clear line between what lives in software and what must stay in hardware, and gives working programs for all three motor circuits.
@@ -27,7 +27,7 @@ In 30 seconds
 
 - Star–delta: Y first → K1 → time elapsed → Y drops out → dead time → Δ
 
-## Dividing the jobs: hardware vs software Basic
+## Dividing the jobs: hardware vs. software Basic
 
 | Function | Where | Why |
 
@@ -104,7 +104,7 @@ Example M-1
 
 ### Test the sequence in the simulator and answer the questions
 
-- Press START: record the order in which Q0.1 (Y) and Q0.0 (K1) turn on — why must Q0.1 come on first? (So the star point is made before the windings are energised.)
+- Press START: record the order in which Q0.1 (Y) and Q0.0 (K1) turn on — why must Q0.1 come on first? (So the star point is made before the windings are energized.)
 
 - Watch the ET bars of T1 and T2: how long is Q0.1 off while Q0.2 is not yet on? (80 ms = the PT of T2.)
 
@@ -120,7 +120,7 @@ Technically yes, but good practice is to put 95-96 in series with the contactor 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

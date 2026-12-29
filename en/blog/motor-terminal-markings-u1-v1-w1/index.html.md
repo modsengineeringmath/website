@@ -1,21 +1,21 @@
 ---
-title: "Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads"
+title: "U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained"
 url: https://modsengineeringmath.com/en/blog/motor-terminal-markings-u1-v1-w1/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours, reversing, single-phase U1 U2 Z1 Z2 and finding leads.
+> What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/motor-terminal-markings-u1-v1-w1/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
+# U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
 
 // Article · 3-phase motors
 
 
-Open the terminal box of a 3-phase motor and you find six terminals: U1 V1 W1 U2 V2 W2. The names are not arbitrary. They tell you which winding sits between which terminals and which end is the start. This article covers what they mean, how to place the links for star and delta, wire colours, reversing, single-phase motors, and how to identify leads when the markers have fallen off.
+Open the terminal box of a 3-phase motor, and you find six terminals: U1 V1 W1 U2 V2 W2. The names are not arbitrary. They tell you which winding sits between which terminals and which end is the start. This article covers what they mean, how to place the links for star and delta, wire colors, reversing, single-phase motors, and how to identify leads when the markers have fallen off.
 
 In 30 seconds
 
@@ -61,17 +61,17 @@ The supply goes to U1 V1 W1 in both cases; only the direction of the links chang
 
 | Use when the nameplate reads (on a 400 V supply) | 230/400 V | 400/690 V |
 
-The delta pairs U1–W2, V1–U2, W1–V2 connect the start of each winding to the end of the previous one, going round U → V → W → U. The memory trick and the nameplate rule are in 3-Phase Motor Delta Connection.
+The delta pairs U1–W2, V1–U2, W1–V2 connect the start of each winding to the end of the previous one, going around U → V → W → U. The memory trick and the nameplate rule are in 3-Phase Motor Delta Connection.
 
-## Wire colours: motor leads and supply conductors
+## Wire colors: motor leads and supply conductors
 
-- Motor leads have no standard colour. IEC 60034-8 specifies letters and numbers, not colours. Many manufacturers use one colour for all leads and print the marking on a sleeve; others use colours that differ from brand to brand. Go by the printed marking and the diagram inside the terminal-box lid.
+- Motor leads have no standard color. IEC 60034-8 specifies letters and numbers, not colors. Many manufacturers use one color for all leads and print the marking on a sleeve; others use colors that differ from brand to brand. Go by the printed marking and the diagram inside the terminal-box lid.
 
-- Supply conductors to IEC 60445 (and Thai standard TIS 11-2553): L1 brown · L2 black · L3 grey · N blue · PE green-yellow.
+- Supply conductors to IEC 60445 (and Thai standard TIS 11-2553): L1 brown · L2 black · L3 gray · N blue · PE green-yellow.
 
-- Wiring brown → U1, black → V1, grey → W1 makes inspection easy, but colour does not guarantee phase sequence. Older installations may use older colour codes. Confirm with a phase-sequence meter or a short test run.
+- Wiring brown → U1, black → V1, gray → W1 makes inspection easy, but color does not guarantee phase sequence. Older installations may use older color codes. Confirm with a phase-sequence meter or a short test run.
 
-- Always connect PE to the earth terminal ⏚ in the terminal box, whether the motor is in star or delta.
+- Always connect PE to the ground terminal ⏚ in the terminal box, whether the motor is in star or delta.
 
 ## Direction of rotation and reversing
 
@@ -91,7 +91,7 @@ Some small motors are connected in star or delta internally and bring out only t
 
 Single-phase induction motors use different markings. In IEC 60034-8 the main winding is U1–U2 and the auxiliary winding is Z1–Z2, which is in series with the capacitor. To reverse the motor, swap Z1 and Z2 of the auxiliary winding relative to the main winding, following the diagram for that model.
 
-To run a 3-phase motor from a single-phase supply, the proper method is a VFD with single-phase input and 3-phase 230 V output, with a 230/400 V motor connected in delta. Connecting a capacitor directly to a 3-phase motor also works, but the output drops considerably and the capacitor has to suit the load.
+To run a 3-phase motor from a single-phase supply, the proper method is a VFD with single-phase input and 3-phase 230 V output, with a 230/400 V motor connected in delta. Connecting a capacitor directly to a 3-phase motor also works, but the output drops considerably, and the capacitor has to suit the load.
 
 ## Markers lost: how to identify the leads
 
@@ -99,17 +99,17 @@ To run a 3-phase motor from a single-phase supply, the proper method is a VFD wi
 
 - Find start and end. An ohmmeter cannot tell you this. You need a polarity test, for example pulsing a low DC voltage into one winding and watching the meter deflection on another, following the manufacturer's or rewinder's procedure.
 
-- Test the insulation with an insulation-resistance tester between each winding and the frame, and between windings, before energising.
+- Test the insulation with an insulation-resistance tester between each winding and the frame, and between windings, before energizing.
 
-If one winding is reversed in a delta connection, the voltages round the delta no longer cancel and a very large circulating current flows even with no load. If in doubt, have a motor rewinder check it.
+If one winding is reversed in a delta connection, the voltages around the delta no longer cancel and a very large circulating current flows even with no load. If in doubt, have a motor rewinder check it.
 
-## Checks before energising
+## Checks before energizing
 
 - The nameplate voltage matches the connection (the Δ figure must equal the supply line voltage to use delta)
 
-- All three links fitted (delta) or the bottom row fully joined (star), with nuts tightened
+- All three links in place (delta) or the bottom row fully joined (star), with nuts tightened
 
-- Earth connected, terminal-box lid closed and sealed
+- Ground connected, terminal-box lid closed and sealed
 
 - Overload set to the nameplate current for the voltage in use
 
@@ -138,8 +138,8 @@ Connect L1 L2 L3 to U1 V1 W1 and place horizontal links joining the bottom row W
 How do I wire a motor in delta at the terminal box?
 Connect L1 L2 L3 to U1 V1 W1 and place three vertical links, giving U1–W2, V1–U2 and W1–V2.
 
-What colour are the U1 V1 W1 wires?
-IEC 60034-8 does not specify colours for the motor leads; follow the printed markings and the diagram inside the terminal-box lid. Supply conductors to IEC 60445 are L1 brown, L2 black, L3 grey, N blue and PE green-yellow.
+What color are the U1 V1 W1 wires?
+IEC 60034-8 does not specify colors for the motor leads; follow the printed markings and the diagram inside the terminal-box lid. Supply conductors to IEC 60445 are L1 brown, L2 black, L3 gray, N blue and PE green-yellow.
 
 How do I reverse a 3-phase motor?
 Swap any two of the three supply lines, for example L1 and L2. Do not change the links inside the terminal box.
@@ -147,21 +147,21 @@ Swap any two of the three supply lines, for example L1 and L2. Do not change the
 ## More articles worth reading
 
 Motors · research
-How Many Seconds Should a Star–Delta Timer Be Set To? Numerical Experiments on a Squirrel-Cage Induction Motor: Changeover Time, Dead Time, Current and Energy
-How many seconds for a star–delta timer? Research simulating a 7.5 kW squirrel-cage motor: t = c·τm, a c table by load, dead time, KM3 phase order,…
-19 Oct 2026Read the article →
+Star–Delta Timer Setting: How Many Seconds?
+How many seconds should a star–delta timer run? Simulations of a 7.5 kW motor give the rule t = c·τm, with a table by load, dead time and surge…
+Oct 19, 2026Read the article →
 
 3-phase motors
-3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate
-What U1 V1 W1 U2 V2 W2 mean on a 3-phase motor (IEC 60034-8), which wire colours go where, and how to link U1-W2, V1-U2, W1-V2 for delta, with line…
-17 Oct 2026Read the article →
+3-Phase Motor Delta Connection: U1–W2, V1–U2, W1–V2
+How to wire a 3-phase motor in delta: what U1, V1, W1, U2, V2 and W2 mean, where each link and supply wire goes, and how to check the nameplate first.
+Oct 17, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
-All 6 articles in Power Systems & Motors → · All articles
+All 6 articles in Power systems and motors → · All articles
 
 ## Frequently asked questions
 
@@ -174,8 +174,8 @@ Connect L1 L2 L3 to U1 V1 W1 and place horizontal links joining the bottom row W
 **How do I wire a motor in delta at the terminal box?**
 Connect L1 L2 L3 to U1 V1 W1 and place three vertical links, giving U1–W2, V1–U2 and W1–V2.
 
-**What colour are the U1 V1 W1 wires?**
-IEC 60034-8 does not specify colours for the motor leads; follow the printed markings and the diagram inside the terminal-box lid. Supply conductors to IEC 60445 are L1 brown, L2 black, L3 grey, N blue and PE green-yellow.
+**What color are the U1 V1 W1 wires?**
+IEC 60034-8 does not specify colors for the motor leads; follow the printed markings and the diagram inside the terminal-box lid. Supply conductors to IEC 60445 are L1 brown, L2 black, L3 gray, N blue and PE green-yellow.
 
 **How do I reverse a 3-phase motor?**
 Swap any two of the three supply lines, for example L1 and L2. Do not change the links inside the terminal box.

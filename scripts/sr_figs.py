@@ -316,7 +316,7 @@ def rearrange(lang):
 # --------------------------------------------------------------------------- 26.5 power series
 @fig("sr-interval", "sr-interval-en")
 def interval(lang):
-    c = S(440, 120, T("Interval of convergence: centre a, radius R", "ช่วงการลู่เข้า: จุดศูนย์กลาง a รัศมี R", lang))
+    c = S(440, 120, T("Interval of convergence: center a, radius R", "ช่วงการลู่เข้า: จุดศูนย์กลาง a รัศมี R", lang))
     y = 58
     c.line(14, y, 426, y, "mf-ax")
     a, R = 220, 130
@@ -336,7 +336,7 @@ def interval(lang):
 
 @fig("sr-disc", "sr-disc-en")
 def disc(lang):
-    c = S(400, 300, T("Disc of convergence of 1/(1+z²) about 0 stops at the poles ±i", "ดิสก์การลู่เข้าของ 1/(1+z²) รอบ 0 หยุดที่โพล ±i", lang))
+    c = S(400, 300, T("Disk of convergence of 1/(1+z²) about 0 stops at the poles ±i", "ดิสก์การลู่เข้าของ 1/(1+z²) รอบ 0 หยุดที่โพล ±i", lang))
     cx, cy, sc = 200, 150, 95
     c.add(f'<rect class="mf-bg" x="10" y="10" width="380" height="280" rx="8"/>')
     c.line(20, cy, 380, cy, "mf-ax")
@@ -409,7 +409,7 @@ def annulus(lang):
 
 @fig("sr-singular", "sr-singular-en")
 def singular(lang):
-    c = S(440, 200, T("Behaviour near three kinds of isolated singularity", "พฤติกรรมใกล้จุดเอกฐานโดดเดี่ยวสามชนิด", lang))
+    c = S(440, 200, T("Behavior near three kinds of isolated singularity", "พฤติกรรมใกล้จุดเอกฐานโดดเดี่ยวสามชนิด", lang))
     specs = [
         (T("removable: sin x / x", "ถอดได้: sin x / x", lang), lambda x: math.sin(x) / x, (-0.5, 1.6)),
         (T("pole: 1/x²", "โพล: 1/x²", lang), lambda x: 1 / (x * x), (-0.5, 9)),

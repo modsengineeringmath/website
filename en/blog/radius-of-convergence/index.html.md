@@ -1,21 +1,21 @@
 ---
-title: "How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason"
+title: "How to Find the Radius of Convergence: 3 Methods"
 url: https://modsengineeringmath.com/en/blog/radius-of-convergence/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Three ways to find the radius of convergence of a power series (ratio test, root test, nearest complex singularity), plus the endpoint checks for the interval of convergence, with examples.
+> Three ways to find the radius of convergence of a power series: the ratio test, the root test and the nearest singularity, plus how to check the endpoints.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/radius-of-convergence/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
+# How to Find the Radius of Convergence: 3 Methods
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-A power series is like a polynomial that never ends; it represents a function only on an interval around its centre. Half the width of that interval is the radius of convergence R. This article teaches three ways to find R, the endpoint checks where exams award the marks, and the explanation textbooks rarely give: why R has exactly the value it has.
+A power series is like a polynomial that never ends; it represents a function only on an interval around its center. Half the width of that interval is the radius of convergence R. This article teaches three ways to find R, the endpoint checks where exams award the points, and the explanation textbooks rarely give: why R has exactly the value it has.
 
 In 30 seconds
 
@@ -71,9 +71,9 @@ $(-e, e)$ — the ratio method is much messier here
 
 ## Method 3: look from the complex plane (understand why)
 
-Consider $\dfrac{1}{1+x^2} = 1 - x^2 + x^4 - \cdots$. On the real line the function is smooth everywhere and never blows up, yet the series converges only for $|x| < 1$. Why? Because a power series converges on a disc in the complex plane, and the disc grows until it hits the first singularity, which for $\tfrac{1}{1+z^2}$ sits at $z = \pm i$, exactly one unit from the centre.
+Consider $\dfrac{1}{1+x^2} = 1 - x^2 + x^4 - \cdots$. On the real line the function is smooth everywhere and never blows up, yet the series converges only for $|x| < 1$. Why? Because a power series converges on a disk in the complex plane, and the disk grows until it hits the first singularity, which for $\tfrac{1}{1+z^2}$ sits at $z = \pm i$, exactly one unit from the center.
 
-The disc of convergence of 1/(1+z²) about 0 hits the poles ±i at distance 1; what we see on the real axis is the slice (−1, 1).
+The disk of convergence of 1/(1+z²) about 0 hits the poles ±i at distance 1; what we see on the real axis is the slice (−1, 1).
 
 Example 4 · no coefficients needed
 
@@ -95,15 +95,15 @@ This method is an excellent check on Methods 1–2, and it explains why $\tan x$
 
 - If it has the form $\sum\tfrac{1}{n^p}$, use the p-series result · if the signs alternate, use Leibniz (and test the absolute values if the question asks how it converges).
 
-- Write the interval with the right brackets: ( ) excludes, [ ] includes.
+- Write the interval with the right symbols: ( ) excludes the endpoint, [ ] includes it.
 
-Keep these standard examples for comparison: $\sum x^n$ gives $(-1, 1)$ · $\sum\tfrac{x^n}{n}$ gives $[-1, 1)$ · $\sum\tfrac{x^n}{n^2}$ gives $[-1, 1]$ — the same radius, but all three endpoint behaviours differ.
+Keep these standard examples for comparison: $\sum x^n$ gives $(-1, 1)$ · $\sum\tfrac{x^n}{n}$ gives $[-1, 1)$ · $\sum\tfrac{x^n}{n^2}$ gives $[-1, 1]$ — the same radius, but all three endpoint behaviors differ.
 
 ## Keep learning
 
 - Article: Taylor series, the power series of a function
 
-- Article: Laurent series, when the centre is a singularity
+- Article: Laurent series, when the center is a singularity
 
 - Article: how to choose a convergence test, for the endpoints
 
@@ -125,22 +125,22 @@ Yes, if you know the function the series represents: the radius about a equals t
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
-Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root,…
-24 Oct 2026Read the article →
+Sequences and series
+How to Choose a Convergence Test: 8-Step Flowchart
+Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
+Oct 24, 2026Read the article →
 
-Sequences & series
-What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
-Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to…
-24 Oct 2026Read the article →
+Sequences and series
+Laurent Series vs. Taylor Series, Explained With Pictures
+How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step…
+Oct 24, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 

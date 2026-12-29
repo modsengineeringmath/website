@@ -1,21 +1,21 @@
 ---
-title: "Laplace Transform Calculator with Step-by-Step Working and a Built-in Check"
+title: "Laplace Transform Calculator With Steps"
 url: https://modsengineeringmath.com/en/tools/laplace-transform-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Find the Laplace transform F(s) of f(t) online, free. Handles tⁿ, e^{at}, sin, cos, sinh, cosh, the unit step u(t−a), the impulse δ(t−a) and their products. Shows the table working, poles and region of convergence, and checks every answer by numerical integration.
+> Find F(s) from f(t) with the steps shown, plus the poles and the region of convergence. Handles unit steps, impulses, exponentials, sines and products.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/laplace-transform-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Laplace Transform Calculator with Step-by-Step Working and a Built-in Check
+# Laplace Transform Calculator With Steps
 
-// Tool · Laplace Transform Calculator
+// Free online calculator
 
 
-Type a time-domain function $f(t)$ and get $F(s)$ with the working: $f(t)$ written as standard terms, each term transformed from the table, then combined into one fraction. Every answer is compared with the definition $\int_0^\infty f(t)e^{-st}\,dt$ by numerical integration before it is shown.
+Type a time-domain function $f(t)$ and get $F(s)$ with the steps: $f(t)$ written as standard terms, each term transformed from the table, then combined into one fraction. Every answer is compared with the definition $\int_0^\infty f(t)e^{-st}\,dt$ by numerical integration before it is shown.
 
 ## Calculator
 
@@ -107,7 +107,7 @@ Integral calculator
 Area calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

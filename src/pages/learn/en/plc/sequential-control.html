@@ -1,8 +1,8 @@
 <!--meta
 {
-  "title": "Sequential Control with a PLC: State Machines, SFC, GRAFCET, Traffic Lights, Batch Mixing Tank, SET/RESET, CASE | Ajarn Mod",
-  "h1": "Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank",
-  "description": "Design sequential PLC programs systematically: state diagrams, steps and transitions per SFC/GRAFCET (IEC 60848), writing them as ladder with SET/RESET and as Structured Text with CASE, worked examples of a two-direction traffic light, a batch mixing tank and automatic tank filling, auto/manual modes, emergency stop, homing, and diagnosing which step a machine is stuck in, with a simulator.",
+  "title": "Sequential Control With a PLC: State Machines and SFC | Mod's Engineering Math",
+  "h1": "Sequential Control With a PLC: State Machines and SFC",
+  "description": "Design sequential PLC programs with state diagrams and SFC, then code them in ladder or Structured Text: traffic lights, batch mixing and tank filling.",
   "lesson": "en/plc",
   "sub": "sequential-control",
   "nav": "plc",
@@ -13,7 +13,7 @@
   "about": ["Finite-state machine", "Sequential function chart", "GRAFCET", "Batch processing"],
   "scripts": ["/assets/lesson.js", "/assets/plc-sim.js"],
   "faq": [
-    {"q": "Why do sequential programs built from many layers of self-holding circuits tend to be buggy?", "a": "Because the machine's state is spread over many bits with no rule forcing exactly one of them to be active, so two steps can run at once or none at all. The state-machine approach keeps the state in a single variable (or in step bits that are SET/RESET in disciplined pairs), so exactly one step is always active and you know immediately where the machine is stuck."},
+    {"q": "Why do sequential programs built from many layers of self-holding circuits tend to be buggy?", "a": "Because the machine's state is spread over many bits with no rule forcing exactly one of them to be active, so two steps can run at once or none at all. The state-machine approach keeps the state in a single variable (or in step bits that are SET/RESET in disciplined pairs), so exactly one step is always active, and you know immediately where the machine is stuck."},
     {"q": "Should outputs be written inside each step or at the end of the program?", "a": "It is better for the sequence section to compute only the “current step”, with a separate output section at the end of the program that writes each output once as an OR of the steps that need it, e.g. Pump = Step1 OR Step4. This prevents duplicate coils and lets you add manual-mode or emergency-stop conditions in one place."}
   ]
 }
@@ -22,13 +22,13 @@
   <aside class="lesson-side"><!--toc--></aside>
   <article class="lesson int-page la-page cs-page mc" id="mcArticle">
     <header>
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/learn/en/">Lessons</a></li><li><a href="/learn/en/plc/">PLC Automation</a></li><li>Sequential Control</li></ol>
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/learn/en/">Lessons</a></li><li><a href="/learn/en/plc/">PLC automation</a></li><li>Sequential control</li></ol>
       <!--lang-switch-->
       <!--series-nav-->
-      <p class="eyebrow">// PLC · Chapter 7 · Sequential Control</p>
-      <h1>Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank</h1>
+      <p class="eyebrow">// PLC automation · Chapter 7</p>
+      <h1>Sequential Control With a PLC: State Machines and SFC</h1>
       <p class="lede">Most machines run as a sequence: wait → fill → mix → drain → wait. Writing a sequence with nested self-holding circuits works for small jobs but becomes a tangle as the machine grows. The engineer's method is to think of it as a <b>state machine</b> first, then translate it into any language.</p>
-      <div class="lesson-meta"><span>By <a href="/about/">Ajarn Mod</a></span><span>Updated <!--updated--></span></div>
+      <div class="lesson-meta"><span>By <a href="/en/about/">Teerawut Savangboon</a></span><span>Updated <!--updated--></span></div>
       <div class="tldr">
         <b>In 30 seconds</b>
         <ul>
@@ -86,12 +86,12 @@ V1 = X1 · V2 = X2 · M1 = X3 · V3 = X4</pre>
 <span class="k">END_CASE</span>
 TMix(IN := Step = 30, PT := T#60S);
 V1 := Step = 10;  V2 := Step = 20;  M1 := Step = 30;  V3 := Step = 40;</pre>
-    <p class="mc-note">Step numbers go up in tens so new steps can be inserted later without renumbering the whole program. Show <code>Step</code> on the HMI and the technician knows at once what the machine is waiting for.</p>
+    <p class="mc-note">Step numbers go up in tens so that new steps can be inserted later without renumbering the whole program. Show <code>Step</code> on the HMI and the technician knows at once what the machine is waiting for.</p>
     </section>
 
     <section class="tsec" aria-labelledby="tank">
     <h2 id="tank">Example: automatic tank filling (with a simulated plant)</h2>
-    <p>Press START: the system fills until LH, stops, and refills when the level falls below LL. Open the tap (I0.4) to draw water. Watch pump Q0.0 being SET/RESET by the level switches — this is the same two-level circuit as the <a href="/learn/en/motor-control/applied-circuits/#pump">float-switch pump</a>, but written in the program.</p>
+    <p>Press START: the system fills until LH, stops, and refills when the level falls below LL. Open the outlet valve (I0.4) to draw water. Watch pump Q0.0 being SET/RESET by the level switches — this is the same two-level circuit as the <a href="/learn/en/motor-control/applied-circuits/#pump">float-switch pump</a>, but written in the program.</p>
     <div class="plc-sim" data-preset="tank"><noscript>JavaScript is required</noscript></div>
     </section>
 
@@ -108,7 +108,7 @@ V1 := Step = 10;  V2 := Step = 20;  M1 := Step = 30;  V3 := Step = 40;</pre>
     <!--faq-->
     <div class="author">
       <div class="avatar" aria-hidden="true"><span>Mod</span></div>
-      <p><b>Ajarn Mod · Teerawut Savangboon</b><br>Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · <a href="/about/">Profile</a></p>
+      <p><b>Teerawut Savangboon</b><br>Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · <a href="/about/">Profile</a></p>
     </div>
     <!--pager-->
   </article>

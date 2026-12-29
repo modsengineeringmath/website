@@ -342,7 +342,7 @@
         [tex("r^2"), fmt(r * r, 4) + L(" = สัดส่วนความแปรผันของ y ที่เส้นตรงอธิบายได้", " = share of the variation in y explained by the line")],
         [L("ผลรวมที่ใช้", "Sums used"), "n = " + R.n + ", Σx = " + fmt(R.sx, 4) + ", Σy = " + fmt(R.sy, 4) + ", Σxy = " + fmt(R.sxy, 4) + ", Σx² = " + fmt(R.sxx, 4) + ", Σy² = " + fmt(R.syy, 4)],
         [L("พยากรณ์", "Prediction"), isFinite(st.x0) ? tex("\\hat{y}(" + nice(st.x0) + ") = " + nice(yhat, 4)) + (st.x0 < Math.min.apply(null, xs) || st.x0 > Math.max.apply(null, xs) ? L(" (นอกช่วงข้อมูล ระวังการพยากรณ์เกินช่วง)", " (outside the data: extrapolation, use with care)") : "") : "—"]]);
-    }, { title: L("แผนภาพการกระจายและเส้นถดถอย", "Scatter plot and regression line"), hint: L("เส้นประ = ส่วนเหลือ (residual) ที่ถูกทำให้ผลรวมกำลังสองน้อยที่สุด", "dotted = residuals whose sum of squares is minimised") });
+    }, { title: L("แผนภาพการกระจายและเส้นถดถอย", "Scatter plot and regression line"), hint: L("เส้นประ = ส่วนเหลือ (residual) ที่ถูกทำให้ผลรวมกำลังสองน้อยที่สุด", "dotted = residuals whose sum of squares is minimized") });
   });
 
   // ---------------------------------------------------------------- distribution calculator (z, t, χ², F)

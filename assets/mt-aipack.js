@@ -50,7 +50,7 @@
     var t = lex(src), p = 0;
     if (!t.length) throw Err("ยังไม่มีสมการ", "Nothing to read yet");
     var isOp = function (v) { return t[p] && t[p].k === "o" && t[p].v === v; };
-    var eat = function (v) { if (!isOp(v)) throw t[p] ? Err("คาดว่าจะเจอ “" + v + "” แต่เจอ “" + t[p].v + "”", "Expected “" + v + "” but found “" + t[p].v + "”") : Err("วงเล็บยังไม่ปิด", "A bracket is not closed"); p++; };
+    var eat = function (v) { if (!isOp(v)) throw t[p] ? Err("คาดว่าจะเจอ “" + v + "” แต่เจอ “" + t[p].v + "”", "Expected “" + v + "” but found “" + t[p].v + "”") : Err("วงเล็บยังไม่ปิด", "A parenthesis is not closed"); p++; };
     var starts = function () { var k = t[p]; return k && (k.k !== "o" || k.v === "("); };
     function rel() { var a = sum(); while (t[p] && t[p].k === "o" && ["=", "<", ">", "<=", ">=", "!="].indexOf(t[p].v) >= 0) { var o = t[p++].v; a = { t: "rel", o: o, a: a, b: sum() }; } return a; }
     function sum() { var a = term(); while (isOp("+") || isOp("-")) { var o = t[p++].v; a = { t: "op", o: o, a: a, b: term() }; } return a; }
@@ -241,9 +241,9 @@
 
   /* ---------- copy formats for the equation ---------- */
   var FMT = [
-    ["chat", L("แชต AI ($$…$$)", "AI chat ($$…$$)"), function (l) { return "$$\n" + l + "\n$$"; }, L("ChatGPT, Claude และ Gemini แสดงสมการจาก $$…$$ ได้ วางไว้ก่อนคำถามได้เลย", "ChatGPT, Claude and Gemini render maths written as $$…$$; paste it before your question.")],
+    ["chat", L("แชต AI ($$…$$)", "AI chat ($$…$$)"), function (l) { return "$$\n" + l + "\n$$"; }, L("ChatGPT, Claude และ Gemini แสดงสมการจาก $$…$$ ได้ วางไว้ก่อนคำถามได้เลย", "ChatGPT, Claude and Gemini render math written as $$…$$; paste it before your question.")],
     ["raw", "LaTeX", function (l) { return l; }, L("วางใน Overleaf หรือ Word: แทรก → สมการ → เลือกโหมด LaTeX แล้ววาง", "Paste into Overleaf, or into Word: Insert → Equation → LaTeX mode, then paste.")],
-    ["inline", L("อินไลน์ $…$", "Inline $…$"), function (l) { return "$" + l + "$"; }, L("ใช้กลางประโยคใน Markdown, Notion, Obsidian, Jupyter", "For maths inside a sentence in Markdown, Notion, Obsidian or Jupyter.")],
+    ["inline", L("อินไลน์ $…$", "Inline $…$"), function (l) { return "$" + l + "$"; }, L("ใช้กลางประโยคใน Markdown, Notion, Obsidian, Jupyter", "For math inside a sentence in Markdown, Notion, Obsidian or Jupyter.")],
     ["bracket", "\\[ … \\]", function (l) { return "\\[\n" + l + "\n\\]"; }, L("รูปแบบ display มาตรฐานของ LaTeX และหน้าเว็บที่ใช้ MathJax", "The standard display form in LaTeX and on web pages that use MathJax.")],
     ["doc", L("equation มีเลขกำกับ", "Numbered equation"), function (l) { return "\\begin{equation}\n  " + l + "\n  \\label{eq:main}\n\\end{equation}"; }, L("ในเอกสาร LaTeX อ้างถึงสมการด้วย \\eqref{eq:main}", "Refer to it in the document with \\eqref{eq:main}.")],
     ["mml", "MathML", function (l) { try { var h = window.katex.renderToString(l, { output: "mathml", displayMode: true, throwOnError: true }); var m = /<math[\s\S]*<\/math>/.exec(h); return m ? m[0] : h; } catch (e) { return L("แปลงเป็น MathML ไม่ได้: ", "Cannot convert to MathML: ") + e.message; } }, L("ฝังในหน้าเว็บ HTML ได้โดยไม่ต้องโหลดสคริปต์", "Embed in an HTML page without loading any script.")],
@@ -260,15 +260,15 @@
     t: [L("ครูผู้สอน", "Teacher"), "ครูผู้สอน (ต้องการรายละเอียดเชิงลึกและจุดที่ผู้เรียนมักพลาด)", "teacher who wants depth and the usual pitfalls", "university teaching"]
   };
   var lvTxt = function () { return LV[A.level][EN ? 2 : 1]; };
-  var LANG = { thx: [L("ไทย + ศัพท์อังกฤษ", "Thai with English terms"), "ภาษาไทย กำกับศัพท์เทคนิคภาษาอังกฤษในวงเล็บเมื่อใช้ครั้งแรก", "Thai, with the English technical term in brackets the first time it is used"], th: [L("ไทยล้วน", "Thai"), "ภาษาไทย", "Thai"], en: [L("อังกฤษ", "English"), "ภาษาอังกฤษ", "English"] };
+  var LANG = { thx: [L("ไทย + ศัพท์อังกฤษ", "Thai with English terms"), "ภาษาไทย กำกับศัพท์เทคนิคภาษาอังกฤษในวงเล็บเมื่อใช้ครั้งแรก", "Thai, with the English technical term in parentheses the first time it is used"], th: [L("ไทยล้วน", "Thai"), "ภาษาไทย", "Thai"], en: [L("อังกฤษ", "English"), "ภาษาอังกฤษ", "English"] };
   var langTxt = function () { return LANG[A.lang][EN ? 2 : 1]; };
   var AR = { "16:9": [1920, 1080, "16:9", "w"], "1:1": [1080, 1080, "1:1", "s"], "4:5": [1080, 1350, "4:5", "t"], "9:16": [1080, 1920, "9:16", "t"], "1.91:1": [1200, 630, "191:100", "w"], "4:3": [1440, 1080, "4:3", "w"] };
   var STY = {
     textbook: [L("ภาพประกอบตำราแบบเวกเตอร์", "Flat vector textbook figure"), "clean flat vector textbook figure", "thin precise lines, generous white space, subtle light-blue grid", "on a white background", "ภาพประกอบตำราแบบเวกเตอร์เรียบ", "เส้นบางคมชัด พื้นที่ว่างมาก ตารางสีฟ้าอ่อนจาง ๆ", "บนพื้นขาว"],
-    chalk: [L("กระดานดำเขียนชอล์ก", "Chalkboard"), "chalkboard illustration", "hand-drawn chalk strokes with light chalk dust, a different chalk colour for each curve", "drawn in chalk on a dark green classroom chalkboard", "ภาพกระดานดำเขียนชอล์ก", "ลายเส้นชอล์กวาดมือ มีฝุ่นชอล์กเล็กน้อย ใช้ชอล์กสีต่างกันในแต่ละเส้น", "เขียนด้วยชอล์กบนกระดานดำสีเขียวเข้มในห้องเรียน"],
+    chalk: [L("กระดานดำเขียนชอล์ก", "Chalkboard"), "chalkboard illustration", "hand-drawn chalk strokes with light chalk dust, a different chalk color for each curve", "drawn in chalk on a dark green classroom chalkboard", "ภาพกระดานดำเขียนชอล์ก", "ลายเส้นชอล์กวาดมือ มีฝุ่นชอล์กเล็กน้อย ใช้ชอล์กสีต่างกันในแต่ละเส้น", "เขียนด้วยชอล์กบนกระดานดำสีเขียวเข้มในห้องเรียน"],
     paper: [L("สเก็ตช์ปากกาบนกระดาษกราฟ", "Pen sketch on graph paper"), "hand-drawn ink sketch", "blue and red ballpoint pen on pale green engineering computation paper, slight hand wobble but accurate shapes, photographed from directly above", "on engineering graph paper", "ภาพสเก็ตช์ปากกาบนกระดาษกราฟ", "ปากกาลูกลื่นสีน้ำเงินและแดงบนกระดาษคำนวณวิศวกรรมสีเขียวอ่อน เส้นมือแต่รูปร่างถูกต้อง ถ่ายตรงจากด้านบน", "บนกระดาษกราฟวิศวกรรม"],
     scope: [L("หน้าจอออสซิลโลสโคป", "Oscilloscope screen"), "realistic oscilloscope screen photo", "bright phosphor traces, 8 by 10 division graticule, part of the instrument bezel and knobs at the edge, dim lab lighting", "shown as traces on an oscilloscope display", "ภาพหน้าจอออสซิลโลสโคปสมจริง", "เส้นสัญญาณเรืองแสงคมชัด ตาราง graticule 8 × 10 ช่อง เห็นขอบเครื่องและปุ่มปรับเล็กน้อย แสงห้องแล็บสลัว", "แสดงเป็นเส้นสัญญาณบนจอออสซิลโลสโคป"],
-    poster: [L("อินโฟกราฟิกโพสต์โซเชียล", "Social-media infographic"), "modern infographic poster", "bold flat colour blocks, rounded shapes, gentle depth, one strong focal point on the curve", "on a bold solid-colour background", "อินโฟกราฟิกสำหรับโพสต์โซเชียล", "บล็อกสีแบนสด รูปทรงมุมมน มีมิติเล็กน้อย จุดเด่นอยู่ที่เส้นกราฟ", "บนพื้นสีทึบสด"],
+    poster: [L("อินโฟกราฟิกโพสต์โซเชียล", "Social-media infographic"), "modern infographic poster", "bold flat color blocks, rounded shapes, gentle depth, one strong focal point on the curve", "on a bold solid-color background", "อินโฟกราฟิกสำหรับโพสต์โซเชียล", "บล็อกสีแบนสด รูปทรงมุมมน มีมิติเล็กน้อย จุดเด่นอยู่ที่เส้นกราฟ", "บนพื้นสีทึบสด"],
     render: [L("เรนเดอร์ 3 มิติ", "3D render"), "photorealistic 3D render", "each curve formed as a glowing neon tube floating just above a matte grid floor, soft studio light, shallow depth of field", "above a matte grid floor", "ภาพเรนเดอร์ 3 มิติสมจริง", "แต่ละเส้นเป็นท่อนีออนเรืองแสงลอยเหนือพื้นตารางผิวด้าน แสงสตูดิโอนุ่ม ระยะชัดตื้น", "ลอยเหนือพื้นตาราง"]
   };
 
@@ -360,7 +360,7 @@
     $("ap-cfmt").addEventListener("click", function (e) { copy($("ap-fcode").textContent, e.currentTarget); });
     $("ap-tograph").addEventListener("click", function () {
       var a = null; try { a = PLAIN || parse(texToPlain(TEX)); } catch (e) { }
-      if (!a) { $("ap-msg").textContent = L("สมการนี้ยังแปลงเป็นกราฟไม่ได้ ลองพิมพ์แบบธรรมดาในรูป y = …", "This equation cannot be plotted yet; try plain maths in the form y = …"); return; }
+      if (!a) { $("ap-msg").textContent = L("สมการนี้ยังแปลงเป็นกราฟไม่ได้ ลองพิมพ์แบบธรรมดาในรูป y = …", "This equation cannot be plotted yet; try plain math in the form y = …"); return; }
       $("ap-msg").textContent = "";
       a = rn(rhs(a)); var wasTpl = !!G.tpl; G.fns = [{ e: P(a, CF.asc), d: "", c: 0 }]; G.tpl = null; G.yauto = true; G.title = ""; G.sh.on = false;
       if (G.pi || G.xl !== "x") { G.xmin = "-5"; G.xmax = "5"; G.pi = false; G.xl = "x"; G.yl = "y"; }
@@ -381,7 +381,7 @@
     }
     function rows() {
       $("ap-fns").innerHTML = G.fns.map(function (f, i) {
-        return '<div class="ap-fn" data-i="' + i + '"><button type="button" class="ap-sw" aria-label="' + L("เปลี่ยนสีเส้นที่ ", "Change the colour of curve ") + (i + 1) + '"><i class="ap-b' + f.c + '"></i></button>' +
+        return '<div class="ap-fn" data-i="' + i + '"><button type="button" class="ap-sw" aria-label="' + L("เปลี่ยนสีเส้นที่ ", "Change the color of curve ") + (i + 1) + '"><i class="ap-b' + f.c + '"></i></button>' +
           '<input class="num mt-in ap-fx" value="' + esc(f.e) + '" aria-label="' + L("ฟังก์ชันเส้นที่ ", "Function ") + (i + 1) + '" spellcheck="false" autocomplete="off">' +
           '<select class="mt-in ap-ds" aria-label="' + L("รูปแบบเส้น", "Line style") + '">' + opt([["", DN[UL][""]], ["dash", DN[UL].dash], ["dot", DN[UL].dot]], f.d) + "</select>" +
           '<button type="button" class="ap-rm" aria-label="' + L("ลบเส้นที่ ", "Remove curve ") + (i + 1) + '"' + (G.fns.length < 2 ? " disabled" : "") + ">×</button><p class=\"ap-err\" role=\"alert\"></p></div>";
@@ -585,7 +585,7 @@
       if (V.sh) o.push(EN ? "- Shaded: the region between curve " + (V.sh.i + 1) + " and the x-axis from x = " + fx(V.sh.a) + " to " + fx(V.sh.b) + " (numerical integral ≈ " + fmt(V.sh.I) + ")" : "- แรเงาพื้นที่ระหว่างเส้นที่ " + (V.sh.i + 1) + " กับแกน x จาก x = " + fx(V.sh.a) + " ถึง " + fx(V.sh.b) + " (อินทิกรัลเชิงตัวเลข ≈ " + fmt(V.sh.I) + ")");
       return o.join("\n");
     }
-    var fmtLine = function () { return EN ? "Answer in " + langTxt() + ". Write all maths in LaTeX: $…$ inline and $$…$$ for displayed equations." : "รูปแบบคำตอบ: " + langTxt() + " เขียนคณิตศาสตร์ด้วย LaTeX ใช้ $…$ ในบรรทัด และ $$…$$ สำหรับสมการแยกบรรทัด"; };
+    var fmtLine = function () { return EN ? "Answer in " + langTxt() + ". Write all math in LaTeX: $…$ inline and $$…$$ for displayed equations." : "รูปแบบคำตอบ: " + langTxt() + " เขียนคณิตศาสตร์ด้วย LaTeX ใช้ $…$ ในบรรทัด และ $$…$$ สำหรับสมการแยกบรรทัด"; };
     function pExplain() {
       var g = A.useGraph && gInfo().length, list = EN
         ? ["What each term and variable means, with units where relevant", "Where it comes from, or how to work it out, step by step with the reason for each step"].concat(g ? ["How the equation matches the graph: axis crossings, maxima and minima, and the trend as the variable grows"] : [], ["One real engineering application", "Two or three mistakes learners often make", "A summary in at most three lines"])
@@ -599,7 +599,7 @@
           : "ข้อกำหนด\n1. ระบุสิ่งที่โจทย์ให้มาและสิ่งที่ต้องหา ก่อนเริ่มแก้\n2. แสดงวิธีทำทุกบรรทัด ไม่ข้ามขั้นพีชคณิต\n3. ตรวจคำตอบด้วยวิธีที่สอง เช่น แทนค่ากลับ ประมาณเชิงตัวเลข หรือเทียบกับจุดสำคัญของกราฟที่ให้ไว้\n4. ถ้าสมการหรือข้อมูลขัดแย้งกัน ให้ชี้จุดนั้นก่อนแก้\n5. ใส่คำตอบสุดท้ายใน \\boxed{…} พร้อมหน่วย", fmtLine(), extra()]);
     }
     function pQuiz() {
-      return join([EN ? "Write " + A.nq + " practice problems for a " + lvTxt() + ", modelled on the equation and graph below.\nTopic: " + topic() : "สร้างโจทย์ฝึก " + A.nq + " ข้อ สำหรับ" + lvTxt() + " โดยใช้สมการและกราฟต่อไปนี้เป็นต้นแบบ\nหัวข้อ: " + topic(), eqBlock(), graphBlock(),
+      return join([EN ? "Write " + A.nq + " practice problems for a " + lvTxt() + ", modeled on the equation and graph below.\nTopic: " + topic() : "สร้างโจทย์ฝึก " + A.nq + " ข้อ สำหรับ" + lvTxt() + " โดยใช้สมการและกราฟต่อไปนี้เป็นต้นแบบ\nหัวข้อ: " + topic(), eqBlock(), graphBlock(),
         EN ? "Requirements\n1. Go from easy to hard: the first is direct substitution, the last needs several steps\n2. At least one problem is answered by reading or interpreting the graph, and one is an engineering situation with units\n3. List all problems first, then a heading “Answers” with a short worked solution for each\n4. Mark each problem easy, medium or hard\n5. Write every equation in LaTeX ($…$ and $$…$$) so it can be pasted straight into an equation editor"
           : "ข้อกำหนด\n1. เรียงจากง่ายไปยาก: ข้อแรกแทนค่าตรง ๆ ข้อท้ายต้องคิดหลายขั้น\n2. มีอย่างน้อย 1 ข้อที่ต้องอ่านค่าหรือตีความจากกราฟ และ 1 ข้อเป็นสถานการณ์ทางวิศวกรรมพร้อมหน่วย\n3. เขียนโจทย์ทั้งหมดก่อน แล้วขึ้นหัวข้อ “เฉลย” แสดงวิธีทำย่อของทุกข้อ\n4. ระบุระดับความยาก (ง่าย/กลาง/ยาก) ท้ายโจทย์แต่ละข้อ\n5. เขียนทุกสมการด้วย LaTeX ($…$ และ $$…$$) เพื่อคัดลอกไปวางในเครื่องมือเขียนสมการได้ทันที",
         (EN ? "Language: " : "ภาษา: ") + langTxt(), extra()]);
@@ -607,11 +607,11 @@
     var CL = { py: ["Python (NumPy + Matplotlib)", "python", "ใช้ NumPy + Matplotlib ป้ายแกนและคำอธิบายเส้นเป็น LaTeX (mathtext) ตัดเส้นตรงจุดที่ค่ากระโดด บันทึกเป็น PNG 300 dpi และ SVG", "use NumPy + Matplotlib, LaTeX (mathtext) axis labels and legend, break the line at jumps, save PNG at 300 dpi and SVG"],
       tikz: ["LaTeX (TikZ/pgfplots)", "latex", "ใช้ pgfplots compat=1.18 คอมไพล์ใน Overleaf ได้ทันที ใช้ trig format plots=rad ถ้ามีภาษาไทยให้ตั้ง XeLaTeX + fontspec", "use pgfplots with compat=1.18, compile in Overleaf as is, use trig format plots=rad"],
       desmos: ["Desmos", "text", "เขียนนิพจน์ทีละบรรทัดที่วางในช่องนิพจน์ของ Desmos ได้ทันที เพิ่มตัวเลื่อน (slider) สำหรับพารามิเตอร์สำคัญ และบอกวิธีตั้งช่วงแกน", "one expression per line that pastes straight into Desmos, sliders for the main parameters, and how to set the window"],
-      ggb: ["GeoGebra", "text", "เขียนคำสั่ง GeoGebra ทีละบรรทัดสำหรับช่องป้อนข้อมูล เพิ่มตัวเลื่อนสำหรับพารามิเตอร์ ตั้งสีและรูปแบบเส้นตามสเปก", "GeoGebra input-bar commands, one per line, sliders for the parameters, colours and line styles as in the spec"] };
+      ggb: ["GeoGebra", "text", "เขียนคำสั่ง GeoGebra ทีละบรรทัดสำหรับช่องป้อนข้อมูล เพิ่มตัวเลื่อนสำหรับพารามิเตอร์ ตั้งสีและรูปแบบเส้นตามสเปก", "GeoGebra input-bar commands, one per line, sliders for the parameters, colors and line styles as in the spec"] };
     function pCode() {
       var c = CL[A.code], gi = gInfo(), spec = "";
       if (gi.length) spec = [(EN ? "Graph spec" : "สเปกกราฟ") + (G.title ? ": " + G.title : "")].concat(
-        gi.map(function (g) { return EN ? "- Curve " + g.k + ": $" + g.tex + "$, colour " + COL[g.c] + ", " + DN.en[g.d] : "- เส้นที่ " + g.k + ": $" + g.tex + "$ สี " + COL[g.c] + " " + DN.th[g.d]; }),
+        gi.map(function (g) { return EN ? "- Curve " + g.k + ": $" + g.tex + "$, color " + COL[g.c] + ", " + DN.en[g.d] : "- เส้นที่ " + g.k + ": $" + g.tex + "$ สี " + COL[g.c] + " " + DN.th[g.d]; }),
         [EN ? "- Window: x ∈ [" + fx(V.x0) + ", " + fx(V.x1) + "], y ∈ [" + fmt(V.y0) + ", " + fmt(V.y1) + "]" + (G.pi ? ", x ticks in multiples of π" : "") : "- ช่วงแกน: x ∈ [" + fx(V.x0) + ", " + fx(V.x1) + "], y ∈ [" + fmt(V.y0) + ", " + fmt(V.y1) + "]" + (G.pi ? " ตัวเลขแกน x เป็นพหุคูณของ π" : ""),
           EN ? "- Axis labels $" + (G.xl || "x") + "$ and $" + (G.yl || "y") + "$" + (G.grid ? ", with a grid" : "") : "- ชื่อแกน: $" + (G.xl || "x") + "$ และ $" + (G.yl || "y") + "$" + (G.grid ? " มีเส้นตาราง" : ""),
           V.sh ? (EN ? "- Shade under curve " + (V.sh.i + 1) + " from x = " + fx(V.sh.a) + " to " + fx(V.sh.b) : "- แรเงาพื้นที่ใต้เส้นที่ " + (V.sh.i + 1) + " จาก x = " + fx(V.sh.a) + " ถึง " + fx(V.sh.b)) : "",
@@ -654,7 +654,7 @@
     }
     var PB = { explain: pExplain, solve: pSolve, quiz: pQuiz, code: pCode, image: pImage };
     var NOTES = { code: L("โค้ดตั้งต้นในพรอมต์ใช้งานได้แล้ว ให้ AI ช่วยจัดรูปแบบหรือเพิ่มตัวเลื่อนพารามิเตอร์", "The starter code in the prompt already runs; the AI polishes it or adds parameter sliders."),
-      image: L("AI สร้างภาพมักเขียนสัญลักษณ์คณิตศาสตร์เพี้ยน วิธีที่ได้ผลดีคือสร้างภาพแบบไม่มีตัวอักษร แล้วนำสมการ PNG/SVG จากเครื่องมือด้านบนไปวางทับบนกระดานสร้างภาพด้านล่าง พรอมต์ภาษาอังกฤษให้รูปร่างกราฟแม่นกว่า", "Image generators often garble maths symbols. Ask for an image with no text, then lay the PNG/SVG equation from the editor above over it on the image board below. English prompts give more accurate curve shapes.") };
+      image: L("AI สร้างภาพมักเขียนสัญลักษณ์คณิตศาสตร์เพี้ยน วิธีที่ได้ผลดีคือสร้างภาพแบบไม่มีตัวอักษร แล้วนำสมการ PNG/SVG จากเครื่องมือด้านบนไปวางทับบนกระดานสร้างภาพด้านล่าง พรอมต์ภาษาอังกฤษให้รูปร่างกราฟแม่นกว่า", "Image generators often garble math symbols. Ask for an image with no text, then lay the PNG/SVG equation from the editor above over it on the image board below. English prompts give more accurate curve shapes.") };
     var pT; function renderPrompt() {
       clearTimeout(pT); pT = setTimeout(function () {
         if (!V) return; var t = PB[A.task]();

@@ -1,18 +1,18 @@
 ---
-title: "Discrete Convolution Calculator: Multiplication Table, Exact Fractions and Plots"
+title: "Discrete Convolution Calculator With Steps"
 url: https://modsengineeringmath.com/en/tools/convolution-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-11-14
+updated: 2026-12-29
 ---
 
-> Free discrete convolution calculator for y[n] = x[n] * h[n]. Exact fractions, the multiplication table summed along diagonals, start index and length, the z⁻¹ polynomial product, stem plots and a floating-point re-check. For signals and systems, FIR filters and polynomials.
+> Compute y[n] = x[n] * h[n] with exact fractions: the multiplication table, start index and length, the z-domain product and stem plots. Free, no sign-up.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/convolution-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Discrete Convolution Calculator: Multiplication Table, Exact Fractions and Plots
+# Discrete Convolution Calculator With Steps
 
-// Tools · Convolution Calculator
+// Free online calculator
 
 
 Enter two sequences x[n] and h[n]. The tool computes y[n] = x[n] * h[n] with exact fractions, shows the multiplication table summed along its diagonals, gives the start index and length of the result, writes it as a product of polynomials in $z^{-1}$, and draws stem plots of all three signals. Use it to check signals-and-systems homework, FIR filters and polynomial products.
@@ -72,7 +72,7 @@ Inverse Laplace transform calculator
 Fourier series calculator
 Derivative calculator
 Integral calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

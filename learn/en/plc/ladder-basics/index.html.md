@@ -1,21 +1,21 @@
 ---
-title: "Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra"
+title: "Ladder Logic Basics: Contacts, Coils, Latching and Edges"
 url: https://modsengineeringmath.com/learn/en/plc/ladder-basics/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Learn to write ladder diagrams (Ladder Diagram) for PLCs from scratch: read ladder like a relay circuit, NO and NC contacts, coils, AND, OR and NOT circuits, truth tables, seal-in (latching) circuits, why a STOP button wired NC needs an NO contact in the program, SET and RESET, rising and falling edges, double coils, De Morgan's theorem and the address formats of Siemens, Mitsubishi, Omron and IEC, with a simulator.
+> Learn ladder logic from scratch: NO and NC contacts, coils, AND and OR, seal-in circuits, SET and RESET, edge detection and why STOP buttons are wired NC.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/ladder-basics/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra
+# Ladder Logic Basics: Contacts, Coils, Latching and Edges
 
-// PLC · Chapter 3 · Ladder Basics
+// PLC automation · Chapter 3
 
 
-Ladder logic was designed so that an electrician who can read relay circuits can read a program straight away. The left rail is the “positive supply”, the right rail is “zero”, and each rung is a path along which power can reach the coil if all its contacts are closed. The one thing you must rethink is that a contact in the program tests a bit value, not a button.
+Ladder logic was designed so that an electrician who can read relay circuits can read a program right away. The left rail is the “positive supply”, the right rail is “zero”, and each rung is a path along which power can reach the coil if all its contacts are closed. The one thing you must rethink is that a contact in the program tests a bit value, not a button.
 
 In 30 seconds
 
@@ -54,7 +54,7 @@ B4 De Morgan
 
 $$\overline{A\cdot B} = \overline{A} + \overline{B} \qquad \overline{A + B} = \overline{A}\cdot\overline{B}$$
 
-B4 is needed whenever you want “not both” in ladder, because basic ladder has no NOT in front of a bracket. The simulator on this page uses this rule to convert equations into NO/NC contacts automatically.
+B4 is needed whenever you want “not both” in ladder, because basic ladder cannot put a NOT in front of a group in parentheses. The simulator on this page uses this rule to convert equations into NO/NC contacts automatically.
 
 B5 XOR (exclusive OR, two-way switch)
 
@@ -116,7 +116,7 @@ You can, and it reads well in sequential logic, but watch two things: if SET and
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

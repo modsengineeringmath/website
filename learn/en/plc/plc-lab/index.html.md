@@ -1,21 +1,21 @@
 ---
-title: "PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples"
+title: "Free Online PLC Ladder Simulator"
 url: https://modsengineeringmath.com/learn/en/plc/plc-lab/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A free PLC simulator with nothing to install: write programs as text (Boolean/ST) and see them drawn as ladder automatically, operate NO and NC push-button and switch inputs, watch power flow through each rung, TON TOF TP timers, CTU counters, SET/RESET, edge detection, adjustable scan time, examples for DOL, reversing, star–delta, a flasher, traffic lights, tank filling with a simulated plant, a parts-counting conveyor, and 8 worksheets.
+> Write a ladder program in your browser and watch the power flow: timers, counters, edges and ready-made examples, from star–delta to traffic lights.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-lab/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples
+# Free Online PLC Ladder Simulator
 
-// PLC · Chapter 10 · Ladder Simulator
+// PLC automation · Chapter 10
 
 
-Open this page and start programming a PLC straight away. Pick an example from the menu, press the inputs on the left, watch the green lines showing how far power flows, then open “Edit the program” to write your own rungs. The program is drawn as ladder for you automatically.
+Open this page and start programming a PLC right away. Pick an example from the menu, press the inputs on the left, watch the green lines showing how far power flows, then open “Edit the program” to write your own rungs. The program is drawn as ladder for you automatically.
 
 ## Simulator
 
@@ -41,7 +41,7 @@ One line is one rung, written as a Boolean equation similar to Structured Text. 
 
 | C1 = CTU(I0.2, I0.3, 6) | Up-counter (count, reset, PV) | CTU block C1 · use C1 as its Q contact |
 
-Variables: I0.0–I1.7 inputs (read-only) · Q0.0–Q1.7 outputs · M0.0–M9.7 memory · T1… C1… · TRUE FALSE · AND OR NOT may be used instead of & | ! · a NOT in front of brackets is distributed with De Morgan's theorem before drawing.
+Variables: I0.0–I1.7 inputs (read-only) · Q0.0–Q1.7 outputs · M0.0–M9.7 memory · T1… C1… · TRUE FALSE · AND OR NOT may be used instead of & | ! · a NOT in front of parentheses is distributed with De Morgan's theorem before drawing.
 
 Buttons with a dashed border are NC-wired devices: the input is 1 when not pressed · inputs from the “simulated plant” (water level, part-counting sensor) cannot be pressed; they change with the simulated process.
 
@@ -74,14 +74,14 @@ Add a watchdog timer: if the pump runs for more than 20 s without reaching LH, s
 ## Frequently asked questions
 
 Can this simulator replace a real PLC?
-It is good for practising logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.
+It is good for practicing logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **Can this simulator replace a real PLC?**
-It is good for practising logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.
+It is good for practicing logic, scan order, timers and counters, but it does not simulate hardware, communications or brand-specific instructions. Once you understand the basics, continue with the manufacturer's software, which has its own simulator, or with a real PLC in the lab.

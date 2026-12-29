@@ -1,27 +1,27 @@
 ---
-title: "Ancient mathematics: from Babylonian clay tablets to India's zero"
+title: "Ancient Mathematics: From Babylonian Clay Tablets to India's Zero"
 url: https://modsengineeringmath.com/en/history/mathematics/ancient-mathematics/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Ancient mathematics: Babylonian base 60, the Rhind papyrus, Pythagoras, Euclid, Archimedes, Ptolemy, China's Nine Chapters, Aryabhata and Brahmagupta, and the origins of zero and of the word sine.
+> Babylonian base 60, the Rhind papyrus, Euclid, Archimedes, China's Nine Chapters, Aryabhata and Brahmagupta, and where zero and the word sine came from.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/ancient-mathematics/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Ancient mathematics: from Babylonian clay tablets to India's zero
+# Ancient Mathematics: From Babylonian Clay Tablets to India's Zero
 
-// History · History of Mathematics · 1/6
+// History of mathematics · Part 1 of 6
 
 
 Why does an hour have sixty minutes and a circle 360 degrees? The answer is on clay tablets nearly four thousand years old. Ancient mathematics is not just old; it is still hiding in our watches and calculators.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## The sixty still on your watch face
 
-The Babylonians counted in base 60, perhaps because 60 divides evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30, which makes sharing things out easy. The system travelled through Greek astronomy to us, which is why an hour has sixty minutes and a circle 360 degrees. The tablet YBC 7289, a square with its diagonal marked, gives √2 to about six decimal places, good enough for most engineering work today.
+The Babylonians counted in base 60, perhaps because 60 divides evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30, which makes sharing things out easy. The system traveled through Greek astronomy to us, which is why an hour has sixty minutes and a circle 360 degrees. The tablet YBC 7289, a square with its diagonal marked, gives √2 to about six decimal places, good enough for most engineering work today.
 
 Most of the Egyptian mathematics that survives is in the Rhind papyrus: real problems such as sharing bread among workers, the volume of a granary and the area of a field. Egyptians wrote fractions as sums of fractions with numerator one. That looks clumsy to us, but it is a fair way to divide actual goods.
 
@@ -122,7 +122,7 @@ From the Sanskrit jya (half-chord) used by Aryabhata. It became jiba in Arabic, 
 
 - O'Connor, J. J., and Robertson, E. F. MacTutor History of Mathematics Archive. University of St Andrews (mathshistory.st-andrews.ac.uk).
 
-← PreviousMathematicsNext →Algebra & analytic geometry
+← PreviousMathematicsNext →Algebra and analytic geometry
 
 ## Frequently asked questions
 

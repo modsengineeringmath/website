@@ -1,18 +1,18 @@
 ---
-title: "Differential Equation Solver (ODE Solver): First and Second Order, With Every Step"
+title: "Differential Equation Solver With Steps: First and Second Order"
 url: https://modsengineeringmath.com/en/tools/ode-solver/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-11-14
+updated: 2026-12-29
 ---
 
-> Free online solver for ay″ + by′ + cy = f(t) and ay′ + by = f(t). Shows the characteristic equation, roots, particular solution, initial conditions, damping ratio and a graph, re-checked with RK4 every time. Works for RC, RLC, springs and resonance.
+> Solve ay″ + by′ + cy = f(t) step by step: characteristic equation, particular solution, initial conditions, damping ratio and graph, checked with RK4.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/ode-solver/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Differential Equation Solver (ODE Solver): First and Second Order, With Every Step
+# Differential Equation Solver With Steps: First and Second Order
 
-// Tools · Differential Equation Solver
+// Free online calculator
 
 
 Enter a, b and c, pick the forcing f(t), set the initial conditions and press Solve. The tool writes the characteristic equation, finds its roots, picks the form of the solution, finds the particular solution, applies the initial conditions and plots the result. Every answer is re-checked against a fourth-order Runge–Kutta integration before it is shown. It covers RC, RL and RLC circuits, springs and resonance.
@@ -39,7 +39,7 @@ JavaScript is required for this tool.
 
 - Initial conditions: substitute y(0) and y′(0) into $y = y_h + y_p$ and solve for C₁ and C₂.
 
-| Roots of $ar^2 + br + c = 0$ | Form of $y_h$ | Physical behaviour |
+| Roots of $ar^2 + br + c = 0$ | Form of $y_h$ | Physical behavior |
 
 | two real $r_1, r_2$ | $C_1e^{r_1t} + C_2e^{r_2t}$ | overdamped, no oscillation |
 
@@ -69,7 +69,7 @@ $y'' + 2y' + 5y = 0$, $y(0) = 1$, $y'(0) = 0$ is the default problem.
 
 $y = e^{-t}\big(\cos2t + \tfrac12\sin2t\big) = 1.118\,e^{-t}\cos(2t - 26.57^\circ)$ · ζ = 1/√5 ≈ 0.447, ωₙ = √5
 
-Second example, the "RLC with a DC source" preset: $y'' + 4y' + 3y = 3$ from rest gives $y_p = 1$, roots −1 and −3, and $y = 1 - \tfrac32e^{-t} + \tfrac12e^{-3t}$, which settles at 1 without overshoot (overdamped, ζ ≈ 1.155).
+Second example, the “RLC with a DC source” preset: $y'' + 4y' + 3y = 3$ from rest gives $y_p = 1$, roots −1 and −3, and $y = 1 - \tfrac32e^{-t} + \tfrac12e^{-3t}$, which settles at 1 without overshoot (overdamped, ζ ≈ 1.155).
 
 ## Frequently asked questions
 
@@ -96,7 +96,7 @@ Inverse Laplace transform calculator
 Fourier series calculator
 Derivative calculator
 Integral calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

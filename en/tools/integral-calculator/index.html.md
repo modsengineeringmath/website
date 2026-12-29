@@ -1,18 +1,18 @@
 ---
-title: "Integral Calculator: Indefinite and Definite Integrals, Checked by Differentiation"
+title: "Integral Calculator: Definite and Indefinite Integrals"
 url: https://modsengineeringmath.com/en/tools/integral-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Integrate a function online, free: antiderivatives and definite integrals. Handles substitution, integration by parts, partial fractions and trigonometric integrals, and gives the exact value, a decimal and a shaded graph. Every answer is checked by differentiating it back.
+> Find antiderivatives and definite integrals online, with the exact value, a decimal and a shaded graph. Every answer is checked by differentiating it back.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/integral-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Integral Calculator: Indefinite and Definite Integrals, Checked by Differentiation
+# Integral Calculator: Definite and Indefinite Integrals
 
-// Tool · Integral Calculator
+// Free online calculator
 
 
 Type the integrand $f(x)$ and get the antiderivative $F(x) + C$. Add limits $a$ and $b$ for the definite integral in exact and decimal form with a shaded graph. An answer is shown only if differentiating it gives back the original function.
@@ -97,7 +97,7 @@ Derivative calculator
 Area calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

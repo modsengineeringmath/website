@@ -1,33 +1,33 @@
 ---
-title: "The birth of chemical engineering: from soda ash works to unit operations"
+title: "Origins of Chemical Engineering and Unit Operations"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/unit-operations/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> How chemical engineering began: lead-chamber sulphuric acid, the Leblanc and Solvay processes, Lavoisier and conservation of mass, George E. Davis, MIT Course X, Arthur D. Little's unit operations and the textbook of Walker, Lewis and McAdams.
+> How chemical engineering began: the lead-chamber, Leblanc and Solvay processes, George E. Davis, MIT's Course X and Arthur D. Little's unit operations.
 
 Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering/unit-operations/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# The birth of chemical engineering: from soda ash works to unit operations
+# Origins of Chemical Engineering and Unit Operations
 
-// History · History of Chemical Engineering · 1/4
+// History of chemical engineering · Part 1 of 4
 
 
 An oil refinery, a sugar mill and a pharmaceutical plant look like different industries. A chemical engineer sees all of them as built from the same steps. That simple idea is what separates chemical engineering from chemistry.
 
-Chemical Engineering1. Origins & unit operations2. Thermodynamics & transport3. Industrial processes4. Process control & safety
+Chemical Engineering1. Origins and unit operations2. Thermodynamics and transport3. Industrial processes4. Process control and safety
 
 ## A chemical industry before chemical engineers
 
-The first chemicals needed in bulk were soda ash, for glass, soap and bleaching, and sulphuric acid, used in nearly every process. Leblanc in France found a way to make soda from salt in 1791, and such works spread across Britain in the early nineteenth century. Their chimneys poured out hydrochloric acid gas that killed crops for miles around, which led to one of the world's first pollution laws, the Alkali Act of 1863, and a corps of works inspectors.
+The first chemicals needed in bulk were soda ash, for glass, soap and bleaching, and sulfuric acid, used in nearly every process. Leblanc in France found a way to make soda from salt in 1791, and such works spread across Britain in the early nineteenth century. Their chimneys poured out hydrochloric acid gas that killed crops for miles around, which led to one of the world's first pollution laws, the Alkali Act of 1863, and a corps of works inspectors.
 
 Solvay in Belgium developed the cleaner ammonia-soda process in the 1860s, but to pay its way it had to recover almost all of the expensive ammonia. He did it with continuous absorption towers and a plant in which every unit fed the next in a closed loop: chemical-engineering thinking before the term existed.
 
 ## Timeline
 
-- 1746John Roebuck uses lead chambers to make sulphuric acid in quantity.
+- 1746John Roebuck uses lead chambers to make sulfuric acid in quantity.
 
 - 1789Lavoisier publishes his chemistry textbook establishing conservation of mass, the root of the chemical engineer's mass balance.
 
@@ -37,7 +37,7 @@ Solvay in Belgium developed the cleaner ammonia-soda process in the 1860s, but t
 
 - 1887George E. Davis gives the first lecture course on chemical engineering in Manchester.
 
-- 1888MIT opens its chemical engineering programme (Course X).
+- 1888MIT opens its chemical engineering program (Course X).
 
 - 1901Davis publishes A Handbook of Chemical Engineering.
 
@@ -47,17 +47,17 @@ Solvay in Belgium developed the cleaner ammonia-soda process in the 1860s, but t
 
 - 1922The Institution of Chemical Engineers (IChemE) is founded in Britain.
 
-- 1923Walker, Lewis and McAdams publish Principles of Chemical Engineering, the first textbook organised by unit operations.
+- 1923Walker, Lewis and McAdams publish Principles of Chemical Engineering, the first textbook organized by unit operations.
 
 ## Davis sees the repeating pattern
 
 George E. Davis worked as an inspector under the Alkali Act and saw every kind of chemical works in Lancashire. He noticed that however different the products, every plant did the same things: moved liquids and solids, heated and cooled, mixed, distilled, evaporated, filtered and dried. He lectured on this at the Manchester Technical School in 1887 and collected it in his Handbook of Chemical Engineering of 1901.
 
-The year after Davis's lectures, MIT opened a chemical engineering programme in 1888, but at first it was a mix of chemistry and mechanical engineering with no way of thinking of its own.
+The year after Davis's lectures, MIT opened a chemical engineering program in 1888, but at first it was a mix of chemistry and mechanical engineering with no way of thinking of its own.
 
 ## Unit operations change the teaching
 
-In a 1915 report to MIT, Arthur D. Little argued that any chemical process can be broken into a small number of unit operations, such as grinding, mixing, heat transfer, distillation, absorption, filtration and crystallisation. Teach each one thoroughly from first principles and students can design any plant, instead of learning manufacture product by product.
+In a 1915 report to MIT, Arthur D. Little argued that any chemical process can be broken into a small number of unit operations, such as grinding, mixing, heat transfer, distillation, absorption, filtration and crystallization. Teach each one thoroughly from first principles and students can design any plant, instead of learning manufacture product by product.
 
 The 1923 textbook by Walker, Lewis and McAdams made this the standard curriculum worldwide, together with mass and energy balances rooted in Lavoisier's conservation of mass. The chemical engineer's most basic equation, in minus out plus generated equals accumulated, looks exactly like Kirchhoff's current law that electrical engineers apply at the nodes of a circuit.
 
@@ -65,7 +65,7 @@ The 1923 textbook by Walker, Lewis and McAdams made this the standard curriculum
 
 ### Nicolas Leblanc
 1742–1806 · France
-A physician who won a French Academy prize for making soda from salt. His process founded nineteenth-century heavy chemical industry, but released large amounts of hydrochloric acid gas and sulphurous waste. His factory was seized during the Revolution and he died in poverty.
+A physician who won a French Academy prize for making soda from salt. His process founded nineteenth-century heavy chemical industry, but released large amounts of hydrochloric acid gas and sulfurous waste. His factory was seized during the Revolution, and he died in poverty.
 
 ### Ernest Solvay
 1838–1922 · Belgium
@@ -96,10 +96,10 @@ An MIT professor who co-wrote the first unit operations textbook and was one of 
 ## Frequently asked questions
 
 What are unit operations?
-The basic physical steps reused in every chemical process, such as fluid flow, heat transfer, distillation, absorption, extraction, filtration, evaporation and crystallisation. The idea was put forward by Arthur D. Little in 1915.
+The basic physical steps reused in every chemical process, such as fluid flow, heat transfer, distillation, absorption, extraction, filtration, evaporation and crystallization. The idea was put forward by Arthur D. Little in 1915.
 
 When did chemical engineering begin?
-It is usually dated to George E. Davis's lectures in Manchester in 1887 and MIT's chemical engineering programme of 1888.
+It is usually dated to George E. Davis's lectures in Manchester in 1887 and MIT's chemical engineering program of 1888.
 
 Where does the chemical engineer's mass balance come from?
 From the conservation of mass that Antoine Lavoisier established in his 1789 chemistry textbook. Chemical engineers write it as in − out + generated = accumulated for each unit and for the whole plant.
@@ -116,15 +116,15 @@ From the conservation of mass that Antoine Lavoisier established in his 1789 che
 
 - Haber, L. F. The Chemical Industry during the Nineteenth Century. Clarendon Press, 1958.
 
-← PreviousChemical EngineeringNext →Thermodynamics & transport
+← PreviousChemical EngineeringNext →Thermodynamics and transport
 
 ## Frequently asked questions
 
 **What are unit operations?**
-The basic physical steps reused in every chemical process, such as fluid flow, heat transfer, distillation, absorption, extraction, filtration, evaporation and crystallisation. The idea was put forward by Arthur D. Little in 1915.
+The basic physical steps reused in every chemical process, such as fluid flow, heat transfer, distillation, absorption, extraction, filtration, evaporation and crystallization. The idea was put forward by Arthur D. Little in 1915.
 
 **When did chemical engineering begin?**
-It is usually dated to George E. Davis's lectures in Manchester in 1887 and MIT's chemical engineering programme of 1888.
+It is usually dated to George E. Davis's lectures in Manchester in 1887 and MIT's chemical engineering program of 1888.
 
 **Where does the chemical engineer's mass balance come from?**
 From the conservation of mass that Antoine Lavoisier established in his 1789 chemistry textbook. Chemical engineers write it as in − out + generated = accumulated for each unit and for the whole plant.

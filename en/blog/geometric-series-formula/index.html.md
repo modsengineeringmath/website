@@ -1,21 +1,21 @@
 ---
-title: "Geometric Series: Formula, Examples and How to Find the Sum"
+title: "Geometric Series Formula: Finite and Infinite Sums"
 url: https://modsengineeringmath.com/en/blog/geometric-series-formula/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Geometric series formula for the sum of n terms and the infinite sum a₁/(1 − r) when |r| < 1, with the derivation, step-by-step examples, common mistakes and engineering uses.
+> The geometric series formula for n terms and for an infinite sum when |r| < 1, with the derivation, step-by-step examples and common mistakes.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/geometric-series-formula/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Geometric Series: Formula, Examples and How to Find the Sum
+# Geometric Series Formula: Finite and Infinite Sums
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-A geometric series adds numbers that are multiplied by the same factor each time, such as $2 + 6 + 18 + 54$. There is one formula to remember and one condition to check when the sum goes on forever. This article covers the formula, where it comes from, and the examples that appear most often in exams.
+A geometric series adds numbers that are multiplied by the same factor each time, such as $2 + 6 + 18 + 54$. There is one formula to remember and one condition to check when the sum goes on forever. This article covers the formula, where it comes from, and the examples that appear most often on exams.
 
 30-second summary
 
@@ -67,7 +67,7 @@ When the sum never stops, look at what $r^n$ in the formula for $S_n$ does as $n
 
 $$S_\infty = a_1 + a_1r + a_1r^2 + \cdots = \frac{a_1}{1 - r},\qquad |r| < 1$$
 
-| Value of r | Behaviour of the infinite series |
+| Value of r | Behavior of the infinite series |
 
 | $|r| < 1$ | Converges, with sum $a_1/(1 - r)$ |
 
@@ -89,7 +89,7 @@ Example 3 · Repeating decimals and negative r
 
 Example 4 · A bouncing ball
 
-### A ball is dropped from a height of 10 m. Each time it hits the floor it bounces back to 60% of its previous height. Find the total distance travelled.
+### A ball is dropped from a height of 10 m. Each time it hits the floor it bounces back to 60% of its previous height. Find the total distance traveled.
 
 - The first fall is 10 m. After that, every bounce has equal up and down legs: $6 + 3.6 + 2.16 + \cdots$ is a geometric series with $a_1 = 6,\ r = 0.6$
 
@@ -140,22 +140,22 @@ In the response of digital filters, the present value of projects such as roofto
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
-The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and…
-24 Oct 2026Read the article →
+Sequences and series
+Sequences and Series: The Whole Chapter on One Page
+What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
+Oct 24, 2026Read the article →
 
-Sequences & series
-Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction
-14 worked proof-by-induction examples: writing the induction statement P(n), sums, divisibility, inequalities, recurrences and strong induction,…
-17 Oct 2026Read the article →
+Sequences and series
+14 Mathematical Induction Examples With Solutions
+14 proof-by-induction examples with full solutions: sums, divisibility, inequalities, recurrences and strong induction, plus a four-step template.
+Oct 17, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 

@@ -1,22 +1,22 @@
 ---
-title: "History of mechanics and machines: from the lever to the robot"
+title: "History of Mechanics and Machines: From the Lever to the Robot"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/mechanics-machines/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of engineering mechanics: Archimedes and the lever, al-Jazari's machines, Newton's laws, Lagrange's mechanics, Coriolis and the word work, metal fatigue from broken railway axles, and Reuleaux's kinematics of machinery.
+> Archimedes and the lever, al-Jazari's machines, Newton's laws, Lagrange's mechanics, Coriolis, metal fatigue in railway axles and Reuleaux's kinematics.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineering/mechanics-machines/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of mechanics and machines: from the lever to the robot
+# History of Mechanics and Machines: From the Lever to the Robot
 
 ## From Newton to the engineer's mechanics
 
 Newton gave the laws of motion in 1687 but wrote in geometry. Euler turned them into differential equations that could be computed, and extended them to spinning rigid bodies. Lagrange in 1788 rewrote all of mechanics in terms of energy and was proud that his book contained no figures at all, only analysis.
 
-Engineers in factories needed a simpler language. Coriolis and Poncelet at the École Polytechnique in the 1820s and 1830s taught mechanics through work and energy. The term travail, work as force times distance, is Coriolis's from 1829, and it turned questions such as how many tonnes of water an engine lifts per hour into calculations.
+Engineers in factories needed a simpler language. Coriolis and Poncelet at the École Polytechnique in the 1820s and 1830s taught mechanics through work and energy. The term travail, work as force times distance, is Coriolis's from 1829, and it turned questions such as how many tons of water an engine lifts per hour into calculations.
 
 ## Axles that broke from fatigue
 
@@ -85,7 +85,7 @@ For deriving the equations of motion of systems with complicated constraints, su
 
 - Institution of Mechanical Engineers. Our history (imeche.org).
 
-← PreviousMechanical EngineeringNext →Thermodynamics & engines
+← PreviousMechanical EngineeringNext →Thermodynamics and engines
 
 ## Frequently asked questions
 

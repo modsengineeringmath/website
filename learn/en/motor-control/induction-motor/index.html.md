@@ -1,18 +1,18 @@
 ---
-title: "Three-Phase Induction Motor Principles for Industry: Rotating Field, Slip, Torque–Speed Curve, Starting Current and the Nameplate"
+title: "How a Three-Phase Induction Motor Works: Slip, Torque and Nameplate"
 url: https://modsengineeringmath.com/learn/en/motor-control/induction-motor/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> How a three-phase induction motor works: the rotating magnetic field n_s = 120f/p, slip, the equivalent circuit, the torque–speed curve, starting current of 6–8 times rated, torque proportional to V², IE2 IE3 IE4 efficiency classes to IEC 60034-30-1, reading the nameplate (IP, IC, insulation class, S1 duty) and calculating rated current from kW for a 400 V 50 Hz system.
+> How a three-phase induction motor works: the rotating field, slip, the torque–speed curve, starting current, efficiency classes and reading the nameplate.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/induction-motor/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Three-Phase Induction Motor Principles for Industry: Rotating Field, Slip, Torque–Speed Curve, Starting Current and the Nameplate
+# How a Three-Phase Induction Motor Works: Slip, Torque and Nameplate
 
-// AC Motor Control · Chapter 1 · Induction Motor
+// AC motor control · Chapter 1
 
 
 Before choosing a contactor or designing a starter you need to know what the motor “wants” from the circuit: how much current it draws when starting, how much torque it gives, and what a voltage dip does to it. This page goes from the physics to the numbers on the nameplate, using the same 7.5 kW 4-pole 400 V 50 Hz motor throughout the course.
@@ -21,17 +21,17 @@ In 30 seconds
 
 - Three-phase currents 120° apart create a magnetic field rotating at $n_s = 120f/p$
 
-- The rotor turns slightly slower: slip $s$ is 1–5 % at rated load · rated torque $T = 9550P/n$
+- The rotor turns slightly slower: slip $s$ is 1–5% at rated load · rated torque $T = 9550P/n$
 
 - At start ($s = 1$) current is 6–8 In but torque only 1.5–2.5 Tn
 
-- Torque varies with the square of voltage: a 10 % voltage dip loses 19 % of torque
+- Torque varies with the square of voltage: a 10% voltage dip loses 19% of torque
 
 - kW on the nameplate = mechanical shaft power · rated current $I_n = P/(\sqrt3 V \eta \cos\varphi)$ ≈ 2 A/kW at 400 V
 
 ## Construction Basic
 
-The squirrel-cage induction motor, the most common motor in factories, has two parts: the stator, a laminated iron core carrying three windings placed 120 electrical degrees apart, and the rotor, made of aluminium or copper bars cast into short-circuiting end rings at both ends. There are no brushes and no commutator, so it is rugged and needs little maintenance. The usual type is TEFC (Totally Enclosed Fan Cooled, code IC411), with a fan on the shaft blowing air over the cooling fins.
+The squirrel-cage induction motor, the most common motor in factories, has two parts: the stator, a laminated iron core carrying three windings placed 120 electrical degrees apart, and the rotor, made of aluminum or copper bars cast into short-circuiting end rings at both ends. There are no brushes and no commutator, so it is rugged and needs little maintenance. The usual type is TEFC (Totally Enclosed Fan Cooled, code IC411), with a fan on the shaft blowing air over the cooling fins.
 
 Figure 1 · Parts of a TEFC motor: all six stator winding leads come out to the terminal box, which is where we choose star or delta
 
@@ -47,7 +47,7 @@ $$n_s = \frac{120\, f}{p}\ \ \text{rpm} \qquad (p = \text{number of poles})$$
 
 | Number of poles p | 2 | 4 | 6 | 8 |
 
-| n_s at 50 Hz | 3000 | 1500 | 1000 | 750 |
+| ns at 50 Hz | 3000 | 1500 | 1000 | 750 |
 
 | Approx. rated n | 2900–2970 | 1440–1480 | 950–985 | 700–740 |
 
@@ -55,7 +55,7 @@ $$n_s = \frac{120\, f}{p}\ \ \text{rpm} \qquad (p = \text{number of poles})$$
 
 ## Slip and torque Intermediate
 
-The rotating field sweeps across the rotor bars and induces voltage and current in the rotor (Faraday's law). Because this current sits in a magnetic field it feels a force $F = BIL$ that drags the rotor round after the field. But if the rotor caught up with the field exactly, the flux cutting would vanish and the torque would be zero, so the rotor always turns slower — hence the name “asynchronous motor”.
+The rotating field sweeps across the rotor bars and induces voltage and current in the rotor (Faraday's law). Because this current sits in a magnetic field it feels a force $F = BIL$ that drags the rotor around after the field. But if the rotor caught up with the field exactly, the flux cutting would vanish and the torque would be zero, so the rotor always turns slower — hence the name “asynchronous motor”.
 
 M2 Slip
 
@@ -75,7 +75,7 @@ Example M-1
 
 - M1: $n_s = 120(50)/4 = 1500$ rpm
 
-- M2: $s = (1500 - 1470)/1500 = 0.02 = 2\,\%$ · M3: $f_r = 0.02 \times 50 = 1$ Hz (the rotor current reverses very slowly)
+- M2: $s = (1500 - 1470)/1500 = 0.02 = 2\%$ · M3: $f_r = 0.02 \times 50 = 1$ Hz (the rotor current reverses very slowly)
 
 - M4: $T_n = 9550(7.5)/1470 = 48.7$ N·m — the value to compare with the load torque and the starting torque
 
@@ -93,25 +93,25 @@ The key practical result: rotor loss = slip × air-gap power. A motor running at
 
 Example M-2
 
-### Power flowing through the rotor of a 7.5 kW motor at s = 2 %
+### Power flowing through the rotor of a 7.5 kW motor at s = 2%
 
 - Mechanical power including friction and fan ≈ 7.5 + 0.1 = 7.6 kW
 
 - M5: $P_{ag} = P_{mech}/(1-s) = 7.6/0.98 = 7.76$ kW · $P_{cu2} = 0.02(7.76) = 0.155$ kW
 
-- If the motor is forced to run at s = 10 % with the same torque, $P_{cu2}$ rises to about 0.78 kW — five times the rotor heating.
+- If the motor is forced to run at s = 10% with the same torque, $P_{cu2}$ rises to about 0.78 kW — five times the rotor heating.
 
 ## The torque–speed curve and starting current Intermediate
 
-The curves in Figure 4 are computed from the equivalent circuit of the example motor (double-cage rotor, tuned to typical catalogue data). The points to know:
+The curves in Figure 4 are computed from the equivalent circuit of the example motor (double-cage rotor, tuned to typical catalog data). The points to know:
 
 - Locked-rotor torque Ts ≈ 2.2 Tn at n = 0 — must comfortably exceed the load's breakaway torque
 
-- Breakdown (pull-out) torque Tk ≈ 3 Tn at about 85–90 % speed — if the load exceeds this the motor stalls
+- Breakdown (pull-out) torque Tk ≈ 3 Tn at about 85–90% speed — if the load exceeds this the motor stalls
 
 - Operating region to the right of the breakdown point, where the curve is almost a straight line and torque is proportional to slip
 
-- Starting current ≈ 6.5 In, hardly falling until the speed reaches 80 % — so the whole run-up is a high-current period
+- Starting current ≈ 6.5 In, hardly falling until the speed reaches 80% — so the whole run-up is a high-current period
 
 Figure 4 · Orange = motor torque, blue = current (right axis), green = pump load, dashed = constant-torque load. Where the motor curve crosses the load curve is the operating point.
 
@@ -137,7 +137,7 @@ Example M-3
 
 - M7: $I_{st} = 6.5 \times 14.6 = 95$ A when started direct-on-line
 
-- M8: if the voltage dips to 90 % during starting, the starting torque is $2.2 \times 0.9^2 = 1.78$ Tn and the current $95 \times 0.9 = 86$ A
+- M8: if the voltage dips to 90% during starting, the starting torque is $2.2 \times 0.9^2 = 1.78$ Tn and the current $95 \times 0.9 = 86$ A
 
 ## Reading the motor nameplate Basic
 
@@ -149,7 +149,7 @@ Figure 5 · Example nameplate: the two voltage lines “400 V Δ / 690 V Y” sa
 
 | 7.5 kW · 1470 r/min · 50 Hz | Mechanical shaft power, speed at rated load | Finding rated torque and slip |
 
-| cos φ 0.82 · IE3 90.4 % | Power factor and efficiency at rated load | Calculating current, kVA, energy cost, PF correction |
+| cos φ 0.82 · IE3 90.4% | Power factor and efficiency at rated load | Calculating current, kVA, energy cost, PF correction |
 
 | IP55 | Dust (5) and water-jet (5) protection to IEC 60034-5 | Matching the location (IP55 general use, IP56/66 wash-down) |
 
@@ -167,9 +167,9 @@ IEC 60034-30-1 defines efficiency classes IE1 (standard), IE2 (high), IE3 (premi
 
 | 4-pole 50 Hz | IE1 | IE2 | IE3 | IE4 |
 
-| 7.5 kW | 86.0 % | 88.7 % | 90.4 % | 92.6 % |
+| 7.5 kW | 86.0% | 88.7% | 90.4% | 92.6% |
 
-| 11 kW | 87.6 % | 89.8 % | 91.4 % | 93.3 % |
+| 11 kW | 87.6% | 89.8% | 91.4% | 93.3% |
 
 Example M-4
 
@@ -179,41 +179,41 @@ Example M-4
 
 - Saving 0.42 kW × 6000 h = 2,520 kWh/year ≈ 11,300 THB/year
 
-- Caution: IE3/IE4 motors have a higher inrush current at start, which is why IEC 60947-4-1 introduced the AC-3e utilisation category for contactors.
+- Caution: IE3/IE4 motors have a higher inrush current at start, which is why IEC 60947-4-1 introduced the AC-3e utilization category for contactors.
 
 ## What an electrician must remember on site
 
 - Check the nameplate before every connection: the voltage and connection (Δ/Y) must match the 400 V system
 
-- The no-load current of a 4-pole motor is about 30–50 % of In — that does not mean the motor is faulty
+- The no-load current of a 4-pole motor is about 30–50% of In — that does not mean the motor is faulty
 
-- Measure the current in all three phases; if they differ by more than ~10 %, check for voltage unbalance, contactor contacts and loose terminals
+- Measure the current in all three phases; if they differ by more than ~10%, check for voltage unbalance, contactor contacts and loose terminals
 
 - A normally running motor too hot to touch (60–80 °C on the frame) is normal for class F; measure with a thermometer instead of by hand
 
 ## Frequently asked questions
 
 Why does an induction motor turn slower than synchronous speed?
-Torque comes from currents induced in the rotor, which requires the rotating field to cut the rotor conductors. If the rotor turned exactly as fast as the field there would be no flux cutting, no current and no torque, so it must always be slower. The difference is the slip, about 1–5 % at rated load.
+Torque comes from currents induced in the rotor, which requires the rotating field to cut the rotor conductors. If the rotor turned exactly as fast as the field there would be no flux cutting, no current and no torque, so it must always be slower. The difference is the slip, about 1–5% at rated load.
 
 Why doesn't the high starting current burn out the motor?
 The current is high only for the few seconds of acceleration, and the heat accumulated (I²t) is still less than the insulation can take. If the rotor is locked or accelerates too slowly (very high inertia, low voltage), the heating becomes so high that an overload relay of a suitable class must trip first.
 
 Is the power on the nameplate electrical or mechanical?
-It is the mechanical power at the shaft (output), per IEC 60034-1. The electrical power drawn from the supply is larger, P/η; for example a 7.5 kW motor with 90.4 % efficiency draws 8.3 kW.
+It is the mechanical power at the shaft (output), per IEC 60034-1. The electrical power drawn from the supply is larger, P/η; for example a 7.5 kW motor with 90.4% efficiency draws 8.3 kW.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **Why does an induction motor turn slower than synchronous speed?**
-Torque comes from currents induced in the rotor, which requires the rotating field to cut the rotor conductors. If the rotor turned exactly as fast as the field there would be no flux cutting, no current and no torque, so it must always be slower. The difference is the slip, about 1–5 % at rated load.
+Torque comes from currents induced in the rotor, which requires the rotating field to cut the rotor conductors. If the rotor turned exactly as fast as the field there would be no flux cutting, no current and no torque, so it must always be slower. The difference is the slip, about 1–5% at rated load.
 
 **Why doesn't the high starting current burn out the motor?**
 The current is high only for the few seconds of acceleration, and the heat accumulated (I²t) is still less than the insulation can take. If the rotor is locked or accelerates too slowly (very high inertia, low voltage), the heating becomes so high that an overload relay of a suitable class must trip first.
 
 **Is the power on the nameplate electrical or mechanical?**
-It is the mechanical power at the shaft (output), per IEC 60034-1. The electrical power drawn from the supply is larger, P/η; for example a 7.5 kW motor with 90.4 % efficiency draws 8.3 kW.
+It is the mechanical power at the shaft (output), per IEC 60034-1. The electrical power drawn from the supply is larger, P/η; for example a 7.5 kW motor with 90.4% efficiency draws 8.3 kW.

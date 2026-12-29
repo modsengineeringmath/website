@@ -3,7 +3,7 @@
    Thai and English side by side; the language comes from <html lang>. Each language keeps its own draft. */
 (function () {
   var EN = document.documentElement.lang === "en", L = function (th, en) { return EN ? en : th; };
-  var DRAFT_KEY = L("mem-lesson-draft", "mem-lesson-draft-en"), LOCALE = L("th-TH", "en-GB");
+  var DRAFT_KEY = L("mem-lesson-draft", "mem-lesson-draft-en"), LOCALE = L("th-TH", "en-US");
 
   var SAMPLE_EN = String.raw`# Introduction to Integration
 

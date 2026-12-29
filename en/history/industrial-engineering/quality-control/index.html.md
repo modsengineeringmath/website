@@ -1,18 +1,18 @@
 ---
-title: "History of quality control: from a one-page control chart to Six Sigma"
+title: "History of Quality Control: From Control Charts to Six Sigma"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/quality-control/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of statistical quality control: Shewhart's 1924 control chart, Dodge–Romig sampling, Fisher's design of experiments, Deming and Juran in Japan, Ishikawa's QC circles and fishbone diagram, Taguchi methods, Six Sigma and ISO 9000.
+> Shewhart's 1924 control chart, acceptance sampling, design of experiments, Deming and Juran in Japan, Ishikawa, Taguchi, Six Sigma and ISO 9000.
 
 Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineering/quality-control/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of quality control: from a one-page control chart to Six Sigma
+# History of Quality Control: From Control Charts to Six Sigma
 
-// History · History of Industrial Engineering · 3/4
+// History of industrial engineering · Part 3 of 4
 
 
 A one-page memo of May 1924 held a small diagram that changed manufacturing worldwide. Shewhart's control chart says: stop fixing what isn't broken, and act when there is a real cause.
@@ -23,11 +23,11 @@ Industrial Engineering1. Scientific management2. Operations research3. Quality c
 
 In the era of mass production, quality control meant inspecting every item or checking at the end of the line and throwing out the bad ones, which was expensive and did nothing to improve the process. Western Electric, which made equipment for AT&T's telephone system, had a particular problem: equipment buried underground had to be very reliable, because digging it up was costly. Shewhart was asked to find a better way.
 
-He saw that every process varies. Part of the variation is the system's own, and predictable; part comes from special causes, such as a worn tool or a new batch of material. Adjusting the machine every time a value wanders naturally makes the process worse. The control chart, with a centre line and limits three standard deviations above and below, separates the two kinds. His 1924 memo and 1931 book are the origin of statistical process control (SPC).
+He saw that every process varies. Part of the variation is the system's own, and predictable; part comes from special causes, such as a worn tool or a new batch of material. Adjusting the machine every time a value wanders naturally makes the process worse. The control chart, with a center line and limits three standard deviations above and below, separates the two kinds. His 1924 memo and 1931 book are the origin of statistical process control (SPC).
 
 ## Timeline
 
-- 1924Walter Shewhart at Western Electric writes a one-page memo containing the first control chart (16 May).
+- 1924Walter Shewhart at Western Electric writes a one-page memo containing the first control chart (May 16).
 
 - 1920s–1940sHarold Dodge and Harry Romig at Bell Labs develop acceptance sampling tables.
 
@@ -49,7 +49,7 @@ He saw that every process varies. Part of the variation is the system's own, and
 
 - 1987ISO publishes the first ISO 9000 quality management standards.
 
-## Deming, Juran and post-war Japan
+## Deming, Juran and postwar Japan
 
 During the Second World War the United States trained tens of thousands of engineers to use control charts in munitions plants, but after the war, when everything sold, American industry lost interest. Japan, whose goods had a reputation for poor quality, wanted to change that. The Union of Japanese Scientists and Engineers (JUSE) invited Deming to lecture in 1950. He did not teach only engineers; he asked to speak directly to the heads of major companies and told them quality was management's responsibility.
 
@@ -59,7 +59,7 @@ Juran followed in 1954, stressing quality planning and management. Ishikawa brou
 
 In 1986 Motorola engineer Bill Smith proposed a target that makes defects almost vanish: specification limits six standard deviations from the mean, which, allowing for a 1.5-sigma drift in the mean, leaves about 3.4 defects per million. Six Sigma became both a statistical method and a management system for improvement projects using the DMAIC steps, and General Electric made it famous in the 1990s.
 
-In 1987 ISO published ISO 9000, which does not say how good a product must be but requires an organisation to have an auditable quality management system. It became a condition of international trade. Many Thai factories gained ISO 9001 certification from the 1990s, alongside the national TIS standards of the Thai Industrial Standards Institute, set up in 1968.
+In 1987 ISO published ISO 9000, which does not say how good a product must be but requires an organization to have an auditable quality management system. It became a condition of international trade. Many Thai factories gained ISO 9001 certification from the 1990s, alongside the national TIS standards of the Thai Industrial Standards Institute, set up in 1968.
 
 ## Key people
 
@@ -73,11 +73,11 @@ A statistician who learned from Shewhart and told Japanese executives in 1950 th
 
 ### Joseph M. Juran
 1904–2008 · Romania / United States
-An engineer who worked at Western Electric's Hawthorne Works and popularised the Pareto principle, the vital few and the trivial many, in quality management. He insisted that quality has to be planned at management level, not merely inspected at the end of the line.
+An engineer who worked at Western Electric's Hawthorne Works and popularized the Pareto principle, the vital few and the trivial many, in quality management. He insisted that quality has to be planned at management level, not merely inspected at the end of the line.
 
 ### Kaoru Ishikawa
 1915–1989 · Japan
-A University of Tokyo professor who made quality control the job of everyone in the organisation, not only specialists. QC circles, where frontline staff solve problems themselves, and the fishbone cause-and-effect diagram are used in almost every Thai factory.
+A University of Tokyo professor who made quality control the job of everyone in the organization, not only specialists. QC circles, where frontline staff solve problems themselves, and the fishbone cause-and-effect diagram are used in almost every Thai factory.
 
 ### Genichi Taguchi
 1924–2012 · Japan
@@ -96,13 +96,13 @@ An engineer with Japan's telephone system who argued that good design must be ro
 ## Frequently asked questions
 
 Who invented the control chart?
-Walter Shewhart at Western Electric drew the first control chart in a memo dated 16 May 1924 and published the full theory in his 1931 book.
+Walter Shewhart at Western Electric drew the first control chart in a memo dated May 16, 1924, and published the full theory in his 1931 book.
 
 Where does the PDCA cycle come from?
 From Shewhart's Plan–Do–Check–Act cycle, which Deming taught in Japan in 1950, so the Japanese call it the Deming cycle. Deming himself later preferred PDSA, with Study in place of Check.
 
 What is Six Sigma and where did it come from?
-An approach to cutting variation until defects fall to about 3.4 per million opportunities, developed at Motorola by Bill Smith in 1986 and popularised by General Electric in the 1990s.
+An approach to cutting variation until defects fall to about 3.4 per million opportunities, developed at Motorola by Bill Smith in 1986 and popularized by General Electric in the 1990s.
 
 ## Sources and further reading
 
@@ -121,10 +121,10 @@ An approach to cutting variation until defects fall to about 3.4 per million opp
 ## Frequently asked questions
 
 **Who invented the control chart?**
-Walter Shewhart at Western Electric drew the first control chart in a memo dated 16 May 1924 and published the full theory in his 1931 book.
+Walter Shewhart at Western Electric drew the first control chart in a memo dated May 16, 1924, and published the full theory in his 1931 book.
 
 **Where does the PDCA cycle come from?**
 From Shewhart's Plan–Do–Check–Act cycle, which Deming taught in Japan in 1950, so the Japanese call it the Deming cycle. Deming himself later preferred PDSA, with Study in place of Check.
 
 **What is Six Sigma and where did it come from?**
-An approach to cutting variation until defects fall to about 3.4 per million opportunities, developed at Motorola by Bill Smith in 1986 and popularised by General Electric in the 1990s.
+An approach to cutting variation until defects fall to about 3.4 per million opportunities, developed at Motorola by Bill Smith in 1986 and popularized by General Electric in the 1990s.

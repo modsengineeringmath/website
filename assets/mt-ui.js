@@ -11,6 +11,7 @@
   if (!MT || !MK) return;
   var EN = document.documentElement.lang === "en";
   var L = function (th, en) { return EN ? en : th; };
+  var PC = EN ? "%" : " %"; // English pages write 50%, Thai pages 50 %
   var TOOLS = EN ? "/en/tools/" : "/tools/";
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
@@ -314,7 +315,7 @@
     { id: "tri", th: "คลื่นสามเหลี่ยม |t|", en: "Triangle |t|", T: "2*pi", p: [["abs(t)", "-pi", "pi"]] },
     { id: "full", th: "ไซน์เรียงกระแสเต็มคลื่น |sin t|", en: "Full-wave rectified sine |sin t|", T: "pi", p: [["sin(t)", "0", "pi"]] },
     { id: "half", th: "ไซน์เรียงกระแสครึ่งคลื่น", en: "Half-wave rectified sine", T: "2*pi", p: [["sin(t)", "0", "pi"], ["0", "pi", "2*pi"]] },
-    { id: "pulse", th: "พัลส์ ดิวตี 25 %", en: "Pulse train, 25 % duty", T: "1", p: [["1", "0", "0.25"], ["0", "0.25", "1"]] },
+    { id: "pulse", th: "พัลส์ ดิวตี 25 %", en: "Pulse train, 25% duty", T: "1", p: [["1", "0", "0.25"], ["0", "0.25", "1"]] },
     { id: "para", th: "พาราโบลา t²", en: "Parabola t²", T: "2*pi", p: [["t^2", "-pi", "pi"]] },
     { id: "exp", th: "เอกซ์โพเนนเชียล e^(−t)", en: "Exponential e^(−t)", T: "2", p: [["e^(-t)", "0", "2"]] }
   ];
@@ -368,7 +369,7 @@
         if (res.odd) notes.push(L("ฟังก์ชันคี่ → ไม่มีค่าเฉลี่ยและพจน์ cos (a₀ = aₙ = 0)", "odd function → no mean and no cosine terms (a₀ = aₙ = 0)"));
         if (res.half && !(res.even && res.odd)) notes.push(L("สมมาตรครึ่งคลื่น → มีเฉพาะฮาร์มอนิกคี่", "half-wave symmetry → odd harmonics only"));
         if (notes.length) h += badge(true, L("สมมาตร: ", "Symmetry: ") + notes.join(" · "));
-        h += '<div class="mt-kv"><span>' + K("a_0") + L(" (ค่าเฉลี่ย)", " (mean)") + " = " + K(MT.niceTex(res.a0)) + "</span><span>RMS = " + sig(res.rms, 6) + "</span>" + (isFinite(res.thd) ? "<span>THD = " + sig(res.thd * 100, 4) + " %</span>" : "") + "<span>" + L("กำลังที่ N ฮาร์มอนิกแรกเก็บได้ (พาร์เซวาล)", "Power captured by the first N harmonics (Parseval)") + " = " + sig(res.captured * 100, 5) + " %</span></div>";
+        h += '<div class="mt-kv"><span>' + K("a_0") + L(" (ค่าเฉลี่ย)", " (mean)") + " = " + K(MT.niceTex(res.a0)) + "</span><span>RMS = " + sig(res.rms, 6) + "</span>" + (isFinite(res.thd) ? "<span>THD = " + sig(res.thd * 100, 4) + PC + "</span>" : "") + "<span>" + L("กำลังที่ N ฮาร์มอนิกแรกเก็บได้ (พาร์เซวาล)", "Power captured by the first N harmonics (Parseval)") + " = " + sig(res.captured * 100, 5) + PC + "</span></div>";
         h += '<figure class="mt-plot"><div id="mt-fsp">' + draw(Math.min(N, 5)) + '</div><figcaption><label>' + L("จำนวนฮาร์มอนิกที่รวม: ", "Harmonics summed: ") + '<output id="mt-fso">' + Math.min(N, 5) + '</output> <input type="range" id="mt-fsn" min="0" max="' + N + '" value="' + Math.min(N, 5) + '"></label> · ' + L("น้ำเงิน f(t) · ส้ม ผลรวมบางส่วน S_N(t) (ยอดเกินที่จุดกระโดดคือปรากฏการณ์กิบส์)", "blue: f(t) · orange: partial sum S_N(t) (the overshoot at jumps is the Gibbs phenomenon)") + "</figcaption></figure>";
         h += '<h3 class="mt-h">' + L("ตารางสัมประสิทธิ์", "Coefficient table") + '</h3><div class="table-wrap"><table class="mt-tb"><thead><tr><th>n</th><th>' + K("a_n") + "</th><th>" + K("b_n") + "</th><th>" + K("c_n = \\sqrt{a_n^2 + b_n^2}") + "</th><th>" + L("ทศนิยม aₙ", "aₙ decimal") + "</th><th>" + L("ทศนิยม bₙ", "bₙ decimal") + "</th></tr></thead><tbody>";
         for (n = 1; n <= Math.min(N, 15); n++) h += "<tr><td>" + n + "</td><td>" + K(MT.niceTex(res.a[n])) + "</td><td>" + K(MT.niceTex(res.b[n])) + "</td><td>" + K(MT.niceTex(res.c[n])) + "</td><td>" + sig(res.a[n], 6) + "</td><td>" + sig(res.b[n], 6) + "</td></tr>";
@@ -391,7 +392,17 @@
   /* =================================================================== 6. area */
   var RAI = 1600, NGAN = 400, WA2 = 4; // m²
   function landTh(m2) { var wa = m2 / WA2, rai = Math.floor(wa / 400 + 1e-9), ngan = Math.floor((wa - rai * 400) / 100 + 1e-9), w = wa - rai * 400 - ngan * 100; return EN ? rai + " rai " + ngan + " ngan " + sig(w, 5) + " sq wa" : rai + " ไร่ " + ngan + " งาน " + sig(w, 5) + " ตารางวา"; }
-  var UNIT = { mm: 0.001, cm: 0.01, m: 1, km: 1000, "in": 0.0254, ft: 0.3048, wa: 2 };
+  var UNIT = { mm: 0.001, cm: 0.01, m: 1, km: 1000, "in": 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344, wa: 2 };
+  // land units of the English edition: value, name in the list, name after a number, square meters
+  var LAND_EN = [["m2", "square meters (m²)", "m²", 1], ["ft2", "square feet (ft²)", "ft²", 0.09290304], ["yd2", "square yards (yd²)", "yd²", 0.83612736],
+    ["acre", "acres", "acres", 4046.8564224], ["ha", "hectares (ha)", "ha", 10000], ["km2", "square kilometers (km²)", "km²", 1e6], ["mi2", "square miles (mi²)", "mi²", 2589988.110336],
+    ["rai", "rai (Thailand)", "rai", RAI], ["wa", "square wa (Thailand)", "square wa", WA2]];
+  var inLand = function (m2, k) { var x = m2 / LAND_EN.find(function (u) { return u[0] === k; })[3]; return x >= 0.001 ? grp(+x.toPrecision(8), 6) : sig(x, 6); };
+  // the area once more in the units readers expect: Thai pages rai/ngan/square wa and ft², English pages ft², acres and hectares
+  function alsoIn(m2) {
+    if (!EN) return (m2 >= 1 ? "<span>= " + landTh(m2) + "</span>" : "") + (m2 >= 0.01 ? "<span>= " + grp(m2 / 0.09290304, 4) + " ft²</span>" : "");
+    return (m2 >= 0.01 ? "<span>= " + inLand(m2, "ft2") + " ft²</span>" : "") + (m2 >= 100 ? "<span>= " + inLand(m2, "acre") + " acres</span><span>= " + inLand(m2, "ha") + " hectares</span>" : "");
+  }
   var SH = [
     { id: "rect", th: "สี่เหลี่ยมผืนผ้า", en: "Rectangle", in: [["a", "กว้าง", "Width"], ["b", "ยาว", "Length"]], f: "A = ab", A: function (v) { return v.a * v.b; }, P: function (v) { return 2 * (v.a + v.b); } },
     { id: "sq", th: "สี่เหลี่ยมจัตุรัส", en: "Square", in: [["a", "ด้าน", "Side"]], f: "A = a^{2}", A: function (v) { return v.a * v.a; }, P: function (v) { return 4 * v.a; } },
@@ -410,10 +421,11 @@
   ];
   function area(root) {
     var tab = QS.get("m") || root.dataset.m || "shape";
-    var tabs = [["shape", L("รูปทรงเรขาคณิต", "Shapes")], ["curve", L("ใต้กราฟ / ระหว่างกราฟ", "Under / between curves")], ["poly", L("รูปหลายเหลี่ยมจากพิกัด", "Polygon from coordinates")], ["land", L("แปลงหน่วย ไร่ งาน ตารางวา", "Thai land units")]];
+    var tabs = [["shape", L("รูปทรงเรขาคณิต", "Shapes")], ["curve", L("ใต้กราฟ / ระหว่างกราฟ", "Under / between curves")], ["poly", L("รูปหลายเหลี่ยมจากพิกัด", "Polygon from coordinates")], ["land", L("แปลงหน่วย ไร่ งาน ตารางวา", "Land units")]];
     root.innerHTML = '<div class="seg mt-tabs" role="group" aria-label="' + L("ชนิดของการคำนวณ", "What to calculate") + '">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + "</button>"; }).join("") + '</div><div class="mt-pane"></div>';
     var pane = root.querySelector(".mt-pane");
-    var units = [["m", L("เมตร (m)", "metre (m)")], ["cm", L("เซนติเมตร (cm)", "centimetre (cm)")], ["mm", L("มิลลิเมตร (mm)", "millimetre (mm)")], ["km", L("กิโลเมตร (km)", "kilometre (km)")], ["wa", L("วา", "wa (2 m)")], ["ft", L("ฟุต (ft)", "foot (ft)")], ["in", L("นิ้ว (in)", "inch (in)")]];
+    var units = EN ? [["m", "meters (m)"], ["cm", "centimeters (cm)"], ["mm", "millimeters (mm)"], ["km", "kilometers (km)"], ["ft", "feet (ft)"], ["in", "inches (in)"], ["yd", "yards (yd)"], ["mi", "miles (mi)"], ["wa", "wa (Thailand, 2 m)"]]
+      : [["m", "เมตร (m)"], ["cm", "เซนติเมตร (cm)"], ["mm", "มิลลิเมตร (mm)"], ["km", "กิโลเมตร (km)"], ["wa", "วา"], ["ft", "ฟุต (ft)"], ["in", "นิ้ว (in)"]];
     function shape() {
       var sid = QS.get("s") || "rect";
       pane.innerHTML = '<form class="mt-form"><div class="mt-row">' + select("mt-s", L("รูปทรง", "Shape"), SH.map(function (s) { return [s.id, EN ? s.en : s.th]; }), sid) + select("mt-u", L("หน่วยความยาว", "Length unit"), units, QS.get("u") || "m") + '</div><div class="mt-row" id="mt-dims"></div><button class="btn btn-primary" type="submit">' + L("คำนวณพื้นที่", "Calculate area") + '</button></form><div class="mt-out" aria-live="polite"></div>';
@@ -429,7 +441,7 @@
           var sub = s.f.split(",")[0].replace(/^A = /, "");
           var h = answer(L("พื้นที่", "Area"), s.f + "\\;\\Rightarrow\\; A = " + sig(A, 8) + "\\ \\text{" + (u === "wa" ? (EN ? "sq wa" : "ตร.วา") : u + "}^{2}\\text{") + "}", shareBtn(params));
           h += '<div class="mt-kv"><span>' + L("พื้นที่", "Area") + " = <b>" + grp(A, 6) + " " + ul + "</b></span>" + (s.P ? "<span>" + L("เส้นรอบรูป", "Perimeter") + " = " + grp(s.P(v), 6) + " " + (u === "wa" ? L("วา", "wa") : u) + (s.id === "ellipse" ? L(" (สูตรประมาณของรามานุจัน)", " (Ramanujan's approximation)") : "") + "</span>" : "") +
-            "<span>= " + grp(m2, 6) + " m²</span>" + (m2 >= 1 ? "<span>= " + landTh(m2) + "</span>" : "") + (m2 >= 0.01 ? "<span>= " + grp(m2 / 0.09290304, 4) + " ft²</span>" : "") + "</div>";
+            (EN && u === "m" ? "" : "<span>= " + grp(m2, 6) + " m²</span>") + alsoIn(m2) + "</div>";
           out.innerHTML = h; void sub;
         } catch (e) { out.innerHTML = errBox(e); }
       }
@@ -481,7 +493,7 @@
           pts.forEach(function (p, i) { var q = pts[(i + 1) % pts.length], cr = p[0] * q[1] - q[0] * p[1]; s += cr; cx += (p[0] + q[0]) * cr; cy += (p[1] + q[1]) * cr; per += Math.hypot(q[0] - p[0], q[1] - p[1]); });
           var A = Math.abs(s) / 2, m2 = A * UNIT[u] * UNIT[u], ul = u === "wa" ? L("ตารางวา", "sq wa") : u + "²";
           var h = answer(L("พื้นที่ (สูตรเชือกผูกรองเท้า)", "Area (shoelace formula)"), "A = \\frac{1}{2}\\left|\\sum_{i=1}^{n}\\left(x_i y_{i+1} - x_{i+1} y_i\\right)\\right| = " + sig(A, 10), shareBtn({ m: "poly", pts: pts.map(function (p) { return p[0] + " " + p[1]; }).join(";"), u: u === "m" ? "" : u }));
-          h += '<div class="mt-kv"><span>' + L("พื้นที่", "Area") + " = <b>" + grp(A, 6) + " " + ul + "</b></span><span>" + L("เส้นรอบรูป", "Perimeter") + " = " + grp(per, 6) + "</span><span>= " + grp(m2, 6) + " m²</span>" + (m2 >= 1 ? "<span>= " + landTh(m2) + "</span>" : "") + "<span>" + L("จุดเซนทรอยด์", "Centroid") + " = (" + sig(cx / (3 * s), 6) + ", " + sig(cy / (3 * s), 6) + ")</span><span>" + L("ทิศการเรียงจุด: ", "Vertex order: ") + (s > 0 ? L("ทวนเข็มนาฬิกา", "counter-clockwise") : L("ตามเข็มนาฬิกา", "clockwise")) + "</span></div>";
+          h += '<div class="mt-kv"><span>' + L("พื้นที่", "Area") + " = <b>" + grp(A, 6) + " " + ul + "</b></span><span>" + L("เส้นรอบรูป", "Perimeter") + " = " + grp(per, 6) + "</span>" + (EN && u === "m" ? "" : "<span>= " + grp(m2, 6) + " m²</span>") + (EN ? alsoIn(m2) : m2 >= 1 ? "<span>= " + landTh(m2) + "</span>" : "") + "<span>" + L("จุดเซนทรอยด์", "Centroid") + " = (" + sig(cx / (3 * s), 6) + ", " + sig(cy / (3 * s), 6) + ")</span><span>" + L("ทิศการเรียงจุด: ", "Vertex order: ") + (s > 0 ? L("ทวนเข็มนาฬิกา", "counter-clockwise") : L("ตามเข็มนาฬิกา", "clockwise")) + "</span></div>";
           var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), w = (x1 - x0) || 1, hh = (y1 - y0) || 1, sc = Math.min(640 / w, 300 / hh);
           var X = function (x) { return 40 + (x - x0) * sc; }, Y = function (y) { return 20 + (y1 - y) * sc; };
           h += '<figure class="mt-plot"><svg class="mk-plot" viewBox="0 0 ' + (80 + w * sc).toFixed(0) + " " + (40 + hh * sc).toFixed(0) + '" role="img" aria-label="polygon"><polygon points="' + pts.map(function (p) { return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2"/>' + pts.map(function (p, i) { return '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4" fill="var(--signal)"/><text class="mk-ann" x="' + (X(p[0]) + 6).toFixed(1) + '" y="' + (Y(p[1]) - 6).toFixed(1) + '">' + (i + 1) + "</text>"; }).join("") + "</svg><figcaption>" + L("รูปตามพิกัดที่ป้อน (รูปที่เส้นขอบตัดกันเองให้ผลไม่ถูกต้อง)", "The outline as entered (self-intersecting outlines give a wrong result)") + "</figcaption></figure>";
@@ -490,8 +502,26 @@
       }
       pane.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); run(); }); run();
     }
+    // English pages: one number and its unit, shown in every other unit
+    function landEn() {
+      var uid = QS.get("lu") || "acre";
+      pane.innerHTML = '<form class="mt-form"><div class="mt-row">' + field("mt-v", "Area", QS.get("v") || "1", { mode: "decimal" }) + select("mt-lu", "Unit", LAND_EN.map(function (u) { return [u[0], u[1]]; }), uid) + '</div><button class="btn btn-primary" type="submit">Convert</button></form><div class="mt-out" aria-live="polite"></div>';
+      var out = pane.querySelector(".mt-out");
+      function run() {
+        try {
+          var v = MT.evalf(MT.parse(pane.querySelector("#mt-v").value), {}), k = pane.querySelector("#mt-lu").value, u = LAND_EN.find(function (x) { return x[0] === k; });
+          if (!(v > 0)) throw new Error("The area must be positive.");
+          var m2 = v * u[3], from = grp(v, 6) + " " + (v === 1 ? u[2].replace(/^acres$/, "acre") : u[2]);
+          out.innerHTML = '<div class="mt-ans"><p class="mt-ans-l">Result</p><p class="mt-big">' + from + " = " + (k === "m2" ? inLand(m2, "ft2") + " ft²" : inLand(m2, "m2") + " m²") + '</p><div class="mt-acts">' + shareBtn({ m: "land", v: String(v), lu: k }) + '</div></div><div class="table-wrap"><table class="mt-tb"><thead><tr><th>Unit</th><th>Area</th></tr></thead><tbody>' +
+            LAND_EN.map(function (x) { return "<tr><td>" + x[1] + "</td><td>" + inLand(m2, x[0]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+        } catch (e) { out.innerHTML = errBox(e); }
+      }
+      pane.querySelector("#mt-lu").addEventListener("change", run);
+      pane.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); run(); }); run();
+    }
     function land() {
-      pane.innerHTML = '<form class="mt-form"><div class="mt-row">' + field("mt-rai", L("ไร่", "Rai"), QS.get("rai") || "1", { mode: "decimal" }) + field("mt-ngan", L("งาน", "Ngan"), QS.get("ngan") || "2", { mode: "decimal" }) + field("mt-wa", L("ตารางวา", "Square wa"), QS.get("wa") || "50", { mode: "decimal" }) + '</div><p class="hint">' + L("หรือพิมพ์พื้นที่เป็นตารางเมตรในช่องด้านล่างเพื่อแปลงกลับ", "Or type an area in square metres below to convert the other way.") + '</p><div class="mt-row">' + field("mt-m2", L("ตารางเมตร (m²)", "Square metres (m²)"), "", { mode: "decimal" }) + '</div><button class="btn btn-primary" type="submit">' + L("แปลงหน่วย", "Convert") + '</button></form><div class="mt-out" aria-live="polite"></div>';
+      if (EN) return landEn();
+      pane.innerHTML = '<form class="mt-form"><div class="mt-row">' + field("mt-rai", L("ไร่", "Rai"), QS.get("rai") || "1", { mode: "decimal" }) + field("mt-ngan", L("งาน", "Ngan"), QS.get("ngan") || "2", { mode: "decimal" }) + field("mt-wa", L("ตารางวา", "Square wa"), QS.get("wa") || "50", { mode: "decimal" }) + '</div><p class="hint">' + L("หรือพิมพ์พื้นที่เป็นตารางเมตรในช่องด้านล่างเพื่อแปลงกลับ", "Or type an area in square meters below to convert the other way.") + '</p><div class="mt-row">' + field("mt-m2", L("ตารางเมตร (m²)", "Square meters (m²)"), "", { mode: "decimal" }) + '</div><button class="btn btn-primary" type="submit">' + L("แปลงหน่วย", "Convert") + '</button></form><div class="mt-out" aria-live="polite"></div>';
       var out = pane.querySelector(".mt-out"), last = "th";
       function run() {
         var g = function (id) { return num(pane.querySelector("#" + id).value) || 0; }, m2;
@@ -536,10 +566,10 @@
           "<tr><th>" + L("กำลังจริง P", "Real power P") + "</th><td>" + sig(P, 5) + " kW</td><td>" + sig(P, 5) + " kW</td></tr><tr><th>" + L("กำลังรีแอกทีฟ Q", "Reactive power Q") + "</th><td>" + sig(Q, 5) + " kvar</td><td>" + sig(Math.min(Q, Q2), 5) + " kvar</td></tr>" +
           "<tr><th>" + L("กำลังปรากฏ S", "Apparent power S") + "</th><td>" + sig(S, 5) + " kVA</td><td>" + sig(Qc > 0 ? S2 : S, 5) + " kVA</td></tr><tr><th>" + L("กระแสสาย I", "Line current I") + "</th><td>" + sig(I1, 5) + " A</td><td>" + sig(Qc > 0 ? I2 : I1, 5) + " A</td></tr></tbody></table></div>";
         if (Qc > 0) {
-          h += '<div class="mt-kv"><span>' + L("ขนาดคาปาซิเตอร์ที่ต้องติด", "Capacitor bank needed") + " <b>" + sig(Qc, 5) + " kvar</b></span><span>" + (ph === 3 ? L("ต่อแบบเดลตา: ", "Delta connection: ") + sig(Cd * 1e6, 5) + L(" µF ต่อเฟส", " µF per phase") + " · " + L("ต่อแบบสตาร์: ", "Star connection: ") + sig(Cy * 1e6, 5) + L(" µF ต่อเฟส", " µF per phase") : "C = " + sig(Cd * 1e6, 5) + " µF") + "</span><span>" + L("กระแสลดลง ", "Current falls by ") + sig((1 - I2 / I1) * 100, 4) + " %</span><span>" + L("กำลังสูญเสียในสาย (I²R) ลดลง ", "Line loss (I²R) falls by ") + sig((1 - I2 * I2 / (I1 * I1)) * 100, 4) + " %</span><span>" + L("ปล่อยความจุหม้อแปลง ", "Transformer capacity released: ") + sig(S - S2, 5) + " kVA</span></div>";
+          h += '<div class="mt-kv"><span>' + L("ขนาดคาปาซิเตอร์ที่ต้องติด", "Capacitor bank needed") + " <b>" + sig(Qc, 5) + " kvar</b></span><span>" + (ph === 3 ? L("ต่อแบบเดลตา: ", "Delta connection: ") + sig(Cd * 1e6, 5) + L(" µF ต่อเฟส", " µF per phase") + " · " + L("ต่อแบบสตาร์: ", "Star connection: ") + sig(Cy * 1e6, 5) + L(" µF ต่อเฟส", " µF per phase") : "C = " + sig(Cd * 1e6, 5) + " µF") + "</span><span>" + L("กระแสลดลง ", "Current falls by ") + sig((1 - I2 / I1) * 100, 4) + PC + "</span><span>" + L("กำลังสูญเสียในสาย (I²R) ลดลง ", "Line loss (I²R) falls by ") + sig((1 - I2 * I2 / (I1 * I1)) * 100, 4) + PC + "</span><span>" + L("ปล่อยความจุหม้อแปลง ", "Transformer capacity released: ") + sig(S - S2, 5) + " kVA</span></div>";
         } else h += badge(true, L("เพาเวอร์แฟกเตอร์เดิมสูงกว่าเป้าหมายอยู่แล้ว ไม่ต้องติดคาปาซิเตอร์เพิ่ม", "The present power factor already meets the target; no capacitor is needed."));
         var allowed = T.pfLimit * P, ex = Q - allowed, billed = ex > 0 ? Math.floor(ex + 0.5) : 0;
-        h += '<h3 class="mt-h">' + L("ค่าเพาเวอร์แฟกเตอร์ตามอัตราค่าไฟฟ้าไทย (กฟน. / กฟภ.)", "Power factor charge under the Thai tariff (MEA / PEA)") + "</h3><p>" + L("ผู้ใช้ไฟฟ้าที่มีค่าความต้องการพลังไฟฟ้า หากกิโลวาร์สูงสุดเกินร้อยละ 61.97 ของกิโลวัตต์สูงสุด (เทียบเท่า PF ต่ำกว่า 0.85) ส่วนที่เกินคิดกิโลวาร์ละ ", "For customers billed on demand, reactive demand above 61.97 % of the maximum kW demand (a power factor below 0.85) is charged at ") + T.pfRate + L(" บาทต่อเดือน", " baht per kvar per month.") + "</p>" +
+        h += '<h3 class="mt-h">' + L("ค่าเพาเวอร์แฟกเตอร์ตามอัตราค่าไฟฟ้าไทย (กฟน. / กฟภ.)", "Power factor charge under the Thai tariff (MEA / PEA)") + "</h3><p>" + L("ผู้ใช้ไฟฟ้าที่มีค่าความต้องการพลังไฟฟ้า หากกิโลวาร์สูงสุดเกินร้อยละ 61.97 ของกิโลวัตต์สูงสุด (เทียบเท่า PF ต่ำกว่า 0.85) ส่วนที่เกินคิดกิโลวาร์ละ ", "For customers billed on demand, reactive demand above 61.97% of the maximum kW demand (a power factor below 0.85) is charged at ") + T.pfRate + L(" บาทต่อเดือน", " baht per kvar per month.") + "</p>" +
           K("Q_{\\text{allowed}} = 0.6197 \\times " + sig(P, 5) + " = " + sig(allowed, 5) + "\\ \\text{kvar},\\quad Q - Q_{\\text{allowed}} = " + sig(ex, 5) + "\\ \\text{kvar}", true) +
           (billed > 0 ? badge(false, L("เสียค่าเพาเวอร์แฟกเตอร์ ", "Power factor charge: ") + billed + " kvar × " + T.pfRate + " = <b>" + money(billed * T.pfRate) + L(" บาท/เดือน", " baht/month") + "</b> (" + L("ปีละประมาณ ", "about ") + money(billed * T.pfRate * 12) + L(" บาท ยังไม่รวม VAT)", " baht a year, before VAT)")) : badge(true, L("ไม่เสียค่าเพาเวอร์แฟกเตอร์ (ถือว่า P และ Q ที่กรอกเป็นค่าสูงสุดในรอบเดือน)", "No power factor charge (taking the P and Q entered as the monthly maxima)")));
         // power triangle
@@ -560,7 +590,7 @@
   var APPL = [["แอร์ 12,000 BTU (อินเวอร์เตอร์)", "Air conditioner 12,000 BTU (inverter)", 900, 8], ["ตู้เย็น 2 ประตู", "Refrigerator, 2 doors", 90, 24], ["หลอด LED 9 W × 10", "LED lamps 9 W × 10", 90, 6], ["ทีวี LED 50 นิ้ว", "LED TV 50 in", 100, 5], ["เครื่องทำน้ำอุ่น 3,500 W", "Water heater 3,500 W", 3500, 0.5], ["หม้อหุงข้าว", "Rice cooker", 600, 1], ["เครื่องซักผ้าฝาหน้า", "Washing machine (front load)", 500, 1], ["พัดลมตั้งพื้น × 2", "Floor fans × 2", 100, 10], ["คอมพิวเตอร์ตั้งโต๊ะ", "Desktop computer", 200, 6], ["เตารีด", "Iron", 1200, 0.3], ["ไมโครเวฟ", "Microwave oven", 1000, 0.25], ["ปั๊มน้ำ 250 W", "Water pump 250 W", 250, 1], ["ชาร์จรถ EV 7.4 kW", "EV charger 7.4 kW", 7400, 2]];
   function bill(root) {
     var T = window.THAI_TARIFF; if (!T) return;
-    var grpName = { 1: L("ประเภทที่ 1 บ้านอยู่อาศัย", "Type 1 Residential"), 2: L("ประเภทที่ 2 กิจการขนาดเล็ก", "Type 2 Small general service"), 3: L("ประเภทที่ 3 กิจการขนาดกลาง", "Type 3 Medium general service"), 4: L("ประเภทที่ 4 กิจการขนาดใหญ่", "Type 4 Large general service"), 5: L("ประเภทที่ 5 กิจการเฉพาะอย่าง", "Type 5 Specific business"), 6: L("ประเภทที่ 6 องค์กรที่ไม่แสวงหากำไร", "Type 6 Non-profit organisation"), 7: L("ประเภทที่ 7 สูบน้ำเพื่อการเกษตร", "Type 7 Agricultural pumping"), 8: L("ประเภทที่ 8 ไฟฟ้าชั่วคราว", "Type 8 Temporary supply") };
+    var grpName = { 1: L("ประเภทที่ 1 บ้านอยู่อาศัย", "Type 1 Residential"), 2: L("ประเภทที่ 2 กิจการขนาดเล็ก", "Type 2 Small general service"), 3: L("ประเภทที่ 3 กิจการขนาดกลาง", "Type 3 Medium general service"), 4: L("ประเภทที่ 4 กิจการขนาดใหญ่", "Type 4 Large general service"), 5: L("ประเภทที่ 5 กิจการเฉพาะอย่าง", "Type 5 Specific business"), 6: L("ประเภทที่ 6 องค์กรที่ไม่แสวงหากำไร", "Type 6 Non-profit organization"), 7: L("ประเภทที่ 7 สูบน้ำเพื่อการเกษตร", "Type 7 Agricultural pumping"), 8: L("ประเภทที่ 8 ไฟฟ้าชั่วคราว", "Type 8 Temporary supply") };
     function catOptions(util) { var h = "", g = 0; T.cats.forEach(function (c) { if (c.group !== g) { if (g) h += "</optgroup>"; g = c.group; h += '<optgroup label="' + esc(grpName[g]) + '">'; } h += '<option value="' + c.id + '">' + (util === "pea" && c.pea ? c.pea : c.id) + " " + esc(EN ? c.en : c.th) + "</option>"; }); return h + "</optgroup>"; }
     root.innerHTML = '<form class="mt-form"><div class="mt-row">' + select("mt-util", L("การไฟฟ้า", "Utility"), [["mea", L("กฟน. (กรุงเทพฯ นนทบุรี สมุทรปราการ)", "MEA (Bangkok, Nonthaburi, Samut Prakan)")], ["pea", L("กฟภ. (จังหวัดอื่น)", "PEA (all other provinces)")]], QS.get("u") || "mea") +
       '<label class="mt-f mt-wide"><span>' + L("ประเภทผู้ใช้ไฟฟ้า", "Customer category") + '</span><select class="num mt-in" id="mt-cat"></select></label>' + select("mt-volt", L("ระดับแรงดัน", "Voltage level"), [["lv", ""]], "lv") + '</div><div class="mt-row" id="mt-ins"></div><div class="mt-row">' +
@@ -587,7 +617,7 @@
       ins.innerHTML = h;
       var o = "";
       if (c.free) o += '<label><input type="checkbox" id="mt-free"' + (QS.get("free") ? " checked" : "") + "> " + L("ได้รับสิทธิค่าไฟฟ้าฟรี (ผู้มีบัตรสวัสดิการแห่งรัฐ ใช้ไม่เกิน 50 หน่วยติดต่อกัน 3 เดือน)", "Entitled to free electricity (state welfare card holder, at most 50 units for 3 consecutive months)") + "</label>";
-      if (c.kind !== "block") o += '<label><input type="checkbox" id="mt-loss"' + (QS.get("loss") ? " checked" : "") + "> " + L("มิเตอร์อยู่ด้านแรงต่ำของหม้อแปลงที่เป็นสมบัติของผู้ใช้ไฟ (บวกหน่วยและกิโลวัตต์เพิ่มร้อยละ 2)", "Meter on the low-voltage side of a customer-owned transformer (adds 2 % to units and kW)") + "</label>";
+      if (c.kind !== "block") o += '<label><input type="checkbox" id="mt-loss"' + (QS.get("loss") ? " checked" : "") + "> " + L("มิเตอร์อยู่ด้านแรงต่ำของหม้อแปลงที่เป็นสมบัติของผู้ใช้ไฟ (บวกหน่วยและกิโลวัตต์เพิ่มร้อยละ 2)", "Meter on the low-voltage side of a customer-owned transformer (adds 2% to units and kW)") + "</label>";
       opts.innerHTML = o;
     }
     function run() {
@@ -606,12 +636,12 @@
           if (l.key === "block") { name = l.single ? L("ค่าพลังงานไฟฟ้า", "Energy charge") : L("ค่าพลังงานไฟฟ้า หน่วยที่ ", "Energy, units ") + grp(l.from, 0) + (isFinite(l.to) ? "–" + grp(l.to, 0) : L(" ขึ้นไป", " and above")); qty = grp(l.units, 2) + " kWh"; rate = l.rate.toFixed(4); }
           else if (l.key === "on" || l.key === "off" || l.key === "energy") { name = l.key === "on" ? L("ค่าพลังงานไฟฟ้า On Peak", "Energy, On-Peak") : l.key === "off" ? L("ค่าพลังงานไฟฟ้า Off Peak", "Energy, Off-Peak") : L("ค่าพลังงานไฟฟ้า", "Energy charge"); qty = grp(l.units, 2) + " kWh"; rate = l.rate.toFixed(4); }
           else if (l.key === "demand" || l.key === "dpeak" || l.key === "dpartial") { name = l.key === "dpeak" ? L("ค่าความต้องการพลังไฟฟ้า ช่วง Peak", "Demand charge, Peak") : l.key === "dpartial" ? L("ค่าความต้องการพลังไฟฟ้า ช่วง Partial (เฉพาะส่วนที่เกิน Peak)", "Demand charge, Partial (only the part above Peak)") : L("ค่าความต้องการพลังไฟฟ้า", "Demand charge"); qty = grp(l.kw, 2) + " kW"; rate = l.rate.toFixed(2); }
-          else if (l.key === "mindemand") { name = L("ปรับเป็นค่าไฟฟ้าต่ำสุด (ร้อยละ 70 ของค่าความต้องการสูงสุดใน 12 เดือน)", "Raised to the minimum charge (70 % of the highest demand charge in 12 months)"); }
+          else if (l.key === "mindemand") { name = L("ปรับเป็นค่าไฟฟ้าต่ำสุด (ร้อยละ 70 ของค่าความต้องการสูงสุดใน 12 เดือน)", "Raised to the minimum charge (70% of the highest demand charge in 12 months)"); }
           else if (l.key === "pf") { name = L("ค่าเพาเวอร์แฟกเตอร์ (ส่วนที่เกิน ", "Power factor charge (above ") + grp(l.allowed, 2) + " kvar)"; qty = l.kvar + " kvar"; rate = l.rate.toFixed(2); }
           else if (l.key === "service") name = L("ค่าบริการรายเดือน", "Monthly service charge");
           h += "<tr><td>" + name + (qty ? "<small>" + qty + " × " + rate + "</small>" : "") + "</td><td>" + money(l.amount) + "</td></tr>";
         });
-        h += "<tr class=\"mt-sub\"><th>" + L("รวมค่าไฟฟ้าฐาน", "Base tariff subtotal") + "</th><th>" + money(B.base) + "</th></tr><tr><td>" + L("ค่า Ft (ค่าไฟฟ้าผันแปร)", "Ft (fuel adjustment)") + "<small>" + grp(B.units, 2) + " kWh × " + B.ftRate.toFixed(4) + "</small></td><td>" + money(B.ftAmount) + "</td></tr><tr><td>" + L("ภาษีมูลค่าเพิ่ม 7 %", "VAT 7 %") + "</td><td>" + money(B.vat) + '</td></tr><tr class="mt-sub"><th>' + L("รวมเงินที่ต้องชำระ", "Total payable") + "</th><th>" + money(B.total) + "</th></tr></tbody></table></div>";
+        h += "<tr class=\"mt-sub\"><th>" + L("รวมค่าไฟฟ้าฐาน", "Base tariff subtotal") + "</th><th>" + money(B.base) + "</th></tr><tr><td>" + L("ค่า Ft (ค่าไฟฟ้าผันแปร)", "Ft (fuel adjustment)") + "<small>" + grp(B.units, 2) + " kWh × " + B.ftRate.toFixed(4) + "</small></td><td>" + money(B.ftAmount) + "</td></tr><tr><td>" + L("ภาษีมูลค่าเพิ่ม 7 %", "VAT 7%") + "</td><td>" + money(B.vat) + '</td></tr><tr class="mt-sub"><th>' + L("รวมเงินที่ต้องชำระ", "Total payable") + "</th><th>" + money(B.total) + "</th></tr></tbody></table></div>";
         // comparisons
         if (c.id === "1.1" || c.id === "1.2") {
           var other = T.bill(Object.assign({}, o, { cat: c.id === "1.1" ? "1.2" : "1.1", free: false }));
@@ -619,7 +649,7 @@
         }
         if (c.id === "1.3" || c.id === "2.2") {
           var norm = T.bill({ cat: c.id === "1.3" ? "1.2" : "2.1", volt: "lv", units: B.units, ft: o.ft }), share = B.units ? num(v("mt-on")) / (num(v("mt-on")) + num(v("mt-off"))) : 0;
-          h += badge(B.total <= norm.total, L("เทียบกับอัตราปกติ ", "Compared with the normal rate ") + (util === "pea" && norm.cat.pea ? norm.cat.pea : norm.cat.id) + L(" ที่หน่วยเท่ากัน: ", " for the same units: ") + money(norm.total) + L(" บาท → TOU ", " baht → TOU is ") + (B.total <= norm.total ? L("ถูกกว่า ", "cheaper by ") : L("แพงกว่า ", "dearer by ")) + money(Math.abs(norm.total - B.total)) + L(" บาท (สัดส่วน On Peak ", " baht (On-Peak share ") + sig(share * 100, 3) + " %)");
+          h += badge(B.total <= norm.total, L("เทียบกับอัตราปกติ ", "Compared with the normal rate ") + (util === "pea" && norm.cat.pea ? norm.cat.pea : norm.cat.id) + L(" ที่หน่วยเท่ากัน: ", " for the same units: ") + money(norm.total) + L(" บาท → TOU ", " baht → TOU is ") + (B.total <= norm.total ? L("ถูกกว่า ", "cheaper by ") : L("แพงกว่า ", "dearer by ")) + money(Math.abs(norm.total - B.total)) + L(" บาท (สัดส่วน On Peak ", " baht (On-Peak share ") + sig(share * 100, 3) + PC + ")");
         }
         h += '<p class="hint">' + L("อัตราที่ใช้: ", "Rates used: ") + (EN ? T.effective.en : T.effective.th) + " · Ft " + (EN ? T.ftPeriod.en : T.ftPeriod.th) + " = " + (T.ft * 100).toFixed(2) + L(" สตางค์/หน่วย · ตรวจกับประกาศเมื่อ ", " satang/unit · compared with the official tables on ") + T.checked + L(" · ผลลัพธ์เป็นค่าประมาณ ยอดจริงในใบแจ้งหนี้อาจต่างเล็กน้อยจากการปัดเศษ ส่วนลดตามมาตรการรัฐ หรือค่าปรับ", " · The result is an estimate; the real bill can differ slightly because of rounding, government relief measures or penalties.") + "</p>";
         out.innerHTML = h;
@@ -653,12 +683,12 @@
     [L("ระบบอันดับสอง", "Second-order system"), "G(s) = \\frac{\\omega_n^{2}}{s^{2} + 2\\zeta\\omega_n s + \\omega_n^{2}}"], [L("ตัวควบคุม PID", "PID controller"), "u(t) = K_p e(t) + K_i\\int_0^t e(\\tau)\\,d\\tau + K_d\\frac{de(t)}{dt}"], [L("เพาเวอร์แฟกเตอร์", "Power factor"), "\\cos\\varphi = \\frac{P}{S} = \\frac{P}{\\sqrt{P^{2} + Q^{2}}}"], [L("บัคคอนเวอร์เตอร์", "Buck converter"), "V_o = D\\,V_{in},\\qquad \\Delta i_L = \\frac{V_o(1-D)}{L f_s}"]];
   function latex(root) {
     var init = QS.get("tex") || root.dataset.tex || TEMPL[0][1], mode = QS.get("plain") ? "plain" : "tex";
-    root.innerHTML = '<div class="seg mt-tabs"><button type="button" data-mode="tex" aria-pressed="' + (mode === "tex") + '">' + L("พิมพ์ LaTeX", "Type LaTeX") + '</button><button type="button" data-mode="plain" aria-pressed="' + (mode === "plain") + '">' + L("พิมพ์สมการแบบธรรมดา แล้วแปลงเป็น LaTeX ให้", "Type plain maths, get LaTeX") + "</button></div>" +
-      '<div class="mt-plainbox"' + (mode === "plain" ? "" : " hidden") + '><label class="mt-f mt-wide"><span>' + L("สมการแบบพิมพ์ธรรมดา เช่น y = x^2*sin(3x)/(1+x) หรือ sqrt(x^2+1)", "Plain maths, e.g. y = x^2*sin(3x)/(1+x) or sqrt(x^2+1)") + '</span><input class="num mt-in" id="mt-plain" value="' + esc(QS.get("plain") || "y = x^2*sin(3x)/(1+x)") + '" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="mt-plerr hint"></p></div>' +
+    root.innerHTML = '<div class="seg mt-tabs"><button type="button" data-mode="tex" aria-pressed="' + (mode === "tex") + '">' + L("พิมพ์ LaTeX", "Type LaTeX") + '</button><button type="button" data-mode="plain" aria-pressed="' + (mode === "plain") + '">' + L("พิมพ์สมการแบบธรรมดา แล้วแปลงเป็น LaTeX ให้", "Type plain math, get LaTeX") + "</button></div>" +
+      '<div class="mt-plainbox"' + (mode === "plain" ? "" : " hidden") + '><label class="mt-f mt-wide"><span>' + L("สมการแบบพิมพ์ธรรมดา เช่น y = x^2*sin(3x)/(1+x) หรือ sqrt(x^2+1)", "Plain math, e.g. y = x^2*sin(3x)/(1+x) or sqrt(x^2+1)") + '</span><input class="num mt-in" id="mt-plain" value="' + esc(QS.get("plain") || "y = x^2*sin(3x)/(1+x)") + '" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="mt-plerr hint"></p></div>' +
       '<div class="mt-pal">' + PAL.map(function (g) { return '<div class="mt-palg"><span class="mono">' + g[0] + "</span>" + g[1].map(function (b) { return '<button type="button" class="mt-key" data-ins="' + esc(b[1]) + '" title="' + esc(b[1].replace(/□/g, "…")) + '">' + (g[2] ? esc(b[0]) : K(b[0].replace(/ข้อความ/, "abc"))) + "</button>"; }).join("") + "</div>"; }).join("") + "</div>" +
       '<label class="mt-f mt-wide"><span>LaTeX</span><textarea class="num mt-in mt-ta" id="mt-tex" rows="4" spellcheck="false" autocapitalize="off">' + esc(init) + "</textarea></label>" +
       '<div class="mt-chips"><span class="mono">' + L("สูตรสำเร็จรูป", "Templates") + "</span>" + TEMPL.map(function (t) { return '<button type="button" class="mt-chip" data-tpl="' + esc(t[1]) + '">' + esc(t[0]) + "</button>"; }).join("") + "</div>" +
-      '<div class="mt-row">' + select("mt-size", L("ขนาดตัวอักษร", "Font size"), [[20, "20 px"], [28, "28 px"], [36, "36 px"], [48, "48 px"], [64, "64 px"], [96, "96 px"]], QS.get("size") || 36) + '<label class="mt-f"><span>' + L("สีตัวอักษร", "Text colour") + '</span><input type="color" id="mt-col" value="#111111"></label>' +
+      '<div class="mt-row">' + select("mt-size", L("ขนาดตัวอักษร", "Font size"), [[20, "20 px"], [28, "28 px"], [36, "36 px"], [48, "48 px"], [64, "64 px"], [96, "96 px"]], QS.get("size") || 36) + '<label class="mt-f"><span>' + L("สีตัวอักษร", "Text color") + '</span><input type="color" id="mt-col" value="#111111"></label>' +
       select("mt-bg", L("พื้นหลัง", "Background"), [["none", L("โปร่งใส", "Transparent")], ["#ffffff", L("ขาว", "White")], ["#111111", L("ดำ", "Black")], ["#fff8e1", L("ครีม", "Cream")]], "none") + select("mt-pad", L("ขอบรอบสมการ", "Padding"), [[0, "0"], [8, "8 px"], [16, "16 px"], [32, "32 px"]], 16) + select("mt-scale", L("ความละเอียด PNG", "PNG resolution"), [[1, "1×"], [2, "2×"], [3, "3×"], [4, "4×"]], 3) + "</div>" +
       '<div class="mt-prev" id="mt-prev" aria-live="polite"><p class="hint">' + L("กำลังโหลดตัวจัดเรียงสมการ…", "Loading the typesetter…") + '</p></div><p class="hint" id="mt-dim"></p>' +
       '<div class="mt-acts"><button type="button" class="btn btn-primary" id="mt-png">' + L("ดาวน์โหลด PNG", "Download PNG") + '</button><button type="button" class="btn btn-ghost" id="mt-svg">' + L("ดาวน์โหลด SVG (เวกเตอร์)", "Download SVG (vector)") + '</button><button type="button" class="btn btn-ghost" id="mt-cimg">' + L("คัดลอกรูปไปวาง", "Copy image") + '</button><button type="button" class="btn btn-ghost" id="mt-ctex">' + L("คัดลอก LaTeX", "Copy LaTeX") + '</button><button type="button" class="btn btn-ghost" id="mt-cdd">' + L("คัดลอกแบบ $$…$$", "Copy as $$…$$") + '</button><button type="button" class="btn btn-ghost" id="mt-clink">' + L("คัดลอกลิงก์สมการนี้", "Copy link to this equation") + "</button></div>";

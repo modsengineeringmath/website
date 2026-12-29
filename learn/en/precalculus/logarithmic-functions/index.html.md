@@ -1,21 +1,21 @@
 ---
-title: "Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Logarithmic Scales"
+title: "Logarithmic Functions: Log Rules, Graphs and Equations"
 url: https://modsengineeringmath.com/learn/en/precalculus/logarithmic-functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Logarithms on one page: a log is an exponent, the graph of y = log_b x as the reflection of bˣ, the domain x > 0, the product, quotient and power rules, change of base, common log and ln, solving exponential equations with logs, rejecting extraneous solutions, log inequalities, and the pH, decibel and Richter scales, with a calculator that shows the working.
+> Logarithms explained: what a log is, the product, quotient and power rules, change of base, ln, log equations and the pH and decibel scales.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/logarithmic-functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Logarithmic Scales
+# Logarithmic Functions: Log Rules, Graphs and Equations
 
-// Precalculus · Chapter 8 · Logarithmic Functions
+// Precalculus · Chapter 8
 
 
-A logarithm answers one question: which power? For example, $\log_2 8 = 3$ because 2 must be raised to the power 3 to give 8. Seen this way, every law of logarithms is just a law of exponents written backwards, and the graph of a logarithm is the graph of an exponential reflected in the line $y = x$. This page uses that idea to explain the laws, change of base, how to solve equations with the unknown in the exponent, how to spot extraneous solutions, and the scales used to measure sound, acidity and earthquakes.
+A logarithm answers one question: which power? For example, $\log_2 8 = 3$ because 2 must be raised to the power 3 to give 8. Seen this way, every law of logarithms is just a law of exponents written backward, and the graph of a logarithm is the graph of an exponential reflected across the line $y = x$. This page uses that idea to explain the laws, change of base, how to solve equations with the unknown in the exponent, how to spot extraneous solutions, and the scales used to measure sound, acidity and earthquakes.
 
 In 30 seconds
 
@@ -158,7 +158,7 @@ Example L-6 · pH and decibels
 
 ## Log lab: graph · calculate · solve
 
-Graph mode draws $\log_b x$ together with $b^x$ so you can see the reflection in $y = x$; try b between 0 and 1 to get a decreasing graph. Calculate mode accepts inputs like 1/9, sqrt(2) or e^3 and gives an exact answer when the result is a fraction. Solve mode shows the three steps of formula L7.
+Graph mode draws $\log_b x$ together with $b^x$ so you can see the reflection across $y = x$; try b between 0 and 1 to get a decreasing graph. Calculate mode accepts inputs like 1/9, sqrt(2) or e^3 and gives an exact answer when the result is a fraction. Solve mode shows the three steps of formula L7.
 
 JavaScript is needed for the lab
 
@@ -211,7 +211,7 @@ For quantities with an enormous range, such as sound intensities that differ by 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

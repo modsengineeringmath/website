@@ -1,23 +1,23 @@
 ---
-title: "History of linear algebra and vectors: from Chinese counting boards to the QR algorithm"
+title: "History of Linear Algebra: From Counting Boards to the QR Algorithm"
 url: https://modsengineeringmath.com/en/history/mathematics/linear-algebra-vectors/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of matrices and linear algebra: elimination in the Nine Chapters, Seki's and Leibniz's determinants, Cramer's rule, Gauss and Ceres, Sylvester's word matrix, Hamilton's quaternions and the vectors of Gibbs and Heaviside.
+> From elimination in China's Nine Chapters to Cramer, Gauss, Cayley's matrices, Hamilton's quaternions and the vectors of Gibbs and Heaviside.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/linear-algebra-vectors/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of linear algebra and vectors: from Chinese counting boards to the QR algorithm
+# History of Linear Algebra: From Counting Boards to the QR Algorithm
 
-// History · History of Mathematics · 5/6
+// History of mathematics · Part 5 of 6
 
 
 Most students learn determinants before matrices, and history ran the same way: people worked with determinants for nearly two centuries before anyone thought of a matrix as something you could multiply.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## Systems of equations came two thousand years before matrices
 
@@ -35,7 +35,7 @@ In Europe and Japan the interest was in a formula for the answer rather than a p
 
 - 1801–1809Gauss computes the orbit of the asteroid Ceres using least squares and elimination.
 
-- 1843William Rowan Hamilton thinks of quaternions while walking over a Dublin bridge and carves the formula into it (16 October).
+- 1843William Rowan Hamilton thinks of quaternions while walking over a Dublin bridge and carves the formula into it (October 16).
 
 - 1844Hermann Grassmann publishes the Ausdehnungslehre, a theory of n-dimensional space that almost nobody reads.
 
@@ -47,7 +47,7 @@ In Europe and Japan the interest was in a formula for the answer rather than a p
 
 - 1904Hilbert uses the word eigen in his work on integral equations.
 
-- 1947Von Neumann and Goldstine analyse rounding error in matrix inversion on computers, the start of numerical linear algebra.
+- 1947Von Neumann and Goldstine analyze rounding error in matrix inversion on computers, the start of numerical linear algebra.
 
 - 1961John Francis and Vera Kublanovskaya independently develop the QR algorithm for eigenvalues.
 
@@ -59,13 +59,13 @@ The word eigen, meaning own or characteristic, came much later, in Hilbert's wor
 
 ## Vectors: the war between quaternions and Gibbs
 
-Hamilton tried for years to extend complex numbers to three dimensions. On 16 October 1843, walking with his wife to a meeting of the Royal Irish Academy, he realised he needed four: $i^2 = j^2 = k^2 = ijk = -1$, and carved the formula into Broom Bridge in Dublin on the spot. The product of two quaternions with no real part contains both the dot product and the cross product.
+Hamilton tried for years to extend complex numbers to three dimensions. On October 16, 1843, walking with his wife to a meeting of the Royal Irish Academy, he realized he needed four: $i^2 = j^2 = k^2 = ijk = -1$, and carved the formula into Broom Bridge in Dublin on the spot. The product of two quaternions with no real part contains both the dot product and the cross product.
 
 Quaternions worked but were awkward, so Gibbs at Yale and Heaviside in England each extracted the useful parts into vector analysis in the 1880s. Quaternion loyalists such as Peter Tait attacked them fiercely in the pages of Nature, but engineers and physicists chose vectors because Maxwell's equations became short and clear. The irony is that quaternions came back in computer graphics, spacecraft navigation and drones, because they rotate 3D objects without gimbal lock.
 
 ## When matrices moved into computers
 
-After the Second World War, von Neumann and Goldstine asked a question nobody had taken seriously: if you solve a system with dozens of unknowns on a computer that rounds at every step, how wrong is the answer? Their 1947 work and James Wilkinson's afterwards made numerical linear algebra a field. The QR algorithm of 1961 is still how MATLAB and NumPy find eigenvalues, and multiplying huge matrices is what graphics cards do all day when training AI models.
+After the Second World War, von Neumann and Goldstine asked a question nobody had taken seriously: if you solve a system with dozens of unknowns on a computer that rounds at every step, how wrong is the answer? Their 1947 work and James Wilkinson's afterward made numerical linear algebra a field. The QR algorithm of 1961 is still how MATLAB and NumPy find eigenvalues, and multiplying huge matrices is what graphics cards do all day when training AI models.
 
 ## Key people
 
@@ -130,7 +130,7 @@ From Hamilton's quaternion product (1843). Gibbs and Heaviside separated its sca
 
 - Golub, G. H., and van der Vorst, H. A. “Eigenvalue Computation in the 20th Century.” Journal of Computational and Applied Mathematics 123 (2000): 35–65.
 
-← PreviousFourier & LaplaceNext →Probability & computing
+← PreviousFourier and LaplaceNext →Probability and computing
 
 ## Frequently asked questions
 

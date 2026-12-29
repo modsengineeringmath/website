@@ -1,27 +1,27 @@
 ---
-title: "History of Electrical Engineering: who worked out what, branch by branch"
+title: "History of Electrical Engineering, Branch by Branch"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
-> The history of electrical engineering by branch: electromagnetism, circuit theory, power systems, electronics, communications and control. Timelines, the scientists and engineers behind each idea, and how electricity came to Thailand.
+> Who discovered what in electrical engineering: electromagnetism, circuits, power systems, electronics and control, with timelines and short biographies.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of Electrical Engineering: who worked out what, branch by branch
+# History of Electrical Engineering, Branch by Branch
 
-// History · History of Electrical Engineering
+// History
 
 
 Electrical engineering is the youngest of the major engineering disciplines, yet it changed daily life faster than any of them. This section traces when each branch took shape, who laid the groundwork, and where those ideas still sit in the textbooks students use today.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
-## Overview: from a parlour curiosity to a profession
+## Overview: from a parlor curiosity to a profession
 
-For most of the eighteenth century electricity belonged to natural philosophers and travelling showmen. People paid to watch sparks jump from a Leyden jar. The turning point came in 1800, when Volta's pile gave experimenters a steady current for the first time. Within about thirty years Ørsted, Ampère, Ohm and Faraday had found almost every basic law we still teach.
+For most of the eighteenth century electricity belonged to natural philosophers and traveling showmen. People paid to watch sparks jump from a Leyden jar. The turning point came in 1800, when Volta's pile gave experimenters a steady current for the first time. Within about thirty years Ørsted, Ampère, Ohm and Faraday had found almost every basic law we still teach.
 
 The profession followed the work. First came the telegraph, then electric lighting and motors. The Technical University of Darmstadt created the world's first chair of electrical engineering in 1882, the same year Edison's Pearl Street station began supplying customers in New York. The AIEE was founded in the United States in 1884 and merged with the radio engineers of the IRE to form the IEEE in 1963.
 
@@ -33,7 +33,7 @@ A rough way to remember it: the nineteenth century was the century of fields and
 ΣI=02. Circuit theoryOhm's ridiculed law, Kirchhoff's student paper, Thévenin, Norton and Steinmetz's phasors.Read →
 3~3. Power systemsEdison versus Westinghouse, the Ganz transformer, three-phase power, Niagara, HVDC and electricity in Siam.Read →
 ▷|4. ElectronicsVacuum tubes, negative feedback, the transistor, the IC, the MOSFET and the birth of power electronics.Read →
-G(s)5. Communications & controlTelegraph, telephone, radio, information theory, Watt's governor, Routh, Nyquist, Bode, PID and Kalman.Read →
+G(s)5. Communications and controlTelegraph, telephone, radio, information theory, Watt's governor, Routh, Nyquist, Bode, PID and Kalman.Read →
 
 ## Electricity in Thailand
 
@@ -43,7 +43,7 @@ The utility structure Thai engineers know today came after the Second World War:
 
 ## How to use these pages
 
-Read them alongside the lessons. When Kirchhoff's laws come up in a circuits class, it helps to know he published them as a 21-year-old student. When you meet the Nyquist criterion, picture the long-distance telephone amplifiers that kept breaking into oscillation. History gives each formula an owner and a problem it was meant to solve, and that sticks far longer than memorisation.
+Read them alongside the lessons. When Kirchhoff's laws come up in a circuits class, it helps to know he published them as a 21-year-old student. When you meet the Nyquist criterion, picture the long-distance telephone amplifiers that kept breaking into oscillation. History gives each formula an owner and a problem it was meant to solve, and that sticks far longer than memorization.
 
 ## Frequently asked questions
 

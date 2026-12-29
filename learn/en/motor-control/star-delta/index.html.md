@@ -1,21 +1,21 @@
 ---
-title: "Star–Delta Starter in Detail: Power Circuit, Control Circuit, 0.58 In Contactor Sizing, Overload Setting, Timer and Changeover Timing"
+title: "Star–Delta Starter: Circuit, Sizing, Timer and Overload"
 url: https://modsengineeringmath.com/learn/en/motor-control/star-delta/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Design and wire a star–delta (Y-Δ) starter for 400/690 V motors on a 400 V 50 Hz supply, step by step: why current and torque fall to 1/3, the KM1 KM2 KM3 power circuit, overload position and the 0.58 In setting, contactor sizing, the control circuit with interlocks, timer and dead time, the current surge at changeover, the delta-side phase sequence, six-lead cabling, closed-transition star–delta and a troubleshooting table.
+> Design a star–delta starter step by step: power and control circuits, contactor sizing, the 0.58 In overload setting, timer, dead time and faults.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/star-delta/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Star–Delta Starter in Detail: Power Circuit, Control Circuit, 0.58 In Contactor Sizing, Overload Setting, Timer and Changeover Timing
+# Star–Delta Starter: Circuit, Sizing, Timer and Overload
 
-// AC Motor Control · Chapter 8 · Star–Delta Starter
+// AC motor control · Chapter 8
 
 
-Star–delta is the most popular way to reduce starting current in the region, because it uses ordinary devices and no electronics. It is also the circuit that is wired wrongly most often. This page goes through everything that has to be right: which motors can use it, where the overload goes, contactor sizes, the wiring sequence, the timer, and what really happens during the changeover.
+Star–delta, called wye–delta in North America, is one of the most common ways to reduce starting current, because it uses ordinary devices and no electronics. It is also the circuit that is wired wrongly most often. This page goes through everything that has to be right: which motors can use it, where the overload goes, contactor sizes, the wiring sequence, the timer, and what really happens during the changeover.
 
 In 30 seconds
 
@@ -27,7 +27,7 @@ In 30 seconds
 
 - KM1 = KM3 ≥ 0.58 In · KM2 ≥ 0.33 In · overload in the phase-current path set to 0.58 In
 
-- Change to delta at 85–90 % speed · with a 50–100 ms dead time · calculate the timer from τm in Star–delta analysis
+- Change to delta at 85–90% speed · with a 50–100 ms dead time · calculate the timer from τm in Star–delta analysis
 
 ## Principle: start with 1/√3 of the winding voltage Basic
 
@@ -81,7 +81,7 @@ Figure 3 · KM2 closes before KM1 (through KM2 13-14), so no power reaches the m
 
 - Press S1 → K4T starts timing, and KM2 (star) closes through K4T 15-16 (delayed NC) and KM3 21-22
 
-- KM2 13-14 closes → KM1 closes → the motor is energised in star · KM1 13-14 holds in the START button · 43-44 holds in its own coil
+- KM2 13-14 closes → KM1 closes → the motor is energized in star · KM1 13-14 holds in the START button · 43-44 holds in its own coil
 
 - When time t has elapsed: K4T 15-16 opens → KM2 drops out → KM2 21-22 recloses
 
@@ -113,7 +113,7 @@ Figure 3a · NEMA wye–delta: 1M (line) feeds T1 T2 T3 through the OL heaters �
 
 | U1 V1 W1 / U2 V2 W2 | T1 T2 T3 / T4 T5 T6 | Delta: T1–T6 · T2–T4 · T3–T5 (IEC: U1–W2 · V1–U2 · W1–V2) |
 
-The names 1M / 2M / 1S vary by manufacturer (some swap the roles of 1M and 2M) — follow the machine’s own drawing · get the delta-side phasing right: wrong T4/T5/T6 order gives a change-over surge worse than a direct start · closed-transition starters add resistors so the supply is never interrupted.
+The names 1M / 2M / 1S vary by manufacturer (some swap the roles of 1M and 2M) — follow the machine’s own drawing · get the delta-side phasing right: wrong T4/T5/T6 order gives a change-over surge worse than a direct start · closed-transition starters add resistors so that the supply is never interrupted.
 
 ## Setting the timer and the current at changeover Advanced
 
@@ -147,7 +147,7 @@ Example Y-2
 
 - $T_n = 9550(37)/1480 = 239$ N·m · motor + pump inertia $J \approx 0.3 + 0.6 = 0.9$ kg·m²
 
-- Average torque in star ~0.8 Tn · average pump torque over 0–90 % speed ~0.35 Tn → accelerating torque ~0.45 Tn = 108 N·m
+- Average torque in star ~0.8 Tn · average pump torque over 0–90% speed ~0.35 Tn → accelerating torque ~0.45 Tn = 108 N·m
 
 - Y7: $\Delta\omega = 0.9 \times 155 = 140$ rad/s → $t \approx 0.9(140)/108 = 1.2$ s
 
@@ -187,7 +187,7 @@ The closed-transition version adds a fourth contactor and three resistors. Befor
 
 | Very high surge at changeover | Timer too short · dead time too long (motor slows down a lot) | Set the timer from the actual speed; use a dedicated Y-Δ timer |
 
-| Overload trips during normal running | Set to 0.58 In but the relay is in the line-current path (or the other way round) | Check the F2 position on the drawing and set it to match |
+| Overload trips during normal running | Set to 0.58 In, but the relay is in the line-current path (or the other way around) | Check the F2 position on the drawing and set it to match |
 
 | Motor reverses direction when it changes to delta | Phases swapped on only the winding-start set or only the winding-end set | Wire the W2 U2 V2 set as drawn; swap phases only at the supply |
 
@@ -199,14 +199,14 @@ Why are the contactors in a star–delta starter smaller than the motor rating?
 Because the main contactor (KM1) and the delta contactor (KM3) each carry the winding phase current, which is In/√3 = 0.58 In. The star contactor (KM2) carries current only during starting, 1/3 of the direct-on-line starting current, and breaks a low current, so ≥ 0.33 In is enough. Example: a 66 A motor uses 40 A + 40 A + 25 A.
 
 How many seconds should the star–delta timer be set to?
-Set it to change to delta when the motor reaches about 85–90 % of speed, which you can see as the current falling and settling during the star stage. Small pumps and fans often use 3–8 s; high-inertia loads may need 10–20 s. The best method is to clamp a meter on the line and watch the current in star, then set the timer slightly longer than the point where the current settles. Too short and the surge is almost as large as a direct-on-line start; too long and the motor runs in star for no reason.
+Set it to change to delta when the motor reaches about 85–90% of speed, which you can see as the current falling and settling during the star stage. Small pumps and fans often use 3–8 s; high-inertia loads may need 10–20 s. The best method is to clamp a meter on the line and watch the current in star, then set the timer slightly longer than the point where the current settles. Too short and the surge is almost as large as a direct-on-line start; too long and the motor runs in star for no reason.
 
 The motor runs in star, then the breaker trips when it changes to delta. Why?
 Common causes: no dead time or too short a dead time, so KM2 and KM3 overlap through the arc; a wrong delta-side wiring sequence that connects the windings in the wrong pattern; a timer so short that the motor has not accelerated; or the copper links in the terminal box were not removed.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -215,7 +215,7 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 Because the main contactor (KM1) and the delta contactor (KM3) each carry the winding phase current, which is In/√3 = 0.58 In. The star contactor (KM2) carries current only during starting, 1/3 of the direct-on-line starting current, and breaks a low current, so ≥ 0.33 In is enough. Example: a 66 A motor uses 40 A + 40 A + 25 A.
 
 **How many seconds should the star–delta timer be set to?**
-Set it to change to delta when the motor reaches about 85–90 % of speed, which you can see as the current falling and settling during the star stage. Small pumps and fans often use 3–8 s; high-inertia loads may need 10–20 s. The best method is to clamp a meter on the line and watch the current in star, then set the timer slightly longer than the point where the current settles. Too short and the surge is almost as large as a direct-on-line start; too long and the motor runs in star for no reason.
+Set it to change to delta when the motor reaches about 85–90% of speed, which you can see as the current falling and settling during the star stage. Small pumps and fans often use 3–8 s; high-inertia loads may need 10–20 s. The best method is to clamp a meter on the line and watch the current in star, then set the timer slightly longer than the point where the current settles. Too short and the surge is almost as large as a direct-on-line start; too long and the motor runs in star for no reason.
 
 **The motor runs in star, then the breaker trips when it changes to delta. Why?**
 Common causes: no dead time or too short a dead time, so KM2 and KM3 overlap through the arc; a wrong delta-side wiring sequence that connects the windings in the wrong pattern; a timer so short that the motor has not accelerated; or the copper links in the terminal box were not removed.

@@ -1,18 +1,18 @@
 ---
-title: "Sequences in Precalculus: Arithmetic Sequences, Geometric Sequences, the nth Term Formula, Recursive Sequences and the Graph of a Sequence"
+title: "Sequences: Arithmetic, Geometric and Recursive"
 url: https://modsengineeringmath.com/learn/en/precalculus/sequences/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Sequences for precalculus seen as functions and graphs: a sequence is a function on the counting numbers, arithmetic sequences lie on a line, geometric sequences lie on an exponential curve, nth term formulas, finding terms from two known terms, arithmetic and geometric means, recursive sequences, Fibonacci and a first look at limits, with a lab that plots the points (n, aₙ).
+> Arithmetic, geometric and recursive sequences as functions: nth term formulas, finding missing terms, Fibonacci numbers and a first look at limits.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/sequences/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Sequences in Precalculus: Arithmetic Sequences, Geometric Sequences, the nth Term Formula, Recursive Sequences and the Graph of a Sequence
+# Sequences: Arithmetic, Geometric and Recursive
 
-// Precalculus · Chapter 12 · Sequences
+// Precalculus · Chapter 12
 
 
 A sequence is a special kind of function whose inputs are only the counting numbers 1, 2, 3 and so on, so its graph is a row of separate dots rather than a continuous curve. Seen this way, an arithmetic sequence is a linear function sampled at whole numbers, and a geometric sequence is an exponential function sampled the same way. This page uses that point of view to explain nth term formulas, how to find terms from partial information, means, recursive sequences and what happens when n becomes very large, which is the groundwork for series on the next page and for limits in calculus.
@@ -31,7 +31,7 @@ In 30 seconds
 
 ## A sequence is a function on the counting numbers
 
-A sequence $a_1, a_2, a_3, \dots$ can be given in two ways. An explicit formula gives $a_n$ directly from n, such as $a_n = n^2$. A recursive rule gives the first term and a way to build the next one, such as $a_1 = 1,\ a_{n+1} = a_n + 2n + 1$, which is in fact the same sequence. To find an explicit formula from the first few terms, look at the differences or ratios of neighbouring terms: constant differences mean arithmetic, constant ratios mean geometric, and constant second differences mean a quadratic.
+A sequence $a_1, a_2, a_3, \dots$ can be given in two ways. An explicit formula gives $a_n$ directly from n, such as $a_n = n^2$. A recursive rule gives the first term and a way to build the next one, such as $a_1 = 1,\ a_{n+1} = a_n + 2n + 1$, which is in fact the same sequence. To find an explicit formula from the first few terms, look at the differences or ratios of neighboring terms: constant differences mean arithmetic, constant ratios mean geometric, and constant second differences mean a quadratic.
 
 Q1 Sequence
 
@@ -41,7 +41,7 @@ A finite sequence has a last term · an infinite sequence does not
 
 ## Arithmetic sequences
 
-An arithmetic sequence rises or falls by the same amount d at every step, like a salary that goes up by the same sum each year, or theatre rows in which each row has two more seats than the one in front. The formula $a_n = a_1 + (n - 1)d$ can be rewritten as $a_n = dn + (a_1 - d)$, which is the equation of a line of slope d. That is why the points of an arithmetic sequence line up in the lab.
+An arithmetic sequence rises or falls by the same amount d at every step, like a salary that goes up by the same sum each year, or theater rows in which each row has two more seats than the one in front. The formula $a_n = a_1 + (n - 1)d$ can be rewritten as $a_n = dn + (a_1 - d)$, which is the equation of a line of slope d. That is why the points of an arithmetic sequence line up in the lab.
 
 Q2 Arithmetic sequence
 
@@ -77,7 +77,7 @@ Example Q-2 · Counting terms
 
 ## Geometric sequences
 
-A geometric sequence multiplies by the same factor r at every step; a population growing 3% a year is multiplied by 1.03 each year. If r lies between −1 and 1 the terms shrink toward zero, and if r is negative the signs alternate. Seeing these behaviours on a dot plot helps a lot in deciding whether the infinite series on the next page converges.
+A geometric sequence multiplies by the same factor r at every step; a population growing 3% a year is multiplied by 1.03 each year. If r lies between −1 and 1 the terms shrink toward zero, and if r is negative the signs alternate. Seeing these behaviors on a dot plot helps a lot in deciding whether the infinite series on the next page converges.
 
 Q4 Geometric sequence
 
@@ -194,7 +194,7 @@ What is the difference between an arithmetic and a geometric sequence?
 An arithmetic sequence gets each next term by adding a constant d, for example 3, 7, 11, 15. A geometric sequence gets it by multiplying by a constant r, for example 2, 6, 18, 54. Plotting the points (n, aₙ), an arithmetic sequence lies on a line of slope d and a geometric sequence lies on an exponential curve.
 
 How can I tell whether three numbers form an arithmetic or a geometric sequence?
-a, b, c are arithmetic when 2b = a + c (the middle term is the arithmetic mean of its neighbours) and geometric when b² = ac (the middle term is the geometric mean). These tests are quicker than finding d or r.
+a, b, c are arithmetic when 2b = a + c (the middle term is the arithmetic mean of its neighbors) and geometric when b² = ac (the middle term is the geometric mean). These tests are quicker than finding d or r.
 
 What is a recursive sequence?
 A recursive sequence gives the first term and a rule that builds each term from the previous ones, for example a₁ = 2, aₙ₊₁ = 3aₙ − 2. Arithmetic and geometric sequences can also be written recursively. The linear recurrence aₙ₊₁ = p·aₙ + q has the closed form aₙ = L + (a₁ − L)pⁿ⁻¹ with L = q/(1 − p).
@@ -204,7 +204,7 @@ The sequences and series roadmap on this site continues from here to the ε–N 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -213,7 +213,7 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 An arithmetic sequence gets each next term by adding a constant d, for example 3, 7, 11, 15. A geometric sequence gets it by multiplying by a constant r, for example 2, 6, 18, 54. Plotting the points (n, aₙ), an arithmetic sequence lies on a line of slope d and a geometric sequence lies on an exponential curve.
 
 **How can I tell whether three numbers form an arithmetic or a geometric sequence?**
-a, b, c are arithmetic when 2b = a + c (the middle term is the arithmetic mean of its neighbours) and geometric when b² = ac (the middle term is the geometric mean). These tests are quicker than finding d or r.
+a, b, c are arithmetic when 2b = a + c (the middle term is the arithmetic mean of its neighbors) and geometric when b² = ac (the middle term is the geometric mean). These tests are quicker than finding d or r.
 
 **What is a recursive sequence?**
 A recursive sequence gives the first term and a rule that builds each term from the previous ones, for example a₁ = 2, aₙ₊₁ = 3aₙ − 2. Arithmetic and geometric sequences can also be written recursively. The linear recurrence aₙ₊₁ = p·aₙ + q has the closed form aₙ = L + (a₁ − L)pⁿ⁻¹ with L = q/(1 − p).

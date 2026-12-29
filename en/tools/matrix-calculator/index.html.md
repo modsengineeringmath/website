@@ -1,21 +1,21 @@
 ---
-title: "Matrix Calculator With Steps: Determinant, Inverse, Linear Systems and Eigenvalues"
+title: "Matrix Calculator With Steps: Inverse, Ax = b, Eigenvalues"
 url: https://modsengineeringmath.com/en/tools/matrix-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
-> Free matrix calculator for 2×2, 3×3 and 4×4 matrices with exact fractions. Solve Ax = b, find the determinant, the inverse by Gauss–Jordan, and eigenvalues with eigenvectors, every step written out. Includes a matrix-product viewer and a draggable 2×2 transformation lab.
+> Solve Ax = b and find determinants, inverses, eigenvalues and eigenvectors of 2×2 to 4×4 matrices with exact fractions and every step written out.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/matrix-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Matrix Calculator With Steps: Determinant, Inverse, Linear Systems and Eigenvalues
+# Matrix Calculator With Steps: Inverse, Ax = b, Eigenvalues
 
-// Tools · Matrix Calculator
+// Free online calculator
 
 
-Type a matrix and see the answer together with the full working, in exact fractions, the way it is written on a board. The calculator solves Ax = b, finds the determinant and the inverse, and gives eigenvalues with their eigenvectors for matrices from 2×2 to 4×4. Below it are eight ready-made engineering problems, a viewer that shows how a matrix product is built, and a 2×2 lab you can drag.
+Type a matrix and see the answer together with every step, in exact fractions, the way it is written on a board. The calculator solves Ax = b, finds the determinant and the inverse, and gives eigenvalues with their eigenvectors for matrices from 2×2 to 4×4. Below it are eight ready-made engineering problems, a viewer that shows how a matrix product is built, and a 2×2 lab you can drag.
 
 ## Calculator
 
@@ -27,7 +27,7 @@ Press a card and the calculator above takes the problem and solves it.
 
 ## What the calculator does
 
-| You want | Method shown in the working | Quick check |
+| You want | Method shown in the steps | Quick check |
 
 | Solve $A\mathbf x=\mathbf b$ | Gauss–Jordan elimination on $[A\mid\mathbf b]$; Cramer's rule as a second route when $\det A\neq0$ | Put the answer back into every equation |
 
@@ -66,7 +66,7 @@ Can I enter fractions or decimals?
 Yes. Type whole numbers, decimals such as 0.25 or fractions such as -3/4. Matrices from 2×2 to 4×4 are supported. You can also paste a whole matrix, for example from a spreadsheet, into the first box.
 
 Which method does it use for the determinant?
-The rule ad − bc for 2×2, cofactor expansion along the row or column with the most zeros for 3×3, and row reduction to triangular form for 4×4. The working is shown for each.
+The rule ad − bc for 2×2, cofactor expansion along the row or column with the most zeros for 3×3, and row reduction to triangular form for 4×4. The steps are shown for each.
 
 What does it do when the determinant is zero?
 It says that the matrix has no inverse and shows the row reduction with the zero row. In “Solve Ax = b” it decides between no solution and infinitely many solutions, and writes the infinite case with free parameters.
@@ -88,7 +88,7 @@ Differential equation solver
 Laplace transform calculator
 Derivative calculator
 Integral calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 
@@ -99,7 +99,7 @@ No. Determinants, inverses, linear systems and characteristic polynomials are co
 Yes. Type whole numbers, decimals such as 0.25 or fractions such as -3/4. Matrices from 2×2 to 4×4 are supported. You can also paste a whole matrix, for example from a spreadsheet, into the first box.
 
 **Which method does it use for the determinant?**
-The rule ad − bc for 2×2, cofactor expansion along the row or column with the most zeros for 3×3, and row reduction to triangular form for 4×4. The working is shown for each.
+The rule ad − bc for 2×2, cofactor expansion along the row or column with the most zeros for 3×3, and row reduction to triangular form for 4×4. The steps are shown for each.
 
 **What does it do when the determinant is zero?**
 It says that the matrix has no inverse and shows the row reduction with the zero row. In “Solve Ax = b” it decides between no solution and infinitely many solutions, and writes the infinite case with free parameters.

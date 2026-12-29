@@ -1,18 +1,18 @@
 ---
-title: "Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples"
+title: "PLC Timers and Counters: TON, TOF, TP, CTU and CTD"
 url: https://modsengineeringmath.com/learn/en/plc/timers-counters/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The standard timers and counters found in every PLC brand: TON on-delay, TOF off-delay and TP pulse timers, timing diagrams, ET and PT, flasher circuits, a pre-start warning, a fan that runs on after stop, CTU, CTD and CTUD counters for counting parts, resetting, times longer than the maximum preset, accuracy that depends on scan time, high-speed counters, and the equivalent names in Siemens, Mitsubishi and Omron.
+> IEC 61131-3 timers and counters explained with timing diagrams: TON, TOF, TP, CTU, CTD and CTUD, practical circuits and their names in each PLC brand.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/timers-counters/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples
+# PLC Timers and Counters: TON, TOF, TP, CTU and CTD
 
-// PLC · Chapter 4 · Timers & Counters
+// PLC automation · Chapter 4
 
 
 Timers and counters are the main reason a PLC pays for itself against a relay panel. One timer in the program replaces a physical timer relay costing tens of dollars, and its time can be set precisely from the HMI. This page uses the names from IEC 61131-3, which is the template for the instructions of every brand.
@@ -85,7 +85,7 @@ Example T-2
 
 - Count the pulses: C1 = CTU(T1, I0.5, 500) · I0.5 = reset button pressed after changing the filter
 
-- Warning: Q0.3 = C1 · make C1 retentive so its value is not lost in a power failure
+- Warning: Q0.3 = C1 · make C1 retentive so that its value is not lost in a power failure
 
 ## Names in each brand
 
@@ -119,7 +119,7 @@ A software timer only times while its instruction is being executed. If it sits 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

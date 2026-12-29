@@ -47,9 +47,9 @@ def nf(v, d=1):
 @fig("yd-runup")
 def _():
     f = F(760, 484, T("การเร่งความเร็วในช่วงสตาร์ของปั๊ม พัดลมใหญ่ และสายพาน 50 % เทียบเวลาในหน่วยค่าคงตัวเวลาทางกล τm = J·ωs/Tn พร้อมความเร็วสมดุลและกระแสสตาร์",
-                      "Star-stage run-up of a pump, a large fan and a conveyor at 50 % against time in units of the mechanical time constant τm = J·ωs/Tn, with the star equilibrium speed and the star current"), "yd-runup")
+                      "Star-stage run-up of a pump, a large fan and a conveyor at 50% against time in units of the mechanical time constant τm = J·ωs/Tn, with the star equilibrium speed and the star current"), "yd-runup")
     ws = 2 * math.pi * 25
-    cases = [("pump", "xf-b", T("ปั๊ม 80 %", "pump 80 %")), ("fan", "xf-a", T("พัดลม", "fan")), ("conv", "xf-c", T("สายพาน 50 %", "conveyor 50 %"))]
+    cases = [("pump", "xf-b", T("ปั๊ม 80 %", "pump 80%")), ("fan", "xf-a", T("พัดลม", "fan")), ("conv", "xf-c", T("สายพาน 50 %", "conveyor 50%"))]
     p1 = Plot(f, 70, 24, 620, 200, (0, 4.5), (0, 1.05))
     p1.frame([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], [0, 0.25, 0.5, 0.75, 1.0], yl="n / n_N", xf=lambda v: f"{v:g}", yf=lambda v: f"{v:g}")
     p2 = Plot(f, 70, 262, 620, 130, (0, 4.5), (0, 2.5))
@@ -63,15 +63,15 @@ def _():
         p1.f.line(p1.X(0), p1.Y(e["nYpu"]), p1.X(4.5), p1.Y(e["nYpu"]), "xf-dash")
         x98 = e["t98"] / tau
         f.dot(p1.X(x98), p1.Y(0.98 * e["nYpu"]), 4, "xf-dot")
-        f.text(p1.X(4.45), p1.Y(0.62 - 0.12 * i), f"{lab}: n_Y {e['nYpu'] * 100:.1f} % · t98 {e['t98']:.2f} s = {x98:.2f} τm", cls.replace("xf-", "xf-t") if cls != "xf-c" else "xf-tc", "end")
+        f.text(p1.X(4.45), p1.Y(0.62 - 0.12 * i), f"{lab}: n_Y {e['nYpu'] * 100:.1f}{T(' %', '%')} · t98 {e['t98']:.2f} s = {x98:.2f} τm", cls.replace("xf-", "xf-t") if cls != "xf-c" else "xf-tc", "end")
         xe, ye = cur[-1]
         f.text(p2.X(xe) + 8, p2.Y(ye) + 4 + (8 if key == "pump" else 0), f"{e['IYeq']:.2f}·In", "xf-k")
-    f.text(p1.X(4.45), p1.Y(0.26), T("● = 98 % ของความเร็วสมดุล (จุดที่ควรเปลี่ยนเป็น Δ)", "● = 98 % of the equilibrium speed (where Δ should take over)"), "xf-k", "end")
+    f.text(p1.X(4.45), p1.Y(0.26), T("● = 98 % ของความเร็วสมดุล (จุดที่ควรเปลี่ยนเป็น Δ)", "● = 98% of the equilibrium speed (where Δ should take over)"), "xf-k", "end")
     f.text(p1.X(4.45), p1.Y(0.18), T("เส้นประ = ความเร็วสมดุลในสตาร์ n_Y", "dashed = star equilibrium speed n_Y"), "xf-k", "end")
     f.text(p2.X(0.08), p2.Y(2.3), T(f"สตาร์ตอนเริ่ม {R['motor']['Is'] / 3:.2f}·In (= DOL {R['motor']['Is']:.2f}·In ÷ 3)", f"star at standstill {R['motor']['Is'] / 3:.2f}·In (= DOL {R['motor']['Is']:.2f}·In ÷ 3)"), "xf-k")
     note(f, 450, T("τm = J·ωs/Tn: ปั๊ม 0.33 s · พัดลม 7.15 s · สายพาน 1.26 s — วัดเวลาด้วย τm แล้วโค้งของแต่ละโหลดแทบไม่ขึ้นกับขนาดมอเตอร์",
                    "τm = J·ωs/Tn: pump 0.33 s · fan 7.15 s · conveyor 1.26 s — measured in τm the curves hardly depend on the motor size"))
-    note(f, 470, T("ไทเมอร์ควรยาว ≈ 1.2·t98 และไม่สั้นกว่า t95 ที่แรงดัน 90 % (ตาราง E13)", "Timer ≈ 1.2·t98 and not shorter than t95 at 90 % voltage (table E13)"))
+    note(f, 470, T("ไทเมอร์ควรยาว ≈ 1.2·t98 และไม่สั้นกว่า t95 ที่แรงดัน 90 % (ตาราง E13)", "Timer ≈ 1.2·t98 and not shorter than t95 at 90% voltage (table E13)"))
     return f.svg()
 
 
@@ -89,7 +89,7 @@ def _():
         f.dot(p1.X(s["ty"]), p1.Y(s["nSw"]), 3, "xf-dot")
     nY = R["E1"]["fan"]["nYpu"]
     f.line(p1.X(0), p1.Y(nY), p1.X(30), p1.Y(nY), "xf-dash")
-    f.text(p1.X(29.5), p1.Y(nY) + 14, T(f"ความเร็วสมดุลสตาร์ {nY * 100:.1f} %", f"star equilibrium {nY * 100:.1f} %"), "xf-k", "end")
+    f.text(p1.X(29.5), p1.Y(nY) + 14, T(f"ความเร็วสมดุลสตาร์ {nY * 100:.1f} %", f"star equilibrium {nY * 100:.1f}%"), "xf-k", "end")
     p2 = Plot(f, 70, 180, 600, 130, (0, 30), (0, 12), (0, 3.2))
     p2.frame([0, 5, 10, 15, 20, 25, 30], [0, 3, 6, 9, 12], [0, 1, 2, 3], yl=T("ยอด I/In (rms)", "peak I/In (rms)"), y2l=T("เวลา > 3·In (s)", "time > 3·In (s)"), yf=lambda v: f"{v:g}", y2f=lambda v: f"{v:g}")
     curve(p2, [(s["ty"], s["pk"]) for s in S], "xf-a")
@@ -141,7 +141,7 @@ def _():
 @fig("yd-deadtime")
 def _():
     f = F(760, 500, T("ยอดกระแสหลังเปลี่ยนจังหวะเทียบช่วงตาย สำหรับปั๊ม (ความเฉื่อยต่ำ) และสายพาน 50 % ลำดับเฟส KM3 แบบตามหลังและแบบมาตรฐาน พร้อมมุมของแรงดันค้าง",
-                      "Peak current after the changeover versus dead time for a pump (low inertia) and a conveyor at 50 %, lagging and standard KM3 phase order, with the residual-voltage angle"), "yd-deadtime")
+                      "Peak current after the changeover versus dead time for a pump (low inertia) and a conveyor at 50%, lagging and standard KM3 phase order, with the residual-voltage angle"), "yd-deadtime")
     E = R["E3"]
     p1 = Plot(f, 70, 24, 610, 230, (0, 300), (0, 12))
     p1.frame([0, 50, 100, 150, 200, 250, 300], [0, 2, 4, 6, 8, 10, 12], yl=T("ยอด I/In (rms)", "peak I/In (rms)"), yf=lambda v: f"{v:g}")
@@ -200,7 +200,7 @@ def _():
         y += 150
     note(f, 494, T("แถบเขียว = ช่วงตาย 50 ms · แถบส้ม = 60 ms ผ่านตัวต้านทาน (มอเตอร์ไม่หลุดจากไฟ) · ประ = แรงบิด",
                    "green = 50 ms dead time · orange = 60 ms on the resistors (never disconnected) · dashed = torque"))
-    note(f, 512, T("ปั๊ม 80 % เปลี่ยนที่ 1.5 s (1419 rpm) · ช่วงตายมอเตอร์ช้าลง 153 rpm เพราะความเฉื่อยต่ำ", "pump at 80 %, changeover at 1.5 s (1419 rpm) · it loses 153 rpm in the dead time because its inertia is low"))
+    note(f, 512, T("ปั๊ม 80 % เปลี่ยนที่ 1.5 s (1419 rpm) · ช่วงตายมอเตอร์ช้าลง 153 rpm เพราะความเฉื่อยต่ำ", "pump at 80%, changeover at 1.5 s (1419 rpm) · it loses 153 rpm in the dead time because its inertia is low"))
     return f.svg()
 
 
@@ -239,7 +239,7 @@ def _():
              (T("ช่วงตายสั้น ต่อแบบตามหลัง หรือแบบปิดวงจร", "short dead time, lagging order or closed transition"), "xf-k")]
     for i, (s, c) in enumerate(lines):
         f.text(x0, 64 + i * 26, s, c)
-    note(f, 340, T("มุมวัดจากแรงดันขดลวดเดลต้าใหม่ · ทิศทวนเข็ม = นำหน้า · ปั๊ม 80 % ช่วงตาย 50 ms", "Angles from the new delta winding voltage · counter-clockwise = leading · pump at 80 %, 50 ms dead time"))
+    note(f, 340, T("มุมวัดจากแรงดันขดลวดเดลต้าใหม่ · ทิศทวนเข็ม = นำหน้า · ปั๊ม 80 % ช่วงตาย 50 ms", "Angles from the new delta winding voltage · counter-clockwise = leading · pump at 80%, 50 ms dead time"))
     return f.svg()
 
 
@@ -261,7 +261,7 @@ def _():
         f.text(pl.X(1.58), pl.Y(o) - 5, T(f"{lab} เปิดวงจร {o:.1f}·In", f"{lab} open {o:.1f}·In"), "xf-k", "end")
         f.text(pl.X(pts[0][0]) + 6, pl.Y(pts[0][1]) + 16, f"{lab} {pts[0][1]:.1f}·In", cls.replace("xf-", "xf-t"))
     note(f, 336, T(f"Zb = {E['Zb']:.1f} Ω (7.5 kW) · Rt ≈ 0.1–0.3·Zb ลดยอดเหลือ 30–65 % · ตัวต้านทานรับ < 1 kJ ต่อครั้ง",
-                   f"Zb = {E['Zb']:.1f} Ω (7.5 kW) · Rt ≈ 0.1–0.3·Zb cuts the peak to 30–65 % · < 1 kJ per start"))
+                   f"Zb = {E['Zb']:.1f} Ω (7.5 kW) · Rt ≈ 0.1–0.3·Zb cuts the peak to 30–65% · < 1 kJ per start"))
     note(f, 356, T("ต้องมีคอนแทกเตอร์ตัวที่สี่ (KM4) + ตัวต้านทาน 3 ตัว · Rt ใหญ่เกินไปผลจะเข้าใกล้แบบเปิดวงจร", "Needs a fourth contactor (KM4) and three resistors · too large an Rt behaves like open transition"))
     return f.svg()
 
@@ -321,15 +321,15 @@ def _():
     curve(p2, sv, "xf-b")
     f.line(p2.X(0), p2.Y(0), p2.X(100), p2.Y(0), "xf-thin")
     f.line(p2.X(be), p2.y, p2.X(be), p2.y + p2.h, "xf-dash")
-    f.text(p2.X(be) + 6, p2.y + p2.h - 8, T(f"จุดคุ้มทุน {be:.1f} %", f"break-even {be:.1f} %"), "xf-k")
+    f.text(p2.X(be) + 6, p2.y + p2.h - 8, T(f"จุดคุ้มทุน {be:.1f} %", f"break-even {be:.1f}%"), "xf-k")
     r25 = next(r for r in rows if abs(r["x"] - 0.25) < 1e-9)
     s25 = r25["D"]["Pin"] - r25["Y"]["Pin"]
     f.dot(p2.X(25), p2.Y(s25), 4, "xf-dot")
-    f.text(p2.X(25) + 4, p2.Y(s25) - 9, T(f"25 %: {s25:.0f} W · cos φ {r25['D']['pf']:.2f} → {r25['Y']['pf']:.2f}", f"25 %: {s25:.0f} W · cos φ {r25['D']['pf']:.2f} → {r25['Y']['pf']:.2f}"), "xf-k")
+    f.text(p2.X(25) + 4, p2.Y(s25) - 9, T(f"25 %: {s25:.0f} W · cos φ {r25['D']['pf']:.2f} → {r25['Y']['pf']:.2f}", f"25%: {s25:.0f} W · cos φ {r25['D']['pf']:.2f} → {r25['Y']['pf']:.2f}"), "xf-k")
     note(f, 452, T("สตาร์: แรงดันขดลวด 1/√3 แกนเหล็กและกระแสแม่เหล็กลด แต่สลิปและทองแดงเพิ่ม — คุ้มเฉพาะโหลดเบา",
-                   "Star: 1/√3 winding voltage, less core loss and magnetising current, more slip and copper loss"))
+                   "Star: 1/√3 winding voltage, less core loss and magnetizing current, more slip and copper loss"))
     note(f, 472, T(f"แบบจำลองเชิงเส้น (ไม่อิ่มตัว) · จุดคุ้มทุน {R['E9']['breakEven95'] * 100:.0f}–{R['E9']['breakEven105'] * 100:.0f} % เมื่อแรงดัน 95–105 % · ใช้งานจริงจำกัด ≤ 35–40 %",
-                   f"Linear (unsaturated) model · break-even {R['E9']['breakEven95'] * 100:.0f}–{R['E9']['breakEven105'] * 100:.0f} % at 95–105 % voltage · in practice keep ≤ 35–40 %"))
+                   f"Linear (unsaturated) model · break-even {R['E9']['breakEven95'] * 100:.0f}–{R['E9']['breakEven105'] * 100:.0f}% at 95–105% voltage · in practice keep ≤ 35–40%"))
     return f.svg()
 
 
@@ -337,7 +337,7 @@ def _():
 @fig("yd-voltage")
 def _():
     f = F(760, 338, T("ผลของแรงดันไฟต่อช่วงสตาร์: เวลาถึง 98 % ของความเร็วสมดุลและความเร็วสมดุล ของพัดลมใหญ่และปั๊ม",
-                      "Effect of the supply voltage on the star stage: time to 98 % of the equilibrium speed and the equilibrium speed, for the large fan and the pump"), "yd-voltage")
+                      "Effect of the supply voltage on the star stage: time to 98% of the equilibrium speed and the equilibrium speed, for the large fan and the pump"), "yd-voltage")
     E = R["E6"]
     pl = Plot(f, 70, 26, 610, 210, (0.79, 1.06), (0, 32), (0.7, 1.0))
     pl.frame([0.8, 0.85, 0.9, 0.95, 1.0, 1.05], [0, 8, 16, 24, 32], [0.7, 0.8, 0.9, 1.0], T("แรงดันไฟขณะสตาร์ท (pu ของ 400 V)", "supply voltage during the start (pu of 400 V)"), T("t98 พัดลม (s)", "fan t98 (s)"), "n_Y / n_N",
@@ -352,8 +352,8 @@ def _():
     f.text(pl.X(0.8) + 4, pl.Y(0.86, 2), T("n_Y ปั๊ม (ขวา)", "pump n_Y (right)"), "xf-tc")
     f.text(pl.X(0.8) + 26, pl.Y(0.735, 2) + 4, T("n_Y พัดลม (ขวา, ประ)", "fan n_Y (right, dashed)"), "xf-k")
     note(f, 293, T("แรงดัน −10 % → แรงบิด −19 % → พัดลม 15 s กลายเป็น 25 s และสมดุลที่ 89 % แทน 94 %",
-                   "−10 % voltage → −19 % torque → the fan needs 25 s instead of 15 s and settles at 89 %, not 94 %"))
-    note(f, 313, T("สายพาน 50 % ที่แรงดัน ≤ 90 %: แรงบิดสตาร์ 0.58·Tn < แรงบิดออกตัว 0.6·Tn → ไม่ออกตัว", "Conveyor at 50 %, ≤ 90 % voltage: star torque 0.58·Tn < breakaway 0.6·Tn → no start"))
+                   "−10% voltage → −19% torque → the fan needs 25 s instead of 15 s and settles at 89%, not 94%"))
+    note(f, 313, T("สายพาน 50 % ที่แรงดัน ≤ 90 %: แรงบิดสตาร์ 0.58·Tn < แรงบิดออกตัว 0.6·Tn → ไม่ออกตัว", "Conveyor at 50%, ≤ 90% voltage: star torque 0.58·Tn < breakaway 0.6·Tn → no start"))
     return f.svg()
 
 
@@ -380,7 +380,7 @@ def _():
     note(f, 286, T("ΔV ≈ S_m/(S_sc + S_m) · หม้อแปลง S_sc = S/uk · เจน S_sc ≈ S/x″d · S_m = √3·400·I",
                    "ΔV ≈ S_m/(S_sc + S_m) · transformer S_sc = S/uk · genset S_sc ≈ S/x″d · S_m = √3·400·I"))
     note(f, 304, T("หม้อแปลง: Y-Δ ลดแรงดันตกต่อเนื่องเหลือ 1/3 · เจน: ยอดตอนเปลี่ยนตก > 30 % คอนแทกเตอร์อาจหลุด",
-                   "transformer: Y-Δ cuts the sustained dip to 1/3 · genset: the changeover peak dips > 30 %"))
+                   "transformer: Y-Δ cuts the sustained dip to 1/3 · genset: the changeover peak dips > 30%"))
     note(f, 322, T("มอเตอร์ปรับสเกลจากแบบจำลอง 7.5 kW (In ∝ kW) · ประมาณมุมกระแสเท่ากับมุมแหล่งจ่าย", "motors scaled from the 7.5 kW model (In ∝ kW) · current and source angles assumed equal"))
     return f.svg()
 

@@ -254,7 +254,7 @@
     if (tf.D.length - 1 < tf.N.length - 1) { this.showErr(L("L(s) ต้องมีดีกรีตัวส่วนไม่น้อยกว่าตัวเศษ (proper)", "The denominator of L(s) needs at least the degree of the numerator (proper)")); return; }
     if (tf.D.length - 1 > 9) { this.showErr(L("รองรับตัวส่วนดีกรีไม่เกิน 9", "The denominator may have degree 9 at most")); return; }
     if (!keepK) this.kNeed = 0;
-    this.showErr(tf.cancelled ? L("ตัดขั้วและศูนย์ที่เหมือนกันออกแล้ว", "A pole and a zero at the same place were cancelled") : "");
+    this.showErr(tf.cancelled ? L("ตัดขั้วและศูนย์ที่เหมือนกันออกแล้ว", "A pole and a zero at the same place were canceled") : "");
     this.state = tfToState(tf);
     this.tfIn.value = this.editable && !/e\^|exp/.test(text) && text.length < 2 ? text : text;
     this.recompute(true);

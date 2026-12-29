@@ -68,7 +68,8 @@
     };
     Array.prototype.forEach.call(grps, function (g) {
       Array.prototype.forEach.call(g.querySelectorAll(".nav-list a"), function (a) { if (a.getAttribute("href") === location.pathname) a.classList.add("nav-here"); });
-      if (g.querySelector(".nav-here, [aria-current], .np-here")) g.classList.add("nav-cur");
+      // one mark at a time: "History" on an English history page, not "More" as well, which lists the same pages
+      if (g.querySelector(".nav-here, [aria-current], .np-here") && !Array.prototype.some.call(nav.children, function (x) { return x.tagName === "A" && x.hasAttribute("aria-current"); })) g.classList.add("nav-cur");
       trigger(g).addEventListener("click", function (e) {
         e.stopPropagation();
         var open = !g.hasAttribute("data-open");
@@ -118,7 +119,7 @@
           near: "ไม่พบคำนี้ตรงตัว แสดงผลที่ใกล้เคียง", deep: "กำลังค้นในเนื้อหาทุกหน้า…", inText: "พบในเนื้อหา", google: "ลองค้นเว็บนี้ด้วย Google",
           site: "site:modsengineeringmath.com ",
           browse: [["/learn/", "คลังความรู้", "บทเรียนทุกบท เรียงตามลำดับการเรียน"], ["/tools/", "เครื่องมือคำนวณ", "อนุพันธ์ ปริพันธ์ ลาปลาซ ฟูเรียร์ ค่าไฟ พร้อมวิธีทำ"], ["/blog/", "บทความ", "ตอบทีละคำถาม พร้อมตัวเลขจริง"], ["/solutions/", "เฉลยโจทย์", "วิธีทำทีละขั้น แยกตามเรื่อง"]] };
-    var norm = function (x) { return (x || "").normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, ""); };
+    var norm = function (x) { return (x || "").normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u2010-\u2015\u2212]/g, "-"); }; // phone keyboards type ’ and –
     var fold = function (x) { return x.replace(/[็-๎]/g, ""); }; // Thai without tone marks / ์ / ็ (typo-tolerant pass)
     var hasThai = function (x) { return /[ก-๛]/.test(x); };
     var escH = function (x) { return x.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };

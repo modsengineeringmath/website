@@ -1,21 +1,21 @@
 ---
-title: "Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value"
+title: "Algebra Review for Precalculus: Exponents, Factoring, Quadratics"
 url: https://modsengineeringmath.com/learn/en/precalculus/algebra/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The algebra you need before functions and calculus: laws of exponents and radicals, rationalizing denominators, every factoring pattern, the quadratic formula and discriminant, sum and product of roots, quadratic and rational inequalities with a sign chart, and absolute-value equations and inequalities, with an interactive parabola lab.
+> The algebra you need before calculus: exponents and radicals, factoring patterns, the quadratic formula, inequalities with sign charts and absolute value.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/algebra/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value
+# Algebra Review for Precalculus: Exponents, Factoring, Quadratics
 
-// Precalculus · Chapter 1 · Algebra Review
+// Precalculus · Chapter 1
 
 
-When students get stuck on a function or limit problem, the new idea is rarely the obstacle. The obstacle is the algebra that has to happen first: a factorization that will not come, forgetting that $\sqrt{x^2}$ is $|x|$, or multiplying an inequality by a denominator and flipping the sign without noticing. This page collects the algebra that every later page in the chapter calls on, from exponents and radicals through factoring to quadratic equations, inequalities and absolute value, and it explains where each rule comes from so that you can rebuild it instead of memorising it.
+When students get stuck on a function or limit problem, the new idea is rarely the obstacle. The obstacle is the algebra that has to happen first: a factorization that will not come, forgetting that $\sqrt{x^2}$ is $|x|$, or multiplying an inequality by a denominator and flipping the sign without noticing. This page collects the algebra that every later page in the chapter calls on, from exponents and radicals through factoring to quadratic equations, inequalities and absolute value, and it explains where each rule comes from so that you can rebuild it instead of memorizing it.
 
 In 30 seconds
 
@@ -89,7 +89,7 @@ A5 Special products
 
 $$a^2 - b^2 = (a - b)(a + b),\qquad a^2 \pm 2ab + b^2 = (a \pm b)^2$$
 
-A6 Sum & difference of cubes
+A6 Sum and difference of cubes
 
 $$a^3 + b^3 = (a + b)(a^2 - ab + b^2),\qquad a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$
 
@@ -113,7 +113,7 @@ Example A-3 · Factoring
 
 ## Quadratic equations and the discriminant
 
-The quadratic formula is not something to memorise blindly. It comes from completing the square, the same technique that finds the vertex of a parabola: once $ax^2 + bx + c$ is written as $a(x - h)^2 + k$, you know both the roots and the vertex. The quantity $b^2 - 4ac$ under the root tells you how many real roots there are, and therefore how many times the graph crosses the x-axis, without solving anything.
+The quadratic formula is not something to memorize blindly. It comes from completing the square, the same technique that finds the vertex of a parabola: once $ax^2 + bx + c$ is written as $a(x - h)^2 + k$, you know both the roots and the vertex. The quantity $b^2 - 4ac$ under the root tells you how many real roots there are, and therefore how many times the graph crosses the x-axis, without solving anything.
 
 A8 Quadratic formula
 
@@ -124,7 +124,7 @@ A9 Vertex form
 
 $$ax^2 + bx + c = a(x - h)^2 + k,\quad h = -\frac{b}{2a},\ k = c - \frac{b^2}{4a}$$
 
-A10 Sum & product of roots
+A10 Sum and product of roots
 
 $$x_1 + x_2 = -\frac{b}{a},\qquad x_1 x_2 = \frac{c}{a}$$
 
@@ -262,7 +262,7 @@ Look for two numbers that multiply to ac and add to b. If you cannot find them w
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

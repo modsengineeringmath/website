@@ -1,18 +1,18 @@
 ---
-title: "Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems"
+title: "Polynomial Functions: End Behavior, Zeros and Multiplicity"
 url: https://modsengineeringmath.com/learn/en/precalculus/polynomial-functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Polynomial functions on one page: degree and leading coefficient, the four end-behavior patterns, zeros that cross versus touch, turning points, long division and synthetic division, the remainder theorem, the factor theorem, the rational root theorem and polynomial inequalities, with a build-from-zeros lab and a synthetic division calculator.
+> Polynomial functions: end behavior, zeros that cross or touch, turning points, synthetic division, the remainder, factor and rational root theorems.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/polynomial-functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems
+# Polynomial Functions: End Behavior, Zeros and Multiplicity
 
-// Precalculus · Chapter 4 · Polynomial Functions
+// Precalculus · Chapter 4
 
 
 Polynomials are the functions computers evaluate most easily, since they need only addition and multiplication. Road curves, reservoir levels and the routine inside a calculator that approximates sin x are often polynomials underneath. This page shows how to sketch a polynomial from three facts without plotting points: the end behavior from the leading term, the zeros and how the graph meets the axis at each one, and the y-intercept. Then it builds the toolkit for finding zeros: synthetic division and the remainder, factor and rational root theorems.
@@ -61,7 +61,7 @@ Real coefficients ⇒ complex zeros come in conjugate pairs $a \pm bi$
 
 Example P-1 · Sketching from factored form
 
-### Analyse $P(x) = -2(x - 1)^2(x + 3)$
+### Analyze $P(x) = -2(x - 1)^2(x + 3)$
 
 - Degree $2 + 1 = 3$ (odd), leading coefficient −2 (negative) ⇒ up on the left, down on the right
 
@@ -234,7 +234,7 @@ It limits the possible rational roots to ±p/q, where p divides the constant ter
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

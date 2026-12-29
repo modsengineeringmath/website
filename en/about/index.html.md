@@ -1,23 +1,23 @@
 ---
 title: "Teerawut Savangboon"
 url: https://modsengineeringmath.com/en/about/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Teerawut Savangboon (Ajarn Mod), lecturer in Electrical Engineering at Dhonburi Rajabhat University, Thailand. M.Eng. in Control Engineering, KMITL. Education, courses, projects, ORCID, Scopus and a bio to copy.
+> Teerawut Savangboon is a lecturer in electrical engineering at Dhonburi Rajabhat University, Thailand, and the author of Mod's Engineering Math.
 
 Markdown copy of https://modsengineeringmath.com/en/about/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Teerawut Savangboon
 
-// About Ajarn Mod
+// About the author
 
 
-“AJARN MOD” · M.Eng. Control Engineering, KMITL
+M.Eng. Control Engineering, KMITL
 
-Lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan, Thailand, and the person behind Mod's Engineering Mathematics, a YouTube channel and website that teach engineering mathematics. “Ajarn” is the Thai word for a university teacher; Mod is his nickname.
+Lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan, Thailand, and the creator of Mod's Engineering Math, this website and a YouTube channel. Thai students know him as Ajarn Mod: “ajarn” is Thai for a university teacher, and Mod is his nickname.
 
 - Engineering mathematics
 - Control systems
@@ -36,19 +36,19 @@ Now
 - 📊Building a three-phase four-wire power meter for the classroom, so students can see how P, Q, S and D differ on a phone
 - 🎥Preparing a three-part online course on the Laplace transform: basics, inverse, applications
 
-14+years
+14+ years
 
-14 years of teaching at a public university (2013–2027), in an engineering program accredited by the Council of Engineers Thailand
+of teaching at a public university, in an engineering program accredited by the Council of Engineers Thailand
 
-358pages
+358 pages
 
 Teaching text for Engineering Mathematics 1 (in Thai)
 
-3books
+3 books
 
 English-language textbooks in progress
 
-3years running
+3 years running
 
 Speaker on engineering mathematics at an academic olympiad camp
 
@@ -64,7 +64,7 @@ Speaker on engineering mathematics at an academic olympiad camp
 
 ### Current position
 
-- Lecturer, B.Eng. Program in Electrical EngineeringFaculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan Campus
+- Lecturer, B.Eng. Program in Electrical EngineeringFaculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus
 
 - CoursesEngineering Mathematics I–III · Signals and Systems · Control Systems · Control Circuits and Devices · Power Electronics
 
@@ -92,7 +92,7 @@ Textbooks · English
 
 ### Engineering Mathematics 1, Signals and Systems, Control Systems
 
-Three textbooks in English with matching slides, aimed at international standard and written for the 2025 Electrical Engineering curriculum
+Three textbooks in English with matching slides, written to international standards for the 2025 Electrical Engineering curriculum
 
 ◐ Being written
 
@@ -146,14 +146,14 @@ Show where the formula comes from in several ways: an analogy, numbers, the equa
 
 - 03 · PRACTICE
 
-### Practise until you can use it
+### Practice until you can use it
 Work problems that lead to real electrical and power electronics jobs
 
 // Courses taught
 
 ## In the classroom
 
-- Engineering Mathematics 1–3
+- Engineering Mathematics I–III
 - Signals and Systems
 - Control Systems
 - Industrial Power Electronics
@@ -162,13 +162,13 @@ Work problems that lead to real electrical and power electronics jobs
 - Chemistry
 - Control Circuits and Devices
 - Control Cabinet Wiring
-- PLC
+- PLCs
 
 Outside the university he has taught vector algebra online at an academic olympiad camp for three years in a row. He also has a background in industrial automation, including a C library that talks to the Omron CP1H PLC over the FINS protocol.
 
 // In class
 
-### Photos from Ajarn Mod's classes
+### Photos from class
 
 The definition of the derivative: zoom in until the curve looks straight, and dy/dx appears · Derivative calculator
 
@@ -184,7 +184,7 @@ Site visit · Energy
 
 ### EGAT Lam Takhong, Nakhon Ratchasima
 
-A trip to see real generation: the learning centre and wind turbines of the Electricity Generating Authority of Thailand (EGAT), for photos and stories to take back to class
+A trip to see real generation: the learning center and wind turbines of the Electricity Generating Authority of Thailand (EGAT), for photos and stories to take back to class
 
 Read on: how power systems grew up
 
@@ -200,27 +200,27 @@ Likes to find the physiology behind advice on health, training and nutrition
 
 🎬
 
-### Music and films
-Good songs and good films, as a rest from equations
+### Music and movies
+Good songs and good movies, for a break from equations
 
 Wind turbine, Lam Takhong
 
-// Bio for event organisers
+// Bio for event organizers
 
 ## A bio, ready to copy
 
-For organisers and media who need to introduce a speaker.
+For organizers and media who need to introduce a speaker.
 
-Acting Sub-Lieutenant Teerawut Savangboon (“Ajarn Mod”) is a lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus, Thailand. He holds B.Eng. and M.Eng. degrees in Control Engineering from King Mongkut's Institute of Technology Ladkrabang (KMITL) and has more than 13 years of university teaching experience. He teaches Engineering Mathematics I–III, signals and systems, control systems, control circuits and devices, power electronics and PLC, and is writing three English-language textbooks in these areas. He runs the Thai-language YouTube channel “Mod's Engineering Mathematics” and the website modsengineeringmath.com, where he teaches from first principles: understand why a formula works before using it.
+Acting Sub-Lieutenant Teerawut Savangboon (“Ajarn Mod”) is a lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus, Thailand. He holds B.Eng. and M.Eng. degrees in Control Engineering from King Mongkut's Institute of Technology Ladkrabang (KMITL) and has more than 13 years of university teaching experience. He teaches Engineering Mathematics I–III, signals and systems, control systems, control circuits and devices, power electronics and PLCs, and is writing three English-language textbooks in these areas. He runs the Thai-language YouTube channel “Mod's Engineering Mathematics” and the website modsengineeringmath.com, where he teaches from first principles: understand why a formula works before using it.
 
 // Contact
 
-## How to reach Ajarn Mod
+## Get in touch
 
 For questions about the content, or to invite him to speak, send a message through the Facebook Page.
 
 Facebook Page
-Message Ajarn Mod directly
+Send a direct message
 facebook.com/modsengineeringmath ↗
 
 YouTube

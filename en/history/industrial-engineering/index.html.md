@@ -1,18 +1,18 @@
 ---
-title: "History of industrial engineering: engineers who design systems, people and processes"
+title: "History of Industrial Engineering, Branch by Branch"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
-> The history of industrial engineering by branch: scientific management and work study, operations research, statistical quality control and lean production, with timelines and pioneers from Taylor, the Gilbreths, Shewhart and Deming to Ohno.
+> The history of industrial engineering: scientific management, operations research, quality control and lean production, from Taylor and Deming to Ohno.
 
 Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineering/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of industrial engineering: engineers who design systems, people and processes
+# History of Industrial Engineering, Branch by Branch
 
-// History · History of Industrial Engineering
+// History
 
 
 Other engineers design machines, bridges or circuits. Industrial engineers design how people, machines, materials and information work together. That makes it the youngest of the five major disciplines and the one most concerned with people.
@@ -21,9 +21,9 @@ Industrial Engineering1. Scientific management2. Operations research3. Quality c
 
 ## Overview: when the system matters as much as the machine
 
-In The Wealth of Nations (1776) Adam Smith described a pin factory that split the work into eighteen operations and produced hundreds of times more than a craftsman doing every step alone. That observation is the central question of industrial engineering: how to organise work for the best result. Yet nobody answered it systematically, by measurement and experiment, until the late nineteenth century.
+In The Wealth of Nations (1776) Adam Smith described a pin factory that split the work into eighteen operations and produced hundreds of times more than a craftsman doing every step alone. That observation is the central question of industrial engineering: how to organize work for the best result. Yet nobody answered it systematically, by measurement and experiment, until the late nineteenth century.
 
-The first industrial engineering programme opened at Penn State in 1908 under Hugo Diemer. The field then grew along four lines: work study from Taylor and the Gilbreths, operations research from the Second World War, statistical quality control from Bell Labs, and lean production from Toyota. All four come together in every industrial engineering curriculum today.
+The first industrial engineering program opened at Penn State in 1908 under Hugo Diemer. The field then grew along four lines: work study from Taylor and the Gilbreths, operations research from the Second World War, statistical quality control from Bell Labs, and lean production from Toyota. All four come together in every industrial engineering curriculum today.
 
 ## Branches of industrial engineering
 
@@ -41,7 +41,7 @@ Thai industry absorbed this discipline largely from Japan, because Japanese car 
 Who is the father of industrial engineering?
 Usually Frederick Winslow Taylor, author of The Principles of Scientific Management (1911). Frank and Lillian Gilbreth are often named alongside him for their motion study.
 
-Where was the first industrial engineering programme?
+Where was the first industrial engineering program?
 At Pennsylvania State College in 1908, under Hugo Diemer.
 
 What do industrial engineers do?
@@ -54,7 +54,7 @@ Other sections:MathematicsElectrical EngineeringCivil EngineeringMechanical Engi
 **Who is the father of industrial engineering?**
 Usually Frederick Winslow Taylor, author of The Principles of Scientific Management (1911). Frank and Lillian Gilbreth are often named alongside him for their motion study.
 
-**Where was the first industrial engineering programme?**
+**Where was the first industrial engineering program?**
 At Pennsylvania State College in 1908, under Hugo Diemer.
 
 **What do industrial engineers do?**

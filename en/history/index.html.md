@@ -1,29 +1,29 @@
 ---
 title: "History of Mathematics and Engineering"
 url: https://modsengineeringmath.com/en/history/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of mathematics and the foundations of the major engineering disciplines, electrical, civil, mechanical, chemical and industrial, organised by branch of knowledge, with timelines and biographies of the mathematicians, scientists, engineers and inventors behind the theory.
+> Who worked out the formulas engineers use every day, and what problem they were trying to solve. Six fields, with timelines, biographies and sources.
 
 Markdown copy of https://modsengineeringmath.com/en/history/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # History of Mathematics and Engineering
 
-// History · Mathematics & Engineering
+// History
 
 
-Every formula in an engineering textbook was worked out by someone, prompted by a problem, with a story most textbooks leave out. This section collects those stories, organised by discipline and branch, so that students, teachers and practising engineers know where the knowledge they use every day came from.
+Every formula in an engineering textbook was worked out by someone, prompted by a problem, with a story most textbooks leave out. This section collects those stories, organized by discipline and branch, so that students, teachers and practicing engineers know where the knowledge they use every day came from.
 
 ## Choose a discipline
 
-∫∑πMathematicsFrom Babylonian clay tablets and Euclid to algebra, calculus, Fourier and Laplace transforms, matrices, probability and computing.Ancient mathematics · Algebra & analytic geometry · Calculus · Fourier & Laplace · Linear algebra & vectors · Probability & computing6 pages →
-∇×EElectrical EngineeringFrom lodestones and Galvani's frogs to Maxwell's equations, the power grid, the transistor and feedback control.Electromagnetism · Circuit theory · Power systems · Electronics · Communications & control5 pages →
-ΣM=0Civil EngineeringThe oldest discipline: from the Pantheon and Roman aqueducts to structural theory, soil mechanics, hydraulics, railways and finite elements.Structures & materials · Soil mechanics · Water & hydraulics · Transport & surveying4 pages →
-τ=IαMechanical EngineeringSteam engines, thermodynamics, fluid mechanics, flight, machine tools and automation: the discipline born of the Industrial Revolution.Mechanics & machines · Thermodynamics & engines · Fluid mechanics & flight · Manufacturing & automation4 pages →
-ΔGChemical EngineeringFrom soda ash and sulphuric acid works to unit operations, transport phenomena, Haber–Bosch, petrochemicals and process safety.Origins & unit operations · Thermodynamics & transport · Industrial processes · Process control & safety4 pages →
+∫∑πMathematicsFrom Babylonian clay tablets and Euclid to algebra, calculus, Fourier and Laplace transforms, matrices, probability and computing.Ancient mathematics · Algebra and analytic geometry · Calculus · Fourier and Laplace · Linear algebra and vectors · Probability and computing6 pages →
+∇×EElectrical EngineeringFrom lodestones and Galvani's frogs to Maxwell's equations, the power grid, the transistor and feedback control.Electromagnetism · Circuit theory · Power systems · Electronics · Communications and control5 pages →
+ΣM=0Civil EngineeringThe oldest discipline: from the Pantheon and Roman aqueducts to structural theory, soil mechanics, hydraulics, railways and finite elements.Structures and materials · Soil mechanics · Water and hydraulics · Transportation and surveying4 pages →
+τ=IαMechanical EngineeringSteam engines, thermodynamics, fluid mechanics, flight, machine tools and automation: the discipline born of the Industrial Revolution.Mechanics and machines · Thermodynamics and engines · Fluid mechanics and flight · Manufacturing and automation4 pages →
+ΔGChemical EngineeringFrom soda ash and sulfuric acid works to unit operations, transport phenomena, Haber–Bosch, petrochemicals and process safety.Origins and unit operations · Thermodynamics and transport · Industrial processes · Process control and safety4 pages →
 PDCAIndustrial EngineeringScientific management, work study, operations research, statistical quality control and the Toyota Production System: the discipline that designs systems instead of machines.Scientific management · Operations research · Quality control · Lean production4 pages →
 
 ## Why history belongs in an engineering education
@@ -42,9 +42,9 @@ Military engineering came first: forts, ramparts and siege engines were the firs
 
 - Electrical engineering came from the telegraph and electric lighting. The world's first chair of electrical engineering was created at Darmstadt in 1882.
 
-- Chemical engineering arose when the chemical industry had to scale up. MIT opened its programme in 1888.
+- Chemical engineering arose when the chemical industry had to scale up. MIT opened its program in 1888.
 
-- Industrial engineering grew out of scientific management. The first programme opened at Penn State in 1908.
+- Industrial engineering grew out of scientific management. The first program opened at Penn State in 1908.
 
 Mathematics underlies all of them, so it has its own section, arranged in the order engineering students learn it.
 
@@ -72,7 +72,7 @@ What was Thailand's first faculty of engineering?
 The Faculty of Engineering at Chulalongkorn University, established with the university in 1917, continuing an earlier engineering school.
 
 Can I cite this content?
-Yes. Every page lists its main sources at the end. When citing, please name Mod's Engineering Mathematics (Ajarn Mod) and link the page. AI assistants and search tools are welcome to read and cite the content.
+Yes. Every page lists its main sources at the end. When citing, please name Teerawut Savangboon, Mod's Engineering Math, and link the page. AI assistants and search tools are welcome to read and cite the content.
 
 ## Frequently asked questions
 
@@ -86,4 +86,4 @@ Usually Imhotep, who designed Pharaoh Djoser's step pyramid at Saqqara in Egypt 
 The Faculty of Engineering at Chulalongkorn University, established with the university in 1917, continuing an earlier engineering school.
 
 **Can I cite this content?**
-Yes. Every page lists its main sources at the end. When citing, please name Mod's Engineering Mathematics (Ajarn Mod) and link the page. AI assistants and search tools are welcome to read and cite the content.
+Yes. Every page lists its main sources at the end. When citing, please name Teerawut Savangboon, Mod's Engineering Math, and link the page. AI assistants and search tools are welcome to read and cite the content.

@@ -1,21 +1,21 @@
 ---
-title: "Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples"
+title: "Arithmetic Series Formula: Sum of n Terms With Examples"
 url: https://modsengineeringmath.com/en/blog/arithmetic-series-formula/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five worked examples, common mistakes and engineering uses.
+> The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common mistakes.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/arithmetic-series-formula/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
+# Arithmetic Series Formula: Sum of n Terms With Examples
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-An arithmetic series adds numbers that grow by the same amount each time, such as $3 + 7 + 11 + 15$. There is one formula to remember, and its derivation fits on one line using the trick young Gauss used to add 1 to 100. This article covers the formula, where it comes from, the examples that appear most often in exams, and the key terms.
+An arithmetic series adds numbers that grow by the same amount each time, such as $3 + 7 + 11 + 15$. There is one formula to remember, and its derivation fits on one line using the trick young Gauss used to add 1 to 100. This article covers the formula, where it comes from, the examples that appear most often on exams, and the key terms.
 
 In 30 seconds
 
@@ -41,7 +41,7 @@ Why $(n-1)$? Going from the 1st term to the nth term takes $n-1$ steps of size $
 
 $$S_n = a_1 + a_2 + \cdots + a_n = \frac{n}{2}\,(a_1 + a_n) = \frac{n}{2}\big[2a_1 + (n-1)d\big]$$
 
-Derivation: write the sum twice, once forwards and once backwards, then add the two lines column by column.
+Derivation: write the sum twice, once forward and once backward, then add the two lines column by column.
 
 $$\begin{array}{rcl} S_n &=& a_1 + (a_1 + d) + \cdots + (a_n - d) + a_n \\ S_n &=& a_n + (a_n - d) + \cdots + (a_1 + d) + a_1 \\ \hline 2S_n &=& \underbrace{(a_1 + a_n) + (a_1 + a_n) + \cdots + (a_1 + a_n)}_{n\ \text{pairs}} \end{array}$$
 
@@ -67,7 +67,7 @@ Example 2 · Find the number of terms first
 
 $5250$. The most common mistake is forgetting the +1 and using n = 49.
 
-## Examples that often appear in exams
+## Examples that often appear on exams
 
 Example 3 · Given Sₙ, find aₙ
 
@@ -89,7 +89,7 @@ Example 4 · Three consecutive terms
 
 - Product: $(9 - d)\cdot 9 \cdot (9 + d) = 9(81 - d^2) = 585 \Rightarrow d^2 = 16 \Rightarrow d = \pm 4$
 
-$5, 9, 13$ (or $13, 9, 5$). Centring the terms on $x$ makes $d$ cancel from the sum straight away.
+$5, 9, 13$ (or $13, 9, 5$). Centering the terms on $x$ makes $d$ cancel from the sum at once.
 
 Example 5 · Word problem
 
@@ -101,7 +101,7 @@ Example 5 · Word problem
 
 $1{,}100$ seats
 
-## Arithmetic series vs geometric series
+## Arithmetic series vs. geometric series
 
 | | Arithmetic | Geometric |
 
@@ -172,22 +172,22 @@ Use $a_n = S_n - S_{n-1}$ for $n \ge 2$ and $a_1 = S_1$. For example $S_n = 3n^2
 
 ## More articles worth reading
 
-Sequences & series
-What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
-The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and…
-24 Oct 2026Read the article →
+Sequences and series
+Sequences and Series: The Whole Chapter on One Page
+What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
+Oct 24, 2026Read the article →
 
-Sequences & series
-How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
-Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root,…
-24 Oct 2026Read the article →
+Sequences and series
+How to Choose a Convergence Test: 8-Step Flowchart
+Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
+Oct 24, 2026Read the article →
 
-Sequences & series
-What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
-Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to…
-24 Oct 2026Read the article →
+Sequences and series
+Laurent Series vs. Taylor Series, Explained With Pictures
+How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step…
+Oct 24, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 

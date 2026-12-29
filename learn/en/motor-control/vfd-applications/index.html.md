@@ -1,18 +1,18 @@
 ---
-title: "VFD Setup and Applications: Basic Parameters, Multi-Step Speeds, 0–10 V / 4–20 mA, Constant-Pressure PID Pumps and Energy Savings from the Affinity Laws"
+title: "VFD Setup and Applications: Parameters, PID Pumps, Energy Savings"
 url: https://modsengineeringmath.com/learn/en/motor-control/vfd-applications/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A 12-step VFD commissioning procedure that works for any brand: nameplate data, auto-tune, acceleration and deceleration times, command sources, preset speeds from digital inputs, 0–10 V and 4–20 mA analog inputs, constant-pressure water pumps with the drive's built-in PID, conveyors, fans, the affinity laws Q ∝ n, H ∝ n², P ∝ n³, calculating energy savings and payback, temperature derating in hot and humid climates, bypass, and common fault codes.
+> Set up any VFD in 12 steps: nameplate data, ramps, preset speeds, 0–10 V and 4–20 mA, constant-pressure PID pumps, energy savings and fault codes.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd-applications/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# VFD Setup and Applications: Basic Parameters, Multi-Step Speeds, 0–10 V / 4–20 mA, Constant-Pressure PID Pumps and Energy Savings from the Affinity Laws
+# VFD Setup and Applications: Parameters, PID Pumps, Energy Savings
 
-// AC Motor Control · Chapter 13 · VFD Setup & Applications
+// AC motor control · Chapter 13
 
 
 Every drive manufacturer names its parameters differently, but what has to be set is the same on every brand. This page gives a commissioning sequence that works in general, the most common applications, and how to prove with numbers whether a VFD is worth the money.
@@ -25,7 +25,7 @@ In 30 seconds
 
 - Analog: $f = f_{min} + (f_{max} - f_{min})\cdot\frac{x - x_0}{x_1 - x_0}$
 
-- Pumps and fans: $P \propto n^3$ — cut speed by 20 % and power falls to ~51 % (with no static head)
+- Pumps and fans: $P \propto n^3$ — cut speed by 20% and power falls to ~51% (with no static head)
 
 - Hot, humid climate: check the temperature inside the panel and derate per the manual
 
@@ -115,7 +115,7 @@ PID theory is in What is a PID controller? and tuning in the PID tuning guide; a
 
 ## The affinity laws and energy savings Intermediate
 
-Figure 1 · Left: the affinity laws · Right: at 80 % flow, throttling with a valve still uses about 90 % power, while a VFD uses about 55 %
+Figure 1 · Left: the affinity laws · Right: at 80% flow, throttling with a valve still uses about 90% power, while a VFD uses about 55%
 
 P3 Affinity law — flow
 
@@ -143,7 +143,7 @@ $$t_{payback} = \frac{\text{installed VFD cost}}{\text{savings per year}}$$
 
 Example P-2
 
-### A 30 kW ventilation fan runs 6,000 h/year at an average 75 % flow; electricity costs 4.5 baht/kWh
+### A 30 kW ventilation fan runs 6,000 h/year at an average 75% flow; electricity costs 4.5 baht/kWh
 
 - Damper throttling: $P \approx 30(0.55 + 0.45 \times 0.75) = 26.6$ kW
 
@@ -155,17 +155,17 @@ Example P-2
 
 ## Installing in a hot, humid climate Intermediate
 
-- Most drives are rated at 40 °C ambient (some at 50 °C); above that, derate by about 1–2.5 %/°C per the manual — the inside of a panel standing in the tropical sun can exceed 50 °C
+- Most drives are rated at 40 °C ambient (some at 50 °C); above that, derate by about 1–2.5%/°C per the manual — the inside of a panel standing in the tropical sun can exceed 50 °C
 
-- Above 1000 m altitude, derate ~1 % per 100 m
+- Above 1000 m altitude, derate ~1% per 100 m
 
 - High humidity and condensation: fit anti-condensation heaters in panels that stand idle for long periods, and choose conformally coated boards (3C2/3C3)
 
-- Cooling: drive losses are ~2–3 % of rated power and must be included when sizing the panel fan (see K7)
+- Cooling: drive losses are ~2–3% of rated power and must be included when sizing the panel fan (see K7)
 
 ## Bypass and multiple motors Advanced
 
-Critical duties (a fire pump must never rely on a VFD as its only path; main wastewater pumps) may need a bypass: contactor KM-VFD (on the drive output) and KM-BYP (from the mains straight to the motor), interlocked both electrically and mechanically, switching over only when the drive has stopped and the motor is de-energised, and with an overload relay for the bypass path. One drive can run several motors at once in V/f mode, provided the drive is sized ≥ 1.1 × the sum of the motor currents and each motor has its own overload relay.
+Critical duties (a fire pump must never rely on a VFD as its only path; main wastewater pumps) may need a bypass: contactor KM-VFD (on the drive output) and KM-BYP (from the supply straight to the motor), interlocked both electrically and mechanically, switching over only when the drive has stopped and the motor is de-energized, and with an overload relay for the bypass path. One drive can run several motors at once in V/f mode, provided the drive is sized ≥ 1.1 × the sum of the motor currents and each motor has its own overload relay.
 
 ## Common fault codes
 
@@ -181,27 +181,27 @@ Critical duties (a fire pump must never rely on a VFD as its only path; main was
 
 | OL / Motor overload | Motor thermal model full | Overload, long running at low speed and high torque, wrong motor current setting |
 
-| GF / Earth fault | Earth leakage on the output | Deteriorated cable or motor insulation, moisture in the terminal box |
+| GF / Ground fault | Ground leakage on the output | Deteriorated cable or motor insulation, moisture in the terminal box |
 
 | PHL / Input phase loss | Input phase missing or unbalanced | Check fuses, terminals and the three-phase voltages |
 
 ## Frequently asked questions
 
 How much energy do I save by running a pump at half speed?
-By the affinity laws, in a system with no static head the power falls to (0.5)³ = 12.5 %, a saving of almost 88 %. A real system that must lift water to a height has to keep a certain minimum speed to overcome the static head, so it saves much less. Use the system curve, or the calculator on this page, which accepts a static-head fraction.
+By the affinity laws, in a system with no static head the power falls to (0.5)³ = 12.5%, a saving of almost 88%. A real system that must lift water to a height has to keep a certain minimum speed to overcome the static head, so it saves much less. Use the system curve, or the calculator on this page, which accepts a static-head fraction.
 
 My VFD trips on OC (overcurrent) during acceleration. How do I fix it?
-Increase the acceleration time, check that the motor current and power are entered correctly and that auto-tune has been done, check the motor cable for short circuits or earth leakage, and see whether the load is mechanically jammed. If the load genuinely has high inertia, you may need a drive with a heavy-duty rating.
+Increase the acceleration time, check that the motor current and power are entered correctly and that auto-tune has been done, check the motor cable for short circuits or ground leakage, and see whether the load is mechanically jammed. If the load genuinely has high inertia, you may need a drive with a heavy-duty rating.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **How much energy do I save by running a pump at half speed?**
-By the affinity laws, in a system with no static head the power falls to (0.5)³ = 12.5 %, a saving of almost 88 %. A real system that must lift water to a height has to keep a certain minimum speed to overcome the static head, so it saves much less. Use the system curve, or the calculator on this page, which accepts a static-head fraction.
+By the affinity laws, in a system with no static head the power falls to (0.5)³ = 12.5%, a saving of almost 88%. A real system that must lift water to a height has to keep a certain minimum speed to overcome the static head, so it saves much less. Use the system curve, or the calculator on this page, which accepts a static-head fraction.
 
 **My VFD trips on OC (overcurrent) during acceleration. How do I fix it?**
-Increase the acceleration time, check that the motor current and power are entered correctly and that auto-tune has been done, check the motor cable for short circuits or earth leakage, and see whether the load is mechanically jammed. If the load genuinely has high inertia, you may need a drive with a heavy-duty rating.
+Increase the acceleration time, check that the motor current and power are entered correctly and that auto-tune has been done, check the motor cable for short circuits or ground leakage, and see whether the load is mechanically jammed. If the load genuinely has high inertia, you may need a drive with a heavy-duty rating.

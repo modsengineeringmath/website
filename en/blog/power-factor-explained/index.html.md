@@ -1,18 +1,18 @@
 ---
-title: "What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar"
+title: "What Is Power Factor? kW, kVA and kvar Explained"
 url: https://modsengineeringmath.com/en/blog/power-factor-explained/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Power factor is the ratio of real power to apparent power. See the P Q S power triangle, a worked current calculation at PF 0.8 versus 1.0, lagging versus leading PF, and the effect of harmonics.
+> Power factor is real power divided by apparent power. See the power triangle, how a low power factor raises the current, and lagging vs. leading loads.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-explained/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar
+# What Is Power Factor? kW, kVA and kvar Explained
 
-// Article · Power Factor
+// Article · Power factor
 
 
 Power factor tells you how much of the electrical power supplied to a load is turned into real work. A low value means the cables and transformers carry current that does no work. This article explains it with the power triangle and numeric examples.
@@ -25,7 +25,7 @@ Power factor tells you how much of the electrical power supplied to a load is tu
 
 - Same real power but a low PF ⇒ the current rises by a factor of $1/\text{PF}$
 
-## What is power factor
+## What is power factor?
 
 In an AC circuit, voltage and current do not necessarily rise and fall together. If they are out of phase by an angle $\varphi$, the power converted to real work is only a fraction of $V\times I$.
 
@@ -33,7 +33,7 @@ $$P = V I \cos\varphi, \qquad S = V I, \qquad \text{PF} = \frac{P}{S} = \cos\var
 
 Here $V$ and $I$ are RMS values. A purely resistive load (a heater, an incandescent lamp) has $\varphi=0$ and PF = 1. Induction motors, transformers and iron-core ballasts contain coils, which make the current lag the voltage, so their PF is below 1.
 
-## The P Q S power triangle
+## The power triangle: P, Q and S
 
 The three kinds of power are related as a right triangle.
 
@@ -65,7 +65,7 @@ $$I'=\frac{P}{V}=\frac{1840}{230}=8\ \text{A}$$
 
 $$\left(\frac{10}{8}\right)^2=1.5625$$
 
-At PF 0.8 the load draws 10 A, but at PF 1.0 only 8 A for the same 1840 W of work. The current differs by 25 % and the line loss is about 56 % higher (2300 : 1840 : 1380 is a 5 : 4 : 3 triangle).
+At PF 0.8 the load draws 10 A, but at PF 1.0 only 8 A for the same 1840 W of work. The current differs by 25% and the line loss is about 56% higher (2300 : 1840 : 1380 is a 5 : 4 : 3 triangle).
 
 ## Lagging and leading PF
 
@@ -73,7 +73,7 @@ At PF 0.8 the load draws 10 A, but at PF 1.0 only 8 A for the same 1840 W of wor
 
 - Leading: the current leads the voltage. Capacitive loads, or PF-correction capacitors installed beyond what is needed. A long unloaded cable has a similar effect.
 
-A PF value alone does not say whether it is lagging or leading, so state it explicitly, for example "0.8 lagging".
+A PF value alone does not say whether it is lagging or leading, so state it explicitly, for example “0.8 lagging”.
 
 ## With harmonics: the true PF is lower than cos φ
 
@@ -81,7 +81,7 @@ Electronic loads such as switching power supplies and rectifiers draw non-sinuso
 
 $$\text{PF}_{true}=\underbrace{\cos\varphi_1}_{\text{displacement}}\times\frac{1}{\sqrt{1+\text{THD}_I^2}}$$
 
-Example: $\cos\varphi_1=1$ and $\text{THD}_I=30\,\%$ give $\text{PF}_{true}=1/\sqrt{1.09}\approx0.958$. Installing PF-correction capacitors alone is therefore not enough, and may cause resonance with the harmonics, so THD must be considered as well.
+Example: $\cos\varphi_1=1$ and $\text{THD}_I=30\%$ give $\text{PF}_{true}=1/\sqrt{1.09}\approx0.958$. Installing PF-correction capacitors alone is therefore not enough, and may cause resonance with the harmonics, so THD must be considered as well.
 
 ## Keep learning
 
@@ -110,21 +110,21 @@ cos φ is only the displacement PF of the fundamental frequency. If the current 
 ## More articles worth reading
 
 Power factor
-How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example
-The formula Qc = P(tan φ1 − tan φ2) with a 100 kW, 400 V load corrected from PF 0.75 to 0.95 giving 55.3 kvar, microfarads per phase, a multiplier…
-16 Oct 2026Read the article →
+How to Size a Power Factor Correction Capacitor
+Size a power factor correction capacitor with Qc = P(tan φ1 − tan φ2): a 100 kW worked example, microfarads per phase, a multiplier table and…
+Oct 16, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
 3-phase motors
-Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
-U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours,…
-14 Nov 2026Read the article →
+U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
+What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
+Nov 14, 2026Read the article →
 
-All 6 articles in Power Systems & Motors → · All articles
+All 6 articles in Power systems and motors → · All articles
 
 ## Frequently asked questions
 

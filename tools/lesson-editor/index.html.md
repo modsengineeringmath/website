@@ -3,7 +3,7 @@ title: "เครื่องมือเขียนบทเรียนคณ
 url: https://modsengineeringmath.com/tools/lesson-editor/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > เขียนบทเรียนคณิตศาสตร์ด้วย Markdown และสูตร LaTeX เห็นผลทันที บันทึกเป็นไฟล์ .md ส่งออก HTML หรือพิมพ์เป็น PDF ใช้ฟรีในเบราว์เซอร์ ไม่ต้องติดตั้ง โดยอาจารย์มด
@@ -192,7 +192,7 @@ Control Systems Engineering
 
 สายที่ 4 · ปี 3 – ทำงานจริง
 
-### ไฟฟ้ากำลังและงานประยุกต์ Power engineering & applications
+### ไฟฟ้ากำลังและงานประยุกต์ Power engineering and applications
 อิเล็กทรอนิกส์กำลัง ระบบไฟฟ้ากำลัง มอเตอร์และการควบคุม PLC เซนเซอร์ แล้วนำไปออกแบบโซลาร์เซลล์และระบบชาร์จรถไฟฟ้า
 
 ⚡ขั้น 1 · บทที่ 15

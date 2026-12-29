@@ -1,21 +1,21 @@
 ---
-title: "Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction"
+title: "14 Mathematical Induction Examples With Solutions"
 url: https://modsengineeringmath.com/en/blog/mathematical-induction-examples/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> 14 worked proof-by-induction examples: writing the induction statement P(n), sums, divisibility, inequalities, recurrences and strong induction, with a four-step template and common mistakes.
+> 14 proof-by-induction examples with full solutions: sums, divisibility, inequalities, recurrences and strong induction, plus a four-step template.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/mathematical-induction-examples/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction
+# 14 Mathematical Induction Examples With Solutions
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-Mathematical induction proves statements that must hold for every natural number n. This article starts with how to write the induction statement P(n), then works through 14 examples of the kinds that appear most often in exams: summation formulas, divisibility, inequalities, recurrences and derivatives, and strong induction. Every one follows the same template, so you can see that only the algebra trick in the inductive step changes.
+Mathematical induction proves statements that must hold for every natural number n. This article starts with how to write the induction statement P(n), then works through 14 examples of the kinds that appear most often on exams: summation formulas, divisibility, inequalities, recurrences and derivatives, and strong induction. Every one follows the same template, so you can see that only the algebra trick in the inductive step changes.
 
 30-second summary
 
@@ -99,7 +99,7 @@ Example 3
 
 - $2k^2 + 7k + 6 = (k+2)(2k+3)$, so the sum equals $\dfrac{(k+1)(k+2)(2k+3)}{6}$ ✓
 
-True for all $n \ge 1$. The target told us to look for the factors $(k+2)$ and $(2k+3)$ in the bracket.
+True for all $n \ge 1$. The target told us to look for the factors $(k+2)$ and $(2k+3)$ inside the parentheses.
 
 ## Type 2: divisibility
 
@@ -127,7 +127,7 @@ Example 5
 
 - $7^{k+1} - 2^{k+1} = 7\cdot7^k - 2\cdot2^k = 7(7^k - 2^k) + 7\cdot2^k - 2\cdot2^k = 7(5m) + 5\cdot2^k = 5(7m + 2^k)$ ✓
 
-True for all $n \ge 1$. With two different bases, add and subtract $7\cdot2^k$ so that one bracket is exactly $f(k)$.
+True for all $n \ge 1$. With two different bases, add and subtract $7\cdot2^k$ so that one group is exactly $f(k)$.
 
 Example 6
 
@@ -203,7 +203,7 @@ Example 10
 
 - Assume $a_k = 2^k - 1$: $a_{k+1} = 2a_k + 1 = 2(2^k - 1) + 1 = 2^{k+1} - 1$ ✓
 
-$a_n = 2^n - 1$ for all $n \ge 1$. This is the number of moves in the Tower of Hanoi with n discs.
+$a_n = 2^n - 1$ for all $n \ge 1$. This is the number of moves in the Tower of Hanoi with n disks.
 
 Example 11 · Calculus
 
@@ -261,7 +261,7 @@ Example 14 · Strong induction on a recurrence
 
 True for all $n \ge 1$. The same idea proves bounds on Fibonacci numbers and the closed forms of second-order difference equations used in digital control.
 
-## Ordinary vs strong induction at a glance
+## Ordinary vs. strong induction at a glance
 
 | | Ordinary (weak) induction | Strong induction |
 
@@ -271,19 +271,19 @@ True for all $n \ge 1$. The same idea proves bounds on Fibonacci numbers and the
 
 | Base cases | usually one | one for each step reached back (2 for $a_{k-1}$ and $a_k$, 3 for “$k - 2$ plus a 3-cent stamp”) |
 
-| Typical questions | sums, divisibility, inequalities, simple recurrences | prime factorisation, stamps and coins, Fibonacci, two-term recurrences |
+| Typical questions | sums, divisibility, inequalities, simple recurrences | prime factorization, stamps and coins, Fibonacci, two-term recurrences |
 
 The two are equally powerful: anything provable by strong induction can be rewritten as ordinary induction on the statement “$P(n_0), \dots, P(n)$ are all true”. Choose whichever makes the step easier to write.
 
-## Mistakes that cost marks
+## Mistakes that cost points
 
 - Forgetting the base case: the false formula $1 + 2 + \cdots + n = \dfrac{n^2 + n + 2}{2}$ passes the inductive step, but at $n = 1$ it gives $2 \ne 1$.
 
-- Generalising from examples: $n^2 + n + 41$ is prime up to $n = 39$, but $n = 40$ gives $41^2$.
+- Generalizing from examples: $n^2 + n + 41$ is prime up to $n = 39$, but $n = 40$ gives $41^2$.
 
 - Writing the equation P(k+1) and simplifying both sides to 0 = 0: that assumes what you want to prove. Start from the left side only.
 
-- An inductive step that fails for small k: the “all horses are the same colour” puzzle breaks at the step from 1 to 2.
+- An inductive step that fails for small k: the “all horses are the same color” puzzle breaks at the step from 1 to 2.
 
 - Strong induction with too few base cases: if the step uses $P(k-2)$, the cases it cannot reach from below must all be checked directly, as in Example 13.
 
@@ -326,7 +326,7 @@ What is the induction statement P(n)?
 It is the sentence you want to prove, written so that it becomes true or false once a value of n is put in, for example $P(n)$: $1 + 3 + \cdots + (2n - 1) = n^2$. It must be a statement, not an expression: “let $P(n) = n^2 + n$” is not an induction statement because it has no truth value.
 
 What is the difference between ordinary (weak) induction and strong induction?
-Ordinary induction assumes only $P(k)$ to prove $P(k+1)$. Strong induction assumes every case from $P(n_0)$ up to $P(k)$. Use strong induction when the step needs an earlier case such as $P(k-1)$ or an unknown smaller case, for example recurrences with two previous terms, prime factorisation and coin or stamp problems. Strong induction needs as many base cases as the number of steps the argument reaches back.
+Ordinary induction assumes only $P(k)$ to prove $P(k+1)$. Strong induction assumes every case from $P(n_0)$ up to $P(k)$. Use strong induction when the step needs an earlier case such as $P(k-1)$ or an unknown smaller case, for example recurrences with two previous terms, prime factorization and coin or stamp problems. Strong induction needs as many base cases as the number of steps the argument reaches back.
 
 Must the base case always be n = 1?
 No. Start at the first value where the statement is true and the inductive step keeps working. For example $2^n > n^2$ must start at $n = 5$, because it fails for $n = 2, 3, 4$.
@@ -339,22 +339,22 @@ It is not logically wrong, but it means the statement could be proved directly w
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
-The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and…
-24 Oct 2026Read the article →
+Sequences and series
+Sequences and Series: The Whole Chapter on One Page
+What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
+Oct 24, 2026Read the article →
 
-Sequences & series
-Geometric Series: Formula, Examples and How to Find the Sum
-Geometric series formula for the sum of n terms and the infinite sum a₁/(1 − r) when |r| < 1, with the derivation, step-by-step examples, common…
-17 Oct 2026Read the article →
+Sequences and series
+Geometric Series Formula: Finite and Infinite Sums
+The geometric series formula for n terms and for an infinite sum when |r| < 1, with the derivation, step-by-step examples and common mistakes.
+Oct 17, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 
@@ -365,7 +365,7 @@ Two main steps: the base case (show $P(n_0)$ is true) and the inductive step (as
 It is the sentence you want to prove, written so that it becomes true or false once a value of n is put in, for example $P(n)$: $1 + 3 + \cdots + (2n - 1) = n^2$. It must be a statement, not an expression: “let $P(n) = n^2 + n$” is not an induction statement because it has no truth value.
 
 **What is the difference between ordinary (weak) induction and strong induction?**
-Ordinary induction assumes only $P(k)$ to prove $P(k+1)$. Strong induction assumes every case from $P(n_0)$ up to $P(k)$. Use strong induction when the step needs an earlier case such as $P(k-1)$ or an unknown smaller case, for example recurrences with two previous terms, prime factorisation and coin or stamp problems. Strong induction needs as many base cases as the number of steps the argument reaches back.
+Ordinary induction assumes only $P(k)$ to prove $P(k+1)$. Strong induction assumes every case from $P(n_0)$ up to $P(k)$. Use strong induction when the step needs an earlier case such as $P(k-1)$ or an unknown smaller case, for example recurrences with two previous terms, prime factorization and coin or stamp problems. Strong induction needs as many base cases as the number of steps the argument reaches back.
 
 **Must the base case always be n = 1?**
 No. Start at the first value where the statement is true and the inductive step keeps working. For example $2^n > n^2$ must start at $n = 5$, because it fails for $n = 2, 3, 4$.

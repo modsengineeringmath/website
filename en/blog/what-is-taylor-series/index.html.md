@@ -1,21 +1,21 @@
 ---
-title: "What Is a Taylor Series, What Is It Used For, with Examples"
+title: "What Is a Taylor Series? Formula and 8 Worked Examples"
 url: https://modsengineeringmath.com/en/blog/what-is-taylor-series/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> What a Taylor series is, the Maclaurin series table to memorise, and 8 worked examples: approximation, expanding about other points, how many terms, integrals, limits and engineering uses.
+> What a Taylor series is, the Maclaurin series table to remember, and 8 worked examples: approximation, error bounds, integrals, limits and engineering.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/what-is-taylor-series/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is a Taylor Series, What Is It Used For, with Examples
+# What Is a Taylor Series? Formula and 8 Worked Examples
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-A calculator does not know sin or eˣ directly; it only knows how to add and multiply. A Taylor series turns almost any function into a polynomial that can be computed with additions and multiplications, and it is the reason engineers can write $\sin\theta \approx \theta$ with confidence. This article gives the formula, the table of series worth memorising and 8 worked examples.
+A calculator does not know sin or eˣ directly; it only knows how to add and multiply. A Taylor series turns almost any function into a polynomial that can be computed with additions and multiplications, and it is the reason engineers can write $\sin\theta \approx \theta$ with confidence. This article gives the formula, the table of series worth memorizing and 8 worked examples.
 
 30-second summary
 
@@ -49,7 +49,7 @@ Example 1
 
 $e^{0.5} \approx 1.6484$ from just 5 terms, and we know in advance that the error is below $4.3\times10^{-4}$.
 
-### The Maclaurin series table to memorise
+### The Maclaurin series table to memorize
 
 Doing the same for other functions gives the table below. The right-hand column is where the series converges to the function; outside it the series cannot be used.
 
@@ -179,7 +179,7 @@ $\approx 1.077\ \text{mA}$. This is where every small-signal equivalent circuit 
 
 - Next article: how to find the radius of convergence of a power series
 
-- Next article: Laurent series vs Taylor series
+- Next article: Laurent series vs. Taylor series
 
 - Derivative calculator: derivatives up to the 4th order for the coefficients
 
@@ -191,7 +191,7 @@ What is the difference between a Taylor series and a Maclaurin series?
 A Maclaurin series is a Taylor series expanded about $a = 0$, a special case. The formula is the same with $a = 0$ substituted.
 
 How many terms are enough?
-It depends on the accuracy you need and the distance $|x - a|$. Use the Lagrange remainder bound $|R_n| \le M|x - a|^{n+1}/(n+1)!$ and choose n so the bound is below your tolerance. The closer x is to a, the fewer terms you need.
+It depends on the accuracy you need and the distance $|x - a|$. Use the Lagrange remainder bound $|R_n| \le M|x - a|^{n+1}/(n+1)!$ and choose n so that the bound is below your tolerance. The closer x is to a, the fewer terms you need.
 
 Does a Taylor series work for every x?
 Not always, only inside the radius of convergence R. For example $e^x,\ \sin x,\ \cos x$ have $R = \infty$, but $\ln(1 + x)$ and $1/(1 - x)$ have $R = 1$. Outside that range, adding more terms never approaches the true value.
@@ -201,22 +201,22 @@ To approximate complicated functions with polynomials, for example $\sin\theta \
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
-The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and…
-24 Oct 2026Read the article →
+Sequences and series
+Sequences and Series: The Whole Chapter on One Page
+What each topic in sequences and series answers, its key formula and typical exam questions, from convergence tests to Taylor and Laurent series.
+Oct 24, 2026Read the article →
 
-Sequences & series
-Geometric Series: Formula, Examples and How to Find the Sum
-Geometric series formula for the sum of n terms and the infinite sum a₁/(1 − r) when |r| < 1, with the derivation, step-by-step examples, common…
-17 Oct 2026Read the article →
+Sequences and series
+Geometric Series Formula: Finite and Infinite Sums
+The geometric series formula for n terms and for an infinite sum when |r| < 1, with the derivation, step-by-step examples and common mistakes.
+Oct 17, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 
@@ -224,7 +224,7 @@ All 8 articles in Sequences & Series → · All articles
 A Maclaurin series is a Taylor series expanded about $a = 0$, a special case. The formula is the same with $a = 0$ substituted.
 
 **How many terms are enough?**
-It depends on the accuracy you need and the distance $|x - a|$. Use the Lagrange remainder bound $|R_n| \le M|x - a|^{n+1}/(n+1)!$ and choose n so the bound is below your tolerance. The closer x is to a, the fewer terms you need.
+It depends on the accuracy you need and the distance $|x - a|$. Use the Lagrange remainder bound $|R_n| \le M|x - a|^{n+1}/(n+1)!$ and choose n so that the bound is below your tolerance. The closer x is to a, the fewer terms you need.
 
 **Does a Taylor series work for every x?**
 Not always, only inside the radius of convergence R. For example $e^x,\ \sin x,\ \cos x$ have $R = \infty$, but $\ln(1 + x)$ and $1/(1 - x)$ have $R = 1$. Outside that range, adding more terms never approaches the true value.

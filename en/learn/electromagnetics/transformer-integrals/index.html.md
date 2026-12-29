@@ -1,18 +1,18 @@
 ---
-title: "Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss"
+title: "Transformers Through Integrals: Flux, Inrush and Core Loss"
 url: https://modsengineeringmath.com/en/learn/electromagnetics/transformer-integrals/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Understand the transformer from one sentence: the core flux is the integral of the applied voltage, Φ = (1/N)∫v dt. Why a transformer cannot run on DC, designing the number of turns from V = 4.44 fNBA, square-wave drive V = 4fNBA, the constant of integration behind inrush current and residual flux, magnetizing current from the magnetic circuit, hysteresis loss as the B–H loop area ∮H dB, and eddy-current loss π²f²B²t²/6ρ in laminations, with an interactive saturating-core lab. Follows Chapman and Fitzgerald.
+> Why the core flux of a transformer is the integral of its voltage, and what that explains: the 4.44 equation, turns, inrush current and core loss.
 
 Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/transformer-integrals/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
+# Transformers Through Integrals: Flux, Inrush and Core Loss
 
-// Electromagnetics through integrals · Transformers
+// Lesson · Electromagnetics
 
 
 Most machinery books open the transformer chapter with the equivalent circuit, so students learn to calculate without knowing what is happening inside the iron. This page starts from one sentence instead: the flux in the core is the integral of the applied voltage. From it we answer, one by one, the questions technicians and engineers actually ask. Why does a transformer burn on DC? Where does the number of turns come from? Why does a breaker sometimes trip at switch-on with no load connected? And where does the heat in the core come from?
@@ -21,15 +21,15 @@ The 30-second version
 
 - $v_1 = N_1\,d\Phi/dt$ → $\Phi(t) = \Phi(0) + \tfrac{1}{N_1}\int_0^t v_1\,dt$ · the voltage sets the flux, not the load
 
-- Sine: $V_{rms} = 4.44\,fNB_mA$ · square wave: $V = 4fNB_mA$ · DC: the flux grows for ever → saturation
+- Sine: $V_{rms} = 4.44\,fNB_mA$ · square wave: $V = 4fNB_mA$ · DC: the flux grows forever → saturation
 
 - The constant of integration (switching angle + residual flux) can push the peak flux to $2\Phi_m + \Phi_r$ → inrush current
 
 - Hysteresis = $fV_{core}\oint H\,dB$ · eddy currents $\propto f^2B_m^2t^2$ per volume → thin laminations
 
-## Faraday's law read backwards: flux is the integral of voltage Basic
+## Faraday's law read backward: flux is the integral of voltage Basic
 
-A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law). Most Faraday's-law problems give the flux and ask for the voltage, so you differentiate. In a transformer we know the voltage (the mains) and want the flux, so we integrate.
+A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law). Most Faraday's-law problems give the flux and ask for the voltage, so you differentiate. In a transformer we know the voltage (the supply) and want the flux, so we integrate.
 
 TR1 Core flux from voltage the flux set by the applied voltage
 
@@ -71,19 +71,19 @@ Example TR-2 · how long before the core saturates
 
 About 0.12 s · after that the secondary has no voltage (the flux stops changing) and the primary current is limited only by the winding resistance · with normal AC the flux rises for half a cycle (10 ms) and then the voltage reverses, so nothing accumulates
 
-This generalises into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter: $(V_{in} - V_o)D = V_o(1 - D)$, so $V_o = D\,V_{in}$.
+This generalizes into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter: $(V_{in} - V_o)D = V_o(1 - D)$, so $V_o = D\,V_{in}$.
 
 ## Designing the number of turns: 50 Hz sine and inverter square wave Intermediate
 
 Example TR-3 · a 230/12 V silicon-steel transformer
 
-### Core cross-section 25 cm², chosen B_m = 1.2 T at 50 Hz. Find the turns on both windings.
+### Core cross-section 25 cm², chosen Bm = 1.2 T at 50 Hz. Find the turns on both windings.
 
 - TR3: $N_1 = \dfrac{230}{4.44(50)(1.2)(0.0025)} = 345.3$ → round up to 346 turns (rounding up lowers B slightly, the safe side)
 
 - Turns per volt $345.3/230 = 1.50$ · secondary $12\times1.50 = 18.0$ → use 19 turns to allow for the voltage drop under load
 
-N₁ ≈ 346, N₂ ≈ 19 · the lab below uses N = 350, which gives B_m = 1.18 T
+N₁ ≈ 346, N₂ ≈ 19 · the lab below uses N = 350, which gives Bm = 1.18 T
 
 Switch-mode supplies and inverters apply a ±V square wave instead of a sine. The integral of a constant over each half-period is a straight line, so the flux is a triangle wave. The half-period at $+V$ carries the flux from $-\Phi_m$ up to $+\Phi_m$:
 
@@ -93,7 +93,7 @@ $$2B_mA = \frac{1}{N}\int_0^{T/2}V\,dt = \frac{V}{2fN}\ \Rightarrow\ V = 4\,f\,N
 
 Example TR-4 · a 20 kHz ferrite transformer
 
-### An inverter gives ±48 V at 20 kHz. Ferrite core of 1 cm², design B_m = 0.3 T (ferrite saturates near 0.4 T). How many turns?
+### An inverter gives ±48 V at 20 kHz. Ferrite core of 1 cm², design Bm = 0.3 T (ferrite saturates near 0.4 T). How many turns?
 
 - TR4: $N = \dfrac{48}{4(20\,000)(0.3)(10^{-4})} = 20$ turns
 
@@ -111,7 +111,7 @@ TR5 Magnetizing current (no load)
 
 $$i_m(t) = \frac{\ell_c}{N}\,H\big(B(t)\big),\qquad B(t) = \frac{1}{NA}\int v\,dt$$
 
-Because the B–H curve is not a straight line, the magnetizing current is not sinusoidal even when the voltage is a perfect sine. Near the peak of B the steel starts to saturate and H must rise sharply to push B a little higher, so the current has a peaked shape rich in the third harmonic. In the lab, at B_m = 1.18 T the peak magnetizing current is about 0.11 A; raise the voltage by 20% and watch the peak multiply.
+Because the B–H curve is not a straight line, the magnetizing current is not sinusoidal even when the voltage is a perfect sine. Near the peak of B the steel starts to saturate and H must rise sharply to push B a little higher, so the current has a peaked shape rich in the third harmonic. In the lab, at Bm = 1.18 T the peak magnetizing current is about 0.11 A; raise the voltage by 20% and watch the peak multiply.
 
 ## Inrush current: when the constant of integration becomes a real problem Applied
 
@@ -129,7 +129,7 @@ If $B_m$ was designed at 1.2 T, the peak may reach 2.4 T plus another 0.5–0.8 
 
 ## Lab: integrate the voltage into flux and watch the core saturate
 
-Top plot: the voltage (dashed) and B(t) obtained by integration; the red lines are saturation. Bottom left: the magnetizing current from the B–H curve. Bottom right: the B–H loop of the last cycle; the area inside it is the energy lost per cycle per unit volume. Choose “Switch on at a voltage zero”, then drag the angle towards 90°, and try a residual flux in the same direction as the swing.
+Top plot: the voltage (dashed) and B(t) obtained by integration; the red lines are saturation. Bottom left: the magnetizing current from the B–H curve. Bottom right: the B–H loop of the last cycle; the area inside it is the energy lost per cycle per unit volume. Choose “Switch on at a voltage zero”, then drag the angle toward 90°, and try a residual flux in the same direction as the swing.
 
 ## Heat in the core: the two integrals steelmakers fight Advanced
 
@@ -173,11 +173,11 @@ Example TR-6 · 0.35 mm laminations against a 10 mm solid block
 
 ## Eight practice problems Basic → Advanced
 
-Q1A transformer designed for 230 V 50 Hz is used on 230 V 60 Hz. How does B_m change?
+Q1A transformer designed for 230 V 50 Hz is used on 230 V 60 Hz. How does Bm change?
 TR3: $B_m \propto V/f$
-It falls to 5/6 (safe) · the other way round, 60 → 50 Hz, raises B by 20% and risks saturation
+It falls to 5/6 (safe) · the other way around, 60 → 50 Hz, raises B by 20% and risks saturation
 
-Q2A 10 cm² core with 500 turns on 230 V 50 Hz. Find B_m.
+Q2A 10 cm² core with 500 turns on 230 V 50 Hz. Find Bm.
 $230/(4.44\cdot50\cdot500\cdot0.001)$
 2.07 T, beyond saturation: the design does not work
 
@@ -201,7 +201,7 @@ Q7Laminations go from 0.5 mm to 0.35 mm. By what factor does the eddy-current lo
 TR8: $(0.35/0.5)^2$
 To 49%
 
-Q8The frequency doubles at the same B_m. How do hysteresis and eddy-current losses change?
+Q8The frequency doubles at the same Bm. How do hysteresis and eddy-current losses change?
 $P_h\propto f$, $P_e\propto f^2$
 Hysteresis ×2 · eddy currents ×4
 
@@ -224,7 +224,7 @@ Before this page: 3D vectors for electromagnetics. Next: how an induction motor 
 ## Frequently asked questions
 
 Why is the core flux of a transformer the integral of the voltage?
-Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
+Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backward it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
 
 Why can't a transformer work on DC?
 Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.
@@ -240,13 +240,13 @@ The energy per unit volume needed to magnetize the core is ∫H dB. Over a full 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
 
 ## Frequently asked questions
 
 **Why is the core flux of a transformer the integral of the voltage?**
-Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backwards it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
+Faraday's law gives v = N dΦ/dt when winding resistance is neglected. Read backward it says Φ(t) = Φ(0) + (1/N)∫v dt. The applied voltage, not the load or the current, sets the flux, so the core must carry the peak flux set by the supply voltage and frequency.
 
 **Why can't a transformer work on DC?**
 Because the integral of a constant voltage grows without limit: Φ = Vt/N. Once the flux exceeds what the core can carry, the core saturates, the inductance collapses and the current rises until only the winding resistance limits it. A constant flux also induces nothing in the secondary.

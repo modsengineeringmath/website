@@ -1,35 +1,35 @@
 ---
-title: "History of circuit theory: from Ohm's law to computer simulation"
+title: "History of Circuit Theory: From Ohm's Law to SPICE"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/circuit-theory/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Where Ohm's law, Kirchhoff's laws, the Thévenin and Norton theorems, Steinmetz's phasors, symmetrical components, network synthesis and SPICE came from, with a timeline and short biographies.
+> Where Ohm's law, Kirchhoff's laws, the Thévenin and Norton theorems, phasors, symmetrical components and SPICE came from, with a timeline.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/circuit-theory/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of circuit theory: from Ohm's law to computer simulation
+# History of Circuit Theory: From Ohm's Law to SPICE
 
-// History · History of Electrical Engineering · 2/5
+// History of electrical engineering · Part 2 of 5
 
 
 Circuit theory looks like a set of rules someone wrote down all at once. In fact it was assembled piece by piece over more than a century, partly by academics and partly by telegraph engineers with a practical problem in front of them.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
 ## The first three laws everyone learns
 
-Every electrical student starts with Ohm's law and Kirchhoff's laws, then meets Thévenin and Norton. In the textbook these four names sit on neighbouring pages. Historically they are almost a hundred years apart, and the people involved barely knew of each other.
+Every electrical student starts with Ohm's law and Kirchhoff's laws, then meets Thévenin and Norton. In the textbook these four names sit on neighboring pages. Historically they are almost a hundred years apart, and the people involved barely knew of each other.
 
-Circuit theory is one of the few subjects where theory ran only a little ahead of use. Ohm published before anyone did anything practical with electricity. But once telegraph lines began to stretch hundreds of kilometres in the 1840s, engineers needed calculation tools at once, and the laws were ready.
+Circuit theory is one of the few subjects where theory ran only a little ahead of use. Ohm published before anyone did anything practical with electricity. But once telegraph lines began to stretch hundreds of kilometers in the 1840s, engineers needed calculation tools at once, and the laws were ready.
 
 ## Timeline
 
 - 1827Georg Simon Ohm publishes Die galvanische Kette with the relation between voltage, current and resistance. It is badly received at first.
 
-- 1843Charles Wheatstone popularises the bridge circuit, first described by Samuel Christie in 1833.
+- 1843Charles Wheatstone popularizes the bridge circuit, first described by Samuel Christie in 1833.
 
 - 1845Gustav Kirchhoff, a 21-year-old student, publishes the current and voltage laws.
 
@@ -67,17 +67,17 @@ The current-source form was also found twice. In 1926 Norton at Bell Labs descri
 
 As AC systems spread in the 1880s, engineers faced a differential equation every time an inductor or capacitor appeared. In 1893 Steinmetz proposed representing sinusoidal voltages and currents by complex numbers, which turns the whole job into algebra. An inductor becomes $j\omega L$, a capacitor $1/(j\omega C)$, and Ohm's and Kirchhoff's laws apply unchanged.
 
-The method spread quickly because Steinmetz worked at General Electric and wrote books practising engineers could actually read. Fortescue applied a similar idea to unbalanced three-phase systems in 1918, and Edith Clarke carried transmission-line analysis further. The inverter controller in an electric car still computes a Clarke transform thousands of times a second.
+The method spread quickly because Steinmetz worked at General Electric and wrote books practicing engineers could actually read. Fortescue applied a similar idea to unbalanced three-phase systems in 1918, and Edith Clarke carried transmission-line analysis further. The inverter controller in an electric car still computes a Clarke transform thousands of times a second.
 
 ## Key people
 
 ### Georg Simon Ohm
 1789–1854 · Germany
-A mathematics teacher who experimented with wires of different lengths and with thermocouples, which gave a steadier voltage than the batteries of the day. Critics dismissed his work as fancy and he resigned his post; recognition came only with the Royal Society's Copley Medal in 1841.
+A mathematics teacher who experimented with wires of different lengths and with thermocouples, which gave a steadier voltage than the batteries of the day. Critics dismissed his work as fancy, and he resigned his post; recognition came only with the Royal Society's Copley Medal in 1841.
 
 ### Gustav Kirchhoff
 1824–1887 · Germany
-Stated both laws while still a student, and two years later showed that the number of independent circuit equations depends on the network's graph, one of the first results in graph theory. Later, with Bunsen, he founded spectroscopy and discovered caesium and rubidium.
+Stated both laws while still a student, and two years later showed that the number of independent circuit equations depends on the network's graph, one of the first results in graph theory. Later, with Bunsen, he founded spectroscopy and discovered cesium and rubidium.
 
 ### Léon Charles Thévenin
 1857–1926 · France

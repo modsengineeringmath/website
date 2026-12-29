@@ -1,23 +1,23 @@
 ---
-title: "History of probability, statistics and computing: from the gaming table to the computer"
+title: "History of Probability, Statistics and Computing"
 url: https://modsengineeringmath.com/en/history/mathematics/probability-computing/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of probability from Pascal and Fermat's letters, Bayes' theorem, the normal distribution, Student's t, Fisher and Kolmogorov's axioms, to Babbage, Ada Lovelace, Boolean algebra, Turing and ENIAC.
+> From the letters of Pascal and Fermat to Bayes, the normal distribution, Student's t and Fisher, then Babbage, Lovelace, Boole, Turing and ENIAC.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/probability-computing/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of probability, statistics and computing: from the gaming table to the computer
+# History of Probability, Statistics and Computing
 
-// History · History of Mathematics · 6/6
+// History of mathematics · Part 6 of 6
 
 
 The mathematics of uncertainty began with a gambler who wanted to know how to split the stakes. Three hundred years later it underpins quality control, communication and AI.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## A game that was never finished
 
@@ -131,7 +131,7 @@ No single person. Charles Babbage designed the Analytical Engine in the nineteen
 
 - Swade, D. The Difference Engine: Charles Babbage and the Quest to Build the First Computer. Viking, 2001.
 
-← PreviousLinear algebra & vectorsNext →History
+← PreviousLinear algebra and vectorsNext →History
 
 ## Frequently asked questions
 

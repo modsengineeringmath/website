@@ -182,7 +182,8 @@ below 1900 px the ☰ panel was a full-width list longer than the screen. Now:
   pair no longer matches). English pages show
   Lessons · Calculators · Articles · History · More (history by field, About, Privacy). Solutions and videos exist only in Thai and are not listed there.
 - **Current section:** the menu item of the page's section is underlined. It comes from `"nav"` in the meta block, or from the path for articles, solutions,
-  videos, calculators and history (`navKey` in build.mjs); `aria-current="page"` only on the section's own page.
+  videos, calculators and history (`navKey` in build.mjs); `aria-current="page"` only on the section's own page. One item at a time: a group is not marked when a plain
+  item is (English history pages: History, not More as well).
 - **Keyboard:** Tab reaches every menu, Enter opens it, Esc closes it. On phones and tablets ☰ opened with the keyboard moves the cursor into the drawer,
   which stands before the button in the page. Esc closes the search box at once.
 - **Below 1100 px** the same `<nav>` is a drawer behind ☰ (full width on phones, a 420 px panel from the right on tablets). Every group
@@ -228,6 +229,32 @@ Goal: a reader who came for English stays in English. Everything below runs at b
   English edition, the EN switch leads to the English list of that kind with `#thai-only`, which shows one line, "The page you came from is only in Thai for
   now" (`THAI_ONLY`, `thaiOnlyNote` in build.mjs; hidden without the hash).
 
+## Style of the English pages (added 2026-12-29)
+Owner's rule: an English page reads like a site made abroad. `node scripts/test-en.mjs` (part 8) fails on most of what follows, on the pages and in the
+English strings of `assets/*.js`.
+- **American English:** color, center, meter, analyze, modeling, aluminum, grounding, toward. Say steps or work (not "working"), parentheses for ( ),
+  right away, the other way around, onward, on exams, reflected across the x-axis, 2 p.m. Titles of publications keep their spelling (`REFERENCES` in test-en.mjs). Name the American term once where it
+  differs: wye–delta, across-the-line, circuit breaker. `data/search-synonyms.json` joins both spellings for the search.
+- **Numbers and dates:** 50% (no space; Thai pages keep "50 %"), 1,234.5, Dec 29, 2026 (`enDate()`), 2–4 with an en dash, 230 V with a space. "vs.", "e.g.,".
+  No comma before the last "and" of a list; a comma before "and", "but", "so" that joins two sentences.
+- **Titles:** `title` = at most 60 characters + ` | Mod's Engineering Math`, `h1` at most 70, `description` 110–160 (a result page shows no more).
+  `title`, `h1` and share-image titles in Title Case (With, From, Between and other words of four letters or more get a capital; a, an, the, and, or,
+  of, in, on, to, by, for, vs. do not). Headings from `h2` down, menus, chips, breadcrumbs and small headings in sentence case.
+- **"and", not "&"**, except in the names of publishers and authors. Straight apostrophes in the sources; the build shows ’ (`curly()` in build.mjs), and
+  leaves formulas, code, drawings and primes alone. The same function keeps a number and its unit on one line (400 V, 50 Hz) with an unbreakable space.
+- **Author:** "By Teerawut Savangboon" with a link to `/en/about/`. "Ajarn Mod" is explained once, on the About page.
+- **Header and footer:** no YouTube button in the English header (the videos are in Thai; the link is in the footer and on `/en/about/`). Contact leads to
+  `/en/about/#contact`. Site name on English pages: Mod's Engineering Math (header, titles, `og:site_name`, feed, manifest).
+- **Readers live anywhere:** name the place (Southeast Asia, Europe, North America), never "in the region", "our systems" or "neighboring countries". A page
+  about one country says so in its title (Thailand Electricity Bill Calculator).
+- **Units for the reader:** SI first. `/en/tools/area-calculator/` also has feet, yards, acres and hectares (`LAND_EN`, `landEn()` in mt-ui.js); rai and wa
+  stay there as one row for readers in Thailand. Motor and supply pages say 400 V, 50 Hz and name the 480 V, 60 Hz (NEMA) case where it differs.
+- **Search engines:** `x-default` = the English page of each pair, on both pages; the two home pages name `/`, because it sends visitors from abroad to `/en/`.
+- **Chapter names** in `src/topics-*.mjs`: `en: [short name, H1, description]`, the H1 the same as `h1` of the page. `name` is the English name that the Thai
+  pages show beside the Thai title; without it the part of the H1 before ":" is used.
+- **Words written by the style sheet** (`content: "…"`): a Thai one needs its `:lang(en)` twin, because the browser checks do not see them.
+- **Generators:** `scripts/*_figs.py` hold the English text of the figures; change it there and run `--all`, or the old words come back.
+
 ## Visitors from abroad: `/` sends them to `/en/` (added 2026-12-28)
 `functions/index.js` (Pages Function, runs for `/` only) answers 302 → `/en/` when **all** of this is true, otherwise the static Thai home page is served:
 the country (`CF-IPCountry`) is known and is not TH; `Accept-Language` names languages and Thai is not among them; the request is a person opening a page
@@ -257,8 +284,9 @@ Done by `assets/site.js` and the shared scripts, nothing to add in a page:
 - **Names of fields:** `nameControls()` gives an input or list without a label the text beside it, or its row and column heading in a table, as `aria-label`.
   A `<label>` or an `aria-label` typed in the page wins.
 - **Names of graphs:** `plotName()` in `assets/mathkit.js` says "กราฟ … เทียบกับ …" / "Graph of y against x" when a plot has no label of its own.
-- **Colours:** small grey text uses `--ink-3` (4.5:1 or better on every paper colour); text on an orange or blue fill uses `--accent-ink`, not white,
-  because the fills are light in the dark theme.
+- **Colours:** small grey text uses `--ink-3` (4.5:1 or better on every paper colour); orange text uses `--accent-text` (same rule; `--accent` is for
+  fills, borders, curves and the large word in the home title); text on an orange or blue fill uses `--accent-ink`, not white, because the fills are light
+  in the dark theme.
 - **Touch:** sliders are at least 24 px high on touch screens.
 
 ## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
@@ -629,7 +657,7 @@ All numbers are for 230/400 V 50 Hz (TH, LA, KH, VN, MM, MY, SG). Motor model: d
 - A post is `src/pages/blog/<slug>.html` with a meta block containing `"blog": true`, `"tag"` (label on the card), `"series"` (lesson slug(s), e.g. `["laplace-transform"]`), `"published"`, `"updated"`, `"keywords"`, `"faq"` and `"og"`. Copy an existing post as the template. Add `"draft": true` to hide a post (noindex, not listed, not in sitemap/llms.txt).
 - Write the in-body links by hand (descriptive anchor text, at least 3 links into `/learn/`, plus a `post-next` box). The build adds the rest automatically: hub list (`<!--blog-list-->`), "more articles" and share bar at the bottom of each post (`<!--pager-->`), BlogPosting + BreadcrumbList + FAQPage JSON-LD, sitemap.xml, llms.txt and llms-full.txt.
 - Reverse links: every page of a lesson series listed in a post's `"series"` shows an "บทความอ่านง่ายเกี่ยวกับหัวข้อนี้" box (`blogForTopic()` in build.mjs). The home page shows the 3 newest posts (`<!--blog-latest-->`).
-- **English edition** (`/en/blog/`): every Thai post has a full translation (not a summary; formulas and worked numbers unchanged) at `src/pages/en/blog/<same slug>.html`, route `/en/blog/<slug>/`, and the hub is `src/pages/en/blog/index.html`. Use the same slug as the Thai post: the two are paired by slug, so the build adds the reciprocal `hreflang` (th ⇄ en, `x-default` = Thai), `og:locale` (`th_TH` / `en_US`) plus `og:locale:alternate` for the twin, and the TH/EN switch (`<!--lang-switch-->` under the breadcrumb of the Thai file; the English page has it in the header). An English post needs `"lang": "en"` and its own English `title`, `description`, `ogTitle`, `keywords`, `tag`, `faq` and `og` (the Thai `tag` and `og` are not reused). In-body links go to English pages: at least 3 different lessons, calculators, history pages or articles; a link to a lesson that exists only in Thai is left out (rules under "English edition: /en/"). Cards, "more articles", JSON-LD (`inLanguage`, breadcrumbs, `Blog`), sitemap.xml, llms.txt and llms-full.txt are language-aware. The English social images are `images/og/en-blog-*.jpg` (`python3 scripts/og.py --prefix en-blog`).
+- **English edition** (`/en/blog/`): every Thai post has a full translation (not a summary; formulas and worked numbers unchanged) at `src/pages/en/blog/<same slug>.html`, route `/en/blog/<slug>/`, and the hub is `src/pages/en/blog/index.html`. Use the same slug as the Thai post: the two are paired by slug, so the build adds the reciprocal `hreflang` (th ⇄ en, `x-default` = English since 2026-12-29), `og:locale` (`th_TH` / `en_US`) plus `og:locale:alternate` for the twin, and the TH/EN switch (`<!--lang-switch-->` under the breadcrumb of the Thai file; the English page has it in the header). An English post needs `"lang": "en"` and its own English `title`, `description`, `ogTitle`, `keywords`, `tag`, `faq` and `og` (the Thai `tag` and `og` are not reused). In-body links go to English pages: at least 3 different lessons, calculators, history pages or articles; a link to a lesson that exists only in Thai is left out (rules under "English edition: /en/"). Cards, "more articles", JSON-LD (`inLanguage`, breadcrumbs, `Blog`), sitemap.xml, llms.txt and llms-full.txt are language-aware. The English social images are `images/og/en-blog-*.jpg` (`python3 scripts/og.py --prefix en-blog`).
 - **YouTube Shorts in a post** (added 2026-10-17, first used in `3-phase-motor-delta-connection`): `<div class="screen short" data-yt-id="VIDEO_ID" data-yt-title="…">` with the usual `.facade` and `.play` button gives a 9:16 click-to-load player (`assets/site.js`); add a `VideoObject` to the meta `"jsonld"` array (name, description, thumbnailUrl `https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`, uploadDate, duration, embedUrl). Paired figures that stack on phones: `<figure class="post-fig"><div class="fig-pair"><svg class="xf">…</svg><svg class="xf">…</svg></div>`; `xf-big`, `xf-lbl`, `xf-note` are larger text classes for small viewBoxes.
 - `"keywords"` in a page's meta block is also written as `<meta name="keywords">` (`{{keywords}}` in `src/layout.html`); Google ignores it, other engines may read it. `"ogDescription"` overrides the description for og:/twitter: tags.
 - `"featured": true` pins a post first in the hub list and the home-page strip (used for the long-form guide).

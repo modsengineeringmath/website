@@ -1,27 +1,27 @@
 ---
-title: "Calculators for Engineering Mathematics and Electrical Engineering"
+title: "Calculators for Engineering Math and Electrical Engineering"
 url: https://modsengineeringmath.com/en/tools/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Free online calculators from Mod's Engineering Mathematics: derivative, integral, matrices, Laplace and inverse Laplace transform, Fourier series, root locus and Bode plots, power factor, and a LaTeX equation editor that exports images. Answers come with working and a check.
+> Free online calculators that show every step: derivatives, integrals, matrices, Laplace transforms, Fourier series, root locus, power factor and more.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Calculators for Engineering Mathematics and Electrical Engineering
+# Calculators for Engineering Math and Electrical Engineering
 
-// Tools · Free online calculators
+// Free online calculators
 
 
-Every tool is free, runs in the browser with no sign-up, works on a phone, and shows the working along with a check of the answer, so it is useful for study, teaching and real work rather than just a number.
+Every tool is free, runs in the browser with no sign-up, works on a phone, and shows the steps along with a check of the answer, so it is useful for study, teaching and real work rather than just a number.
 
 ## Mathematics
 
 d/dxDerivative calculatorf′(x) up to 4th order, the rule for each term, tangent line and graphOpen →
 ∫ f dxIntegral calculatorIndefinite and definite integrals, exact value and shaded graphOpen →
-A = ?Area calculator13 shapes, area under curves, polygon by coordinates, Thai land unitsOpen →
+A = ?Area calculator13 shapes, area under curves, polygons from coordinates, acres and hectaresOpen →
 ℒ{f}Laplace transform calculatorF(s) from f(t) with steps, poles and region of convergenceOpen →
 ℒ⁻¹{F}Inverse Laplace transform calculatorf(t) from F(s) by partial fractions, step by step, with a graphOpen →
 aₙ bₙFourier series calculatora₀, aₙ, bₙ of a periodic function, harmonic table, THD and graphOpen →
@@ -37,7 +37,7 @@ THB/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, 
 
 ## Writing and teaching
 
-∑→PNGLaTeX equation editor (PNG / SVG)Type plain maths or LaTeX and download a transparent PNG or an SVGOpen →
+∑→PNGLaTeX equation editor (PNG / SVG)Type plain math or LaTeX and download a transparent PNG or an SVGOpen →
 # $x²$Lesson editor (Markdown + LaTeX)Write a lesson with formulas, see it live, export HTML or PDFOpen →
 
 ## How these calculators are built
@@ -62,6 +62,6 @@ THB/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, 
 
 - Statistical tables z, t, χ² and F with a p-value calculator
 
-- 3D vectors and coordinate systems you can turn by hand
+- 3D vectors and coordinate systems you can rotate by hand
 
 - All lessons and all articles

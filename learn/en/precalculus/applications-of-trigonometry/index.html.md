@@ -1,18 +1,18 @@
 ---
-title: "Applications of Trigonometry: the Law of Sines, the Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trigonometric Equations"
+title: "Applications of Trigonometry: Law of Sines and Law of Cosines"
 url: https://modsengineeringmath.com/learn/en/precalculus/applications-of-trigonometry/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Applications of trigonometry for precalculus: solving right triangles, angles of elevation and depression, the law of sines and the ambiguous SSA case, the law of cosines, area ½ab sin C and Heron's formula, bearings, solving trigonometric equations on 0 to 2π, combining a sin x + b cos x into one sinusoid, and a triangle solver for every case that draws the triangle.
+> Solve any triangle with the law of sines, the law of cosines and the ambiguous case, plus angles of elevation, bearings, trig equations and a solver.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/applications-of-trigonometry/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Applications of Trigonometry: the Law of Sines, the Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trigonometric Equations
+# Applications of Trigonometry: Law of Sines and Law of Cosines
 
-// Precalculus · Chapter 10 · Applications of Trigonometry
+// Precalculus · Chapter 10
 
 
 A surveyor measuring the width of a river without crossing it, an engineer finding the resultant of two cable tensions and a navigator fixing a position from bearings and distances all use the same tool: solving a triangle from partial information. This page starts with right triangles and angles of elevation and depression, extends to any triangle with the laws of sines and cosines, including the ambiguous case that exams love, and ends with trigonometric equations and with combining two sine waves into one. A triangle solver draws the result, even when there are two solutions.
@@ -33,7 +33,7 @@ In 30 seconds
 
 Every elevation and depression problem reduces to a right triangle once the picture is drawn correctly. The key is that angles are measured from the horizontal, and that the angle of depression from a high point and the angle of elevation from a low point are alternate angles between parallel lines, so they are equal. Then choose the function that links the side you know with the side you want; usually that is tan, because the horizontal distance is known and the height is wanted.
 
-K1 Elevation & depression
+K1 Elevation and depression
 
 $$h = d\tan\theta,\qquad d = \frac{h}{\tan\theta},\qquad \text{depression} = \text{elevation (alternate angles)}$$
 
@@ -59,7 +59,7 @@ $d \approx 282.28$ m
 
 ## The law of sines and the ambiguous case
 
-Drop the altitude from vertex C to the base. That height can be written two ways, as $b\sin A$ and as $a\sin B$, and setting them equal gives the law of sines straight away. The law works whenever a side is known together with its opposite angle. The trouble comes in the SSA case, because finding an angle from $\sin B = k$ gives an acute angle B and an obtuse angle $180^\circ - B$, and both may be valid. The picture in the triangle solver below shows how a side a shorter than b can swing to touch the base in two places.
+Drop the altitude from vertex C to the base. That height can be written two ways, as $b\sin A$ and as $a\sin B$, and setting them equal gives the law of sines at once. The law works whenever a side is known together with its opposite angle. The trouble comes in the SSA case, because finding an angle from $\sin B = k$ gives an acute angle B and an obtuse angle $180^\circ - B$, and both may be valid. The picture in the triangle solver below shows how a side a shorter than b can swing to touch the base in two places.
 
 K2 Law of sines
 
@@ -129,7 +129,7 @@ Area $12\sqrt5 \approx 26.83$ · largest angle $\arccos\tfrac27 \approx 73.40^\c
 
 ## Directions and bearings
 
-Navigation and surveying use two ways of writing a direction. The first, such as N30°E, means face north and then turn 30° toward the east. The second is a three-figure bearing measured clockwise from north, such as 060°. Almost every bearing problem ends the same way: draw a north line at each point, find the interior angles of the triangle, and apply the law of sines or cosines.
+Navigation and surveying use two ways of writing a direction. The first, such as N30°E, means face north and then turn 30° toward the east. The second is a three-digit bearing measured clockwise from north, such as 060°. Almost every bearing problem ends the same way: draw a north line at each point, find the interior angles of the triangle, and apply the law of sines or cosines.
 
 K6 Bearings
 
@@ -248,7 +248,7 @@ Reduce it to a single function such as sin x = k, find the reference angle, and 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

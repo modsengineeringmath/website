@@ -1,21 +1,21 @@
 ---
-title: "Soft Starters, Autotransformers and Motor Starting Methods Compared: Current, Torque, Voltage Dip and Cost"
+title: "Soft Starters, Autotransformers and Motor Starting Methods Compared"
 url: https://modsengineeringmath.com/learn/en/motor-control/soft-starters/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> How a soft starter works: anti-parallel thyristors, firing-angle control, voltage ramp, current limit, torque control, bypass contactor and soft stop against water hammer in pumps. Autotransformer starting, the current and torque formula for each method, and a comparison of DOL, star–delta, soft starter and VFD with a voltage-dip calculator.
+> How a soft starter works and how it compares with DOL, star–delta, autotransformer and VFD starting: current, torque, voltage dip, water hammer and cost.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/soft-starters/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Soft Starters, Autotransformers and Motor Starting Methods Compared: Current, Torque, Voltage Dip and Cost
+# Soft Starters, Autotransformers and Motor Starting Methods Compared
 
-// AC Motor Control · Chapter 10 · Soft Starters & Autotransformers
+// AC motor control · Chapter 10
 
 
-Every method that lowers the voltage at start-up obeys the same rule: current falls in proportion to voltage, but torque falls with the square of voltage. This page uses that rule to compare starting methods with numbers, and explains the soft starter, now a favourite choice for modern pump installations.
+Every method that lowers the voltage at start-up obeys the same rule: current falls in proportion to voltage, but torque falls with the square of voltage. This page uses that rule to compare starting methods with numbers, and explains the soft starter, now a favorite choice for modern pump installations.
 
 In 30 seconds
 
@@ -41,7 +41,7 @@ Example T-1
 
 ### Motor with Ia/In = 6.5, Ta/Tn = 2.2, current limit set to 3 In
 
-- $k = 3/6.5 = 0.46$ → initial voltage about 46 %
+- $k = 3/6.5 = 0.46$ → initial voltage about 46%
 
 - T2: $T_{st} = 2.2(0.46)^2 = 0.47$ Tn — enough for a centrifugal pump (~0.15 Tn) but not for a loaded conveyor (~1.0–1.5 Tn)
 
@@ -53,7 +53,7 @@ Each phase has two thyristors (SCRs) connected in anti-parallel. The controller 
 
 Figure 1 · Motor voltage waveform during the ramp: from narrow slices of the wave (large α) to the full wave, then bypass
 
-T3 RMS voltage vs firing angle (resistive approximation)
+T3 RMS voltage vs. firing angle (resistive approximation)
 
 $$\frac{V_{rms}}{V} = \sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin 2\alpha}{2\pi}}$$
 
@@ -61,15 +61,15 @@ Formula T3 applies to a resistive load and is meant to show the trend. A motor i
 
 ### Common starting modes
 
-- Voltage ramp: starts at an initial voltage (30–60 %) and rises linearly over a set time (5–30 s)
+- Voltage ramp: starts at an initial voltage (30–60%) and rises linearly over a set time (5–30 s)
 
-- Current limit: adjusts the voltage so the current never exceeds k·In (2–4 In) throughout acceleration
+- Current limit: adjusts the voltage so that the current never exceeds k·In (2–4 In) throughout acceleration
 
-- Torque control: makes the torque rise smoothly so speed rises almost linearly; well suited to pumps and conveyors
+- Torque control: makes the torque rise smoothly so that the speed rises almost linearly; well suited to pumps and conveyors
 
 - Kick start: applies a short burst of high voltage at the start to overcome static friction
 
-- Soft stop / pump stop: lowers the voltage slowly when stopping so the water in the pipe decelerates without slamming the check valve (water hammer)
+- Soft stop / pump stop: lowers the voltage slowly when stopping so that the water in the pipe decelerates without slamming the check valve (water hammer)
 
 JavaScript is needed for the simulator
 
@@ -85,7 +85,7 @@ JavaScript is needed for the simulator
 
 ## Autotransformer starting Advanced
 
-A three-phase autotransformer has taps such as 50 %, 65 % and 80 %. The motor receives $aV$ and the motor current falls by a factor $a$, but because the transformer also transforms current, the current in the supply lines falls by $a^2$ — a better reduction in line current than a resistor starter or a soft starter at the same torque. It is used for large motors such as raw-water pumps and large compressors (often built as a Korndorfer starter with closed-transition changeover).
+A three-phase autotransformer has taps such as 50%, 65% and 80%. The motor receives $aV$ and the motor current falls by a factor $a$, but because the transformer also transforms current, the current in the supply lines falls by $a^2$ — a better reduction in line current than a resistor starter or a soft starter at the same torque. It is used for large motors such as raw-water pumps and large compressors (often built as a Korndorfer starter with closed-transition changeover).
 
 T4 Autotransformer starter at tap $a$
 
@@ -93,7 +93,7 @@ $$I_{motor} = a\,I_{st,DOL} \qquad I_{line} = a^2\,I_{st,DOL} \qquad T_{st} = a^
 
 Example T-2
 
-### 65 % tap with a motor of Ia/In = 7, Ta/Tn = 2.3
+### 65% tap with a motor of Ia/In = 7, Ta/Tn = 2.3
 
 - $a^2 = 0.4225$ → line current $0.4225 \times 7 = 2.96$ In · torque $0.4225 \times 2.3 = 0.97$ Tn
 
@@ -128,20 +128,20 @@ $$\Delta U\% \approx \frac{\sqrt3\,V_L\,I_{line,st}}{S_{tr}/u_k + \sqrt3\,V_L\,I
 ## Frequently asked questions
 
 Can a soft starter control speed?
-No. A soft starter reduces the voltage but the frequency stays at 50 Hz, so under normal load the motor always runs close to rated speed. Reducing the voltage under load only raises the slip and heats the motor. If you need speed control you must use a variable-frequency drive (VFD).
+No. A soft starter reduces the voltage, but the frequency stays at 50 Hz, so under normal load the motor always runs close to rated speed. Reducing the voltage under load only raises the slip and heats the motor. If you need speed control you must use a variable-frequency drive (VFD).
 
 What is an inside-delta soft starter connection?
 Some models place the thyristors in series with each winding inside the delta, so they carry only 0.58 In and a smaller soft starter can be used. However, six cables must be run to the motor, as with star–delta, and the connection must follow the manufacturer's diagram exactly.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **Can a soft starter control speed?**
-No. A soft starter reduces the voltage but the frequency stays at 50 Hz, so under normal load the motor always runs close to rated speed. Reducing the voltage under load only raises the slip and heats the motor. If you need speed control you must use a variable-frequency drive (VFD).
+No. A soft starter reduces the voltage, but the frequency stays at 50 Hz, so under normal load the motor always runs close to rated speed. Reducing the voltage under load only raises the slip and heats the motor. If you need speed control you must use a variable-frequency drive (VFD).
 
 **What is an inside-delta soft starter connection?**
 Some models place the thyristors in series with each winding inside the delta, so they carry only 0.58 In and a smaller soft starter can be used. However, six cables must be run to the motor, as with star–delta, and the connection must follow the manufacturer's diagram exactly.

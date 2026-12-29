@@ -1,18 +1,18 @@
 ---
-title: "What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 61131 Standard and Choosing a PLC"
+title: "What Is a PLC? CPU, I/O Modules and the Scan Cycle"
 url: https://modsengineeringmath.com/learn/en/plc/plc-fundamentals/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> PLC (Programmable Logic Controller) fundamentals for industry: the history from relay panels to PLCs, the architecture — power supply, CPU, memory, input and output modules — the read-inputs, run-program, write-outputs scan cycle, the I/O image, scan time and response time, the shortest pulse a PLC can catch, compact, modular and safety PLCs, comparison with relays and microcontrollers, and how to choose a PLC.
+> PLC fundamentals: power supply, CPU, memory and I/O modules, the scan cycle, scan time, PLCs vs. relays and microcontrollers, and how to choose one.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-fundamentals/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is a PLC: CPU, Memory, I/O, the Scan Cycle, Scan Time, the IEC 61131 Standard and Choosing a PLC
+# What Is a PLC? CPU, I/O Modules and the Scan Cycle
 
-// PLC · Chapter 1 · What Is a PLC
+// PLC automation · Chapter 1
 
 
 In 1968 General Motors' Hydra-Matic transmission plant wanted to stop rewiring relay panels every time the car models changed. That brief produced the first PLC (the Modicon 084). The core idea is unchanged today: a computer built to survive the factory floor, which reads inputs from switches and sensors, decides with a program an electrician can read, and drives outputs — repeating predictably, without end.
@@ -25,7 +25,7 @@ In 30 seconds
 
 - Typical scan time 1–20 ms · worst-case response ≈ input delay + 2 scans + output delay
 
-- Its strength is robustness and deterministic behaviour, not speed
+- Its strength is robustness and deterministic behavior, not speed
 
 ## PLC architecture Basic
 
@@ -119,7 +119,7 @@ IEC 61131 makes PLC knowledge transferable across brands. The parts electricians
 
 F5 I/O count with spare
 
-$$N_{I/O} = \left\lceil 1.2\,N_{required} \right\rceil \quad (\text{15–25 \% spare})$$
+$$N_{I/O} = \left\lceil 1.2\,N_{required} \right\rceil \quad (\text{15–25\% spare})$$
 
 - Make an I/O list: count digital and analog inputs and outputs and high-speed inputs, with their types (PNP/NPN, 4–20 mA)
 
@@ -143,7 +143,7 @@ Because the PLC executes from top to bottom, the value written by the lower coil
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

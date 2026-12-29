@@ -1,16 +1,16 @@
 ---
-title: "What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System"
+title: "What Is the Rank of a Matrix and How Do You Find It?"
 url: https://modsengineeringmath.com/en/blog/matrix-rank/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or no solutions, parameter-k problems and circuit uses.
+> The rank of a matrix explained visually: find it by row reduction or minors, then use it to tell whether Ax = b has one, infinitely many or no solutions.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/matrix-rank/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System
+# What Is the Rank of a Matrix and How Do You Find It?
 
 // Article · Linear algebra
 
@@ -124,21 +124,21 @@ Compare rank A with rank [A|b]. If rank A is smaller, there is no solution. If t
 ## More articles worth reading
 
 Linear algebra
-Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
-Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0…
-25 Oct 2026Read the article →
+Cramer's Rule: Formula, Examples and When Not to Use It
+Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid…
+Oct 25, 2026Read the article →
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Linear algebra
-Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
-A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university…
-25 Oct 2026Read the article →
+Matrices and Determinants: A 7-Step Learning Roadmap
+What to learn first in matrices and determinants: a 7-step roadmap from high school to engineering mathematics, with a 7-day practice plan.
+Oct 25, 2026Read the article →
 
-All 7 articles in Vectors & Linear Algebra → · All articles
+All 7 articles in Vectors and linear algebra → · All articles
 
 ## Frequently asked questions
 

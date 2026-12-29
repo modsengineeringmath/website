@@ -14,6 +14,7 @@
   "use strict";
   var EN = typeof document !== "undefined" && document.documentElement.lang === "en";
   var L = function (th, en) { return EN ? en : th; };
+  var PC = EN ? "%" : " %"; // English pages write 50%, Thai pages 50 %
 
   var PRESETS = {
     dol: { t: L("สตาร์ทตรง DOL (ล็อกตัวเอง)", "DOL self-holding"),
@@ -308,7 +309,7 @@
           '<line x1="150" y1="' + (140 - 0.2 * 120) + '" x2="166" y2="' + (140 - 0.2 * 120) + '" class="lsw ' + (pl["I0.2"] ? "on" : "") + '"/><text x="170" y="' + (144 - 0.2 * 120) + '">LL</text>' +
           '<circle cx="35" cy="130" r="16" class="pm ' + (mem.bits["Q0.0"] ? "on" : "") + '"/><text x="35" y="134" text-anchor="middle">P</text><path d="M35 114 L35 10 L110 10 L110 20" class="pp"/>' +
           '<path d="M110 140 L110 158 L200 158" class="pp"/><rect x="150" y="150" width="14" height="16" class="vv ' + (mem.bits["Q0.1"] ? "on" : "") + '"/>' +
-          '<text x="110" y="80" text-anchor="middle" class="big">' + pl.level.toFixed(0) + " %</text></svg>";
+          '<text x="110" y="80" text-anchor="middle" class="big">' + pl.level.toFixed(0) + PC + "</text></svg>";
       } else if (P.plant === "conveyor") {
         s = '<svg viewBox="0 0 260 90" class="ps-sv"><rect x="10" y="50" width="240" height="12" rx="6" class="belt ' + (mem.bits["Q0.0"] ? "on" : "") + '"/>';
         for (var k = -1; k < 4; k++) { var x = ((pl.pos % 80) + k * 80); if (x > 0 && x < 236) s += '<rect x="' + x + '" y="30" width="20" height="20" class="box"/>'; }

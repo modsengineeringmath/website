@@ -360,7 +360,7 @@
     box.classList.add("lap-lab", "mv-lab");
     box.innerHTML = '<div class="lap-chips">' + chips(WORK_PRE, "data-pre") + "</div>" +
       '<div class="lap-row"><label class="lap-lbl">P(x,y) =</label><input class="lap-in" data-in="p" value="' + esc(st.p) + '" spellcheck="false"><label class="lap-lbl">Q(x,y) =</label><input class="lap-in" data-in="q" value="' + esc(st.q) + '" spellcheck="false"></div>' +
-      '<div class="lap-row"><label class="lap-lbl" style="color:var(--accent)">เส้นทาง A: x(t), y(t) =</label><input class="lap-in" data-in="ax" value="' + esc(st.ax) + '" spellcheck="false"><input class="lap-in" data-in="ay" value="' + esc(st.ay) + '" spellcheck="false"></div>' +
+      '<div class="lap-row"><label class="lap-lbl" style="color:var(--accent-text)">เส้นทาง A: x(t), y(t) =</label><input class="lap-in" data-in="ax" value="' + esc(st.ax) + '" spellcheck="false"><input class="lap-in" data-in="ay" value="' + esc(st.ay) + '" spellcheck="false"></div>' +
       '<div class="lap-row"><label class="lap-lbl" style="color:var(--signal)">เส้นทาง B: x(t), y(t) =</label><input class="lap-in" data-in="bx" value="' + esc(st.bx) + '" spellcheck="false"><input class="lap-in" data-in="by" value="' + esc(st.by) + '" spellcheck="false"></div>' +
       '<div class="mv-grid2 mv-wide-l"><div class="mv-sm"></div><div class="mv-out"></div></div>' +
       '<p class="lap-help">ทั้งสองเส้นทางใช้พารามิเตอร์ t ตั้งแต่ 0 ถึง 1 และควรเริ่ม-จบที่จุดเดียวกัน · โปรแกรมคำนวณ ∫F·dr = ∫ [P x′ + Q y′] dt เชิงตัวเลข · ถ้า F อนุรักษ์ ทั้งสองเส้นทางต้องได้ค่าเท่ากัน และเท่ากับ f(ปลาย) − f(ต้น)</p>';

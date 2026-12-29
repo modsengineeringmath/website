@@ -1,22 +1,22 @@
 ---
 title: "Engineering mathematics you truly understand"
 url: https://modsengineeringmath.com/en/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Free engineering mathematics lessons: a precalculus course, AC motor control, PLC automation, calculators that show their steps, and short articles on Laplace, Fourier, matrices and PID.
+> Free engineering math lessons with interactive labs: precalculus, AC motor control and PLC courses, calculators that show every step, and short articles.
 
 Markdown copy of https://modsengineeringmath.com/en/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Engineering mathematics you truly understand
 
-// Mod's Engineering Mathematics
+// For engineering students and working engineers
 
 you truly understand
 
-Free lessons, interactive labs and calculators by Ajarn Mod, an electrical engineering lecturer in Thailand. Each topic starts with where the formula comes from and ends with a circuit, a motor or a controller that needs it.
+Free lessons, interactive labs and calculators by Teerawut Savangboon, an electrical engineering lecturer in Thailand. Each topic starts with where the formula comes from and ends with a circuit, a motor or a controller that needs it.
 
 Choose a lesson
 Open a calculator
@@ -38,22 +38,22 @@ Read a course from page one, or jump to the page you need. The pages have number
 All lessons →
 
 f⁻¹PrecalculusFunctions and graphs from algebra review to logarithms and trigonometry, then probability and statistics. 21 interactive labs, a 0°–360° trig table and z, t, χ² and F tables.16 pages →
-M3~AC motor controlContactors, overload relays, DOL, reversing and star–delta starters, soft starters and VFDs on a 400 V 50 Hz supply, with a starting simulator.15 pages →
+M3~AC motor controlContactors, overload relays, DOL, reversing and star–delta starters, soft starters and VFDs on a 400 V, 50 Hz supply, with a starting simulator.15 pages →
 PLCPLC automationScan cycle, sink and source wiring, ladder logic, timers and counters, sequential control and analog PID, with a ladder simulator in the browser.10 pages →
 
 ## Single lessons
 
-R̂3D vectors for electromagneticsR = r − r′, cylindrical and spherical coordinates, and where ρ dφ and r² sin θ come from, with 3D labs you can turn.
+R̂3D vectors for electromagneticsR = r − r′, cylindrical and spherical coordinates, and where ρ dφ and r² sin θ come from, with 3D labs you can rotate.
 ∫v dtTransformers through integralsCore flux as the integral of the voltage: the 4.44 equation, inrush current and core loss, with a saturating-core lab.
 σ>0Laplace transform: why Re{s} > 0Where the condition behind c/s and 1/s comes from, proved step by step, with an s-plane lab.
-∿What is a Fourier series?How sines add up to a square wave, and why 50 Hz mains also carries 150 Hz and 250 Hz.
+∿What is a Fourier series?How sines add up to a square wave, and why a 50 Hz power line also carries 150 Hz and 250 Hz.
 
 Just need a table?
 Trig table 0°–360°z, t, χ² and F tablesLaplace transform tableUnit circle
 
 // Free online calculators
 
-## Calculators that show their working
+## Calculators that show their work
 
 They run in your browser. A symbolic answer appears only after a separate numerical check agrees with it, and you can copy it as LaTeX or save it as an image.
 
@@ -80,19 +80,19 @@ What does Laplace do? Which convergence test should I use? How long should the s
 All articles (28) →
 
 Control systems
-PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
-A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the…
-16 Oct 2026Read the article →
+PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
+Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
+Oct 16, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
-25 Nov 2026Read the article →
+Nov 25, 2026Read the article →
 
 // History
 
@@ -104,7 +104,7 @@ All history pages →
 
 MathematicsElectrical engineeringCivil engineeringMechanical engineeringChemical engineeringIndustrial engineering
 
-// About Ajarn Mod
+// About the author
 
 ## Engineers differ from technicians
 in knowing “why”
@@ -113,11 +113,9 @@ in knowing “why”
 
 Profile and work →
 
-“Ajarn” is the Thai word for a university teacher.
-
 // Follow and contact
 
-## Where to find Ajarn Mod
+## Stay in touch
 
 YouTube
 Free video lessons. The narration is in Thai; the equations on the board need no translation.

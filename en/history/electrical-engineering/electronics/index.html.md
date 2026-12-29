@@ -1,23 +1,23 @@
 ---
-title: "History of electronics and power electronics: from vacuum tubes to SiC and GaN"
+title: "History of Electronics: From Vacuum Tubes to SiC and GaN"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/electronics/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of electronics from the Edison effect, Fleming's valve and the triode to Black's feedback amplifier, the 1947 transistor, the integrated circuit, the MOSFET and the microprocessor, then the thyristor, IGBT and modern power electronics.
+> From the Edison effect and the triode to the transistor, the integrated circuit, the microprocessor, the thyristor, the IGBT and wide-bandgap devices.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/electronics/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of electronics and power electronics: from vacuum tubes to SiC and GaN
+# History of Electronics: From Vacuum Tubes to SiC and GaN
 
-// History · History of Electrical Engineering · 4/5
+// History of electrical engineering · Part 4 of 5
 
 
 Electronics is the control of one flow of electrons by another. That short definition covers everything from the first radio valves to the chip in your phone and the inverter in an electric train.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
 ## It started with a lamp that blackened too fast
 
@@ -27,7 +27,7 @@ De Forest's 1906 triode added a grid in the middle, so that a small voltage on t
 
 ## Timeline
 
-- 1874Ferdinand Braun finds that certain metal sulphide crystals conduct in one direction only, the first semiconductor rectifier.
+- 1874Ferdinand Braun finds that certain metal sulfide crystals conduct in one direction only, the first semiconductor rectifier.
 
 - 1883Edison observes current flowing through a vacuum from a hot filament, the Edison effect.
 
@@ -57,7 +57,7 @@ De Forest's 1906 triode added a grid in the middle, so that a small voltage on t
 
 ## Negative feedback, an idea the patent office did not believe
 
-Amplifiers strung along thousands of kilometres of telephone line had one big problem: distortion added up. In 1927 Black reasoned that if you built an amplifier with enormous gain and fed part of the output back to subtract at the input, the overall gain would fall, but it would depend only on the resistors in the feedback path and not on valves that drifted with age and temperature.
+Amplifiers strung along thousands of kilometers of telephone line had one big problem: distortion added up. In 1927 Black reasoned that if you built an amplifier with enormous gain and fed part of the output back to subtract at the input, the overall gain would fall, but it would depend only on the resistors in the feedback path and not on valves that drifted with age and temperature.
 
 The patent office took nine years to grant it, treating the deliberate throwing away of gain as nonsense, on a par with perpetual motion. Students use the idea every time they set an op-amp's gain with a resistor ratio. The problem that came with it, that feedback amplifiers can oscillate, is exactly what led to Nyquist's and Bode's stability work.
 
@@ -89,7 +89,7 @@ The theorist of the transistor team. He shared the 1956 Nobel Prize in Physics w
 
 ### Jack Kilby
 1923–2005 · United States
-A new Texas Instruments engineer with no holiday entitlement in summer 1958, he stayed behind and built an oscillator on a single piece of germanium. He received the Nobel Prize in Physics in 2000.
+A new Texas Instruments engineer who had no vacation time yet in summer 1958, he stayed behind and built an oscillator on a single piece of germanium. He received the Nobel Prize in Physics in 2000.
 
 ### Mohamed M. Atalla
 1924–2009 · Egypt / United States
@@ -134,7 +134,7 @@ William E. Newell defined it in 1973 as the field that combines power, electroni
 
 - Computer History Museum. The Silicon Engine: A Timeline of Semiconductors in Computers (computerhistory.org).
 
-← PreviousPower systemsNext →Communications & control
+← PreviousPower systemsNext →Communications and control
 
 ## Frequently asked questions
 

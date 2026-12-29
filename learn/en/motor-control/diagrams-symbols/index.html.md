@@ -1,18 +1,18 @@
 ---
-title: "Reading Motor Control Diagrams: IEC 60617 Symbols vs NEMA, IEC 81346 Reference Designations, Terminal Numbers, Wire Numbers and Cross-References"
+title: "How to Read Motor Control Diagrams: IEC vs. NEMA Symbols"
 url: https://modsengineeringmath.com/learn/en/motor-control/diagrams-symbols/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> How to read motor control circuit diagrams in the European (IEC), American (NEMA) and Japanese styles: power circuit versus control circuit, symbols for contacts, coils, timers and overload relays, the device letter codes -Q -K -F -S -P -M of IEC 81346, terminal numbers 1/L1 2/T1 A1 A2 13 14 21 22 95 96, wire numbers, terminal strips, cross-page references, and turning relay circuits into Boolean algebra. Adds IEC and ANSI/NEMA single-line diagrams, NEMA/JIC ladder diagrams, the NEMA starter size table and an IEC-to-NEMA device-code comparison.
+> Read motor control diagrams in IEC and NEMA style: contact, coil and overload symbols, device designations, terminal and wire numbers and cross-references.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/diagrams-symbols/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Reading Motor Control Diagrams: IEC 60617 Symbols vs NEMA, IEC 81346 Reference Designations, Terminal Numbers, Wire Numbers and Cross-References
+# How to Read Motor Control Diagrams: IEC vs. NEMA Symbols
 
-// AC Motor Control · Chapter 5 · Symbols & Reading Diagrams
+// AC motor control · Chapter 5
 
 
 A circuit diagram is the common language of the designer, the panel builder and the maintenance technician. If you read it fluently you will wire it right the first time and find faults from the drawing without tearing the panel apart. This page teaches you to read drawings in the IEC convention used throughout this series, and compares them with the American style found on imported machines.
@@ -21,9 +21,9 @@ In 30 seconds
 
 - A drawing has two parts: the power circuit (400 V to the motor) and the control circuit (230 VAC/24 VDC to the coils)
 
-- Contacts are always drawn in the normal state (de-energised, not actuated)
+- Contacts are always drawn in the normal state (de-energized, not actuated)
 
-- Series = AND · parallel = OR · NC = NOT — you can read a control circuit as logic straight away
+- Series = AND · parallel = OR · NC = NOT — you can read a control circuit as logic right away
 
 - Device designation + terminal number, e.g. “-K1:13”, identifies a connection point uniquely in the whole panel
 
@@ -43,7 +43,7 @@ Control circuit: L rail → devices → coil → N rail
 
 - The box under a coil is the contact cross-reference (contact mirror): its NO / NC rows give the column of each contact of that coil; “PWR” = the power poles sit in the power circuit
 
-- Coils on the N rail with all contacts on the L side: an earth fault between a contact and the coil cannot pick the coil up (IEC 60204-1 clause 9.4.3)
+- Coils on the N rail with all contacts on the L side: a ground fault between a contact and the coil cannot pick the coil up (IEC 60204-1 clause 9.4.3)
 
 - Fuse -F3 protects the control circuit · overload contact -F2 95-96 (NC) is in series with the coil · 97-98 (NO) signals the trip
 
@@ -59,7 +59,7 @@ Figure 2 · Single-line diagram with IEC 60617 symbols: 22/0.4 kV Dyn11 transfor
 
 ### Read it top to bottom
 
-- Source and transformer — voltage, frequency, rating (kVA), uk %, vector group (Dyn11) and neutral earthing (TN-S)
+- Source and transformer — voltage, frequency, rating (kVA), uk %, vector group (Dyn11) and neutral grounding (TN-S)
 
 - Main breaker (ACB) — rated current and breaking capacity Icu, which must exceed the prospective fault current at the bus
 
@@ -77,11 +77,11 @@ Figure 3 · American one-line diagram (ANSI/IEEE 315): breakers are boxes on the
 
 | Power circuit (multi-line) | Every conductor of one feeder: L1 L2 L3 PE, terminal numbers, motor leads | Panel wiring, phase rotation |
 
-| Control schematic | Coils, contacts, buttons, sensors between rails L–N (IEC) or X1–X2 (NEMA) | Control logic, fault finding |
+| Control schematic | Coils, contacts, buttons, sensors between rails L–N (IEC) or X1–X2 (NEMA) | Control logic, troubleshooting |
 
 ### What a good single-line diagram must show
 
-- Voltage, frequency, system earthing (TN-S, TN-C-S, TT, IT) and the fault level at the bus (kA)
+- Voltage, frequency, system grounding (TN-S, TN-C-S, TT, IT) and the fault level at the bus (kA)
 
 - Type, rating and Icu of every breaker · fuses · protection-relay settings
 
@@ -93,11 +93,11 @@ Figure 3 · American one-line diagram (ANSI/IEEE 315): breakers are boxes on the
 
 ## IEC 60617 symbols Basic
 
-Figure 1 · A dashed line from a contact shows a mechanical link, e.g. a push-button (the square-bracket shape), a float, a pressure switch, or the thermal element of an overload relay.
+Figure 1 · A dashed line from a contact shows a mechanical link, e.g. a push button (the square-bracket shape), a float, a pressure switch, or the thermal element of an overload relay.
 
 ### Drawing rules you must know
 
-- Contacts are drawn in the “de-energised, not actuated” state — a limit switch that is normally held operated carries a note
+- Contacts are drawn in the “de-energized, not actuated” state — a limit switch that is normally held operated carries a note
 
 - An NO contact is drawn with its blade tilted to the left; an NC contact has a short bar across at the contact point
 
@@ -119,7 +119,7 @@ Figure 1 · A dashed line from a contact shows a mechanical link, e.g. a push-bu
 
 | -F | -FC | Fuses, overload relays, protective devices |
 
-| -S | -SF | Push-buttons, selector switches (operated by a person) |
+| -S | -SF | Push buttons, selector switches (operated by a person) |
 
 | -B | -BG -BP -BL | Sensors, limit switches, pressure switches, floats |
 
@@ -177,7 +177,7 @@ Example G-1
 
 In North America motor drawings follow NEMA ICS 19 (designations and symbols), NEMA ICS 2 (contactors, starters and NEMA sizes), NFPA 79 / JIC (electrical equipment of industrial machinery) and the NEC (installation); symbols come from ANSI Y32.2 / IEEE 315. The sheet below is the symbol set used in this series’ ladder diagrams.
 
-Figure 4 · NEMA/JIC symbols: contacts are parallel bars, NO ┤ ├ and NC ┤/├ · coils and lamps are circles with letters · overload heaters are zig-zags · power poles are two short bars across the line
+Figure 4 · NEMA/JIC symbols: contacts are parallel bars, NO ┤ ├ and NC ┤/├ · coils and lamps are circles with letters · overload heaters are zigzags · power poles are two short bars across the line
 
 | Item | IEC (Europe · Thailand · ASEAN) | NEMA / JIC (North America) |
 
@@ -199,9 +199,9 @@ Figure 4 · NEMA/JIC symbols: contacts are parallel bars, NO ┤ ├ and NC ┤/
 
 | Cross-reference | Box under the coil gives the NO/NC columns | Rung numbers under the coil · underlined = NC |
 
-| Wire numbers / colours | By sheet and column · green-yellow = PE | One number per node · NFPA 79: black = power, red = AC control, white = grounded (X2), green = ground |
+| Wire numbers / colors | By sheet and column · green-yellow = PE | One number per node · NFPA 79: black = power, red = AC control, white = grounded (X2), green = ground |
 
-| Starter sizing | Rating by utilisation category AC-3 (kW, A) | NEMA size 00–9 by hp at that voltage (table below) |
+| Starter sizing | Rating by utilization category AC-3 (kW, A) | NEMA size 00–9 by hp at that voltage (table below) |
 
 ### Reading a NEMA ladder
 
@@ -213,7 +213,7 @@ Figure 4 · NEMA/JIC symbols: contacts are parallel bars, NO ┤ ├ and NC ┤/
 
 - Contacts carry no terminal numbers such as 13-14: they are identified by device name (M, CR1, TR) · timer contacts state their type NOTC / NCTO (on-delay) or NOTO / NCTC (off-delay)
 
-- Full examples with the power circuit: direct on line · reversing · wye–delta
+- Full examples with the power circuit: direct-on-line · reversing · wye–delta
 
 ### IEC ↔ NEMA device codes
 
@@ -257,7 +257,7 @@ Figure 4 · NEMA/JIC symbols: contacts are parallel bars, NO ┤ ├ and NC ┤/
 
 | 5 | 270 | 100 | 200 |
 
-The hp figures are maxima for full-voltage, non-plugging duty — check the manufacturer’s catalogue and NEMA ICS 2 before selecting. A NEMA size is chosen from the hp, not the measured current, whereas an IEC contactor is chosen from current and utilisation category AC-3.
+The hp figures are maxima for full-voltage, non-plugging duty — check the manufacturer’s catalog and NEMA ICS 2 before selecting. A NEMA size is chosen from the hp, not the measured current, whereas an IEC contactor is chosen from current and utilization category AC-3.
 
 Current Japanese drawings use JIS C 0617, which matches IEC 60617, but older machines still carry the former symbols. Ladder diagrams in every brand of PLC are drawn horizontally, much like NEMA.
 
@@ -274,7 +274,7 @@ Current Japanese drawings use JIS C 0617, which matches IEC 60617, but older mac
 ## Frequently asked questions
 
 In which state are contacts shown on a diagram?
-In the normal state: no coil energised, no button pressed and no force on any sensor (de-energised, unactuated). NO contacts are therefore drawn open and NC contacts closed, even though in real operation a contactor may be pulled in almost all the time.
+In the normal state: no coil energized, no button pressed and no force on any sensor (de-energized, unactuated). NO contacts are therefore drawn open and NC contacts closed, even though in real operation a contactor may be pulled in almost all the time.
 
 Why do some drawings use K for contactors and others Q?
 The traditional IEC/DIN convention uses K for contactors and relays. The newer IEC 81346-2 places power contactors in class Q (switching of energy flow), e.g. -QA1, and control relays in class K, e.g. -KF1. Both styles appear on real drawings, so check the designation key page of the drawing set.
@@ -287,13 +287,13 @@ NEMA/JIC identifies contacts by device name (M, CR, TR, OL) and by wire numbers 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **In which state are contacts shown on a diagram?**
-In the normal state: no coil energised, no button pressed and no force on any sensor (de-energised, unactuated). NO contacts are therefore drawn open and NC contacts closed, even though in real operation a contactor may be pulled in almost all the time.
+In the normal state: no coil energized, no button pressed and no force on any sensor (de-energized, unactuated). NO contacts are therefore drawn open and NC contacts closed, even though in real operation a contactor may be pulled in almost all the time.
 
 **Why do some drawings use K for contactors and others Q?**
 The traditional IEC/DIN convention uses K for contactors and relays. The newer IEC 81346-2 places power contactors in class Q (switching of energy flow), e.g. -QA1, and control relays in class K, e.g. -KF1. Both styles appear on real drawings, so check the designation key page of the drawing set.

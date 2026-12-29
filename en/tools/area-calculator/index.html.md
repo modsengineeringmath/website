@@ -1,21 +1,21 @@
 ---
-title: "Area Calculator: Shapes, Area Under and Between Curves, Polygons from Coordinates, Rai–Ngan–Wa"
+title: "Area Calculator: Shapes, Curves, Polygons and Land Units"
 url: https://modsengineeringmath.com/en/tools/area-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Four area calculators on one page, free: 13 geometric shapes with formulas, the area under a curve or between two curves by integration, the area of a polygon from its coordinates (shoelace formula), and Thai land units (rai, ngan, square wa) to square metres.
+> Find the area of 13 shapes, under or between curves, or of a polygon from its coordinates, and convert land area between m², hectares, acres and rai.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/area-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Area Calculator: Shapes, Area Under and Between Curves, Polygons from Coordinates, Rai–Ngan–Wa
+# Area Calculator: Shapes, Curves, Polygons and Land Units
 
-// Tool · Area Calculator
+// Free online calculator
 
 
-One tool for every area job: pick a shape and enter its dimensions, find the area under a curve or between two curves by integration (crossings are found for you), get the area of a plot from the coordinates of its corners, and convert between rai, ngan, square wa and square metres.
+One tool for every area job: pick a shape and enter its dimensions, find the area under a curve or between two curves by integration (crossings are found for you), get the area of a plot from the coordinates of its corners, and convert between square feet, acres, square meters, hectares and Thai rai.
 
 ## Calculator
 
@@ -59,21 +59,23 @@ If the curves cross inside the interval, each part is integrated separately and 
 
 $$A = \int_{0}^{1}(x - x^{2})\,dx = \left[\frac{x^{2}}{2} - \frac{x^{3}}{3}\right]_{0}^{1} = \frac{1}{6}$$
 
-## Thai land units
+## Land units: acres, hectares and square feet
 
-| Unit | Equals | Square metres |
+| Unit | Equals | Square meters |
 
-| 1 square wa (talang wa) | 2 m × 2 m | 4 m² |
+| 1 square foot | 144 square inches | 0.0929 m² |
 
-| 1 ngan | 100 square wa | 400 m² |
+| 1 square yard | 9 square feet | 0.8361 m² |
 
-| 1 rai | 4 ngan = 400 square wa | 1,600 m² |
+| 1 acre | 43,560 square feet = 4,840 square yards | 4,046.86 m² |
 
-| 1 hectare | 6 rai 1 ngan | 10,000 m² |
+| 1 hectare | 100 m × 100 m = about 2.471 acres | 10,000 m² |
 
-| 1 acre | about 2 rai 2 ngan 12 square wa | 4,046.86 m² |
+| 1 square mile | 640 acres = about 259 hectares | 2,589,988 m² |
 
-Example: a plot of 1 rai 2 ngan 50 square wa is $1{,}600 + 800 + 200 = 2{,}600$ m².
+| 1 rai (Thailand) | 4 ngan = 400 square wa = about 0.395 acre | 1,600 m² |
+
+Example: a plot of 40 m × 65 m has an area of $40 \times 65 = 2{,}600$ m². That is $2{,}600 / 10{,}000 = 0.26$ hectare or $2{,}600 / 4{,}046.86 \approx 0.642$ acre.
 
 ## Polygon area from coordinates
 
@@ -81,7 +83,7 @@ With the corner coordinates $(x_i, y_i)$ listed in order around the outline, the
 
 $$A = \frac{1}{2}\left|\sum_{i=1}^{n}\left(x_i y_{i+1} - x_{i+1} y_i\right)\right|, \qquad (x_{n+1}, y_{n+1}) = (x_1, y_1)$$
 
-Coordinates can be in metres or wa, and the result is also given in rai, ngan and square wa. Treat it as an estimate: the legal area of a Thai plot is the one on the title deed, as surveyed by the Department of Lands.
+Coordinates can be in meters, feet or yards, and the result is also given in square feet, acres and hectares. Treat it as an estimate: the legal area of a plot is the one in the title deed, measured by a licensed surveyor.
 
 ## Read more
 
@@ -95,8 +97,8 @@ Coordinates can be in metres or wa, and the result is also given in rai, ngan an
 
 ## Frequently asked questions
 
-How many square metres is one rai?
-1 rai = 4 ngan = 400 square wa = 1,600 m², because one square wa is 2 m × 2 m = 4 m².
+How many square meters are in an acre and a hectare?
+1 acre = 43,560 ft² = about 4,047 m². 1 hectare = 10,000 m² = about 2.47 acres.
 
 How is area under a curve different from a definite integral?
 A definite integral counts parts below the x-axis as negative; area counts everything as positive. The integral of sin x from 0 to 2π is 0, but the area is 4.
@@ -106,6 +108,9 @@ Measure the coordinates of each corner from one reference point and enter them i
 
 When is Heron's formula used?
 When all three sides of a triangle are known but the height is not, which is common in field measurement because sides are easier to measure than heights.
+
+How big is one rai?
+The rai is the land unit used in Thailand. 1 rai = 4 ngan = 400 square wa = 1,600 m², or about 0.395 acre.
 
 ## More calculators
 
@@ -117,12 +122,12 @@ Derivative calculator
 Integral calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 
-**How many square metres is one rai?**
-1 rai = 4 ngan = 400 square wa = 1,600 m², because one square wa is 2 m × 2 m = 4 m².
+**How many square meters are in an acre and a hectare?**
+1 acre = 43,560 ft² = about 4,047 m². 1 hectare = 10,000 m² = about 2.47 acres.
 
 **How is area under a curve different from a definite integral?**
 A definite integral counts parts below the x-axis as negative; area counts everything as positive. The integral of sin x from 0 to 2π is 0, but the area is 4.
@@ -132,3 +137,6 @@ Measure the coordinates of each corner from one reference point and enter them i
 
 **When is Heron's formula used?**
 When all three sides of a triangle are known but the height is not, which is common in field measurement because sides are easier to measure than heights.
+
+**How big is one rai?**
+The rai is the land unit used in Thailand. 1 rai = 4 ngan = 400 square wa = 1,600 m², or about 0.395 acre.

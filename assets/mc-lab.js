@@ -8,6 +8,7 @@
   "use strict";
   var EN = document.documentElement.lang === "en";
   var L = function (th, en) { return EN ? en : th; };
+  var PC = EN ? "%" : " %"; // English pages write 50%, Thai pages 50 %
   var S3 = Math.sqrt(3), TAU = 2 * Math.PI;
   var MP = { V: 400 / S3, R1: 0.414, X1: 1.599, Xm: 34.33, Ro: 1.306, Xo: 0.585, Ri: 0.463, Xi: 2.199, ns: 1500 };
   // complex helpers
@@ -119,7 +120,7 @@
       }
       if (m === "soft") {
         rng("ramp", L("เวลา ramp", "Ramp time"), 2, 30, 1, " s");
-        rng("v0", L("แรงดันเริ่ม", "Initial voltage"), 20, 80, 5, " %");
+        rng("v0", L("แรงดันเริ่ม", "Initial voltage"), 20, 80, 5, PC);
         rng("ilim", L("จำกัดกระแส", "Current limit"), 2, 6, 0.5, " ×In");
       }
       if (m === "vfd") {
@@ -248,7 +249,7 @@
       var wx = 270, wy = 200;
       if (n.conn === "Y") s += '<g class="mcl-hot"><line x1="' + wx + '" y1="' + wy + '" x2="' + wx + '" y2="' + (wy - 30) + '"/><line x1="' + wx + '" y1="' + wy + '" x2="' + (wx - 26) + '" y2="' + (wy + 15) + '"/><line x1="' + wx + '" y1="' + wy + '" x2="' + (wx + 26) + '" y2="' + (wy + 15) + '"/></g>';
       else if (n.conn === "D") s += '<polygon points="' + wx + "," + (wy - 30) + " " + (wx - 28) + "," + (wy + 18) + " " + (wx + 28) + "," + (wy + 18) + '" class="mcl-hot" fill="none"/>';
-      else s += '<text x="' + wx + '" y="' + wy + '" class="mcl-bs">' + (n.conn === "open" ? L("ช่วงตาย", "dead time") : L("ไม่มีไฟ", "de-energised")) + "</text>";
+      else s += '<text x="' + wx + '" y="' + wy + '" class="mcl-bs">' + (n.conn === "open" ? L("ช่วงตาย", "dead time") : L("ไม่มีไฟ", "de-energized")) + "</text>";
       s += '<text x="' + wx + '" y="' + (wy + 38) + '" class="mcl-bs">' + (n.conn === "Y" ? L("สตาร์ · ขดลวด 230 V", "Star · 230 V/winding") : n.conn === "D" ? L("เดลต้า · ขดลวด ", "Delta · ") + Math.round(n.wind || 400) + " V" : "") + "</text>";
       return s + "</svg>";
     }
@@ -267,7 +268,7 @@
         li(st.K3, "-K3 (Δ) " + L("ดูดผ่าน K4T 17-18 และ K2 21-22", "fed via K4T 17-18 and K2 21-22"));
       } else if (m === "soft") {
         li(st.K1, "-K1 " + L("ดูด", "on"));
-        li(st.K1 && !st.softDone, L("ramp แรงดัน ", "voltage ramp ") + Math.round((st.vfrac || 0) * 100) + " %");
+        li(st.K1 && !st.softDone, L("ramp แรงดัน ", "voltage ramp ") + Math.round((st.vfrac || 0) * 100) + PC);
         li(st.softDone, L("บายพาสคอนแทกเตอร์ปิด (ไทริสเตอร์หยุดนำ)", "bypass contactor closed (thyristors idle)"));
       } else if (m === "vfd") {
         li(st.K1, L("RUN · ความถี่ ", "RUN · frequency ") + fmt(st.f, 1) + " Hz");

@@ -56,7 +56,7 @@ for (const lang of ["th", "en"]) for (const s of lang === "en" ? [...SLUGS, ...O
   const h = fs.readFileSync(file, "utf8"), title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "", desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   ok(h.includes(`<html lang="${lang}">`), route + " lang");
   ok(h.includes(`<link rel="canonical" href="${SITE}${route}">`), route + " canonical");
-  ok(h.includes(`hreflang="${lang === "en" ? "th" : "en"}" href="${SITE}${twin}"`) && h.includes(`hreflang="x-default" href="${SITE}${lang === "th" ? route : twin}"`), route + " hreflang");
+  ok(h.includes(`hreflang="${lang === "en" ? "th" : "en"}" href="${SITE}${twin}"`) && h.includes(`hreflang="x-default" href="${SITE}${lang === "en" ? route : twin}"`), route + " hreflang");
   ok((h.match(/<h1[\s>]/g) || []).length === 1, route + " one h1");
   ok(title.length >= 30 && desc.length >= 110 && desc.length <= 330, `${route} title ${title.length} / description ${desc.length}`);
   ok(/<meta name="keywords"/.test(h) && /application\/ld\+json/.test(h) && /BreadcrumbList/.test(h), route + " keywords + JSON-LD");

@@ -783,7 +783,7 @@
           for (var c = 0; c < n; c++) if (GJ.pivots.indexOf(c) < 0) free.push(c);
           var vecs = free.map(function (fc) { var v = []; for (var k = 0; k < n; k++) v.push(ZERO); v[fc] = ONE; GJ.pivots.forEach(function (pc, ri) { v[pc] = M[ri][fc].neg(); }); return intVec(v); });
           h += "<li><b>λ = " + g.q.str() + "</b>: A − λI " + mxHtml(B) + " → RREF " + mxHtml(M) + "<br>" + L("เวกเตอร์เฉพาะ: ", vecs.length > 1 ? "eigenvectors: " : "eigenvector: ") + vecs.map(function (v) { return mxHtml(v.map(function (x) { return [x]; })); }).join(" , ") +
-            ' <span class="hint">' + L("ภาวะซ้ำเชิงพีชคณิต ", "algebraic multiplicity ") + g.m + L(" · เชิงเรขาคณิต ", " · geometric ") + vecs.length + (vecs.length < g.m ? L(" → ไม่ครบ (defective) ทำเป็นทแยงมุมไม่ได้", " → defective: cannot be diagonalised") : "") + "</span></li>";
+            ' <span class="hint">' + L("ภาวะซ้ำเชิงพีชคณิต ", "algebraic multiplicity ") + g.m + L(" · เชิงเรขาคณิต ", " · geometric ") + vecs.length + (vecs.length < g.m ? L(" → ไม่ครบ (defective) ทำเป็นทแยงมุมไม่ได้", " → defective: cannot be diagonalized") : "") + "</span></li>";
         } else {
           var vs = nullVecNumeric(A, g.val);
           h += "<li><b>λ ≈ " + fmtC(g.val) + "</b>: " + (vs ? L("เวกเตอร์เฉพาะ (ปรับให้สมาชิกที่ใหญ่สุดเป็น 1) ", "eigenvector (largest entry scaled to 1) ") + vs.map(function (v) { return mxHtml(v.map(function (x) { return [fmtC(x)]; })); }).join(" , ") : L("หาเวกเตอร์เชิงตัวเลขไม่สำเร็จ", "no eigenvector found numerically")) + (g.val[1] ? ' <span class="hint">' + L("ค่าเชิงซ้อนมาเป็นคู่สังยุค เวกเตอร์ก็สังยุคกัน (E8)", "complex eigenvalues come in conjugate pairs, and so do their eigenvectors") + "</span>" : "") + "</li>";

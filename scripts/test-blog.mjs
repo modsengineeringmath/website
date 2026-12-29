@@ -52,7 +52,7 @@ for (const slug of dirs) {
   if (!html.includes(`<html lang="${lang}">`)) bad("html lang");
   if (!html.includes(`<meta property="og:locale" content="${lang === "en" ? "en_US" : "th_TH"}">`)) bad("og:locale");
   if (!html.includes(`<meta property="og:url" content="${url}">`)) bad("og:url");
-  for (const [h, u] of [[lang, url], [lang === "th" ? "en" : "th", twinUrl], ["x-default", `${SITE}/blog/${slug}/`]])
+  for (const [h, u] of [[lang, url], [lang === "th" ? "en" : "th", twinUrl], ["x-default", `${SITE}/en/blog/${slug}/`]])
     if (!html.includes(`<link rel="alternate" hreflang="${h}" href="${u}">`)) bad(`hreflang ${h}`);
   if (html.includes(`class="lang-sw"`) !== (lang === "th") || !html.includes(`href="${twinUrl.replace(SITE, "")}" hreflang="${lang === "th" ? "en" : "th"}"`)) bad("language switch");
   if (!sitemap.includes(`<loc>${twinUrl}</loc>`)) bad("twin not in sitemap");

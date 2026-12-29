@@ -83,6 +83,13 @@ Now
 -
 เว็บไซต์29 ธ.ค. 2569
 
+หน้าภาษาอังกฤษใช้แบบแผนเดียวกับเว็บภาษาอังกฤษทั่วไปแล้ว: สะกดแบบอเมริกันทั้งฉบับ ชื่อบทเรียนและบทความสั้นลงจนแสดงครบในหน้าผลค้นหา ลงชื่อผู้เขียนด้วยชื่อจริง เครื่องคำนวณพื้นที่ตอบเป็นตารางฟุต เอเคอร์ และเฮกตาร์ และช่องค้นหารู้จักทั้งคำอเมริกันและคำอังกฤษ เช่น wye-delta กับ star-delta ส่วนทั้งสองภาษา ตัวอักษรสีส้มขนาดเล็กเข้มขึ้นให้อ่านชัดบนพื้นสีอ่อน
+เครื่องคำนวณพื้นที่ฉบับอังกฤษ
+เปิดฉบับภาษาอังกฤษ →
+
+-
+เว็บไซต์29 ธ.ค. 2569
+
 หน้าภาษาอังกฤษเป็นอังกฤษล้วนทั้งฉบับแล้ว: ไม่มีตัวอักษรไทย ไม่มีลิงก์ที่พาไปหน้าไทยนอกจากปุ่ม TH บนแถบเมนู ช่องค้นหาแสดงเฉพาะหน้าอังกฤษ เลขบทนับในคอร์สของตัวเอง และมีนโยบายความเป็นส่วนตัวฉบับอังกฤษ ส่วนการใช้งานทั้งสองภาษา เมนูขีดเส้นใต้หมวดที่กำลังอ่านให้ทุกหน้า หน้าหลักของคอร์สขึ้นชื่อเรื่องก่อนรายการบท ช่องค้นหาพิมพ์คำอังกฤษผิดเล็กน้อยก็ยังเจอ ตัวหนังสือสีเทาเข้มขึ้นอ่านง่ายขึ้น และสูตรยาวไม่ดันหน้าจอมือถือให้เลื่อนไปด้านข้างอีก
 บทเรียนภาษาอังกฤษนโยบายความเป็นส่วนตัวฉบับอังกฤษ
 เปิดฉบับภาษาอังกฤษ →
@@ -804,7 +811,7 @@ sci.dru.ac.th/electrical-engineering ↗
 
 อาจารย์มดสร้างช่อง YouTube “Mod's Engineering Mathematics” และเว็บไซต์ modsengineeringmath.com เพื่อสอนคณิตศาสตร์วิศวกรรมเป็นภาษาไทย โดยยึดหลักว่าผู้เรียนต้องเข้าใจที่มาของสูตรก่อนนำไปใช้
 
-Acting Sub-Lieutenant Teerawut Savangboon (“Ajarn Mod”) is a lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus, Thailand. He holds B.Eng. and M.Eng. degrees in Control Engineering from King Mongkut's Institute of Technology Ladkrabang (KMITL) and has more than 13 years of university teaching experience. He teaches Engineering Mathematics I–III, signals and systems, control systems, control circuits and devices, power electronics and PLC, and is writing three English-language textbooks in these areas. He runs the Thai-language YouTube channel “Mod's Engineering Mathematics” and the website modsengineeringmath.com, where he teaches from first principles: understand why a formula works before using it.
+Acting Sub-Lieutenant Teerawut Savangboon (“Ajarn Mod”) is a lecturer in Electrical Engineering at the Faculty of Science and Technology, Dhonburi Rajabhat University, Samut Prakan campus, Thailand. He holds B.Eng. and M.Eng. degrees in Control Engineering from King Mongkut's Institute of Technology Ladkrabang (KMITL) and has more than 13 years of university teaching experience. He teaches Engineering Mathematics I–III, signals and systems, control systems, control circuits and devices, power electronics and PLCs, and is writing three English-language textbooks in these areas. He runs the Thai-language YouTube channel “Mod's Engineering Mathematics” and the website modsengineeringmath.com, where he teaches from first principles: understand why a formula works before using it.
 
 // ติดต่อ
 

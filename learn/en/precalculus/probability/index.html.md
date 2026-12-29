@@ -1,18 +1,18 @@
 ---
-title: "Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution"
+title: "Counting and Probability: From Permutations to Bayes' Theorem"
 url: https://modsengineeringmath.com/learn/en/precalculus/probability/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Counting and probability for precalculus: the addition and multiplication principles, factorials, linear, circular and repeated permutations, combinations, the binomial theorem and Pascal's triangle, sample spaces, conditional probability, independent events, Bayes' theorem, expected value and the binomial distribution, with a counting calculator, a simulator and a binomial graph.
+> Permutations, combinations, the binomial theorem, conditional probability, Bayes' theorem and the binomial distribution, with a calculator and simulator.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/probability/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution
+# Counting and Probability: From Permutations to Bayes' Theorem
 
-// Precalculus · Chapter 14 · Counting & Probability
+// Precalculus · Chapter 14
 
 
 Most high-school probability is counting done twice: counting how many outcomes there are in total, and counting how many of them you want. The hard part is counting everything exactly once, which is difficult without the right tools. This page starts with the multiplication principle, moves on to permutations and combinations together with a way to decide which one to use, and then covers the binomial theorem, conditional probability, Bayes' theorem, which explains why a positive medical test may not mean you are ill, and the binomial distribution, which leads into statistics on the next page.
@@ -55,7 +55,7 @@ C2 Permutations
 
 $$P(n, r) = {}_nP_r = \frac{n!}{(n - r)!}$$
 
-C3 Circular & repeated
+C3 Circular and repeated
 
 $$\text{circle: } (n - 1)!,\qquad \text{repeated items: } \frac{n!}{n_1!\,n_2!\cdots n_k!}$$
 
@@ -95,7 +95,7 @@ Example C-4 · A round table
 
 ## The binomial theorem and Pascal's triangle
 
-When you expand $(a + b)^n$, each term comes from choosing b from k of the brackets and a from the rest, and there are $\binom nk$ ways to choose. So the binomial coefficients are the same numbers as in Pascal's triangle, where each entry is the sum of the two above it. The standard exam question asks for the coefficient of a particular term, found with the general term $T_{k+1}$.
+When you expand $(a + b)^n$, each term comes from choosing b from k of the factors and a from the rest, and there are $\binom nk$ ways to choose. So the binomial coefficients are the same numbers as in Pascal's triangle, where each entry is the sum of the two above it. The standard exam question asks for the coefficient of a particular term, found with the general term $T_{k+1}$.
 
 C5 Binomial theorem
 
@@ -115,7 +115,7 @@ JavaScript is needed for the counting calculator
 
 ## Basic probability
 
-When all outcomes are equally likely, the probability of an event is the number of favourable outcomes divided by the total number of outcomes, which is where the counting of the previous sections is used. Complicated events are often easier through the complement: “at least once” is 1 minus “never”. The addition rule subtracts the overlap once so that it is not counted twice.
+When all outcomes are equally likely, the probability of an event is the number of favorable outcomes divided by the total number of outcomes, which is where the counting of the previous sections is used. Complicated events are often easier through the complement: “at least once” is 1 minus “never”. The addition rule subtracts the overlap once so that it is not counted twice.
 
 C6 Classical probability
 
@@ -247,7 +247,7 @@ When an experiment is repeated n times independently, each trial has two outcome
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

@@ -1,18 +1,18 @@
 ---
-title: "Star and Delta Motor Connections: the U1 V1 W1 / W2 U2 V2 Terminal Box, 230/400 V vs 400/690 V Motors and Reversing"
+title: "Star and Delta Motor Connections: U1 V1 W1 / W2 U2 V2"
 url: https://modsengineeringmath.com/learn/en/motor-control/motor-connections/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Connect a three-phase motor in star (Y) or delta (Δ) correctly: winding voltage, line versus phase current, placing the copper links in the U1 V1 W1 W2 U2 V2 terminal box to IEC 60034-8, choosing the connection from a 230/400 V or 400/690 V nameplate, which motors can be star–delta started, reversing rotation, and the mistakes that burn motors out.
+> Connect a three-phase motor in star (Y) or delta (Δ): terminal links, winding voltage, 230/400 V vs. 400/690 V nameplates, reversing and costly mistakes.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/motor-connections/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Star and Delta Motor Connections: the U1 V1 W1 / W2 U2 V2 Terminal Box, 230/400 V vs 400/690 V Motors and Reversing
+# Star and Delta Motor Connections: U1 V1 W1 / W2 U2 V2
 
-// AC Motor Control · Chapter 3 · Star & Delta Connections
+// AC motor control · Chapter 3
 
 
 The mistake that most often burns out a new motor is not in the control circuit — it is connecting the terminals the wrong way. This page explains that star and delta differ in the voltage across each winding, and how to read the nameplate so you choose the right connection for a 400 V system every time.
@@ -49,7 +49,7 @@ C3 Power in either connection
 
 $$P = 3\,V_{ph}\,I_{ph}\cos\varphi = \sqrt{3}\,V_L\,I_L\cos\varphi$$
 
-C4 Same windings, same supply: Y vs Δ
+C4 Same windings, same supply: Y vs. Δ
 
 $$\frac{V_{ph,Y}}{V_{ph,\Delta}} = \frac{1}{\sqrt3} \;\Rightarrow\; \frac{I_{L,Y}}{I_{L,\Delta}} = \frac{1}{3} \qquad \frac{T_Y}{T_\Delta} = \frac{1}{3}$$
 
@@ -81,7 +81,7 @@ Figure 2 · Decision chart for a 400 V 50 Hz system
 
 | 380 V Δ (old nameplate) | 380 V | Δ | Yes | Older or imported motors |
 
-Danger: some electricians remember “big motors are connected in delta” and connect a large 230/400 V motor in delta. The windings then get 73 % too much voltage and burn out within minutes. Size is not the criterion — only the nameplate is.
+Danger: some electricians remember “big motors are connected in delta” and connect a large 230/400 V motor in delta. The windings then get 73% too much voltage and burn out within minutes. Size is not the criterion — only the nameplate is.
 
 Example C-2
 
@@ -97,9 +97,9 @@ Example C-2
 
 | Case | Winding voltage | Symptoms | Result |
 
-| 230/400 V connected Δ at 400 V | 173 % | Loud hum, no-load current above In, heats quickly | Insulation breakdown, burn-out |
+| 230/400 V connected Δ at 400 V | 173% | Loud hum, no-load current above In, heats quickly | Insulation breakdown, burn-out |
 
-| 400/690 V connected Y at 400 V | 58 % | Runs normally at no load; under load the speed drops and current is high | Overload trips, or overheating if set wrong |
+| 400/690 V connected Y at 400 V | 58% | Runs normally at no load; under load the speed drops and current is high | Overload trips, or overheating if set wrong |
 
 | One winding reversed (U1–U2 swapped) | Unbalanced | Vibration, noise, very unequal currents | Overheating, no useful torque |
 
@@ -113,24 +113,24 @@ C5 Direction of rotation
 
 $$L1\!\to\!U1,\ L2\!\to\!V1,\ L3\!\to\!W1 \;\Rightarrow\; \text{CW (viewed from shaft end)} \qquad \text{swap 2 lines} \Rightarrow \text{CCW}$$
 
-With star–delta, both the winding starts (U1 V1 W1) and the winding ends (W2 U2 V2) must be swapped consistently. If only one set is swapped, the Y stage turns backwards but the Δ stage is wired wrongly (some windings get the wrong voltage or none at all) and a high current flows at changeover. The correct method is to swap two phases upstream, before they enter the starter.
+With star–delta, both the winding starts (U1 V1 W1) and the winding ends (W2 U2 V2) must be swapped consistently. If only one set is swapped, the Y stage turns backward but the Δ stage is wired wrongly (some windings get the wrong voltage or none at all) and a high current flows at changeover. The correct method is to swap two phases upstream, before they enter the starter.
 
-## Checks before energising
+## Checks before energizing
 
 - Read both nameplate lines and note the voltage and connection that match the supply
 
-- Measure the resistance of all three windings with a milliohmmeter (they should differ by no more than about 2 %)
+- Measure the resistance of all three windings with a milliohmmeter (they should differ by no more than about 2%)
 
 - Measure winding-to-frame insulation resistance with a 500 V DC megger (details in Design · testing)
 
 - Tighten terminal nuts to the specified torque, use correctly sized lugs, and seal the terminal box to maintain its IP rating
 
-- Connect the motor frame earth to the PE terminal in the terminal box
+- Connect the motor frame ground to the PE terminal in the terminal box
 
 ## Frequently asked questions
 
 What happens if a 230/400 V motor is connected in delta on a 400 V supply?
-Each winding gets 400 V although it was designed for 230 V (√3 = 1.73 times too much). The iron saturates and the magnetising current is several times normal even at no load. The overload may trip, or, if it is set wrong, the motor burns out within a short time.
+Each winding gets 400 V, although it was designed for 230 V (√3 = 1.73 times too much). The iron saturates and the magnetizing current is several times normal even at no load. The overload may trip, or, if it is set wrong, the motor burns out within a short time.
 
 Can a 400/690 V motor be connected in star on a 400 V supply?
 It will run, but each winding gets only 230 V and the torque at every speed falls to 1/3. With more than about 1/3 of rated load the slip becomes high, the winding current exceeds its rating and the motor overheats. Star is only acceptable as the starting stage of a star–delta starter.
@@ -140,13 +140,13 @@ Shifting the bottom row by one position (W2 under U1, U2 under V1, V2 under W1) 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **What happens if a 230/400 V motor is connected in delta on a 400 V supply?**
-Each winding gets 400 V although it was designed for 230 V (√3 = 1.73 times too much). The iron saturates and the magnetising current is several times normal even at no load. The overload may trip, or, if it is set wrong, the motor burns out within a short time.
+Each winding gets 400 V, although it was designed for 230 V (√3 = 1.73 times too much). The iron saturates and the magnetizing current is several times normal even at no load. The overload may trip, or, if it is set wrong, the motor burns out within a short time.
 
 **Can a 400/690 V motor be connected in star on a 400 V supply?**
 It will run, but each winding gets only 230 V and the torque at every speed falls to 1/3. With more than about 1/3 of rated load the slip becomes high, the winding current exceeds its rating and the motor overheats. Star is only acceptable as the starting stage of a star–delta starter.

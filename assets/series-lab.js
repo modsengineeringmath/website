@@ -502,7 +502,7 @@
       sing.forEach(function (z) { ext = Math.max(ext, Math.abs(z[0] - a) * 1.3, Math.abs(z[1]) * 1.3); });
       var W = 300, H = 270, sc = (H / 2 - 18) / ext, cx = W / 2, cy = H / 2;
       var X = function (re) { return cx + (re - a) * sc; }, Y = function (im) { return cy - im * sc; };
-      var g = '<svg class="lap-sp sr-cplane" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="disc of convergence in the complex plane">';
+      var g = '<svg class="lap-sp sr-cplane" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="disk of convergence in the complex plane">';
       g += '<line class="lap-ax" x1="0" y1="' + cy + '" x2="' + W + '" y2="' + cy + '"/><line class="lap-ax" x1="' + X(0) + '" y1="0" x2="' + X(0) + '" y2="' + H + '"/>';
       if (Rv === null) g += '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="lap-roc"/><text class="lap-ptl" x="8" y="18">ลู่เข้าทั้งระนาบ (R = ∞)</text>';
       else if (Rv > 0) g += '<circle class="lap-roc" cx="' + cx + '" cy="' + cy + '" r="' + (Rv * sc).toFixed(1) + '"/><circle class="lap-rocb" fill="none" cx="' + cx + '" cy="' + cy + '" r="' + (Rv * sc).toFixed(1) + '"/>' +

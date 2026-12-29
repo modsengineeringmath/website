@@ -1,27 +1,27 @@
 ---
-title: "History of water resources, hydraulics and sanitation engineering"
+title: "History of Hydraulics, Water Supply and Sanitation"
 url: https://modsengineeringmath.com/en/history/civil-engineering/water-resources/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of water engineering: Persian qanats, Roman aqueducts, Bernoulli's principle, the Chézy and Manning formulas, John Snow and cholera, London's sewers, Hoover Dam, and irrigation and water supply in Thailand.
+> Persian qanats, Roman aqueducts, Bernoulli, the Chézy and Manning formulas, John Snow and cholera, London's sewers, Hoover Dam and irrigation in Thailand.
 
 Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/water-resources/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of water resources, hydraulics and sanitation engineering
+# History of Hydraulics, Water Supply and Sanitation
 
-// History · History of Civil Engineering · 3/4
+// History of civil engineering · Part 3 of 4
 
 
 The engineering work that has saved more lives than any other is not a drug or a medical device. It is a clean water pipe laid separately from a sewer.
 
-Civil Engineering1. Structures & materials2. Soil mechanics3. Water & hydraulics4. Transport & surveying
+Civil Engineering1. Structures and materials2. Soil mechanics3. Water and hydraulics4. Transportation and surveying
 
 ## Water has to run downhill at just the right slope
 
-A Persian qanat is an underground tunnel several kilometres long, dug from the foot of a hill to the plain. The slope has to be just right: too steep and the water scours the tunnel, too shallow and it does not flow. Roman aqueducts are the same; some stretches fall only a few tens of centimetres per kilometre. Roman surveyors achieved this with simple levelling instruments, which is at least as impressive as the arched bridges in the photographs.
+A Persian qanat is an underground tunnel several kilometers long, dug from the foot of a hill to the plain. The slope has to be just right: too steep and the water scours the tunnel, too shallow and it does not flow. Roman aqueducts are the same; some stretches fall only a few tens of centimeters per kilometer. Roman surveyors achieved this with simple leveling instruments, which is at least as impressive as the arched bridges in the photographs.
 
 Frontinus recorded nine aqueducts serving Rome and wrote about the problems every water engineer still faces: illegal connections, leaks and measuring how much each customer receives. Roman metering went by the cross-section of the outlet nozzle, which was inaccurate because it ignored velocity.
 
@@ -65,7 +65,7 @@ Early in the twentieth century sand filtration and chlorination made piped water
 
 ## Irrigation and dams in Thailand
 
-Rice has been grown in the Chao Phraya basin for centuries, using canals dug for transport and drainage. Modern irrigation began when the government hired van der Heide in 1902. He proposed a diversion dam at Chai Nat feeding canals across the central plain, but it took more than fifty years, and a World Bank loan, before the Chao Phraya Dam was completed in 1957.
+Rice has been grown in the Chao Phraya basin for centuries, using canals dug for transportation and drainage. Modern irrigation began when the government hired van der Heide in 1902. He proposed a diversion dam at Chai Nat feeding canals across the central plain, but it took more than fifty years, and a World Bank loan, before the Chao Phraya Dam was completed in 1957.
 
 Bhumibol Dam in Tak province, finished in 1964, is a concrete arch dam that stores water, generates electricity and controls floods. Dams like this are where civil engineering meets electrical engineering, because the turbines, generators and transmission lines have to be designed together with the dam itself.
 
@@ -85,7 +85,7 @@ A physician who did not believe cholera came from foul air. He mapped deaths in 
 
 ### Joseph Bazalgette
 1819–1891 · England
-Chief engineer of London's main sewers, built after the summer of 1858 when the Thames stank so badly Parliament could hardly sit. He doubled the pipe sizes his calculations called for because he expected the city to grow, and the system is still in use.
+Chief engineer of London's main sewers, built after the summer of 1858 when the Thames stank so badly that Parliament could hardly sit. He doubled the pipe sizes his calculations called for because he expected the city to grow, and the system is still in use.
 
 ### Homan van der Heide
 In Siam 1902–1909 · Netherlands / Siam
@@ -124,7 +124,7 @@ Bhumibol Dam in Tak province, completed in 1964, which stores water for irrigati
 
 - Royal Irrigation Department. History of the department (rid.go.th, in Thai).
 
-← PreviousSoil mechanicsNext →Transport & surveying
+← PreviousSoil mechanicsNext →Transportation and surveying
 
 ## Frequently asked questions
 

@@ -1,21 +1,21 @@
 ---
-title: "Precalculus: Functions and Graphs, a Complete Course with Interactive Labs"
+title: "Precalculus: A Complete Course With Interactive Labs"
 url: https://modsengineeringmath.com/learn/en/precalculus/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A free 16-page precalculus course built around functions and graphs: algebra review, domain and range, graph transformations, polynomial, rational and inverse functions, exponential and logarithmic functions, trigonometry and its applications, a 0°–360° trig table, sequences, series, probability, statistics and z, t, chi-square and F tables, with 21 interactive labs that work on a phone.
+> A free 16-page precalculus course: functions, graphs, logarithms, trigonometry, sequences, probability and statistics, with 21 labs that work on a phone.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page. · The complete guide to this course: https://modsengineeringmath.com/learn/en/precalculus/guide.md
 
-# Precalculus: Functions and Graphs, a Complete Course with Interactive Labs
+# Precalculus: A Complete Course With Interactive Labs
 
 // Course · Precalculus · 16 pages
 
 
-Precalculus is the stage where you stop treating an equation as something to solve and start seeing it as a function with a graph. Rush through it and calculus becomes hard for the wrong reasons: the limits and derivatives are fine, but the factoring, the domain or the shape of a logarithm are not. This chapter gathers the whole of precalculus into 16 pages in the order they build on each other, with formulas you can cite by ID, worked examples and interactive labs where you drag a value and the graph responds at once, on a laptop or a phone.
+Precalculus is the stage where you stop treating an equation as something to solve and start seeing it as a function with a graph. Rush through it and calculus becomes hard for the wrong reasons: the limits and derivatives are fine, but the factoring, the domain or the shape of a logarithm are not. This chapter gathers the whole of precalculus into 16 pages in the order they build on each other, with 154 formulas you can cite by ID, 106 worked examples and interactive labs where you drag a value and the graph responds at once, on a laptop or a phone.
 
 In 30 seconds
 
@@ -100,7 +100,7 @@ H8 z-score
 
 $$z = \frac{x - \mu}{\sigma},\qquad P(X
 
-## How the pages match common syllabuses
+## How the pages match common course outlines
 
 Course names differ between countries, so this table shows where each topic sits in a typical precalculus or college algebra and trigonometry course.
 
@@ -126,65 +126,57 @@ Course names differ between countries, so this table shows where each topic sits
 
 Part 1
 
-### Algebra, Functions & Graphs
+### Algebra, functions and graphs
 Exponents, radicals, factoring, quadratic equations and inequalities, absolute value, functions, domain and range, composition and graph transformations
 
 x²1
-Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value
-Algebra Review for Precalculus
-Laws of exponents and radicals, rationalizing denominators, every factoring pattern, the quadratic formula, the discriminant, sum and product of roots, quadratic inequalities with a sign chart, and absolute-value equations and inequalities, with an interactive parabola explorer
+Algebra Review for Precalculus: Exponents, Factoring, Quadratics
+The algebra you need before calculus: exponents and radicals, factoring patterns, the quadratic formula, inequalities with sign charts and absolute value.
 Open →Formulas A1, A2, …
 
 f(x)2
-Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition
-Functions in Precalculus
-What makes a relation a function, the vertical line test, finding the domain from denominators, square roots and logarithms, finding the range, piecewise functions, sum, difference, product and quotient of functions, composition f∘g and average rate of change, with a function lab
+Functions: Domain, Range, Notation and Composition
+What makes a relation a function, how to find domain and range, function notation, piecewise functions, composition f∘g and the average rate of change.
 Open →Formulas F1, F2, …
 
 f(x−h)3
-Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines
-Graphs of Functions and Transformations
-Reading a graph completely, slope and every form of a line, parallel and perpendicular lines, ten parent functions, shifts, stretches and compressions, reflections, the order of transformations in y = a·f(b(x − h)) + k, even and odd functions, and a slider transformation lab
+Graph Transformations: Shifts, Stretches and Reflections
+Shift, stretch and reflect graphs with y = a·f(b(x − h)) + k: ten parent functions, lines, circles, even and odd functions, and a transformation lab.
 Open →Formulas G1, G2, …
 
 Part 2
 
-### Polynomial, Rational & Inverse Functions
-Zeros and multiplicity, end behavior, synthetic division, asymptotes, holes, one-to-one functions and reflection in y = x
+### Polynomial, rational and inverse functions
+Zeros and multiplicity, end behavior, synthetic division, asymptotes, holes, one-to-one functions and reflection across y = x
 
 xⁿ4
-Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems
-Polynomial Functions
-Degree and leading coefficient, the four end-behavior patterns, zeros that cross versus touch, turning points, long and synthetic division, the remainder and factor theorems, the rational root theorem and polynomial inequalities, with a build-from-zeros lab
+Polynomial Functions: End Behavior, Zeros and Multiplicity
+Polynomial functions: end behavior, zeros that cross or touch, turning points, synthetic division, the remainder, factor and rational root theorems.
 Open →Formulas P1, P2, …
 
 p/q5
-Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them
-Rational Functions
-The reciprocal functions 1/x and 1/x², the domain of a rational function, holes versus vertical asymptotes, the degree rule for horizontal asymptotes, long division for slant asymptotes, sign charts and rational inequalities, with a graph analyzer
+Rational Functions: Asymptotes, Holes and Graphs
+Graph a rational function step by step: domain, holes, vertical, horizontal and slant asymptotes, intercepts and sign charts, with an analyzer tool.
 Open →Formulas R1, R2, …
 
 f⁻¹6
-Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x
-Inverse Functions
-One-to-one functions, the horizontal line test, finding an inverse by swapping x and y, checking with f(f⁻¹(x)) = x, restricting the domain of x² and sin x, swapped domain and range, and a reflection lab
+Inverse Functions: How to Find f⁻¹(x) and Graph It
+How to find an inverse function by swapping x and y, the horizontal line test, restricting the domain, and why the graph reflects across the line y = x.
 Open →Formulas I1, I2, …
 
 Part 3
 
-### Exponential & Logarithmic Functions
+### Exponential and logarithmic functions
 Graphs of bˣ, growth, decay, compound interest, the number e, half-life, laws of logarithms, change of base and equations
 
 bˣ7
-Exponential Functions: Graphs, Growth and Decay, Compound Interest, the Number e, Half-Life and Exponential Equations
-Exponential Functions
-The definition f(x) = bˣ, graphs for b > 1 and 0 < b < 1, the asymptote y = 0, transformations, growth and decay models, compound interest yearly, monthly and continuously, the number e, half-life and doubling time, and equations solved by matching bases, with a lab
+Exponential Functions: Growth, Decay and the Number e
+Exponential functions f(x) = bˣ: graphs, growth and decay, compound interest, the number e, half-life, doubling time and solving exponential equations.
 Open →Formulas E1, E2, …
 
 log8
-Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Log Scales
-Logarithmic Functions
-A log is an exponent, the graph of y = log_b x as the reflection of bˣ, the domain x > 0, the product, quotient and power laws, change of base, common log and ln, solving exponential equations with logs, checking for extraneous roots, log inequalities and the pH, decibel and Richter scales, with a calculator
+Logarithmic Functions: Log Rules, Graphs and Equations
+Logarithms explained: what a log is, the product, quotient and power rules, change of base, ln, log equations and the pH and decibel scales.
 Open →Formulas L1, L2, …
 
 Part 4
@@ -193,56 +185,48 @@ Part 4
 Unit circle, radians, graphs of sine, cosine and tangent, the laws of sines and cosines, and a 0°–360° trig table
 
 sin θ9
-Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and Basic Identities
-Trigonometric Functions
-Angles in standard position, degrees and radians, arc length, a draggable unit circle, reference angles and signs by quadrant, graphs of y = A sin(B(x − C)) + D with amplitude, period and phase shift, graphs of tan, cot, sec and csc, basic identities and inverse trigonometric functions
+Trigonometric Functions: Unit Circle, Graphs and Identities
+Radians, the unit circle, reference angles and the graphs of sine, cosine and tangent: amplitude, period, phase shift, identities and inverse functions.
 Open →Formulas T1, T2, …
 
 △10
-Applications of Trigonometry: Law of Sines, Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trig Equations
-Applications of Trigonometry
-Solving right triangles, angles of elevation and depression, the law of sines and the ambiguous SSA case, the law of cosines, area ½ab sin C and Heron's formula, bearings, trigonometric equations on 0 to 2π, and uses in surveying, physics and electrical work, with a triangle solver for every case
+Applications of Trigonometry: Law of Sines and Law of Cosines
+Solve any triangle with the law of sines, the law of cosines and the ambiguous case, plus angles of elevation, bearings, trig equations and a solver.
 Open →Formulas K1, K2, …
 
 0–360°11
-Trigonometric Table 0°–360°: sin, cos, tan, cot, sec and csc with Radians, Exact Values and Reverse Lookup
-Trigonometric Table 0°–360°
-Values of all six trigonometric functions for every degree from 0° to 360° with radians, exact values for the 16 special angles, a lookup box that accepts an angle or a value such as sin = 0.6 and returns every angle, reference angles, signs by quadrant and how to read the table
+Trigonometric Table 0°–360°: All Six Functions for Every Degree
+Sin, cos, tan, cot, sec and csc for every degree from 0° to 360°, with radians, exact values for special angles and a lookup that works in reverse.
 Open →Formulas V1, V2, …
 
 Part 5
 
-### Sequences, Series, Probability & Statistics
+### Sequences, series, probability and statistics
 Arithmetic and geometric sequences and series, counting, probability, the binomial distribution, descriptive statistics, the normal distribution and statistical tables
 
 aₙ12
-Sequences in Precalculus: Arithmetic and Geometric Sequences, the nth Term, Recursive Formulas and Graphs
-Sequences in Precalculus
-A sequence is a function on the natural numbers, arithmetic sequences lie on a line and geometric sequences on an exponential curve, the nth-term formulas, finding terms from two known terms, arithmetic and geometric means, recursive sequences, Fibonacci and a first look at limits, with a lab
+Sequences: Arithmetic, Geometric and Recursive
+Arithmetic, geometric and recursive sequences as functions: nth term formulas, finding missing terms, Fibonacci numbers and a first look at limits.
 Open →Formulas Q1, Q2, …
 
 Σ13
-Series in Precalculus: Sigma Notation, Arithmetic and Geometric Series, Infinite Geometric Series and Annuities
-Series in Precalculus
-Reading and writing sigma notation, its properties, the formulas for Σk, Σk² and Σk³, the sum of n terms of arithmetic and geometric series, infinite geometric series and the condition |r| < 1, repeating decimals, telescoping sums, and savings and loan annuities, with a partial-sum lab
+Series: Sigma Notation, Arithmetic and Geometric Sums
+Read sigma notation and add up arithmetic, geometric and infinite series, with repeating decimals, telescoping sums, savings plans and loan payments.
 Open →Formulas S1, S2, …
 
 nCr14
-Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution
-Counting and Probability
-The addition and multiplication principles, factorials, linear and circular permutations and permutations with repeats, combinations, the binomial theorem and Pascal's triangle, sample spaces and events, conditional probability, independence, Bayes' theorem, random variables, expected value and the binomial distribution, with a counting calculator and a simulator
+Counting and Probability: From Permutations to Bayes' Theorem
+Permutations, combinations, the binomial theorem, conditional probability, Bayes' theorem and the binomial distribution, with a calculator and simulator.
 Open →Formulas C1, C2, …
 
 x̄15
-Statistics: Mean, Median, Standard Deviation, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression
-Statistics
-Categorical and numerical data, frequency tables, histograms, mean, median and mode, range, population and sample standard deviation, quartiles and percentiles, box plots and outliers, z-scores, the normal distribution and the 68–95–99.7 rule, correlation and the regression line, with a statistics calculator
+Statistics: From the Mean to the Normal Distribution
+Mean, median, standard deviation, quartiles, box plots, z-scores, the normal distribution and linear regression, with a calculator that draws the graphs.
 Open →Formulas D1, D2, …
 
 z t χ²16
-Statistical Tables: Standard Normal (z) Table, Student's t Table, Chi-Square Table, F Table and a p-Value Calculator
-Statistical Tables
-Standard normal tables both cumulative Φ(z) and area from 0 to z, critical values of z, Student's t table, the chi-square table, F tables at the 0.05 and 0.01 levels, how to read each table, and a p-value and critical-value calculator for every distribution
+Statistical Tables: z, t, Chi-Square and F
+z, t, chi-square and F tables on one page, with how to read each one, worked examples, a search box and a p-value calculator for any degrees of freedom.
 Open →Formulas Z1, Z2, …
 
 ## Search every formula in one place
@@ -251,7 +235,7 @@ Prefixes: H overview · A algebra · F functions · G graphs · P polynomials ·
 
 ## After precalculus
 
-- Derivative calculator and integral calculator — the first two tools of calculus, with the working shown step by step
+- Derivative calculator and integral calculator — the first two tools of calculus, with every step shown
 
 - What is a Fourier series? — sinusoids at work: how sines add up to a square wave
 
@@ -277,7 +261,7 @@ Yes. The trig table lists sin, cos, tan, cot, sec and csc for every degree from 
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

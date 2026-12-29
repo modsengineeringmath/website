@@ -1,18 +1,18 @@
 ---
-title: "Three-Phase Motor Reversing Circuit: Swapping Two Phases, Electrical, Mechanical and Push-Button Interlocks, and Automatic Reversing with Limit Switches"
+title: "Three-Phase Motor Reversing Circuit With Interlocks"
 url: https://modsengineeringmath.com/learn/en/motor-control/forward-reverse/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The forward–reverse circuit for a 400 V three-phase motor: why swapping L1 and L3 reverses the motor, the two-contactor power circuit, three layers of interlocking (NC contacts, double push-buttons and a mechanical interlock), reversing through STOP versus instant reversal, plugging and AC-4 duty, roller shutters, electric hoists, conveyors and limit switches.
+> Reverse a three-phase motor by swapping two phases: the two-contactor circuit, electrical, mechanical and push-button interlocks, and limit switches.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/forward-reverse/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Three-Phase Motor Reversing Circuit: Swapping Two Phases, Electrical, Mechanical and Push-Button Interlocks, and Automatic Reversing with Limit Switches
+# Three-Phase Motor Reversing Circuit With Interlocks
 
-// AC Motor Control · Chapter 7 · Forward–Reverse
+// AC motor control · Chapter 7
 
 
 Roller shutters, electric hoists, two-way conveyors and lathes all need to reverse. This circuit is two DOL starters connected to one motor. The hard part is not making the motor turn the other way — it is guaranteeing that the two contactors can never close at the same time, because that is a phase-to-phase short circuit.
@@ -23,7 +23,7 @@ In 30 seconds
 
 - K1 + K2 closed together = a short circuit between L1 and L3
 
-- Three layers of interlocking: NC auxiliary of the opposite contactor · NO+NC double push-buttons · mechanical interlock
+- Three layers of interlocking: NC auxiliary of the opposite contactor · NO+NC double push buttons · mechanical interlock
 
 - Instant reversal while running (plugging) draws more than the starting current and needs AC-4 contactors — stop first
 
@@ -41,13 +41,13 @@ $$I_{k2} = \frac{V_{L1L3}}{2 Z_{src}} = \frac{\sqrt3}{2} I_{k3} \approx 0.87\,I_
 
 ## Control circuit with three layers of interlocking Intermediate
 
-Figure 2 · Each side is a DOL self-holding circuit, but with two NC contacts from the opposite side in its path: the other direction's push-button and the other contactor's auxiliary contact
+Figure 2 · Each side is a DOL self-holding circuit, but with two NC contacts from the opposite side in its path: the other direction's push button and the other contactor's auxiliary contact
 
 | Layer | Made with | Prevents | Weak spot if it is the only layer |
 
 | 1 Electrical (auxiliary) | K2 21-22 in series with the K1 coil and K1 21-22 in series with the K2 coil | Commanding the second contactor while the first is closed | Main contacts weld but the NC auxiliary can still reclose |
 
-| 2 Push-button | Double buttons: pressing S1 first opens the NC in the K2 side | Pressing both buttons at once · forces reversal through a release first | No help if a contactor sticks |
+| 2 Push button | Double buttons: pressing S1 first opens the NC in the K2 side | Pressing both buttons at once · forces reversal through a release first | No help if a contactor sticks |
 
 | 3 Mechanical | A mechanical lever between the paired contactors | Both closing physically, even with a wrong control circuit | The contactor pair must be mounted as the manufacturer specifies |
 
@@ -57,23 +57,23 @@ $$K1 = \overline{S0}\,\overline{F2}\,(S1 + K1)\,\overline{S2}\,\overline{K2} \qq
 
 JavaScript is needed for the simulator
 
-In the simulator, press forward and then immediately press reverse: the interlock will refuse. Then tick “No stop-before-reverse” and reverse while the motor is running. Watch the current shoot above the starting current and the speed pass through zero.
+In the simulator, press forward and then immediately press reverse: the interlock will refuse. Then check “No stop-before-reverse” and reverse while the motor is running. Watch the current shoot above the starting current and the speed pass through zero.
 
 ## NEMA/JIC version: the reversing starter Intermediate
 
-A NEMA reversing starter is two contactors, F (forward) and R (reverse), on one base with a factory-fitted mechanical interlock (M.I.). R swaps L1 and L3 just like K2 in the IEC drawing.
+A NEMA reversing starter is two contactors, F (forward) and R (reverse), on one base with a factory-installed mechanical interlock (M.I.). R swaps L1 and L3 just like K2 in the IEC drawing.
 
 Figure 1a · NEMA/JIC reversing starter: power circuit (F straight · R swapping L1↔L3 · OL · motor T1 T2 T3) and the STOP / FWD / REV ladder with its interlocks
 
 - Three interlock layers, as in IEC: NC contacts of F and R in the opposite rung · FWD/REV buttons whose NC half is in series with the other side · M.I. on the starter
 
-- Numbers under the coils: F shows “1 2” — NO on rung 1 (hold-in) and NC on rung 2 (the interlock of R) · R shows “1 2” the other way round
+- Numbers under the coils: F shows “1 2” — NO on rung 1 (hold-in) and NC on rung 2 (the interlock of R) · R shows “1 2” the other way around
 
 - One STOP serves both rungs · a single OL sits next to rail X2 · reversing from running (plugging) needs a zero-speed relay or an off-delay timer
 
 ## Reversing while running (plugging) Advanced
 
-If the motor is running forward at nearly full speed and the phases are swapped instantly, the rotating field reverses but the rotor is still turning the original way. The slip relative to the new field is therefore close to 2.
+If the motor is running forward at nearly full speed and the phases are swapped instantly, the rotating field reverses, but the rotor is still turning the original way. The slip relative to the new field is therefore close to 2.
 
 R4 Slip during plugging
 
@@ -97,7 +97,7 @@ Example R-1
 
 ## Automatic reversing with limit switches Intermediate
 
-Roller shutters and sliding tables must stop at the end of travel. Put an NC end-of-travel limit switch in series with the coil for that direction (-B1 in the forward circuit, -B2 in the reverse circuit). When the limit is hit, that direction's circuit opens while the opposite direction can still be commanded. For automatic back-and-forth travel, wire an NO contact of the same limit switch in parallel with the opposite direction's push-button.
+Roller shutters and sliding tables must stop at the end of travel. Put an NC end-of-travel limit switch in series with the coil for that direction (-B1 in the forward circuit, -B2 in the reverse circuit). When the limit is hit, that direction's circuit opens while the opposite direction can still be commanded. For automatic back-and-forth travel, wire an NO contact of the same limit switch in parallel with the opposite direction's push button.
 
 - Use limit switches with positive-opening contacts (IEC 60947-5-1) for any safety-related position
 
@@ -115,7 +115,7 @@ Technically yes (plugging), but the current is higher than the starting current,
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

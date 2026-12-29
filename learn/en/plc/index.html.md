@@ -1,21 +1,21 @@
 ---
-title: "PLC Automation"
+title: "PLC Automation Course With a Ladder Simulator"
 url: https://modsengineeringmath.com/learn/en/plc/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A complete PLC course: what a PLC is, the scan cycle, input and output wiring with PNP, NPN, sinking and sourcing, ladder diagrams, timers, counters, the IEC 61131-3 languages (LD, FBD, ST, SFC), DOL, reversing and star–delta motor control, sequential control, 4–20 mA analog and PID, commanding VFDs over Modbus, commissioning and machine safety, with an in-browser ladder simulator.
+> A complete PLC course: scan cycle, I/O wiring, ladder logic, timers, counters, IEC 61131-3 languages, motor control, analog PID and a ladder simulator.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PLC Automation
+# PLC Automation Course With a Ladder Simulator
 
-// Course · PLC Automation · electrician → student → engineer
+// Course · For electricians, students and engineers
 
 
-A PLC (Programmable Logic Controller) replaces panels of hundreds of relays with a program you can edit. This course runs from how a PLC scans, through wiring PNP/NPN sensors correctly, writing ladder logic, timers and counters, to motor control, star–delta, sequential systems, analog and PID, and commanding VFDs. Every example can be tried straight away in the simulator on the page. There are formulas with citable IDs and worked examples.
+A PLC (Programmable Logic Controller) replaces panels of hundreds of relays with a program you can edit. This course runs from how a PLC scans, through wiring PNP/NPN sensors correctly, writing ladder logic, timers and counters, to motor control, star–delta, sequential systems, analog and PID, and commanding VFDs. Every example can be tried right away in the simulator on the page. There are 47 formulas with citable IDs and 10 worked examples.
 
 In 30 seconds
 
@@ -73,7 +73,7 @@ H4 Analog scaling
 
 $$y = y_{min} + (x - x_{min})\,\frac{y_{max} - y_{min}}{x_{max} - x_{min}}$$
 
-## PLCs found in the region and their address notation
+## Common PLC brands and their address notation
 
 | Brand (example models) | Input | Output | Memory | Software |
 
@@ -95,19 +95,17 @@ This course uses Siemens-style I0.0 / Q0.0 / M0.0 addresses because they are eas
 
 Part 1
 
-### PLC Basics & Hardware
-What a PLC is, its architecture, the scan cycle, IEC 61131 and PNP/NPN input-output wiring
+### PLC basics and hardware
+What a PLC is, its architecture, the scan cycle, IEC 61131 and PNP/NPN input and output wiring
 
 CPU1
-What a PLC is: CPU, memory and I/O architecture, the scan cycle, scan time, IEC 61131 and choosing a PLC
-What a PLC is
-From relays to PLCs, architecture, the input–program–output scan, scan and response time, compact, modular and safety PLCs, PLC vs relays vs microcontrollers, and brands used in the region
+What Is a PLC? CPU, I/O Modules and the Scan Cycle
+PLC fundamentals: power supply, CPU, memory and I/O modules, the scan cycle, scan time, PLCs vs. relays and microcontrollers, and how to choose one.
 Open →Formulas F1, F2, …
 
 24V2
-Wiring PLC inputs and outputs: sinking and sourcing, PNP/NPN sensors, relay vs transistor outputs, inductive loads and the 24 VDC supply
-Wiring PLC inputs and outputs
-24 VDC inputs per IEC 61131-2, sink vs source, 3-wire PNP/NPN and 2-wire sensors, relay, transistor and triac outputs, diodes and RC snubbers, interposing relays, 4–20 mA analog and power-supply sizing
+PLC I/O Wiring: Sinking, Sourcing, PNP and NPN Sensors
+Wire PLC inputs and outputs correctly: sinking and sourcing, PNP and NPN sensors, relay and transistor outputs, flyback diodes and the 24 VDC supply.
 Open →Formulas W1, W2, …
 
 Part 2
@@ -116,61 +114,53 @@ Part 2
 Ladder logic, timers, counters and the five IEC 61131-3 languages, with the same program in several languages
 
 ┤├3
-Ladder diagram basics: NO and NC contacts, coils, AND, OR, self-holding, SET/RESET, edges and Boolean algebra
-Ladder diagram basics
-Reading ladder like a relay circuit, truth tables, why a STOP button wired NC is programmed with an NO contact, double coils, rising and falling edges, and Mitsubishi, Omron, Siemens and IEC addressing
+Ladder Logic Basics: Contacts, Coils, Latching and Edges
+Learn ladder logic from scratch: NO and NC contacts, coils, AND and OR, seal-in circuits, SET and RESET, edge detection and why STOP buttons are wired NC.
 Open →Formulas B1, B2, …
 
 TON4
-IEC 61131-3 timers and counters: TON, TOF, TP, CTU, CTD and CTUD with timing diagrams and real examples
-IEC 61131-3 timers and counters
-On-delay, off-delay, pulse, flasher circuits, part counting, reset, high-speed counters and scan-time pitfalls
+PLC Timers and Counters: TON, TOF, TP, CTU and CTD
+IEC 61131-3 timers and counters explained with timing diagrams: TON, TOF, TP, CTU, CTD and CTUD, practical circuits and their names in each PLC brand.
 Open →Formulas T1, T2, …
 
 ST5
-PLC programming languages in IEC 61131-3: LD, FBD, ST, SFC and IL — one program in several languages, data types and when to use which
-PLC programming languages in IEC 61131-3
-Ladder, function block diagram, Structured Text and Sequential Function Chart, data types BOOL INT REAL TIME, user function blocks, and choosing a language
+PLC Programming Languages (IEC 61131-3): LD, FBD, ST, SFC
+The IEC 61131-3 languages compared by writing one motor program in each: ladder, function blocks, structured text and SFC, with data types explained.
 Open →Formulas L1, L2, …
 
 Part 3
 
-### Industrial Applications
+### Industrial applications
 Motor control with a PLC, sequential control, analog and PID, and commanding a VFD
 
 M6
-Motor control with a PLC: DOL, reversing, star–delta, I/O lists, wiring, hard-wired interlocks and contactor feedback monitoring
-Motor control with a PLC
-Translating contactor circuits into ladder and ST, what must stay in hardware, overload inputs, detecting welded contactors, and a complete PLC star–delta drawing
+Motor Control With a PLC: DOL, Reversing and Star–Delta
+Convert contactor circuits to PLC programs safely: I/O lists, wiring, hard-wired interlocks, DOL, reversing and star–delta code, and contactor feedback.
 Open →Formulas M1, M2, …
 
 SFC7
-Sequential control: state machines, SFC/GRAFCET, traffic lights, sorting conveyors and batch mixing tanks
-Sequential control
-Designing with state diagrams, steps and transitions, implementing in ladder with SET/RESET and in ST with CASE, auto/manual modes, emergency stop and homing
+Sequential Control With a PLC: State Machines and SFC
+Design sequential PLC programs with state diagrams and SFC, then code them in ladder or Structured Text: traffic lights, batch mixing and tank filling.
 Open →Formulas S1, S2, …
 
 PID8
-Analog, PID and commanding VFDs from a PLC: 4–20 mA scaling, the PID block, constant-pressure pumping and Modbus RTU
-Analog, PID and commanding VFDs from a PLC
-Scaling raw counts to engineering units, wire-break detection, positional PID and tuning, commanding a VFD by digital, analog and Modbus RTU, with a sample register map
+PLC Analog, PID and VFD Control: 4–20 mA and Modbus
+Scale 4–20 mA signals, detect a broken wire, set up the PID block for a constant-pressure pump, and command a VFD by digital, analog or Modbus signals.
 Open →Formulas P1, P2, …
 
 Part 4
 
-### Commissioning, Safety & Lab
+### Commissioning, safety and lab
 Commissioning procedure, machine safety, troubleshooting and an in-browser ladder simulator
 
 ⚠9
-PLC commissioning, machine safety and troubleshooting: loop checks, forcing, emergency stop, IEC 60204-1, ISO 13849 and documentation
-PLC commissioning, machine safety and troubleshooting
-Pre-power checks, point-by-point I/O tests, the dangers of forcing, stop categories 0/1/2, safety relays, PL and SIL, program backups and a troubleshooting flow
+PLC Commissioning, Machine Safety and Troubleshooting
+Commission a PLC system step by step: I/O and loop checks, forcing, backups, emergency stop to IEC 60204-1, ISO 13849 levels and troubleshooting.
 Open →Formulas K1, K2, …
 
 ▶10
-In-browser PLC ladder simulator: write a program, watch power flow, timers and counters, with ready-made examples
-In-browser PLC ladder simulator
-Edit the program as text, see it drawn as ladder automatically, toggle inputs and watch the scan, TON TOF CTU SET RESET and edges, with DOL, reversing, star–delta, traffic light and tank examples and worksheets
+Free Online PLC Ladder Simulator
+Write a ladder program in your browser and watch the power flow: timers, counters, edges and ready-made examples, from star–delta to traffic lights.
 Open →Simulator + worksheets
 
 ## Search every formula in one place
@@ -206,11 +196,11 @@ Which PLC brand should I start with?
 The principles are the same for every brand because they follow IEC 61131. Choose a brand used in the factories or schools near you, and one with free software and a simulator. In this region Mitsubishi, Omron, Siemens, Delta, Schneider, Rockwell and Keyence are common.
 
 How is a PLC different from an Arduino or a microcontroller?
-A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardised languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.
+A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardized languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -222,4 +212,4 @@ You should understand contactor control circuits (self-holding, interlocks, time
 The principles are the same for every brand because they follow IEC 61131. Choose a brand used in the factories or schools near you, and one with free software and a simulator. In this region Mitsubishi, Omron, Siemens, Delta, Schneider, Rockwell and Keyence are common.
 
 **How is a PLC different from an Arduino or a microcontroller?**
-A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardised languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.
+A PLC is designed for the factory environment: noise-immune, isolated 24 VDC I/O, a predictable scan, self-diagnostics, standardized languages, modules that can be serviced and replaced in use, and certification to industrial standards. A microcontroller is more flexible and cheaper, but the user has to build all that robustness themselves.

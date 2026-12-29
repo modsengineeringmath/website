@@ -932,7 +932,7 @@ const LEARN_TRACKS = [
   { key: "circuits-systems", name: "วงจร สัญญาณ และระบบควบคุม", en: "Circuits, signals & control", level: "ปี 2 – ปี 3",
     lede: "เริ่มจากวงจรไฟฟ้ากระแสตรง ไปสู่ผลตอบสนองของระบบอันดับหนึ่ง-สอง สัญญาณ เครื่องมือวัด และระบบควบคุมป้อนกลับ",
     slugs: ["dc-circuits", "first-order-system", "second-order-system", "signals", "function-generator", "control-systems"] },
-  { key: "power-applications", name: "ไฟฟ้ากำลังและงานประยุกต์", en: "Power engineering & applications", level: "ปี 3 – ทำงานจริง",
+  { key: "power-applications", name: "ไฟฟ้ากำลังและงานประยุกต์", en: "Power engineering and applications", level: "ปี 3 – ทำงานจริง",
     lede: "อิเล็กทรอนิกส์กำลัง ระบบไฟฟ้ากำลัง มอเตอร์และการควบคุม PLC เซนเซอร์ แล้วนำไปออกแบบโซลาร์เซลล์และระบบชาร์จรถไฟฟ้า",
     slugs: ["power-electronics", "power-systems", "power-factor", "ac-induction-motor", "motor-control", "plc", "sensors-transducers", "solar-pv", "ev-charging"] },
 ];
@@ -1030,12 +1030,16 @@ const EN_CHROME = [
   ['\n      <a href="/solutions/" data-nav="solutions">เฉลยโจทย์</a>', ""],
   ['\n      <a href="/videos/" data-nav="videos">ดูคลิป</a>', ""],
   // the English edition has its own feed (its articles) and its own web app manifest, both written at the end of this file
-  [`title="Mod's Engineering Mathematics — อัปเดตล่าสุด" href="/feed.xml"`, `title="Mod's Engineering Mathematics — articles" href="/en/feed.xml"`],
+  [`title="Mod's Engineering Mathematics — อัปเดตล่าสุด" href="/feed.xml"`, `title="Mod's Engineering Math: Articles" href="/en/feed.xml"`],
   ['href="/site.webmanifest"', 'href="/en/site.webmanifest"'],
   [">ข้ามไปที่เนื้อหา<", ">Skip to content<"],
-  ["<small>อาจารย์มด · คณิตศาสตร์วิศวกรรม</small>", "<small>Ajarn Mod · Engineering Mathematics</small>"],
+  ["<small>อาจารย์มด · คณิตศาสตร์วิศวกรรม</small>", "<small>Lessons · Labs · Calculators</small>"],
+  // the channel is narrated in Thai, so the YouTube button is left out of the English header; the English footer links to it (2026-12-29)
+  ['\n      <a class="nav-yt-panel" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>', ""],
+  ['\n    <a class="btn btn-primary btn-sm nav-yt" href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>', ""],
+  [`<meta property="og:site_name" content="Mod's Engineering Mathematics">`, `<meta property="og:site_name" content="Mod's Engineering Math">`],
   // the site name and "Home" stay in the English edition (added 2026-12-28)
-  [`<a class="brand" href="/" aria-label="Mod's Engineering Mathematics หน้าแรก">`, `<a class="brand" href="/en/" aria-label="Mod's Engineering Mathematics home">`],
+  [`<a class="brand" href="/" aria-label="Mod's Engineering Mathematics หน้าแรก">`, `<a class="brand" href="/en/" aria-label="Mod's Engineering Math home">`],
   ['<a class="nav-home" href="/" data-nav="home">หน้าแรก<', '<a class="nav-home" href="/en/" data-nav="home">Home<'],
   ["ibm-plex-sans-thai-thai-400-normal.woff2", "ibm-plex-sans-thai-latin-400-normal.woff2"], // font preload
   ['aria-label="เมนูหลัก"', 'aria-label="Main menu"'],
@@ -1054,8 +1058,8 @@ const EN_CHROME = [
   ['<a href="/tools/convolution-calculator/">คอนโวลูชันไม่ต่อเนื่อง<', '<a href="/en/tools/convolution-calculator/">Convolution calculator</a>\n          <a href="/en/tools/matrix-calculator/">Matrix calculator with steps<'], // its Thai edition is a lesson page: /learn/linear-algebra/matrix-lab/
   ['<a href="/tools/power-factor-calculator/">คำนวณเพาเวอร์แฟกเตอร์ · คาปาซิเตอร์<', '<a href="/en/tools/power-factor-calculator/">Power factor calculator<'],
   ['<a href="/tools/electricity-bill-calculator/">คำนวณค่าไฟฟ้า กฟน. กฟภ. 2569<', '<a href="/en/tools/electricity-bill-calculator/">Thailand electricity bill calculator<'],
-  ['<a href="/tools/root-locus-bode-nyquist/">วาดรูทโลคัส · โบด · ไนควิสต์<', '<a href="/en/tools/root-locus-bode-nyquist/">Root locus · Bode · Nyquist plotter<'],
-  ['<a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG<', '<a href="/en/tools/latex-equation-editor/">LaTeX equation editor → PNG / SVG<'],
+  ['<a href="/tools/root-locus-bode-nyquist/">วาดรูทโลคัส · โบด · ไนควิสต์<', '<a href="/en/tools/root-locus-bode-nyquist/">Root locus, Bode, Nyquist plotter<'],
+  ['<a href="/tools/latex-equation-editor/">เขียนสมการ LaTeX → PNG / SVG<', '<a href="/en/tools/latex-equation-editor/">LaTeX equation editor<'],
   ['href="/blog/" data-nav="blog">บทความ<', 'href="/en/blog/" data-nav="blog">Articles<'],
   // the English bar shows History where Thai pages show มีอะไรใหม่; the group of English links in "More" is not needed there
   ['<a class="nav-upd" href="/updates/" data-nav="updates">มีอะไรใหม่</a>', '<a class="nav-upd" href="/en/history/" data-nav="history">History</a>'],
@@ -1063,10 +1067,10 @@ const EN_CHROME = [
   ['<span class="nav-h">ประวัติศาสตร์</span>', '<span class="nav-h">History</span>'],
   ['<span class="nav-h">English</span>\n          <a href="/en/" lang="en">English home page</a>\n          <a href="/learn/en/" data-nav="en" lang="en">English lessons</a>\n          <a href="/en/blog/" lang="en">Articles in English</a>\n          <a href="/en/tools/" lang="en">Calculators in English</a>\n          <a href="/en/history/" lang="en">History in English</a>\n          <span class="nav-h">เว็บไซต์</span>', '<span class="nav-h">Site</span>'],
   ['\n          <a class="nav-upd-more" href="/updates/">มีอะไรใหม่ · บันทึกการปรับปรุง</a>', ""],
-  ['<a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX<', '<a href="/en/tools/lesson-editor/">Lesson editor · Markdown + LaTeX<'],
-  ['<a href="/about/" data-nav="about">เกี่ยวกับอาจารย์มด</a>', '<a href="/en/about/" data-nav="about">About Ajarn Mod</a>\n          <a href="/en/privacy/">Privacy</a>'],
-  ['<a href="/history/" data-nav="history">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม<', '<a href="/en/history/" data-nav="history">History of mathematics &amp; engineering<'],
-  ['<a href="/history/mathematics/">คณิตศาสตร์ · นักคณิตศาสตร์<', '<a href="/en/history/mathematics/">Mathematics · mathematicians<'],
+  ['<a href="/tools/lesson-editor/">เขียนบทเรียน Markdown + LaTeX<', '<a href="/en/tools/lesson-editor/">Markdown + LaTeX editor<'],
+  ['<a href="/about/" data-nav="about">เกี่ยวกับอาจารย์มด</a>', '<a href="/en/about/" data-nav="about">About</a>\n          <a href="/en/about/#contact">Contact</a>\n          <a href="/en/privacy/">Privacy</a>'],
+  ['<a href="/history/" data-nav="history">ประวัติศาสตร์คณิตศาสตร์และวิศวกรรม<', '<a href="/en/history/">Overview and timeline<'],
+  ['<a href="/history/mathematics/">คณิตศาสตร์ · นักคณิตศาสตร์<', '<a href="/en/history/mathematics/">Mathematics<'],
   ['<a href="/history/electrical-engineering/">วิศวกรรมไฟฟ้า<', '<a href="/en/history/electrical-engineering/">Electrical engineering<'],
   ['<a href="/history/civil-engineering/">วิศวกรรมโยธา<', '<a href="/en/history/civil-engineering/">Civil engineering<'],
   ['<a href="/history/mechanical-engineering/">วิศวกรรมเครื่องกล<', '<a href="/en/history/mechanical-engineering/">Mechanical engineering<'],
@@ -1075,7 +1079,7 @@ const EN_CHROME = [
   ['aria-label="สลับโหมดสว่าง/มืด"', 'aria-label="Toggle light/dark mode"'],
   ['aria-label="ค้นหาในเว็บไซต์"', 'aria-label="Search the site"'],
   ['title="ค้นหา (/)"', 'title="Search (/)"'],
-  ['placeholder="ค้นหาบทเรียน สูตร บทความ เช่น ลาปลาซ, PID, ratio test"', 'placeholder="Search lessons, formulas, articles e.g. Laplace, PID, ratio test"'],
+  ['placeholder="ค้นหาบทเรียน สูตร บทความ เช่น ลาปลาซ, PID, ratio test"', 'placeholder="Search lessons, formulas and articles, e.g., Laplace"'],
   ['aria-label="คำค้นหา"', 'aria-label="Search terms"'],
   ['aria-label="ปิดการค้นหา"', 'aria-label="Close search"'],
   ['aria-label="ผลการค้นหา"', 'aria-label="Search results"'],
@@ -1087,7 +1091,7 @@ const ui = (t) => UI[langOf(t)];
 const tnum = (t) => t.num || TOPICS.filter((x) => !x.lang).indexOf(t) + 1; // the Thai chapter number; not shown on English pages (chNo)
 // number of a sub-page: "21.3" in Thai; "3" in English, where a course stands on its own and "21.3" would point at nothing
 const chNo = (t, s) => (langOf(t) === "en" ? `${subNo(t, s)}` : `${tnum(t)}.${subNo(t, s)}`);
-const enDate = (iso) => new Date(iso + "T00:00:00+07:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" });
+const enDate = (iso) => new Date(iso + "T00:00:00+07:00").toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" });
 // the counterpart topic in the other language (or null)
 const twin = (t) => (t ? TOPICS.find((x) => x.slug === (t.lang ? t.thSlug : t.enSlug)) || null : null);
 const esc = (s) =>
@@ -1250,15 +1254,15 @@ function trackMap() {
 // hub lists its own pages (and every page is linked from its hub, checked 2026-12-18). A new topic shows up by itself.
 // The current chapter is marked at build time and its track opens in the ☰ drawer. English pages get navLearnEn() (below).
 const TOPIC_SHORT_EN = {
-  precalculus: "Precalculus", functions: "Functions", trigonometry: "Trigonometry", limits: "Limits & continuity",
-  "differential-calculus": "Derivatives", "integral-calculus": "Integrals", "sequences-and-series": "Sequences & series",
+  precalculus: "Precalculus", functions: "Functions", trigonometry: "Trigonometry", limits: "Limits and continuity",
+  "differential-calculus": "Derivatives", "integral-calculus": "Integrals", "sequences-and-series": "Sequences and series",
   "vector-algebra": "Vectors", "linear-algebra": "Linear algebra", "multivariable-calculus": "Multivariable calculus", electromagnetics: "Electromagnetics",
   "differential-equations": "Differential equations", "laplace-transform": "Laplace transform", "fourier-series": "Fourier series",
   "dc-circuits": "DC circuits", "first-order-system": "First-order systems", "second-order-system": "Second-order systems",
-  signals: "Signals & systems", "function-generator": "Function generator · scope", "control-systems": "Control systems",
-  "power-electronics": "Power electronics", "power-systems": "Power systems · protection", "power-factor": "Power factor",
+  signals: "Signals and systems", "function-generator": "Function generator and scope", "control-systems": "Control systems",
+  "power-electronics": "Power electronics", "power-systems": "Power systems and protection", "power-factor": "Power factor",
   "ac-induction-motor": "Induction motors", "motor-control": "AC motor control", plc: "PLC automation",
-  "sensors-transducers": "Sensors · transducers", "solar-pv": "Solar PV", "ev-charging": "Home EV charging",
+  "sensors-transducers": "Sensors and transducers", "solar-pv": "Solar PV", "ev-charging": "Home EV charging",
 };
 {
   const noShort = LEARN_TRACKS.flatMap((k) => k.slugs).filter((s) => !TOPIC_SHORT_EN[s]);
@@ -1271,7 +1275,7 @@ const NAV_QUICK = {
     ["/learn/trigonometry/", "สูตรตรีโกณมิติ"], ["/learn/precalculus/trig-table/", "ตารางตรีโกณ 0°–360°"],
     ["/learn/laplace-transform/#table", "ตารางลาปลาซ"], ["/learn/precalculus/statistical-tables/", "ตาราง z t χ² F"]] },
   en: { label: "Tables and formulas", links: [
-    ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z t χ² F tables"],
+    ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z, t, χ² and F tables"],
     ["/en/blog/laplace-transform-table/", "Laplace transform table"], ["/learn/en/precalculus/#formulas", "Precalculus formulas"]] },
 };
 // the Thai chapter a route belongs to (Thai pages, /learn/en/<topic>/… English editions, /en/learn/<topic>/… English twins)
@@ -1375,8 +1379,7 @@ function seriesCards(t) {
     const inner = `
     <span class="tc-top"><span class="tc-sym" aria-hidden="true">${esc(s.sym)}</span><span class="tc-num">${n}</span></span>
     <b>${esc(s.title)}</b>
-    <span class="tc-en">${esc(s.en)}</span>
-    <span class="tc-sum">${esc(s.summary)}</span>`;
+${langOf(t) === "en" ? "" : `    <span class="tc-en">${esc(s.en)}</span>\n`}    <span class="tc-sum">${esc(s.summary)}</span>`;
     return lv.has(s)
       ? `
   <a class="la-card" href="${seriesUrl(t, s)}">${inner}
@@ -1792,10 +1795,10 @@ const BLOG_CATS = [
       keywords: ["บทความลำดับและอนุกรม", "ทดสอบการลู่เข้า", "อนุกรมเรขาคณิต", "อนุกรมเทย์เลอร์", "อนุกรมโลรองต์", "รัศมีการลู่เข้า", "อุปนัยเชิงคณิตศาสตร์", "sequences and series"],
     },
     en: {
-      name: "Sequences & Series", h1: "Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series",
-      title: "Sequences & Series Articles: Convergence Tests, Taylor, Laurent | Ajarn Mod",
-      desc: "Articles on sequences and series: a convergence-test flowchart, the geometric series formula, radius of convergence, Taylor and Laurent series and mathematical induction, with checked examples.",
-      lede: "Short articles that answer one question about sequences and series at a time, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering. Each has worked numbers and links to the full lessons.",
+      name: "Sequences and series", h1: "Articles on Sequences and Series",
+      title: "Sequences and Series Articles: Convergence, Taylor, Laurent | Mod's Engineering Math",
+      desc: "Short articles on sequences and series: how to choose a convergence test, the geometric series formula, radius of convergence, Taylor and Laurent series.",
+      lede: "Each article answers one question about sequences and series, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering, with worked numbers and a link to the lesson.",
       keywords: ["sequences and series articles", "convergence tests", "geometric series formula", "Taylor series", "Laurent series", "radius of convergence", "mathematical induction"],
     },
     learn: [
@@ -1819,11 +1822,11 @@ const BLOG_CATS = [
       keywords: ["บทความเมทริกซ์", "เวกเตอร์", "ดีเทอร์มิแนนต์", "เมทริกซ์ผกผัน", "แรงก์ของเมทริกซ์", "กฎของคราเมอร์", "dot product cross product", "พีชคณิตเชิงเส้น"],
     },
     en: {
-      name: "Vectors & Linear Algebra", h1: "Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods",
-      title: "Vectors & Linear Algebra Articles: Determinant, Inverse, Rank, Cramer | Ajarn Mod",
-      desc: "Articles on vectors and linear algebra: dot and cross products, determinants, the inverse matrix, rank, Cramer's rule and Jacobi vs Gauss–Seidel, each with step-by-step worked examples.",
-      lede: "Vectors and matrices are the common language of circuits, forces and control systems. The articles in this category answer the questions people search for most: how to find a determinant and an inverse, what rank tells you, and which method to use for a large linear system.",
-      keywords: ["linear algebra articles", "vectors", "determinant", "inverse matrix", "matrix rank", "Cramer's rule", "dot product cross product", "Jacobi vs Gauss-Seidel"],
+      name: "Vectors and linear algebra", h1: "Articles on Vectors and Linear Algebra",
+      title: "Linear Algebra Articles: Determinants, Inverses, Rank | Mod's Engineering Math",
+      desc: "Short articles on vectors and matrices: determinants, inverses, rank, Cramer's rule, the dot and cross products, and numerical methods for linear systems.",
+      lede: "Vectors and matrices are the common language of circuits, forces and control systems. These articles explain how to find a determinant and an inverse, what the rank tells you, and which method to use for a large linear system.",
+      keywords: ["linear algebra articles", "vectors", "determinant", "inverse matrix", "matrix rank", "Cramer's rule", "dot product cross product", "Jacobi vs. Gauss-Seidel"],
     },
     learn: [
       { href: "/learn/linear-algebra/", th: "พีชคณิตเชิงเส้น 12 หน้า" },
@@ -1846,10 +1849,10 @@ const BLOG_CATS = [
       keywords: ["บทความการแปลงลาปลาซ", "Laplace transform คืออะไร", "ตารางลาปลาซ", "Inverse Laplace", "เศษส่วนย่อย", "partial fractions"],
     },
     en: {
-      name: "Laplace Transform", h1: "Laplace Transform Articles: Meaning, Table and Inverse Laplace",
-      title: "Laplace Transform Articles: What It Is, Table, Inverse Laplace | Ajarn Mod",
-      desc: "Articles on the Laplace transform: what it is and why circuits and control use it, a table of the most used pairs, and the inverse Laplace transform by partial fractions, step by step.",
-      lede: "The Laplace transform turns the differential equations of circuits and control systems into algebra. This category starts with what the transform means and the table of pairs, and goes on to inverting it with partial fractions.",
+      name: "Laplace transform", h1: "Articles on the Laplace Transform",
+      title: "Laplace Transform Articles: Definition, Table, Inverse | Mod's Engineering Math",
+      desc: "What the Laplace transform is and why circuits and control use it, a table of common pairs, and the inverse transform by partial fractions, step by step.",
+      lede: "The Laplace transform turns the differential equations of circuits and control systems into algebra. Start with what it means and the table of common pairs, then learn to invert it with partial fractions.",
       keywords: ["Laplace transform articles", "what is the Laplace transform", "Laplace transform table", "inverse Laplace transform", "partial fractions"],
     },
     learn: [
@@ -1874,10 +1877,10 @@ const BLOG_CATS = [
       keywords: ["บทความระบบควบคุม", "PID คืออะไร", "จูน PID", "PID tuning", "Ziegler-Nichols", "anti-windup"],
     },
     en: {
-      name: "Control Systems & PID", h1: "Control Systems & PID Articles: How PID Works and How to Tune It",
-      title: "Control Systems & PID Articles: What Is PID, PID Tuning Guide | Ajarn Mod",
-      desc: "Articles on control systems: what a PID controller is and how it works, and a complete PID tuning guide from the step test and Ziegler–Nichols to anti-windup, with checked simulations.",
-      lede: "A PID controller sits inside almost every machine. This category explains what the P, I and D terms do and teaches real tuning step by step on a checked plant model.",
+      name: "Control systems and PID", h1: "Articles on Control Systems and PID",
+      title: "Control Systems Articles: PID Controllers and Tuning | Mod's Engineering Math",
+      desc: "How a PID controller works and how to tune it: step tests, Ziegler–Nichols, SIMC, anti-windup and the effect of Kp, Ki and Kd, with checked simulations.",
+      lede: "There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.",
       keywords: ["control systems articles", "what is a PID controller", "PID tuning guide", "Ziegler-Nichols", "anti-windup"],
     },
     learn: [
@@ -1901,10 +1904,10 @@ const BLOG_CATS = [
       keywords: ["บทความไฟฟ้ากำลัง", "Power Factor คืออะไร", "คำนวณคาปาซิเตอร์", "มอเตอร์ 3 เฟส", "ต่อเดลต้า", "สตาร์-เดลต้า", "ตั้งไทเมอร์สตาร์เดลต้า"],
     },
     en: {
-      name: "Power Systems & Motors", h1: "Power Systems & Motors Articles: Power Factor, Delta Connection and Star–Delta",
-      title: "Power & Motors Articles: Power Factor, Capacitor Sizing, Star–Delta | Ajarn Mod",
-      desc: "Articles on power systems and motors: what power factor is, sizing a correction capacitor, connecting a three-phase motor in delta, and setting a star–delta timer, with real 400 V 50 Hz numbers.",
-      lede: "Electrical work in factories and buildings, from power factor and the penalty on the bill to choosing a capacitor and connecting and starting three-phase motors. Every article uses the numbers of a 230/400 V 50 Hz system.",
+      name: "Power systems and motors", h1: "Articles on Power Systems and Motors",
+      title: "Power and Motor Articles: Power Factor, Star–Delta, EVs | Mod's Engineering Math",
+      desc: "Power factor, capacitor sizing, three-phase motor terminals, delta connections, star–delta timers and EV batteries, with worked numbers for 400 V systems.",
+      lede: "Electrical work in factories and buildings: power factor and the penalty on the bill, choosing a capacitor, connecting and starting three-phase motors, and looking after an EV battery. The numbers are for a 230/400 V, 50 Hz supply.",
       keywords: ["power systems articles", "what is power factor", "power factor correction capacitor", "three-phase motor", "delta connection", "star-delta starter", "star-delta timer"],
     },
     learn: [
@@ -1928,10 +1931,10 @@ const BLOG_CATS = [
       keywords: ["บทความเขียนโปรแกรม", "เริ่มเรียนเขียนโปรแกรม", "Python", "เขียนโปรแกรมยุค AI", "ใช้ AI เขียนโค้ด", "programming for engineers"],
     },
     en: {
-      name: "Programming & AI", h1: "Programming & AI Articles for Engineering Students and Engineers",
-      title: "Programming & AI Articles: Learning Python in the AI Era | Ajarn Mod",
-      desc: "Articles on programming for engineering students and engineers in the AI era: start with Python, master the core concepts, give AI clear instructions and verify its code with engineering knowledge.",
-      lede: "Now that AI can write code in any language, the skills that still matter are thinking in steps, reading code and checking results against engineering knowledge. This category starts with Python and connects it to circuits, numerical computing and PLCs.",
+      name: "Programming and AI", h1: "Articles on Programming and AI for Engineers",
+      title: "Programming and AI Articles for Engineers | Mod's Engineering Math",
+      desc: "Programming for engineering students in the AI era: why to start with Python, the core concepts to learn, and how to check the code that AI writes for you.",
+      lede: "AI can write code in any language, but thinking in steps, reading code and checking the result against engineering knowledge still matter. Start with Python and connect it to circuits, numerical computing and PLCs.",
       keywords: ["programming articles", "learn programming", "Python for engineers", "programming in the AI era", "AI coding", "verify AI code"],
     },
     learn: [
@@ -1979,10 +1982,10 @@ const catRel = (c, lang) => `${lang === "en" ? "en/" : ""}blog/category/${c.key}
 function blogCatPage(c, lang) {
   const L = c[lang], B = BLOG_UI[lang], en = lang === "en", list = catPosts(c, lang), other = en ? "th" : "en";
   const meta = {
-    title: L.title, h1: L.h1, description: L.desc, ogTitle: `${L.name} — ${en ? "Articles" : "บทความ"} | ${en ? "Ajarn Mod" : "อาจารย์มด"}`,
+    title: L.title, h1: L.h1, description: L.desc, ogTitle: en ? L.title.split(" | ")[0] : `${L.name} — บทความ | อาจารย์มด`,
     keywords: L.keywords, nav: "blog", blogCat: c.key, updated: list.map((p) => p.updated || p.published).sort().pop(),
     ...(en ? { lang: "en" } : {}), ...(catPosts(c, other).length ? { alt: catRoute(c, other) } : {}),
-    og: { title: L.name, sub: L.keywords.slice(1, 5).join(" · "), eyebrow: B.catKind, sym: c.sym },
+    og: { title: en ? L.h1 : L.name, sub: en ? L.desc : L.keywords.slice(1, 5).join(" · "), eyebrow: B.catKind, sym: c.sym },
   };
   return `<!--meta\n${JSON.stringify(meta, null, 2)}\n-->
 <header class="page-head">
@@ -2474,7 +2477,7 @@ for (const src of pageSources) {
 // English lessons grouped by reading track (LEARN_TRACKS): whole courses (topics with an English edition) and single lessons
 // (src/pages/en/learn/<topic>/<page>.html, meta "short" = menu label, "blurb" = one line for the home page). The English menu,
 // footer, home page and "more lessons" boxes are all built from this list, so a new translation shows up everywhere by itself.
-const TRACK_LEVEL_EN = { foundations: "High school – year 1", "engineering-math": "Year 1 – 2", "circuits-systems": "Year 2 – 3", "power-applications": "Year 3 – on the job" };
+const TRACK_LEVEL_EN = { foundations: "High school to year 1", "engineering-math": "Years 1–2", "circuits-systems": "Years 2–3", "power-applications": "Year 3 to professional" };
 const EN_LESSONS = LEARN_TRACKS.map((k) => ({
   key: k.key, name: k.en, level: TRACK_LEVEL_EN[k.key],
   items: k.slugs.flatMap((s) => {
@@ -2555,14 +2558,14 @@ function footerEn() {
   <div class="wrap footer-grid">
     <div class="foot-brand">
       <a class="brand" href="/en/">${mark}<span>Mod's Engineering Math</span></a>
-      <p>Engineering mathematics you truly understand, not formulas you memorise.</p>
+      <p>Engineering mathematics you truly understand, not formulas you memorize.</p>
       <nav class="foot-follow" aria-label="Follow">
         <b class="mono">Follow</b>
         <a href="https://www.youtube.com/@modsengineeringmath" target="_blank" rel="noopener">YouTube ↗</a>
         <a href="https://www.facebook.com/modsengineeringmath" target="_blank" rel="noopener">Facebook ↗</a>
       </nav>
     </div>
-    <nav class="foot-links" aria-label="Site links">${col("Site", [["/en/", "Home"], ["/learn/en/", "Lessons"], ["/en/tools/", "Calculators"], ["/en/blog/", "Articles"], ["/en/history/", "History"], ["/en/about/", "About Ajarn Mod"], ["/en/privacy/", "Privacy"]])}
+    <nav class="foot-links" aria-label="Site links">${col("Site", [["/en/", "Home"], ["/learn/en/", "Lessons"], ["/en/tools/", "Calculators"], ["/en/blog/", "Articles"], ["/en/history/", "History"], ["/en/about/", "About"], ["/en/about/#contact", "Contact"], ["/en/privacy/", "Privacy"]])}
       </div>${col("Lessons", [...[...enLessonItems].sort((a, b) => !!b.pages - !!a.pages).map((x) => [x.route, x.label]), ["/learn/en/precalculus/trig-table/", "Trig table 0°–360°"], ["/learn/en/precalculus/statistical-tables/", "z, t, χ² and F tables"]])}
       </div>${col("Calculators", EN_TOOLS.map(([s, t]) => [`/en/tools/${s}/`, t]))}
       </div>${col("Articles", liveCats("en").map((c) => [catRoute(c, "en"), c.en.name]))}
@@ -2618,6 +2621,19 @@ function linksEn(html, route) {
     }
     return `<a${attrs.replace(`href="${href}"`, `href="${to}"`).replace(/\shreflang="th"/, "")}>${inner.replace(THAI_NOTE, "")}</a>`;
   });
+}
+// English typography (2026-12-29): sources are typed with a straight apostrophe, readers see ’ (Cramer’s rule, don’t). Formulas, code,
+// drawings, attributes and primes (f'(x), y'') stay as typed. The search treats both the same (norm() in assets/site.js).
+// A number and its unit stay on one line (400 V, 50 Hz), as style guides ask: the space between them does not break.
+const apostrophe = (text) => text.replace(/(?<=[\p{L}\p{N}])'(?=\p{L})|^'(?=s\b)|(?<=\p{L}s)'(?=[\s,.;:!?)]|$)/gu, "’")
+  .replace(/(?<=\d) (?=(?:[mk]?V|[mkµμ]?A|[kM]?W|k?VA|k?var|[kM]?Hz|[kM]?Ω|[mµμ]?H|[µμnp]F|kWh|N·m|kN|MPa|rpm|hp|°C|°F|mm|cm|km|kg|ms|dB)(?![\p{L}\p{N}]))/gu, "\u00a0");
+function curly(html) {
+  let out = "", at = 0;
+  for (const m of html.matchAll(/<!--[\s\S]*?-->|<(script|style|code|pre|textarea|svg|math)\b[\s\S]*?<\/\1>|<\/?[a-z](?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
+    out += apostrophe(html.slice(at, m.index)) + m[0];
+    at = m.index + m[0].length;
+  }
+  return out + apostrophe(html.slice(at));
 }
 // "Home" in the breadcrumbs (JSON-LD) of an English page is the English home page
 const crumbsEn = (graph) => graph.map((n) => n?.["@type"] !== "BreadcrumbList" ? n
@@ -2706,7 +2722,8 @@ for (const { rel, raw } of pageSources) {
       key,
       title,
       sub: line,
-      eyebrow: og.eyebrow || (sub ? `${U.chapter} ${chNo(topic, sub)} · ${sub.en === title ? topic.en.split(":")[0] : sub.en}` : topic ? (lang === "en" ? topic.en : `${U.chapter} ${tnum(topic)} · ${topic.en}`) : "Mod's Engineering Mathematics"),
+      eyebrow: og.eyebrow || (sub && lang === "en" ? `${TOPIC_SHORT_EN[topic.thSlug]} · ${U.chapter} ${chNo(topic, sub)}` // the same line as on the page
+        : sub ? `${U.chapter} ${chNo(topic, sub)} · ${sub.en === title ? topic.en.split(":")[0] : sub.en}` : topic ? (lang === "en" ? topic.en : `${U.chapter} ${tnum(topic)} · ${topic.en}`) : lang === "en" ? "Mod's Engineering Math" : "Mod's Engineering Mathematics"),
       sym: og.sym || (sub ? sub.sym : topic ? topic.sym : "∿"),
     });
   }
@@ -2770,7 +2787,7 @@ for (const { rel, raw } of pageSources) {
   // <!--series-cards:slug--> and <!--formula-index:slug--> can be used on any page (hub, home)
   body = body.replace(/<!--series-cards:([\w/-]+)-->/g, (_, s) => seriesCards(TOPICS.find((t) => t.slug === s)));
   body = body.replace(/<!--formula-index:([\w/-]+)-->/g, (_, s) => formulaIndex(TOPICS.find((t) => t.slug === s)));
-  body = body.replace(/<!--(formula|example)-count:([\w-]+)-->/g, (_, kind, s) => String(seriesCount(TOPICS.find((t) => t.slug === s), kind)));
+  body = body.replace(/<!--(formula|example)-count:([\w/-]+)-->/g, (_, kind, s) => String(seriesCount(TOPICS.find((t) => t.slug === s), kind)));
   // <!--chapter:slug--> = the topic's chapter number (its place in TOPICS, the same number as on the topic cards);
   // <!--page-count:slug--> = how many of its sub-pages are live. Use these instead of typing numbers, so they never drift.
   const thTopics = TOPICS.filter((t) => !t.lang); // chapter numbers (the cards are in reading order, see LEARN_TRACKS)
@@ -2800,7 +2817,7 @@ for (const { rel, raw } of pageSources) {
         : "";
       const guide = MD_GUIDES.find((g) => g.page === route);
       const md =
-        `---\ntitle: "${(meta.h1 || meta.title).replace(/"/g, "'")}"\nurl: ${url}\nsite: "Mod's Engineering Mathematics (${lang === "en" ? "Ajarn Mod" : "อาจารย์มด"})"\nlanguage: ${lang}\n${meta.updated ? `updated: ${meta.updated}\n` : ""}---\n\n` +
+        `---\ntitle: "${(meta.h1 || meta.title).replace(/"/g, "'")}"\nurl: ${url}\nsite: "${lang === "en" ? "Mod's Engineering Math" : "Mod's Engineering Mathematics (อาจารย์มด)"}"\nlanguage: ${lang}\n${meta.updated ? `updated: ${meta.updated}\n` : ""}---\n\n` +
         `> ${meta.description}\n\n` +
         (lang === "en" ? `Markdown copy of ${url} for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.`
           : `ฉบับ Markdown ของ ${url} สำหรับผู้ช่วย AI และเครื่องมือค้นหา สูตรเขียนเป็น LaTeX ($…$ และ $$…$$) แล็บโต้ตอบและรูปมีเฉพาะในหน้าเว็บ`) +
@@ -2956,8 +2973,10 @@ for (const { rel, raw } of pageSources) {
     keywords: meta.keywords?.length ? `<meta name="keywords" content="${esc(meta.keywords.join(", "))}">\n` : "",
     // pages that have a twin in the other language advertise it to Open Graph consumers
     ogLocaleAlt: twRoute ? `<meta property="og:locale:alternate" content="${lang === "th" ? UI.en.locale : UI.th.locale}">\n` : "",
+    // x-default, the page for a reader whose browser asks for neither Thai nor English: the English one of each pair (2026-12-29). The home
+    // page stays "/", because it sends visitors from abroad to /en/ by itself (functions/index.js), the case x-default is made for.
     hreflang: twRoute
-      ? [[lang, url], [lang === "th" ? "en" : "th", SITE + twRoute], ["x-default", lang === "th" ? url : SITE + twRoute]].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join("\n")
+      ? [[lang, url], [lang === "th" ? "en" : "th", SITE + twRoute], ["x-default", route === "/" || route === "/en/" ? SITE + "/" : lang === "en" ? url : SITE + twRoute]].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join("\n")
       : `<link rel="alternate" hreflang="${lang}" href="${url}">\n<link rel="alternate" hreflang="x-default" href="${url}">`,
   };
   let out = layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : `{{${k}}}`));
@@ -2973,6 +2992,8 @@ for (const { rel, raw } of pageSources) {
     // Thai text left on an English page (the TH/EN switch, <code> samples and the baht sign are fine). A warning, not an error: a typo
     // made on github.com must not stop the site from building. scripts/test-en.mjs fails on the same check.
     for (const t of new Set(thaiText(out))) enThai.set(t, [...(enThai.get(t) || []), route]);
+    const at = out.indexOf("<body");
+    out = out.slice(0, at) + curly(out.slice(at));
   }
   // current section in the menu: "nav" in the page's meta, otherwise the section it is in; "page" only on the section's own page
   const navKey = meta.nav || route.match(/^\/(?:en\/)?(blog|solutions|videos|tools|history)\//)?.[1];
@@ -3036,27 +3057,27 @@ const LABS = [
   ["Vector Studio 2D/3D (rotatable)", "vector-algebra/vector-lab", "free browser-based 3D vector tool in Thai: up to 8 vectors, drag to orbit, xy/xz/yz views, perspective, resultant and head-to-tail polygon, component box, direction angles α β γ and direction cosines, projection, dot/cross products, triple product, rotated frame with Z-Y-X Euler angles, pairwise angle table, shareable link (#studio=…), export to GeoGebra commands, MATLAB/Octave quiver3, Python NumPy/Matplotlib and CSV; plus a step-by-step two-vector calculator"],
   ["Vector formula index (forces, fields & phasors)", "vector-algebra#formulas", "every vector formula with a citable ID: F foundations, V operations, P components/projection, K direction cosines, D dot, C cross, R resultant forces (laws of sines/cosines, oblique resolution, Lami), S force systems (moments, couples, equivalent systems, distributed loads, equilibrium), T rotation of axes (rotation matrices, Euler angles, Rodrigues, Clarke/Park), A robot arms (FK/IK, Jacobian, τ = JᵀF), E engineering applications, M electromagnetic fields (Coulomb, superposition, potential, flux, Lorentz force, F = IL×B, parallel conductors, τ = m×B), W sinusoids (phase, lead/lag, RMS), H phasors, Z AC circuits (impedance, complex power, PF correction, resonance, RC filter, three-phase)"],
   ["Virtual mechanics lab (Physics 1)", "vector-algebra/mechanics-lab", "force table with equilibrant and percent error, force triangle with laws of sines and cosines (including the obtuse-angle arcsin trap) and oblique resolution, two-cable equilibrium with Lami's theorem, inclined plane with rotated axes and static/kinetic friction, beam force system (equivalent force-couple, single resultant, support reactions), two-link robot arm with FK/IK (drag the target), Jacobian, tip velocity and joint torques; worksheets with data tables"],
-  ["Virtual electric & magnetic field lab (Physics 2)", "vector-algebra/field-lab", "draggable point charges with field vectors, RK4 field lines, equipotentials and potential map, superposition breakdown at a probe point, Coulomb force on a selected charge, zero-field point, parallel plates; long straight wires with B = μ0I/(2πr), field lines as A_z contours and force per metre between wires; charged particle in uniform E and B (circle, velocity selector, cycloid, E×B drift) with a Boris integrator; 3D superposition scene"],
+  ["Virtual electric & magnetic field lab (Physics 2)", "vector-algebra/field-lab", "draggable point charges with field vectors, RK4 field lines, equipotentials and potential map, superposition breakdown at a probe point, Coulomb force on a selected charge, zero-field point, parallel plates; long straight wires with B = μ0I/(2πr), field lines as A_z contours and force per meter between wires; charged particle in uniform E and B (circle, velocity selector, cycloid, E×B drift) with a Boris integrator; 3D superposition scene"],
   ["Virtual AC circuit lab (phasors)", "vector-algebra/ac-lab", "rotating phasor with sine/cosine projections and lead/lag, adding sinusoids as vectors (law of cosines) and why different frequencies cannot be added as phasors, series/parallel RLC and RL∥C power-factor correction with phasor diagram (KVL/KCL polygons), waveforms, power triangle, frequency sweep and resonance, complex-number calculator"],
   ["World-class tools for vectors, fields and AC circuits", "vector-algebra/vector-tools", "click-to-load PhET simulations (Vector Addition, Charges and Fields, Faraday's Electromagnetic Lab, Circuit Construction Kit: AC, Trig Tour), Falstad Circuit Simulator, GeoGebra 3D command table, MATLAB/Octave and Python starter code matching the lessons, and a tool-selection table"],
   ["Linear algebra formula index", "linear-algebra#formulas", "every matrix, determinant, linear-system, rank, inverse, Cramer, numerical-method and eigenvalue formula with a citable ID (M1…, D1…, L1…, R1…, I1…, C1…, N1…, E1…, A1…) in one searchable list"],
-  ["Matrix lab: matrix calculator with steps", "linear-algebra/matrix-lab", "matrix product visualiser (row × column), determinant by cofactor expansion, inverse by Gauss–Jordan, Cramer's rule and eigenvalues with every step shown; shareable #calc= links"],
+  ["Matrix lab: matrix calculator with steps", "linear-algebra/matrix-lab", "matrix product visualizer (row × column), determinant by cofactor expansion, inverse by Gauss–Jordan, Cramer's rule and eigenvalues with every step shown; shareable #calc= links"],
   ["Linear algebra engineering applications labs", "linear-algebra/engineering-applications", "nodal and mesh analysis as Ax = b, truss analysis by the method of joints (assembled matrix + Gaussian elimination), 2/3-DOF vibration modes from the eigenvalue problem with animation, balancing reactions, coordinate rotation"],
   ["2×2 transformation & eigenvector lab", "linear-algebra/eigenvalues", "drag a 2×2 matrix's columns: grid and unit circle transform, determinant as signed area, eigen-directions and Av vs v shown live"],
   ["Rank explorer & three-planes 3D lab", "linear-algebra/rank", "type any matrix (up to 6×7, fractions allowed): exact row reduction to REF/RREF with pivots highlighted, rank, nullity, bases of the column and null spaces, Rouché–Capelli test for [A | b] with the parametric solution; rank and det(k) as a parameter k moves; three planes in 3-D (unique point, line, prism, parallel) with draggable rotation"],
-  ["Numerical linear systems simulators", "linear-algebra/numerical-methods", "round-off and partial pivoting at 2–10 significant digits, LU / PA = LU / Cholesky factoriser with forward and back substitution, Jacobi vs Gauss–Seidel vs SOR with convergence plot, spectral radius, 2×2 geometric path and optimal-ω scan, condition-number lab with exact Hilbert-matrix κ, and a heat-plate (Laplace equation) relaxation simulator"],
+  ["Numerical linear systems simulators", "linear-algebra/numerical-methods", "round-off and partial pivoting at 2–10 significant digits, LU / PA = LU / Cholesky factorizer with forward and back substitution, Jacobi vs Gauss–Seidel vs SOR with convergence plot, spectral radius, 2×2 geometric path and optimal-ω scan, condition-number lab with exact Hilbert-matrix κ, and a heat-plate (Laplace equation) relaxation simulator"],
   ["Matrix & determinant exam practice + random drill", "linear-algebra/exam-practice", "45 solved problems in three levels (university entrance / A-Level, undergraduate linear algebra, numerical methods and engineering) plus a random problem generator for determinants, determinant properties, Cramer's rule, rank, parameter k, inverse entries, one Jacobi/Gauss–Seidel step and condition number, with answer checking"],
-  ["Integral calculus formulas & worked solutions", "integral-calculus", "every basic and standard integral with international names (power rule, linearity, u-substitution, integration by parts, partial fractions, FTC, definite-integral properties); step-by-step lecture-style solutions with highlighted formulas, red cancellations and polynomial long division; Riemann-sum visualiser"],
+  ["Integral calculus formulas & worked solutions", "integral-calculus", "every basic and standard integral with international names (power rule, linearity, u-substitution, integration by parts, partial fractions, FTC, definite-integral properties); step-by-step lecture-style solutions with highlighted formulas, red cancellations and polynomial long division; Riemann-sum visualizer"],
   ["Integral calculus engineering applications & beam lab", "integral-calculus/engineering-applications", "RMS/average of waveforms, capacitor charge and energy, work of a spring and pumping, centroid and second moment of area, hydrostatic force on a dam, beam lab (simply supported or cantilever, length slider) integrating w → V → M → θ → y"],
-  ["Functions lab", "functions", "type f(x) and g(x): shift, stretch, reflect, compose f∘g, inverse by reflection in y = x; library of basic graphs and the unit step u(t)"],
+  ["Functions lab", "functions", "type f(x) and g(x): shift, stretch, reflect, compose f∘g, inverse by reflection across y = x; library of basic graphs and the unit step u(t)"],
   ["Limits lab (epsilon–delta)", "limits", "draggable ε–δ band around any typed function with a numeric approach table; 0/0 techniques, limits at infinity, continuity and L'Hôpital"],
-  ["Sequences & series lab (12 tools)", "sequences-and-series/series-lab", "free browser-based lab in Thai, works on phones: sequence explorer with ε–N band and cobweb, partial sums Sₙ of any typed series, full-reasoning convergence tester for 14 standard series, integral-test rectangles, alternating-series error bound and Riemann rearrangement to any target, 40-series test-choice game, power-series interval on the real line plus convergence disc and complex singularities, Taylor polynomial vs f(x) with Lagrange bound, how-many-terms calculator, Laurent series by annulus with draggable z, principal part, residue and Z-transform ROC view, unlimited auto-checked drill (9 problem types), engineering approximations (pendulum period, MCU sine in C with Horner, diode small-signal)"],
+  ["Sequences & series lab (12 tools)", "sequences-and-series/series-lab", "free browser-based lab in Thai, works on phones: sequence explorer with ε–N band and cobweb, partial sums Sₙ of any typed series, full-reasoning convergence tester for 14 standard series, integral-test rectangles, alternating-series error bound and Riemann rearrangement to any target, 40-series test-choice game, power-series interval on the real line plus convergence disk and complex singularities, Taylor polynomial vs f(x) with Lagrange bound, how-many-terms calculator, Laurent series by annulus with draggable z, principal part, residue and Z-transform ROC view, unlimited auto-checked drill (9 problem types), engineering approximations (pendulum period, MCU sine in C with Horner, diode small-signal)"],
   ["Sequences & series formula index", "sequences-and-series#formulas", "148 formulas with citable IDs: Q sequences (ε–N, recurrences, Binet, monotone convergence, Cauchy), S infinite series (geometric, telescoping, p-series), T convergence tests (integral, comparison, ratio, root, condensation, Raabe), A alternating series (Leibniz bound, rearrangement, Dirichlet/Abel, Cauchy product), P power series (radius, Cauchy–Hadamard, term-by-term calculus, singularities), Y Taylor/Maclaurin (standard table, Lagrange remainder, Euler), L Laurent (annulus, singularities, residues, Z-transform ROC), E engineering applications, C calculators (arithmetic/geometric, Faulhaber power sums, telescoping, arithmetico-geometric, Newton forward differences, characteristic equation, repeated/complex roots, particular solutions, generating functions, Euler–Maclaurin, harmonic numbers, repeating decimals, annuities), N strong induction (principle, equivalence with well-ordering, number of base cases, Frobenius number, fundamental theorem of arithmetic, Fibonacci bounds and Binet, geometric bounds aₙ ≤ Crⁿ, divide-and-conquer bounds, take-away games)"],
   ["Sequence & series calculators with step-by-step solutions (6 tools)", "sequences-and-series/calculators", "free browser-based calculators in Thai with exact arithmetic (BigInt fractions and surds in Q(√D)), worked steps and a practice mode that generates and checks problems: arithmetic/geometric solver from any 3 of a₁, d or r, n, aₙ, Sₙ, S∞ (or two given terms, with both signs of r), Σ calculator with closed forms (Faulhaber power sums, polynomial × rᵏ by discrete anti-difference, telescoping via partial fractions, infinite sums), formula finder from terms (difference table and Newton's formula, geometric, hypergeometric ratio, Berlekamp–Massey recurrences), linear recurrence solver up to order 3 with forcing P(n)sⁿ (characteristic roots incl. repeated/complex/irrational, resonance, constants, verification table, generating function, auto-written strong-induction proof), Euler–Maclaurin and Cohen–Villegas–Zagier high-precision sums, repeating decimals, inserting means, deposits and loan payments; accepts ?q= links such as ?q=sum k^2, k=1..n"],
   ["Strong induction lab (11 tools)", "sequences-and-series/strong-induction", "interactive proof workbench in Thai, works on phones: which earlier cases each P(n) needs and how many base cases (try removing one), postage stamps with Frobenius number and a generated proof, factor tree for the fundamental theorem of arithmetic, chocolate-bar breaking (mn − 1), take-away game vs computer with W/L table, binary and Zeckendorf representations, all 2×n domino tilings, geometric bound aₙ ≤ Crⁿ with a slider for r, the recurrence solver that writes the proof, proof-line ordering game with a decoy line, and find-the-flaw (aⁿ = 1, Fibonacci all even, too few base cases)"],
   ["Sequences & series exam practice (60 problems)", "sequences-and-series/exam-practice", "60 worked problems in three levels (university entrance, calculus II, engineering mathematics) with hidden step-by-step solutions, an unlimited random problem generator with answer checking, and a list of common mistakes"],
-  ["Derivative labs: tangent, Newton–Raphson, optimization", "differential-calculus", "secant → tangent animation with f′ and f″ plots and critical points; Newton–Raphson iteration table; optimisation presets (box, power transfer, can, fence, beam)"],
-  ["Derivative engineering applications labs", "differential-calculus/engineering-applications", "capacitor/inductor i = C dv/dt and v = L di/dt, maximum power transfer, slider-crank velocity and acceleration, beam deflection maximum, related rates and linearisation in electrical, mechanical and civil engineering"],
+  ["Derivative labs: tangent, Newton–Raphson, optimization", "differential-calculus", "secant → tangent animation with f′ and f″ plots and critical points; Newton–Raphson iteration table; optimization presets (box, power transfer, can, fence, beam)"],
+  ["Derivative engineering applications labs", "differential-calculus/engineering-applications", "capacitor/inductor i = C dv/dt and v = L di/dt, maximum power transfer, slider-crank velocity and acceleration, beam deflection maximum, related rates and linearization in electrical, mechanical and civil engineering"],
   ["Trigonometry formulas & table", "trigonometry", "interactive unit circle; 91 identities with English and Thai names; sin/cos/tan table every 0.05° from 0° to 90° in degrees and radians (1,801 rows) with angle and inverse lookup"],
   ["Inverse Laplace transform calculator with steps", "laplace-transform/inverse-laplace-transform#calculator", "type any rational F(s) with optional e^(-Ts) delays: factored denominator, poles with multiplicity, partial fractions by residues (distinct, complex-conjugate and repeated poles, improper fractions), f(t) term by term and a plot; Ogata-level worked examples V1…V17"],
   ["Laplace transform table with ROC", "laplace-transform", "22 Laplace pairs each with its region of convergence, plus the Laplace formula index (L, Z, R, P, Q, V prefixes) across the six-page series"],
@@ -3080,8 +3101,8 @@ const LABS = [
   ["DC-DC converter simulator lab", "power-electronics/converter-lab", "free browser-based switching-level (cycle-by-cycle) simulator of buck, boost, inverting buck-boost and Cuk converters with Rds(on), diode Vf, inductor DCR and capacitor ESR; sources: battery with internal resistance, 220 V 50 Hz mains through transformer + bridge rectifier + bulk capacitor, or PV panel (single-diode model); loads: resistor, constant current (e-load), step load; control: open loop, digital voltage-mode PI with anti-windup and soft-start, peak current mode with slope compensation, P&O MPPT; 2-channel oscilloscope with min/max envelope, function generator injecting square/sine/triangle into Vref or duty (for Gvd measurement), efficiency/CCM-DCM readouts, L/C design and inductor turns/flux/wire calculator; 10 worksheets with one-click presets via #preset=<name>"],
   ["Buck converter waveform & duty-cycle lab (CCM/DCM)", "power-electronics/buck-ccm-analysis#lab-wave", "free browser lab: choose Vin, D or target Vo, load, L, C, fs and parasitics (Rds(on), DCR, ESR, Vf, synchronous rectifier) and see iL, vsw, vL and output ripple from a switching-level simulation overlaid on the closed-form theory, with a theory-vs-simulation table; derives D = Vo/Vin by volt-second balance, ripple, CCM/DCM boundary K > 1-D and the duty cycle required with parasitics D = (Vo + Vf + IL(rL+Rd))/(Vin + Vf - IL(Ron-Rd)); 5 worksheets"],
   ["Buck duty cycle versus load & DCM conversion ratio", "power-electronics/buck-dcm-analysis#lab-duty", "interactive plot of the duty cycle required to hold Vo as the load changes (flat in CCM, falls as sqrt(Io) in DCM) with the CCM/DCM boundary, and the family M(D,K) = 2/(1+sqrt(1+4K/D^2)); derivation with D1, D2, D3, peak current, RMS currents and ripple in DCM; no-load voltage rise; worked examples (J-1…J-4)"],
-  ["Buck state-space averaging builder", "power-electronics/buck-averaged-model#lab-ss", "enter Vin, D, R, L, C and parasitics to get the ON and OFF state matrices A1 B1 A2 B2, the averaged A and B, the DC operating point X = -A^-1 B Vg (checked against the switching simulation), the small-signal matrices Bd Bg Bx C, and the poles (omega0, zeta, Q); step-by-step derivation of state-space averaging, perturbation and linearisation"],
-  ["Averaged model vs switching simulation (small-signal test)", "power-electronics/buck-averaged-model#lab-avg", "runs the real switching converter, its cycle averages, the nonlinear averaged model and the linear small-signal model side by side for a duty step or sinusoid, with RMS and peak errors; shows when linearisation fails (large steps) and when averaging fails (switching frequency close to the LC resonance)"],
+  ["Buck state-space averaging builder", "power-electronics/buck-averaged-model#lab-ss", "enter Vin, D, R, L, C and parasitics to get the ON and OFF state matrices A1 B1 A2 B2, the averaged A and B, the DC operating point X = -A^-1 B Vg (checked against the switching simulation), the small-signal matrices Bd Bg Bx C, and the poles (omega0, zeta, Q); step-by-step derivation of state-space averaging, perturbation and linearization"],
+  ["Averaged model vs switching simulation (small-signal test)", "power-electronics/buck-averaged-model#lab-avg", "runs the real switching converter, its cycle averages, the nonlinear averaged model and the linear small-signal model side by side for a duty step or sinusoid, with RMS and peak errors; shows when linearization fails (large steps) and when averaging fails (switching frequency close to the LC resonance)"],
   ["Buck transfer function explorer & virtual network analyzer", "power-electronics/buck-transfer-functions#lab-tf", "pick any input (duty d, line vg, load current ix) and output (vo, iL, iC, ig) of a buck converter: numerator/denominator, DC gain, poles, zeros, Bode plot, step response, a table of all 12 transfer functions (Gvd, Gvg, Zout, Zin, GiLd, GiLg …), CCM and first-order DCM models, and a virtual network analyzer that injects a small sine into the switching simulation and overlays the measured gain and phase on the theory"],
   ["Buck converter design lab with programmable load", "power-electronics/buck-design-lab#lab-design", "set Vin (min/nom/max), Vo, Io, fs and ripple; choose from 6 MOSFETs, 10 diodes, 22 inductors (ferrite, powder, toroid, air; hard or soft saturation) and 10 capacitors (electrolytic, polymer, tantalum, MLCC); pass/warn/fail stress checks and loss budget; define a load program (ohms or amperes and Vin per time slot); switching-level simulation with open loop or peak current mode and cycle-by-cycle limit; per-slot table (Vo, ripple, CCM/DCM, efficiency, saturation) and a load-line capability sweep"],
   ["Power electronics formula index", "power-electronics#formulas", "every DC-DC converter formula with a citable ID (B buck, U boost, W buck-boost, K Cuk, S small-signal model, C compensator design, A analog control, Z digital control, O observers, L inductor design, V test sources) in one searchable list"],
@@ -3094,7 +3115,7 @@ const LABS = [
   ["Power systems & protection formula index", "power-systems#formulas", "every formula with a citable ID (G overview, A phasors/three-phase, U per-unit, L transformers/lines, F short circuit, S symmetrical components, P protection/CT, R overcurrent coordination, E earthing, D differential/distance)"],
   ["Power factor simulator & virtual capacitor bank", "power-factor/pf-lab", "animated v(t), i(t), p(t) with negative-power shading, rotating phasors, power triangle, PF dial and digital meters for real loads (heater, induction motor with load-dependent PF, magnetic-ballast fluorescent, SMPS/LED without PFC with harmonics, inverter AC with PFC, fridge, custom R-X) and a 6-step capacitor bank; automatic capacitor bank over a factory day with PF controller, C/k, step arrangements, switching count and Thai kvar penalty; calculators for capacitor kvar/µF, PF penalty and payback, true PF with THD, resonance and detuned banks, motor individual compensation, two-wattmeter method; presets via #preset=<name>"],
   ["Power factor formula index", "power-factor#formulas", "every power factor formula with a citable ID (B basics, W waveforms, C correction, K capacitor banks, T billing, H harmonics, M measurement)"],
-  ["Build your own signal generator", "function-generator/build", "op-amp relaxation oscillator, 555 astable, Wien-bridge oscillator, XR2206, R-2R DAC and AD9833 DDS with Arduino/ESP32 code, output stage design, DDS phase-accumulator visualiser and calculators"],
+  ["Build your own signal generator", "function-generator/build", "op-amp relaxation oscillator, 555 astable, Wien-bridge oscillator, XR2206, R-2R DAC and AD9833 DDS with Arduino/ESP32 code, output stage design, DDS phase-accumulator visualizer and calculators"],
   ["Virtual instrumentation & control lab", "sensors-transducers/instrumentation-lab", "real-time tank, VFD pump, valve and heater with LT/FT/PT/TT 4–20 mA transmitters (NAMUR NE 43), two PID loops, alarms and interlocks, live Modbus registers, eight injectable faults and four worksheets"],
   ["4–20 mA loop simulator & HART modem", "sensors-transducers/industrial-signals", "2/3/4-wire loops, loop power budget, NE 43 failure currents, open wire, short, ground loop, HART Bell 202 FSK bits and waveform"],
   ["Modbus RTU/TCP frame builder, CRC-16 & float32 tool", "sensors-transducers/modbus", "request/response frames with a virtual transmitter, exceptions, MBAP header, CRC-16 checker, IEEE 754 word orders ABCD/CDAB, RS-485 poll-time calculator"],
@@ -3158,7 +3179,7 @@ const fullParts = []; // { key, file, label, pages, text }
     });
   }
 }
-const fullHead = (what, en) => `# Mod's Engineering Mathematics — ${what}\n\n> ${en ? "Engineering mathematics lessons by Ajarn Mod" : "Thai engineering mathematics lessons by อาจารย์มด"} (Teerawut Savangboon). Source: ${SITE}/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated ${TODAY}.\n\n`;
+const fullHead = (what, en) => `# Mod's Engineering Mathematics — ${what}\n\n> ${en ? "Engineering mathematics lessons in English" : "Thai engineering mathematics lessons by อาจารย์มด"} (Teerawut Savangboon). Source: ${SITE}/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated ${TODAY}.\n\n`;
 const fullPartList = () => fullParts.map((f) => `- [${f.label}](${SITE}/${f.file}): ${f.pages.length} page${f.pages.length > 1 ? "s" : ""}`).join("\n");
 const writeLimited = (rel, text) => {
   const bytes = Buffer.byteLength(text);
@@ -3192,7 +3213,10 @@ English edition: ${SITE}/en/ (home page), ${SITE}/learn/en/ (lessons), ${SITE}/e
 When citing, please name "Mod's Engineering Mathematics (อาจารย์มด)" and link the page URL.
 
 ## Lessons (reading order)
-${[...readingList("th"), ...readingList("en")].map((t) => `- [${t.en} — ${t.title}](${SITE}/learn/${t.slug}/): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${s.en} — ${s.title}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "")).join("\n")}
+${[...readingList("th"), ...readingList("en")].map((t) => {
+  const name = (x) => (t.lang === "en" ? x.title : `${x.en} — ${x.title}`); // an English title already holds the English name
+  return `- [${name(t)}](${SITE}/learn/${t.slug}/): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${name(s)}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "");
+}).join("\n")}
 
 ## Articles (short answers to common search questions, each linking into the lessons; grouped by category)
 - [All articles](${SITE}/blog/)
@@ -3205,7 +3229,7 @@ ${llmsBlog("en")}
 ## Lessons in English (stand-alone English editions of Thai lessons, paired by hreflang; more English lessons are listed under ${SITE}/learn/en/)
 ${enLessons.sort((a, b) => a.route.localeCompare(b.route)).map((p) => `- [${p.name}](${SITE}${p.route}): ${p.description}`).join("\n")}
 
-## Worked solutions (one problem per page, full step-by-step working in Thai, math in LaTeX)
+## Worked solutions (one problem per page, full step-by-step solutions in Thai, math in LaTeX)
 - [All worked solutions](${SITE}${SOL_HUB})
 ${solutions.map((s) => `- [${solTopic(s.topic).en} ${solNo(s)}: ${s.name}](${SITE}${s.route}): ${s.description}`).join("\n")}
 
@@ -3213,7 +3237,7 @@ ${solutions.map((s) => `- [${solTopic(s.topic).en} ${solNo(s)}: ${s.name}](${SIT
 - [All videos](${SITE}${VID_HUB})
 ${allVideos.map((v) => `- [${v.name}](${SITE}${v.route}): ${v.description}`).join("\n")}
 
-## Calculators (free, in the browser; each answer is checked numerically and shown with its working; Thai and English editions at separate URLs)
+## Calculators (free, in the browser; each answer is checked numerically and shown with its steps; Thai and English editions at separate URLs)
 - [All calculators (Thai)](${SITE}/tools/) · [All calculators (English)](${SITE}/en/tools/)
 ${toolPages.sort((a, b) => a.route.replace("/en", "").localeCompare(b.route.replace("/en", "")) || a.lang.localeCompare(b.lang)).reverse().map((t) => `- [${t.name}](${SITE}${t.route}) (${t.lang}): ${t.description}`).join("\n")}
 - Calculator inputs can be linked: ${SITE}/en/tools/derivative-calculator/?f=x^3*sin(2x) · ${SITE}/en/tools/integral-calculator/?f=x*cos(x)&a=0&b=pi · ${SITE}/en/tools/laplace-transform-calculator/?f=e^(-2t)*sin(3t) · ${SITE}/en/tools/inverse-laplace-transform-calculator/?f=(s%2B3)/((s%2B1)(s%2B2)^2) · ${SITE}/en/tools/latex-equation-editor/?tex=E%3Dmc^2 · ${SITE}/en/tools/electricity-bill-calculator/?c=1.2&units=350
@@ -3361,7 +3385,7 @@ ${items
 <channel>
   <title>Mod's Engineering Mathematics — Articles</title>
   <link>${SITE}/en/</link>
-  <description>Short articles on engineering mathematics, control, power and motors by Ajarn Mod: one question at a time, with worked numbers.</description>
+  <description>Short articles on engineering mathematics, control, power and motors by Teerawut Savangboon: one question at a time, with worked numbers.</description>
   <language>en</language>
   <lastBuildDate>${rfc822(posts[0].published)}</lastBuildDate>
   <atom:link href="${SITE}/en/feed.xml" rel="self" type="application/rss+xml"/>
@@ -3379,7 +3403,7 @@ ${posts.map((p) => `  <item>
   // en/site.webmanifest — the same icons and colours as site.webmanifest, but the installed site opens the English home page
   const app = JSON.parse(fs.readFileSync(path.join(ROOT, "site.webmanifest"), "utf8"));
   fs.writeFileSync(path.join(ROOT, "en/site.webmanifest"), JSON.stringify({
-    ...app, description: "Engineering mathematics in English by Ajarn Mod: lessons, interactive labs and calculators that show their steps", lang: "en", start_url: "/en/",
+    ...app, description: "Free engineering math lessons, interactive labs and calculators that show every step", lang: "en", start_url: "/en/",
   }, null, 2) + "\n");
 }
 

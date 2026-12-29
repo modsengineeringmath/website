@@ -1,23 +1,23 @@
 ---
-title: "Algebra and analytic geometry: from al-Khwarizmi to Descartes and Galois"
+title: "Algebra and Analytic Geometry: From al-Khwarizmi to Galois"
 url: https://modsengineeringmath.com/en/history/mathematics/algebra-analytic-geometry/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of algebra from al-Khwarizmi and the origin of the words algebra and algorithm, through Cardano's cubic, Bombelli's complex numbers, Napier's logarithms, Descartes' and Fermat's analytic geometry, to Abel and Galois.
+> The history of algebra from al-Khwarizmi to Galois: Cardano's cubic, Bombelli's complex numbers, Napier's logarithms, Descartes and Fermat.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/algebra-analytic-geometry/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Algebra and analytic geometry: from al-Khwarizmi to Descartes and Galois
+# Algebra and Analytic Geometry: From al-Khwarizmi to Galois
 
-// History · History of Mathematics · 2/6
+// History of mathematics · Part 2 of 6
 
 
 Without algebra we would write formulas as whole paragraphs, as medieval mathematicians did. This page tells how the symbolic language students use without a second thought took more than eight hundred years to settle.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## Algebra began in a book without a single symbol
 

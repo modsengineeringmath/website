@@ -802,7 +802,7 @@ def _():
 @fig("mc-equivalent-circuit")
 def _():
     f = F(740, 220, T("วงจรสมมูลต่อเฟสของมอเตอร์เหนี่ยวนำ: R1 X1 ของสเตเตอร์ Xm กระแสแม่เหล็ก และ R2'/s X2' ของโรเตอร์",
-                      "Per-phase equivalent circuit of an induction motor: stator R1 X1, magnetising Xm and rotor R2'/s X2'"), "mc-equivalent-circuit")
+                      "Per-phase equivalent circuit of an induction motor: stator R1 X1, magnetizing Xm and rotor R2'/s X2'"), "mc-equivalent-circuit")
     y0, y1 = 60, 170
     f.circ(60, 115, 18, "xf-box"); f.text(60, 120, "~", "xf-h", "middle")
     f.line(60, 97, 60, y0); f.line(60, 133, 60, y1)
@@ -883,7 +883,7 @@ def _():
     f.rect(320, 34, 90, 36, "xf-box", 4); f.text(365, 57, T("กล่องขั้ว", "Terminal box"), "xf-k", "middle")
     for (x, y, tx, ty, s, a) in [
         (210, 100, 120, 30, T("แกนเหล็กสเตเตอร์ + ขดลวด", "Stator core + winding"), "middle"),
-        (300, 125, 260, 255, T("โรเตอร์กรงกระรอก (แท่งอะลูมิเนียม)", "Cage rotor (aluminium bars)"), "middle"),
+        (300, 125, 260, 255, T("โรเตอร์กรงกระรอก (แท่งอะลูมิเนียม)", "Cage rotor (aluminum bars)"), "middle"),
         (236, 172, 120, 255, T("แหวนลัดวงจร", "End ring"), "middle"),
         (174, 158, 90, 200, T("ตลับลูกปืน", "Bearing"), "middle"),
         (100, 145, 70, 110, T("เพลา", "Shaft"), "middle"),
@@ -901,7 +901,7 @@ def _():
                       "Sample nameplate of a 7.5 kW 4-pole 400/690 V Δ/Y 50 Hz motor with each field explained"), "mc-nameplate")
     f.rect(40, 30, 380, 240, "xf-plate", 8)
     rows = [("3~ Motor  IEC 60034-1", ""), ("Type  M3AA 132 M4  IP55  IC411", "IP · IC"), ("400 V Δ   14.6 A", "Δ"), ("690 V Y    8.4 A", "Y"),
-            ("7.5 kW   50 Hz   1470 r/min", "P f n"), ("cos φ 0.82   IE3 90.4 %", "IE"), ("Ins.cl. F   ΔT B   S1   Ta 40 °C", "S1"), ("Iₐ/Iₙ 6.5   Tₐ/Tₙ 2.2   Tₖ/Tₙ 3.0", "")]
+            ("7.5 kW   50 Hz   1470 r/min", "P f n"), (T("cos φ 0.82   IE3 90.4 %", "cos φ 0.82   IE3 90.4%"), "IE"), ("Ins.cl. F   ΔT B   S1   Ta 40 °C", "S1"), ("Iₐ/Iₙ 6.5   Tₐ/Tₙ 2.2   Tₖ/Tₙ 3.0", "")]
     for i, (s, _) in enumerate(rows):
         f.text(60, 62 + i * 26, s, "xf-plt")
     notes = [
@@ -911,7 +911,7 @@ def _():
         (173, T("กำลังกลที่เพลา ไม่ใช่กำลังไฟฟ้าที่ดึง", "Mechanical output at the shaft, not electrical input")),
         (199, T("ประสิทธิภาพตาม IEC 60034-30-1", "Efficiency class to IEC 60034-30-1")),
         (225, T("ฉนวนคลาส F (155 °C) · ใช้งานต่อเนื่อง S1", "Class F insulation (155 °C) · continuous duty S1")),
-        (251, T("กระแสและแรงบิดตอนสตาร์ท · แรงบิดสูงสุด", "Starting current & torque · breakdown torque")),
+        (251, T("กระแสและแรงบิดตอนสตาร์ท · แรงบิดสูงสุด", "Starting current and torque · breakdown torque")),
     ]
     for y, s in notes:
         f.line(425, y - 4, 450, y - 4, "xf-thin")
@@ -947,7 +947,7 @@ def _():
 @fig("mc-earthing")
 def _():
     f = F(760, 300, T("ระบบสายดิน TN-C-S ที่ใช้ในไทยและหลายประเทศ: หม้อแปลงต่อ Y ลงดิน สาย PEN แยกเป็น N และ PE ที่ตู้เมน โครงมอเตอร์ต่อ PE",
-                      "TN-C-S earthing used in Thailand and many countries: Y transformer neutral earthed, PEN split into N and PE at the main board, motor frame bonded to PE"), "mc-earthing")
+                      "TN-C-S grounding used in Thailand and many countries: Y transformer neutral grounded, PEN split into N and PE at the main board, motor frame bonded to PE"), "mc-earthing")
     f.rect(20, 50, 120, 170, "xf-boxa", 8); f.text(80, 40, T("หม้อแปลง 22 kV/400 V", "Transformer 22 kV/400 V"), "xf-k", "middle")
     for i in range(3):
         y = 80 + i * 40
@@ -978,7 +978,7 @@ def _():
     f.text(700, 205, T("โครงมอเตอร์", "Motor frame"), "xf-k", "middle"); f.text(700, 221, T("ต่อ PE", "bonded to PE"), "xf-k", "middle")
     f.text(560, 40, T("มอเตอร์สามเฟส 400 V ไม่ใช้สาย N", "A 400 V 3-phase motor needs no N"), "xf-k", "middle")
     f.text(400, 292, T("TT: ผู้ใช้ไฟมีหลักดินของตัวเอง ไม่ต่อ N กับ PE → ต้องมี RCD · IT: ไม่ต่อลงดิน ใช้ในงานพิเศษ",
-                       "TT: consumer has its own earth electrode, N and PE separate → RCD needed · IT: unearthed, special uses"), "xf-m", "middle")
+                       "TT: consumer has its own ground electrode, N and PE separate → RCD needed · IT: ungrounded, special uses"), "xf-m", "middle")
     return f.svg()
 
 
@@ -1044,7 +1044,7 @@ def _():
 @fig("mc-contactor")
 def _():
     f = F(760, 330, T("โครงสร้างแมกเนติกคอนแทกเตอร์: คอยล์พันรอบขาตรงกลางของแกนเหล็กรูปตัว E วงแหวนบังเงาอยู่ที่ขาด้านนอก อาร์เมเจอร์ สปริงดึงกลับ สะพานหน้าสัมผัสหลักและหน้าสัมผัสคงที่",
-                      "Magnetic contactor construction: coil wound on the centre leg of an E-core, shading rings on the outer legs, armature, return spring, moving contact bridge and fixed contacts"), "mc-contactor")
+                      "Magnetic contactor construction: coil wound on the center leg of an E-core, shading rings on the outer legs, armature, return spring, moving contact bridge and fixed contacts"), "mc-contactor")
     # contacts (top)
     f.line(160, 36, 500, 36, "xf-rail"); f.text(150, 34, T("หน้าสัมผัสคงที่", "Fixed contacts"), "xf-k", "end"); f.text(150, 48, T("ขั้ว 1/L1 3/L2 5/L3", "1/L1 3/L2 5/L3"), "xf-k", "end")
     for x in (270, 330, 390):
@@ -1069,13 +1069,13 @@ def _():
     f.text(X, 152, T("สปริงดึงกลับเมื่อตัดไฟคอยล์", "Return spring"), "xf-k"); f.line(337, 170, X - 5, 148, "xf-thin")
     f.text(X, 190, T("วงแหวนบังเงา: กันสั่น-ฮัมที่ไฟ AC", "Shading ring: stops AC hum"), "xf-k"); f.line(436, 190, X - 5, 186, "xf-thin")
     f.text(X, 232, T("คอยล์ A1–A2 (เช่น 230 VAC / 24 VDC)", "Coil A1–A2 (e.g. 230 VAC / 24 VDC)"), "xf-k"); f.line(398, 230, X - 5, 228, "xf-thin")
-    f.text(X, 262, T("ขาตรงกลางสั้นกว่าเล็กน้อย: ช่องอากาศเหลือ", "Centre leg slightly shorter: residual gap"), "xf-k"); f.line(348, 252, X - 5, 258, "xf-thin")
+    f.text(X, 262, T("ขาตรงกลางสั้นกว่าเล็กน้อย: ช่องอากาศเหลือ", "Center leg slightly shorter: residual gap"), "xf-k"); f.line(348, 252, X - 5, 258, "xf-thin")
     f.text(14, 196, T("1. จ่ายไฟคอยล์ → เกิดฟลักซ์แม่เหล็ก", "1. Coil on → magnetic flux"), "xf-k")
     f.text(14, 214, T("2. ดูดอาร์เมเจอร์ลง (ช่องอากาศปิด)", "2. Armature pulls in, gap shuts"), "xf-k")
     f.text(14, 232, T("3. NO ปิด · NC เปิด", "3. NO closes · NC opens"), "xf-k")
     f.text(14, 250, T("4. ตัดไฟ → สปริงดันกลับ", "4. Coil off → spring returns"), "xf-k")
     f.text(380, 312, T("ดูดติด (pick-up) 85–110 % Us · ปล่อย (drop-out) ≤ 75 % Us (ผู้ผลิตมักให้ 30–60 %) — IEC 60947-4-1",
-                       "Pick-up 85–110 % Us · drop-out ≤ 75 % Us (makers often 30–60 %) — IEC 60947-4-1"), "xf-m", "middle")
+                       "Pick-up 85–110% Us · drop-out ≤ 75% Us (makers often 30–60%) — IEC 60947-4-1"), "xf-m", "middle")
     return f.svg()
 
 
@@ -1203,8 +1203,8 @@ def _():
     items = [
         (lambda x, y: el_no(f, x, y), T("หน้าสัมผัส NO", "NO contact"), "-K1 13-14"),
         (lambda x, y: el_nc(f, x, y), T("หน้าสัมผัส NC", "NC contact"), "-K1 21-22"),
-        (lambda x, y: el_no(f, x, y, "push"), T("ปุ่มกด NO (START)", "Push-button NO"), "-S1"),
-        (lambda x, y: el_nc(f, x, y, "push"), T("ปุ่มกด NC (STOP)", "Push-button NC"), "-S0"),
+        (lambda x, y: el_no(f, x, y, "push"), T("ปุ่มกด NO (START)", "Push button NO"), "-S1"),
+        (lambda x, y: el_nc(f, x, y, "push"), T("ปุ่มกด NC (STOP)", "Push button NC"), "-S0"),
         (lambda x, y: el_nc(f, x, y, "estop"), T("หยุดฉุกเฉิน", "Emergency stop"), "-S0"),
         (lambda x, y: el_coil(f, x, y), T("คอยล์คอนแทกเตอร์", "Contactor coil"), "-K1 A1-A2"),
         (lambda x, y: el_coil(f, x, y, kind="ton"), T("คอยล์ไทเมอร์หน่วงเปิด", "On-delay coil"), "-K4T"),
@@ -1232,7 +1232,7 @@ def _():
         f.text(x, y + 92, tag, "xf-tagk", "middle")
     f.text(390, 408, T("-K คอนแทกเตอร์/รีเลย์ · -S สวิตช์ที่คนกด · -B เซนเซอร์ · -F อุปกรณ์ป้องกัน", "-K contactor/relay · -S manual switch · -B sensor · -F protection"), "xf-m", "middle")
     f.text(390, 426, T("-Q สวิตช์ตัดต่อกำลัง · -P ไฟแสดง · -M มอเตอร์ · -X เทอร์มินัล · เส้นประ = ตัวต่อกลไก", "-Q power switching · -P indicator · -M motor · -X terminal · dashed = mechanical link"), "xf-m", "middle")
-    f.text(390, 444, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด (de-energised, unactuated)", "Every symbol is drawn de-energised and unactuated"), "xf-k", "middle")
+    f.text(390, 444, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด (de-energised, unactuated)", "Every symbol is drawn de-energized and unactuated"), "xf-k", "middle")
     return f.svg()
 
 
@@ -1287,7 +1287,7 @@ def _():
     control(f, root, 120, 50, top="L1", bot="N", below=58,
             labels={1: T("STOP·START·K1", "STOP·START·K1"), 2: T("ล็อกตัวเอง", "hold-in"), 3: T("ไฟ เดิน", "RUN lamp"), 4: T("ไฟ ทริป", "TRIP lamp")})
     f.text(310, f.h - 26, T("กด -S1 → K1 ดูด → 13-14 ปิดค้างแทนปุ่ม (ล็อกตัวเอง) · กด -S0 หรือ -F2 ทริป → K1 ปล่อย", "Press -S1 → K1 picks up → 13-14 holds it in · press -S0 or -F2 trips → K1 drops"), "xf-m", "middle")
-    f.text(310, f.h - 8, T("คอยล์อยู่ติดสาย N: ถ้าสาย L เสียดิน จะไม่ทำให้คอยล์ดูดเอง (IEC 60204-1 §9.4.3)", "Coil on the N side: an earth fault on L cannot energise it (IEC 60204-1 §9.4.3)"), "xf-m", "middle")
+    f.text(310, f.h - 8, T("คอยล์อยู่ติดสาย N: ถ้าสาย L เสียดิน จะไม่ทำให้คอยล์ดูดเอง (IEC 60204-1 §9.4.3)", "Coil on the N side: a ground fault on L cannot energize it (IEC 60204-1 §9.4.3)"), "xf-m", "middle")
     return f.svg()
 
 
@@ -1349,7 +1349,7 @@ def _():
 @fig("mc-fr-control")
 def _():
     f = F(660, 520, T("วงจรควบคุมกลับทางหมุน (IEC) พร้อมอินเตอร์ล็อกสามชั้น: หน้าสัมผัส NC ของคอนแทกเตอร์ตรงข้าม ปุ่มกดคู่ NO+NC และอินเตอร์ล็อกทางกลระหว่างคอยล์ -K1 กับ -K2",
-                      "IEC reversing control with three interlock layers: NC auxiliary of the opposite contactor, NO+NC push-button pairs and a mechanical interlock between coils -K1 and -K2"), "mc-fr-control")
+                      "IEC reversing control with three interlock layers: NC auxiliary of the opposite contactor, NO+NC push button pairs and a mechanical interlock between coils -K1 and -K2"), "mc-fr-control")
     root = S(E(el_fuse, tag="-F3"), E(el_nc, act="th", tag="-F2", t1="95", t2="96"), E(el_nc, act="push", tag="-S0", t1="11", t2="12"),
              P(S(P(E(el_no, act="push", tag="-S1", t1="13", t2="14"), E(el_no, tag="-K1", t1="13", t2="14")),
                  E(el_nc, act="push", tag="-S2", t1="21", t2="22"), E(el_nc, tag="-K2", t1="21", t2="22"), E(el_coil, tag="-K1")),
@@ -1437,7 +1437,7 @@ def _():
 @fig("mc-yd-curves")
 def _():
     f = F(760, 360, T("กระแสและแรงบิดเทียบความเร็วเมื่อต่อสตาร์และเดลต้า: สตาร์ได้ 1/3 ของเดลต้า เปลี่ยนเป็นเดลต้าที่ประมาณ 85–90 % ของความเร็ว",
-                      "Current and torque versus speed in star and delta: star gives 1/3 of delta; change to delta at about 85–90 % of speed"), "mc-yd-curves")
+                      "Current and torque versus speed in star and delta: star gives 1/3 of delta; change to delta at about 85–90% of speed"), "mc-yd-curves")
     pl = Plot(f, 70, 30, 600, 260, (0, 1500), (0, 3.4), (0, 8))
     pl.frame(range(0, 1501, 250), [0, 0.5, 1, 1.5, 2, 2.5, 3], [0, 2, 4, 6, 8], T("ความเร็วรอบ n (rpm)", "Speed n (rpm)"), T("แรงบิด T/Tn", "Torque T/Tn"), T("กระแสสาย I/In", "Line current I/In"), yf=lambda t: f"{t:g}")
     ns = list(range(0, 1500, 5)) + [1499]
@@ -1484,7 +1484,7 @@ def _():
         f.poly(pts, ["xf-d", "xf-e", "xf-a", "xf-c", "xf-b"][i])
     f.line(X(6.0), 26, X(6.0), 226, "xf-dash"); f.line(X(6.25), 26, X(6.25), 226, "xf-dash")
     f.text(X(6.12), 240, T("ช่วงตาย", "dead time"), "xf-k", "middle")
-    f.line(X(0.5), 222, X(6.0), 222, "xf-thin", "both"); f.text(X(3.2), 216, T("t = 5–15 s (ตั้งให้ถึง ~85–90 % ความเร็ว)", "t = 5–15 s (set to reach ~85–90 % speed)"), "xf-k", "middle")
+    f.line(X(0.5), 222, X(6.0), 222, "xf-thin", "both"); f.text(X(3.2), 216, T("t = 5–15 s (ตั้งให้ถึง ~85–90 % ความเร็ว)", "t = 5–15 s (set to reach ~85–90% speed)"), "xf-k", "middle")
     f.text(X(8.6), 219, T("STOP", "STOP"), "xf-k", "middle")
     f.text(380, 262, T("ช่วงตายจำเป็นเพื่อให้อาร์กใน K2 ดับก่อน K3 ปิด มิฉะนั้นเกิดลัดวงจรผ่านอาร์ก · ใช้ไทเมอร์สตาร์-เดลต้าเฉพาะที่มีช่วงตายในตัว",
                        "The dead time lets the arc in K2 clear before K3 closes, otherwise the arc short-circuits the supply · use a dedicated Y–Δ timer with built-in dead time"), "xf-m", "middle")
@@ -1496,7 +1496,7 @@ def _():
     f = F(760, 300, T("เปรียบเทียบกระแสสตาร์ทและแรงบิดสตาร์ทของแต่ละวิธี เทียบกับค่าพิกัดของมอเตอร์ตัวอย่าง",
                       "Starting current and starting torque of each method relative to the rated values of the sample motor"), "mc-start-compare")
     i0, t0, _ = motor(1)
-    data = [("DOL", i0 / IN, t0 / TN), (T("สตาร์-เดลต้า", "Star–delta"), i0 / IN / 3, t0 / TN / 3), (T("ออโต้ทรานส์ 65 %", "Autotransf. 65 %"), i0 / IN * .65 ** 2, t0 / TN * .65 ** 2),
+    data = [("DOL", i0 / IN, t0 / TN), (T("สตาร์-เดลต้า", "Star–delta"), i0 / IN / 3, t0 / TN / 3), (T("ออโต้ทรานส์ 65 %", "Autotransf. 65%"), i0 / IN * .65 ** 2, t0 / TN * .65 ** 2),
             (T("ซอฟต์สตาร์ท 3·In", "Soft starter 3·In"), 3.0, t0 / TN * (3 / (i0 / IN)) ** 2), ("VFD", 1.5, 1.5)]
     x0, y0, h = 110, 30, 210
     Y = lambda v: y0 + h - v / 8 * h
@@ -1659,7 +1659,7 @@ def _():
     for i, (t, d) in enumerate(outs):
         y = 130 + i * 40
         f.line(520, y, 580, y); f.text(510, y + 4, t, "xf-k", "end"); f.text(588, y + 4, d, "xf-k")
-    f.text(390, 370, T("ด้านออก U V W ห้ามมีคาปาซิเตอร์ ห้ามคอนแทกเตอร์ตัดขณะเดิน และห้ามป้อนไฟเข้ากลับ", "Never fit capacitors on U V W, never open a contactor there while running, never feed mains into the output"), "xf-tb", "middle")
+    f.text(390, 370, T("ด้านออก U V W ห้ามมีคาปาซิเตอร์ ห้ามคอนแทกเตอร์ตัดขณะเดิน และห้ามป้อนไฟเข้ากลับ", "Never fit capacitors on U V W, never open a contactor there while running, never feed line voltage into the output"), "xf-tb", "middle")
     return f.svg()
 
 
@@ -1679,7 +1679,7 @@ def _():
     f.text(p2.X(62), p2.Y(18), T("VFD ลดรอบ", "VFD speed control"), "xf-tb")
     q = 80
     a = 100 * (0.55 + 0.45 * q / 100); b = 100 * (0.08 + 0.92 * (q / 100) ** 3) / 0.97
-    f.line(p2.X(q), p2.Y(a), p2.X(q), p2.Y(b), "xf-e", "both"); f.text(p2.X(q) - 7, p2.Y((a + b) / 2) + 4, T(f"ประหยัด ≈ {a - b:.0f} %", f"saves ≈ {a - b:.0f} %"), "xf-k", "end")
+    f.line(p2.X(q), p2.Y(a), p2.X(q), p2.Y(b), "xf-e", "both"); f.text(p2.X(q) - 7, p2.Y((a + b) / 2) + 4, T(f"ประหยัด ≈ {a - b:.0f} %", f"saves ≈ {a - b:.0f}%"), "xf-k", "end")
     f.text(380, 310, T("ระบบที่มีหัวสถิต (ยกน้ำขึ้นที่สูง) ประหยัดน้อยกว่ากฎ n³ — ต้องคำนวณจากจุดทำงานบนกราฟระบบ",
                        "Systems with static head (lifting water) save less than the n³ law — work from the operating point on the system curve"), "xf-m", "middle")
     return f.svg()
@@ -1723,7 +1723,7 @@ def _():
     f.rect(505, 116, 70, 34, "xf-box", 3); f.text(540, 137, T("รีเลย์เฟส", "Phase relay"), "xf-k", "middle")
     for i in range(16):
         f.rect(180 + i * 24, 310, 18, 26, "xf-term", 2)
-    f.text(380, 236, T("พื้นที่ว่างสำรอง ≥ 20 %", "≥ 20 % spare space"), "xf-k", "middle")
+    f.text(380, 236, T("พื้นที่ว่างสำรอง ≥ 20 %", "≥ 20% spare space"), "xf-k", "middle")
     f.rect(560, 210, 40, 40, "xf-box", 20); f.text(580, 234, T("พัดลม", "Fan"), "xf-k", "middle")
     f.rect(160, 210, 40, 40, "xf-box", 2); f.text(180, 234, T("กรอง", "Filter"), "xf-k", "middle")
     f.text(645, 60, T("ไฟเข้าด้านบน", "Supply in, top"), "xf-k"); f.text(645, 150, T("อุปกรณ์กำลัง", "Power devices"), "xf-k")
@@ -1744,7 +1744,7 @@ def _():
     f.text(365, 142, T("โปรแกรม · ข้อมูล", "Program · data"), "xf-k", "middle"); f.text(365, 160, T("ไทเมอร์ · เคาน์เตอร์", "Timers · counters"), "xf-k", "middle"); f.text(365, 178, T("พอร์ตสื่อสาร", "Comm ports"), "xf-k", "middle")
     f.rect(435, 75, 55, 140, "xf-boxb", 6); f.text(462, 150, "DI", "xf-h", "middle")
     f.rect(495, 75, 55, 140, "xf-boxb", 6); f.text(522, 150, "DO", "xf-h", "middle")
-    ins = [T("ปุ่มกด · ซีเลกเตอร์", "Push-buttons · selectors"), T("ลิมิตสวิตช์", "Limit switches"), T("พร็อกซิมิตี PNP/NPN", "PNP/NPN proximity"), T("หน้าสัมผัสโอเวอร์โหลด", "Overload contacts"), T("ทรานสมิตเตอร์ 4–20 mA", "4–20 mA transmitters")]
+    ins = [T("ปุ่มกด · ซีเลกเตอร์", "Push buttons · selectors"), T("ลิมิตสวิตช์", "Limit switches"), T("พร็อกซิมิตี PNP/NPN", "PNP/NPN proximity"), T("หน้าสัมผัสโอเวอร์โหลด", "Overload contacts"), T("ทรานสมิตเตอร์ 4–20 mA", "4–20 mA transmitters")]
     for i, s in enumerate(ins):
         y = 70 + i * 34
         f.rect(20, y - 14, 170, 26, "xf-box", 6); f.text(105, y + 3, s, "xf-k", "middle"); f.line(190, y, 220, y, "xf-ln", "end")
@@ -1918,7 +1918,7 @@ def _():
     f.text(520, 200, T("ใช้ NO กับ I0.0 เพราะสัญญาณเป็น 1 ตอนปกติ", "NO contact on I0.0 because it reads 1 normally"), "xf-k", "middle")
     f.text(520, 222, T("กด STOP หรือสายขาด → I0.0 = 0 → หยุด", "Press STOP or break the wire → I0.0 = 0 → stop"), "xf-tb", "middle")
     f.text(390, 268, T("ถ้าใช้ปุ่ม STOP แบบ NO: สายขาดแล้วกด STOP ไม่มีผล — อันตราย", "With an NO STOP button a broken wire makes STOP do nothing — dangerous"), "xf-m", "middle")
-    f.text(390, 288, T("IEC 60204-1: คำสั่งหยุดต้องทำงานด้วยการตัดวงจร (de-energisation)", "IEC 60204-1: stop functions must act by de-energisation"), "xf-m", "middle")
+    f.text(390, 288, T("IEC 60204-1: คำสั่งหยุดต้องทำงานด้วยการตัดวงจร (de-energisation)", "IEC 60204-1: stop functions must act by de-energization"), "xf-m", "middle")
     return f.svg()
 
 @fig("plc-timers")
@@ -2146,7 +2146,7 @@ def _():
     f.dot(x2, y2 + 40); f.line(x2, y2 + 40, x2 + 22, y2 + 40); p_earth(f, x2 + 22, y2 + 40)
     f.text(x2 + 10, y2 + 72, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
     f.text(430, f.h - 22, T("ตัวเลขใต้คอยล์ M = เลขแลดเดอร์ที่มีหน้าสัมผัสของ M (ขีดเส้นใต้ = NC) · ตัวเลขบนเส้น = เลขสาย (wire number)", "Numbers under coil M = rungs that carry its contacts (underlined = NC) · numbers on the wires = wire numbers"), "xf-m", "middle")
-    f.text(430, f.h - 6, T("จุดต่อทางไฟฟ้าเดียวกันใช้เลขสายเดียวกัน · สีสาย (NFPA 79): แดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน", "One number per electrical node · wire colours (NFPA 79): red = 120 V AC control, black = power, white = grounded X2"), "xf-k", "middle")
+    f.text(430, f.h - 6, T("จุดต่อทางไฟฟ้าเดียวกันใช้เลขสายเดียวกัน · สีสาย (NFPA 79): แดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน", "One number per electrical node · wire colors (NFPA 79): red = 120 V AC control, black = power, white = grounded X2"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2180,7 +2180,7 @@ def _():
     f.dot(x2, y2 + 40); f.line(x2, y2 + 40, x2 + 22, y2 + 40); p_earth(f, x2 + 22, y2 + 40)
     f.text(x2 + 32, y2 + 66, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
     f.text(430, f.h - 22, T("ตัวเลขใต้คอยล์ M = เลขแลดเดอร์ที่มีหน้าสัมผัสของ M (ขีดเส้นใต้ = NC) · ตัวเลขบนเส้น = เลขสาย (wire number)", "Numbers under coil M = rungs that carry its contacts (underlined = NC) · numbers on the wires = wire numbers"), "xf-m", "middle")
-    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colours: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
+    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colors: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2215,7 +2215,7 @@ def _():
     f.dot(x2, y2 + 40); f.line(x2, y2 + 40, x2 + 22, y2 + 40); p_earth(f, x2 + 22, y2 + 40)
     f.text(x2 + 34, y2 + 62, T("X2 ต่อดิน (nested)", "X2 bonded to ground"), "xf-k") if False else f.text(x2 + 40, y2 + 66, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
     f.text(430, f.h - 22, T("ตัวเลขใต้คอยล์ M = เลขแลดเดอร์ที่มีหน้าสัมผัสของ M (ขีดเส้นใต้ = NC) · ตัวเลขบนเส้น = เลขสาย (wire number)", "Numbers under coil M = rungs that carry its contacts (underlined = NC) · numbers on the wires = wire numbers"), "xf-m", "middle")
-    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colours: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
+    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colors: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2250,7 +2250,7 @@ def _():
     f.dot(x2, y2 + 40); f.line(x2, y2 + 40, x2 + 22, y2 + 40); p_earth(f, x2 + 22, y2 + 40)
     f.text(x2 + 34, y2 + 62, T("X2 ต่อดิน (nested)", "X2 bonded to ground"), "xf-k") if False else f.text(x2 + 40, y2 + 66, T("X2 ต่อดิน", "X2 grounded"), "xf-k")
     f.text(430, f.h - 22, T("ตัวเลขใต้คอยล์ M = เลขแลดเดอร์ที่มีหน้าสัมผัสของ M (ขีดเส้นใต้ = NC) · ตัวเลขบนเส้น = เลขสาย (wire number)", "Numbers under coil M = rungs that carry its contacts (underlined = NC) · numbers on the wires = wire numbers"), "xf-m", "middle")
-    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colours: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
+    f.text(430, f.h - 6, T("ต้องใช้ตัวเลขชุดเดียวกับแต่ละจุดต่อ: เส้นสีแดง = ควบคุม 120 V AC, ดำ = กำลัง, ขาว = X2 ที่ต่อดิน (NFPA 79)", "One number per electrical node; wire colors: red = 120 V AC control, black = power, white = grounded X2 (NFPA 79)"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2285,7 +2285,7 @@ def _nema_ctl_note(f, x, y):
 @fig("mc-nema-fr")
 def _():
     f = F(900, 610, T("วงจรกลับทางหมุนตามมาตรฐาน NEMA/JIC: สตาร์ตเตอร์ F (เดินหน้า) และ R (ถอยหลัง) สลับ L1 กับ L3 อินเตอร์ล็อกทางกล · แลดเดอร์มี STOP FWD REV อินเตอร์ล็อกปุ่มกดและอินเตอร์ล็อกหน้าสัมผัส NC",
-                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push-button and NC-contact interlocks"), "mc-nema-fr")
+                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push button and NC-contact interlocks"), "mc-nema-fr")
     xs, xr = [70, 110, 150], [210, 250, 290]
     yb = _nema_power_head(f, xs)
     p_wires(f, xs, yb, yb + 60)
@@ -2330,7 +2330,7 @@ def _():
 
 def _():
     f = F(900, 640, T("วงจรกลับทางหมุนตามมาตรฐาน NEMA/JIC: สตาร์ตเตอร์ F (เดินหน้า) และ R (ถอยหลัง) สลับ L1 กับ L3 อินเตอร์ล็อกทางกล · แลดเดอร์มี STOP FWD REV อินเตอร์ล็อกปุ่มกดและอินเตอร์ล็อกหน้าสัมผัส NC",
-                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push-button and NC-contact interlocks"), "mc-nema-fr")
+                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push button and NC-contact interlocks"), "mc-nema-fr")
     xs, xr = [70, 110, 150], [210, 250, 290]
     yb = _nema_power_head(f, xs)
     p_wires(f, xs, yb, yb + 60)
@@ -2375,7 +2375,7 @@ def _():
 
 def _():
     f = F(900, 640, T("วงจรกลับทางหมุนตามมาตรฐาน NEMA/JIC: สตาร์ตเตอร์ F (เดินหน้า) และ R (ถอยหลัง) สลับ L1 กับ L3 อินเตอร์ล็อกทางกล · แลดเดอร์มี STOP FWD REV อินเตอร์ล็อกปุ่มกดและอินเตอร์ล็อกหน้าสัมผัส NC",
-                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push-button and NC-contact interlocks"), "mc-nema-fr")
+                      "Reversing starter to NEMA/JIC: contactors F (forward) and R (reverse) swapping L1 and L3, mechanically interlocked · ladder with STOP FWD REV, push button and NC-contact interlocks"), "mc-nema-fr")
     xs, xr = [70, 110, 150], [210, 250, 290]
     yb = _nema_power_head(f, xs)
     p_wires(f, xs, yb, yb + 60)
@@ -2643,15 +2643,15 @@ def _():
     ctl = [
         (lambda x, y: n_contact(f, x - 42, y + 30, 84), T("หน้าสัมผัส NO", "NO contact"), "M · CR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, nc=True), T("หน้าสัมผัส NC", "NC contact"), "M · CR"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push-button NO"), "START"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push-button NC"), "STOP"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push button NO"), "START"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push button NC"), "STOP"),
         (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True, estop=True), T("ปุ่มฉุกเฉิน (หัวเห็ด)", "E-stop (mushroom)"), "E-STOP"),
         (lambda x, y: n_ol(f, x - 42, y + 30, 84), T("หน้าสัมผัสโอเวอร์โหลด NC", "Overload contact NC"), "OL"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="M"), T("คอยล์สตาร์ตเตอร์", "Starter coil"), "M"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = color)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2675,7 +2675,7 @@ def _():
         for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
             f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
         f.text(x, y + 98, tag, "xf-tagk", "middle")
-    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
+    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energized and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()
 
@@ -2687,15 +2687,15 @@ def _():
     ctl = [
         (lambda x, y: n_contact(f, x - 42, y + 30, 84), T("หน้าสัมผัส NO", "NO contact"), "M · CR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, nc=True), T("หน้าสัมผัส NC", "NC contact"), "M · CR"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push-button NO"), "START"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push-button NC"), "STOP"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push button NO"), "START"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push button NC"), "STOP"),
         (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True, estop=True), T("ปุ่มฉุกเฉิน (หัวเห็ด)", "E-stop (mushroom)"), "E-STOP"),
         (lambda x, y: n_ol(f, x - 42, y + 30, 84), T("หน้าสัมผัสโอเวอร์โหลด NC", "Overload contact NC"), "OL"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="M"), T("คอยล์สตาร์ตเตอร์", "Starter coil"), "M"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = color)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2719,7 +2719,7 @@ def _():
         for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
             f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
         f.text(x, y + 98, tag, "xf-tagk", "middle")
-    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
+    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energized and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()
 
@@ -2731,15 +2731,15 @@ def _():
     ctl = [
         (lambda x, y: n_contact(f, x - 42, y + 30, 84), T("หน้าสัมผัส NO", "NO contact"), "M · CR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, nc=True), T("หน้าสัมผัส NC", "NC contact"), "M · CR"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push-button NO"), "START"),
-        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push-button NC"), "STOP"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84), T("ปุ่มกด NO", "Push button NO"), "START"),
+        (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True), T("ปุ่มกด NC", "Push button NC"), "STOP"),
         (lambda x, y: n_pb(f, x - 42, y + 36, 84, nc=True, estop=True), T("ปุ่มฉุกเฉิน (หัวเห็ด)", "E-stop (mushroom)"), "E-STOP"),
         (lambda x, y: n_ol(f, x - 42, y + 30, 84), T("หน้าสัมผัสโอเวอร์โหลด NC", "Overload contact NC"), "OL"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="M"), T("คอยล์สตาร์ตเตอร์", "Starter coil"), "M"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="CR"), T("คอยล์รีเลย์ควบคุม", "Control-relay coil"), "CR"),
         (lambda x, y: n_coil(f, x - 42, y + 30, 84, tag="TR"), T("คอยล์ไทเมอร์", "Timer coil"), "TR"),
         (lambda x, y: n_contact(f, x - 42, y + 30, 84, note="NOTC"), T("หน้าสัมผัสไทเมอร์", "Timer contact"), "TR · NOTC/NCTO"),
-        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = colour)"), "G · R · A · W"),
+        (lambda x, y: n_lamp(f, x - 42, y + 30, 84, tag="G"), T("ไฟแสดง (ตัวอักษรบอกสี)", "Pilot light\n(letter = color)"), "G · R · A · W"),
         (lambda x, y: n_fuse(f, x - 42, y + 30, 84, tag=None), T("ฟิวส์", "Fuse"), "FU"),
     ]
     pw = [
@@ -2763,7 +2763,7 @@ def _():
         for k, part in enumerate(reversed(lab.split("\n"))):  # a long name may take two lines ("\n")
             f.text(x, y + 82 - 12 * k, part, "xf-k", "middle")
         f.text(x, y + 98, tag, "xf-tagk", "middle")
-    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energised and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
+    f.text(390, 424, T("ทุกสัญลักษณ์วาดในสภาพไม่มีไฟ ไม่ถูกกด · วงจรกำลัง: L1 L2 L3 → T1 T2 T3 · วงจรควบคุม: เลขสายบนเส้น เลขแลดเดอร์ใต้คอยล์", "Drawn de-energized and unactuated · power: L1 L2 L3 → T1 T2 T3 · control: wire numbers on the lines, rung numbers under coils"), "xf-k", "middle")
     f.text(390, 442, T("ลูกศรของหน้าสัมผัสหน่วงเวลาต่างกันตามแบบ/ผู้ผลิต จึงระบุชนิดด้วย NOTC · NCTO · NOTO · NCTC", "Timer-contact arrows differ between legends, so the type is stated: NOTC · NCTO · NOTO · NCTC"), "xf-k", "middle")
     return f.svg()
 
@@ -2853,9 +2853,9 @@ def _():
     f.line(xm, 162, xm, 192)
     yb = sl_xfmr(f, xm, 192)
     sl_delta(f, xm, 209); sl_wye(f, xm, 243); f.line(xm, 243, xm, 250); 
-    f.text(xm + 32, 218, T("-T1 หม้อแปลง 1000 kVA", "-T1 transformer 1000 kVA"), "xf-k"); f.text(xm + 32, 234, "22 / 0.4 kV · Dyn11 · uk 6 %", "xf-k")
+    f.text(xm + 32, 218, T("-T1 หม้อแปลง 1000 kVA", "-T1 transformer 1000 kVA"), "xf-k"); f.text(xm + 32, 234, T("22 / 0.4 kV · Dyn11 · uk 6 %", "22 / 0.4 kV · Dyn11 · uk 6%"), "xf-k")
     f.line(xm, 250, xm - 38, 250); f.line(xm - 38, 250, xm - 38, 268); p_earth(f, xm - 38, 268)
-    f.text(xm - 46, 262, T("นิวทรัลต่อดิน", "neutral earthed"), "xf-k", "end"); f.text(xm - 46, 276, "(TN-S)", "xf-k", "end")
+    f.text(xm - 46, 262, T("นิวทรัลต่อดิน", "neutral grounded"), "xf-k", "end"); f.text(xm - 46, 276, "(TN-S)", "xf-k", "end")
     f.line(xm, yb, xm, 284); sl_mark3(f, xm, 272)
     sl_cb(f, xm, 284, 44); f.text(xm + 16, 312, T("-Q0 ACB 1600 A (Icu 50 kA)", "-Q0 ACB 1600 A (Icu 50 kA)"), "xf-k")
     f.line(xm, 328, xm, 392)
@@ -2888,7 +2888,7 @@ def _():
     sl_box(f, x, 480, 76, 52, None, diag=True, cls="xf-boxb"); f.text(x + 46, 500, T("-U3 อินเวอร์เตอร์", "-U3 VFD"), "xf-k"); f.text(x + 46, 516, "22 kW · 45 A", "xf-k")
     f.line(x, 532, x, 604); sl_mark3(f, x, 570); f.text(x + 16, 566, T("-W3 สาย 4G10 มีชีลด์", "-W3 shielded 4G10"), "xf-k")
     sl_motor(f, x, 604); f.text(x, 676, "-M3", "xf-tag", "middle"); f.text(x, 692, "22 kW · 41 A", "xf-k", "middle"); f.text(x, 708, T("ปรับความเร็วได้", "variable speed"), "xf-k", "middle")
-    f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม · แสดงชนิดอุปกรณ์ พิกัด สาย และการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits not shown · device type, ratings, cables and earthing are"), "xf-m", "middle") if False else f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม แสดงชนิดอุปกรณ์ พิกัด สายและการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits omitted; shows device types, ratings, cables, earthing"), "xf-k", "middle")
+    f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม · แสดงชนิดอุปกรณ์ พิกัด สาย และการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits not shown · device type, ratings, cables and grounding are"), "xf-m", "middle") if False else f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม แสดงชนิดอุปกรณ์ พิกัด สายและการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits omitted; shows device types, ratings, cables, grounding"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2905,9 +2905,9 @@ def _():
     f.line(xm, 162, xm, 192)
     yb = sl_xfmr(f, xm, 192)
     f.text(xm, 217, "Δ", "xf-k", "middle"); f.text(xm - 3, 241, "Y", "xf-k", "middle"); f.text(xm + 7, 237, "n", "xf-k")
-    f.text(xm + 32, 214, T("-T1 หม้อแปลง 1000 kVA", "-T1 transformer 1000 kVA"), "xf-k"); f.text(xm + 32, 230, "22 / 0.4 kV · Dyn11 · uk 6 %", "xf-k")
+    f.text(xm + 32, 214, T("-T1 หม้อแปลง 1000 kVA", "-T1 transformer 1000 kVA"), "xf-k"); f.text(xm + 32, 230, T("22 / 0.4 kV · Dyn11 · uk 6 %", "22 / 0.4 kV · Dyn11 · uk 6%"), "xf-k")
     f.line(xm - 19, 241, xm - 52, 241); f.line(xm - 52, 241, xm - 52, 258); p_earth(f, xm - 52, 258)
-    f.text(xm - 60, 232, T("จุดนิวทรัลต่อดิน", "neutral earthed"), "xf-k", "end"); f.text(xm - 60, 246, "(TN-S)", "xf-k", "end")
+    f.text(xm - 60, 232, T("จุดนิวทรัลต่อดิน", "neutral grounded"), "xf-k", "end"); f.text(xm - 60, 246, "(TN-S)", "xf-k", "end")
     f.line(xm, yb, xm, 284); sl_mark3(f, xm, 272)
     sl_cb(f, xm, 284, 44); f.text(xm + 16, 312, T("-Q0 ACB 1600 A (Icu 50 kA)", "-Q0 ACB 1600 A (Icu 50 kA)"), "xf-k")
     f.line(xm, 328, xm, 392)
@@ -2940,7 +2940,7 @@ def _():
     sl_box(f, x, 480, 76, 52, None, diag=True, cls="xf-boxb"); f.text(x + 46, 500, T("-U3 อินเวอร์เตอร์", "-U3 VFD"), "xf-k"); f.text(x + 46, 516, "22 kW · 45 A", "xf-k")
     f.line(x, 532, x, 604); sl_mark3(f, x, 570); f.text(x + 16, 566, T("-W3 สาย 4G10 มีชีลด์", "-W3 shielded 4G10"), "xf-k")
     sl_motor(f, x, 604); f.text(x, 676, "-M3", "xf-tag", "middle"); f.text(x, 692, "22 kW · 41 A", "xf-k", "middle"); f.text(x, 708, T("ปรับความเร็วได้", "variable speed"), "xf-k", "middle")
-    f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม · แสดงชนิดอุปกรณ์ พิกัด สาย และการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits not shown · device type, ratings, cables and earthing are"), "xf-m", "middle") if False else f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม แสดงชนิดอุปกรณ์ พิกัด สายและการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits omitted; shows device types, ratings, cables, earthing"), "xf-k", "middle")
+    f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม · แสดงชนิดอุปกรณ์ พิกัด สาย และการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits not shown · device type, ratings, cables and grounding are"), "xf-m", "middle") if False else f.text(430, 742, T("เส้นเดียว = 3 เฟส (ขีดเฉียง 3 ขีด = 3 ตัวนำ) · ไม่แสดงวงจรควบคุม แสดงชนิดอุปกรณ์ พิกัด สายและการต่อดิน", "One line = three phases (three strokes = three conductors) · control circuits omitted; shows device types, ratings, cables, grounding"), "xf-k", "middle")
     return f.svg()
 
 
@@ -2960,7 +2960,7 @@ def _():
     r = 20
     yt = sl_xfmr(f, xm, 192, r, 28)
     sl_delta(f, xm, 192 + r - 2); sl_wye(f, xm, 192 + r + 28 + 2)
-    f.text(xm + 34, 214, T("T1 · 1000 kVA", "T1 · 1000 kVA"), "xf-k"); f.text(xm + 34, 230, "13.8 kV Δ – 480Y/277 V", "xf-k"); f.text(xm + 34, 246, "Z = 5.75 %", "xf-k")
+    f.text(xm + 34, 214, T("T1 · 1000 kVA", "T1 · 1000 kVA"), "xf-k"); f.text(xm + 34, 230, "13.8 kV Δ – 480Y/277 V", "xf-k"); f.text(xm + 34, 246, T("Z = 5.75 %", "Z = 5.75%"), "xf-k")
     f.line(xm, 192 + r + 28 + 2, xm - 40, 192 + r + 28 + 2) if False else None
     f.line(xm - 20, 192 + r + 28, xm - 46, 192 + r + 28); f.line(xm - 46, 192 + r + 28, xm - 46, 270); p_earth(f, xm - 46, 270)
     f.text(xm - 54, 262, T("นิวทรัลต่อดิน", "grounded neutral"), "xf-k", "end")
@@ -3017,7 +3017,7 @@ def _():
     f.path(f"M {f1(xm)} {f1(192 + r - 8)} L {f1(xm - 8)} {f1(192 + r + 6)} L {f1(xm + 8)} {f1(192 + r + 6)} Z", "xf-ln")
     yy = 192 + r + 26
     f.line(xm, yy, xm, yy - 8); f.line(xm, yy, xm - 7, yy + 6); f.line(xm, yy, xm + 7, yy + 6)
-    f.text(xm + 34, 214, T("T1 · 1000 kVA", "T1 · 1000 kVA"), "xf-k"); f.text(xm + 34, 230, "13.8 kV Δ – 480Y/277 V", "xf-k"); f.text(xm + 34, 246, "Z = 5.75 %", "xf-k")
+    f.text(xm + 34, 214, T("T1 · 1000 kVA", "T1 · 1000 kVA"), "xf-k"); f.text(xm + 34, 230, "13.8 kV Δ – 480Y/277 V", "xf-k"); f.text(xm + 34, 246, T("Z = 5.75 %", "Z = 5.75%"), "xf-k")
     f.line(xm + 20, yy + 4, xm + 52, yy + 4); f.line(xm + 52, yy + 4, xm + 52, yy + 22); p_earth(f, xm + 52, yy + 22)
     yb = 192 + 2 * r + 26
     f.line(xm, yb, xm, 296); sl_mark3(f, xm, 280)

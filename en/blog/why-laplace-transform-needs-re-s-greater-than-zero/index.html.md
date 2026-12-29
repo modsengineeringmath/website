@@ -1,7 +1,7 @@
 ---
 title: "Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?"
 url: https://modsengineeringmath.com/en/blog/why-laplace-transform-needs-re-s-greater-than-zero/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
@@ -12,10 +12,10 @@ Markdown copy of https://modsengineeringmath.com/en/blog/why-laplace-transform-n
 
 # Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 
-// Article · Laplace Transform
+// Article · Laplace transform
 
 
-I get asked this almost every semester. Students have $\mathcal{L}\{1\} = 1/s$ memorised by the end of week one, but ask where the little $\operatorname{Re}(s) > 0$ after it comes from and the room goes quiet for a while. Here is the shortest honest answer I can give. If you want every step, with labs you can drag around, the full lesson is the place to go.
+I get asked this almost every semester. Students have $\mathcal{L}\{1\} = 1/s$ memorized by the end of week one, but ask where the little $\operatorname{Re}(s) > 0$ after it comes from, and the room goes quiet for a while. Here is the shortest honest answer I can give. If you want every step, with labs you can drag around, the full lesson is the place to go.
 
 The 30-second version
 
@@ -41,15 +41,15 @@ The catch is that in the real Laplace transform $s = \sigma + j\omega$, and you 
 
 $$e^{-st} = e^{-\sigma t}\,e^{-j\omega t},\qquad |e^{-j\omega t}| = \sqrt{\cos^2\omega t + \sin^2\omega t} = 1$$
 
-That line is the whole story. The $e^{-j\omega t}$ part just goes round the unit circle; it never shrinks and never grows. The size of $e^{-sT}$ is therefore $e^{-\sigma T}$ and nothing else, which goes to zero exactly when $\sigma > 0$. That is where $\operatorname{Re}(s) > 0$ comes from, and it is also why the ROC is a right half-plane with a vertical edge: moving ω up or down changes nothing.
+That line is the whole story. The $e^{-j\omega t}$ part just goes around the unit circle; it never shrinks and never grows. The size of $e^{-sT}$ is therefore $e^{-\sigma T}$ and nothing else, which goes to zero exactly when $\sigma > 0$. That is where $\operatorname{Re}(s) > 0$ comes from, and it is also why the ROC is a right half-plane with a vertical edge: moving ω up or down changes nothing.
 
 A quick numerical check: at $s = 2 + 3j$, $\mathcal{L}\{5\} = 5/(2+3j) = \tfrac{10}{13} - \tfrac{15}{13}j$. Split it into the integrals of $e^{-2t}\cos 3t$ and $e^{-2t}\sin 3t$, integrate each by parts, and you land on exactly the same numbers.
 
 ## What about the line Re(s) = 0?
 
-This is where people slip, because at $s = j\omega$ nothing blows up. The integral up to $T$ is $(1 - e^{-j\omega T})/(j\omega)$, which keeps going round a circle of radius $1/|\omega|$ and never stops anywhere. Bounded, but no limit. At $s = 0$ it grows in a straight line. So the condition has to be “greater than”, not “greater than or equal to”. The pictures below show the path of the partial integral $I(T)$ in the complex plane for all three cases.
+This is where people slip, because at $s = j\omega$ nothing blows up. The integral up to $T$ is $(1 - e^{-j\omega T})/(j\omega)$, which keeps going around a circle of radius $1/|\omega|$ and never stops anywhere. Bounded, but no limit. At $s = 0$ it grows in a straight line. So the condition has to be “greater than”, not “greater than or equal to”. The pictures below show the path of the partial integral $I(T)$ in the complex plane for all three cases.
 
-σ > 0 spirals in to 1/s · σ = 0 goes round a circle · σ < 0 spirals out
+σ > 0 spirals in to 1/s · σ = 0 goes around a circle · σ < 0 spirals out
 
 ## Why bother, if the exam only wants the formula?
 
@@ -76,26 +76,26 @@ Why doesn't ω affect convergence?
 Because $e^{-st} = e^{-\sigma t}e^{-j\omega t}$ and $|e^{-j\omega t}| = 1$ always, so the size of $e^{-st}$ is just $e^{-\sigma t}$. ω makes it rotate, never shrink.
 
 Why is Re(s) = 0 not allowed when nothing actually blows up there?
-At s = jω the integral up to T keeps going round a circle and never settles on a value, so there is no limit. At s = 0 the area is cT, which grows without bound. That is why the condition has to be strictly greater than zero.
+At s = jω the integral up to T keeps going around a circle and never settles on a value, so there is no limit. At s = 0 the area is cT, which grows without bound. That is why the condition has to be strictly greater than zero.
 
 ## More articles worth reading
 
 Laplace
-How to Find the Inverse Laplace Transform: 3 Partial-Fraction Cases with Examples
-Invert the Laplace transform with partial fractions for distinct, repeated and complex poles, with checked examples and what to do when the…
-16 Oct 2026Read the article →
+Inverse Laplace Transform by Partial Fractions: 3 Cases
+Find the inverse Laplace transform with partial fractions: distinct, repeated and complex poles, with checked examples and how to treat improper…
+Oct 16, 2026Read the article →
 
 Laplace
-Laplace Transform Table: The Most Commonly Used Pairs
-The 15 most common Laplace transform pairs and a table of properties (time shift, frequency shift, derivative, integral, convolution, initial and…
-16 Oct 2026Read the article →
+Laplace Transform Table: Common Pairs and Properties
+The 15 Laplace transform pairs used most often and a table of properties (shifts, derivatives, integrals, convolution), with tips for remembering…
+Oct 16, 2026Read the article →
 
 Laplace
 What Is the Laplace Transform and What Is It Used For?
-The Laplace transform turns differential equations into algebraic equations. See the definition, the 3-step method, a worked y′ + 3y = 6 example…
-16 Oct 2026Read the article →
+The Laplace transform turns a differential equation into algebra. See the definition, the three-step method, a worked example and an RC circuit.
+Oct 16, 2026Read the article →
 
-All 4 articles in Laplace Transform → · All articles
+All 4 articles in Laplace transform → · All articles
 
 ## Frequently asked questions
 
@@ -106,4 +106,4 @@ If s is real they say the same thing. In the Laplace transform, though, s = σ +
 Because $e^{-st} = e^{-\sigma t}e^{-j\omega t}$ and $|e^{-j\omega t}| = 1$ always, so the size of $e^{-st}$ is just $e^{-\sigma t}$. ω makes it rotate, never shrink.
 
 **Why is Re(s) = 0 not allowed when nothing actually blows up there?**
-At s = jω the integral up to T keeps going round a circle and never settles on a value, so there is no limit. At s = 0 the area is cT, which grows without bound. That is why the condition has to be strictly greater than zero.
+At s = jω the integral up to T keeps going around a circle and never settles on a value, so there is no limit. At s = 0 the area is cT, which grows without bound. That is why the condition has to be strictly greater than zero.

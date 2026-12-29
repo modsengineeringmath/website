@@ -1,18 +1,18 @@
 ---
-title: "Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU"
+title: "PLC Analog, PID and VFD Control: 4–20 mA and Modbus"
 url: https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Analog work in a PLC from start to finish: ADC resolution, scaling raw counts to engineering units (Siemens 0–27648, Mitsubishi, Omron), wire-break detection per NAMUR NE 43, the positional and discrete PID block, Kp Ti Td settings, basic tuning, a constant-pressure pump example, and commanding a VFD by digital, analog and Modbus RTU signals with an example register map, control and status words, and frequency in 0.01 Hz units.
+> Scale 4–20 mA signals, detect a broken wire, set up the PID block for a constant-pressure pump, and command a VFD by digital, analog or Modbus signals.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU
+# PLC Analog, PID and VFD Control: 4–20 mA and Modbus
 
-// PLC · Chapter 8 · Analog, PID & VFD
+// PLC automation · Chapter 8
 
 
 The real world is not just 0 and 1: pressure, level, temperature and motor speed are continuous quantities. This page goes from the raw number in an analog module to a pressure-control loop that commands a drive — the most common job in buildings and factories.
@@ -77,7 +77,7 @@ The derivative term uses PV instead of e (derivative on measurement) so the outp
 
 - Reduce Ti gradually until the value returns to setpoint quickly enough without oscillating (typically 1–5 s for water pressure)
 
-- Test by actually opening and closing taps, watching both the dip and the overshoot
+- Test by actually opening and closing faucets, watching both the dip and the overshoot
 
 What Kp, Ti and Td each do to the response is explained in What is a PID controller?, and systematic tuning methods in the PID tuning guide.
 
@@ -131,11 +131,11 @@ Is it better to run PID in the PLC or in the VFD?
 For a single loop where the transmitter can be wired straight into the VFD, the drive's own PID is simple, responds quickly and keeps working even if the PLC fails. If several pumps must be coordinated, there are many conditions, or the loop must be logged and adjusted from SCADA, PID in the PLC is more flexible.
 
 What value do I send over Modbus to command 35.5 Hz?
-It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100 %. Always read the manual and test with a low value first.
+It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100%. Always read the manual and test with a low value first.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -144,4 +144,4 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 For a single loop where the transmitter can be wired straight into the VFD, the drive's own PID is simple, responds quickly and keeps working even if the PLC fails. If several pumps must be coordinated, there are many conditions, or the loop must be logged and adjusted from SCADA, PID in the PLC is more flexible.
 
 **What value do I send over Modbus to command 35.5 Hz?**
-It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100 %. Always read the manual and test with a low value first.
+It depends on the register units in the drive manual. Many drives use 0.01 Hz units, so you send 3550. Some use a fraction of maximum frequency, e.g. 0–16384 or 0–10000 = 0–100%. Always read the manual and test with a low value first.

@@ -1,21 +1,21 @@
 ---
-title: "Trigonometric Table 0°–360° for All Six Functions: sin, cos, tan, cot, sec and csc with Radians, Exact Values and an Angle Finder"
+title: "Trigonometric Table 0°–360°: All Six Functions for Every Degree"
 url: https://modsengineeringmath.com/learn/en/precalculus/trig-table/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A table of trigonometric values for every degree from 0° to 360°, with sin, cos, tan, cot, sec and csc to six decimal places, radians and π forms, an exact-value table for the 16 special angles of the unit circle, a lookup that accepts degrees, minutes and seconds or radians and also works backwards from a value such as sin θ = 0.6 to every angle, quadrant filters, and how to read the table with reference angles and interpolation.
+> Sin, cos, tan, cot, sec and csc for every degree from 0° to 360°, with radians, exact values for special angles and a lookup that works in reverse.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trig-table/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Trigonometric Table 0°–360° for All Six Functions: sin, cos, tan, cot, sec and csc with Radians, Exact Values and an Angle Finder
+# Trigonometric Table 0°–360°: All Six Functions for Every Degree
 
-// Precalculus · Chapter 11 · Trigonometric Table 0°–360°
+// Precalculus · Chapter 11
 
 
-This page is a reference table built to be searched quickly on a computer or a phone. At the top is a lookup that accepts angles in many forms (degrees, decimals, degrees-minutes-seconds, or radians such as 2pi/3) and can also work backwards from a value to the angle. Below it is an exact-value table for the 16 special angles on the unit circle, followed by the full table for every degree from 0° to 360° for all six functions, which you can filter by quadrant or jump straight into. Every value was recomputed by program and rounded to six decimal places.
+This page is a reference table built to be searched quickly on a computer or a phone. At the top is a lookup that accepts angles in many forms (degrees, decimals, degrees-minutes-seconds, or radians such as 2pi/3) and can also work backward from a value to the angle. Below it is an exact-value table for the 16 special angles on the unit circle, followed by the full table for every degree from 0° to 360° for all six functions, which you can filter by quadrant or jump straight into. Every value was recomputed by program and rounded to six decimal places.
 
 In 30 seconds
 
@@ -67,7 +67,7 @@ $$\sin(90^\circ - \theta) = \cos\theta,\quad \tan(90^\circ - \theta) = \cot\thet
 
 ## How to read the table: reference angles and interpolation
 
-The full table below gives every angle directly, without conversion, but knowing how the values are related helps you check them and helps in exams. The row for 150° has the same sine as the row for 30° because the two points are reflections in the y-axis, while the cosine changes sign. Formula V3 summarizes these relations for every quadrant. When an angle falls between two rows, use linear interpolation, which is accurate to the fourth or fifth decimal place because trigonometric functions change slowly over 1°.
+The full table below gives every angle directly, without conversion, but knowing how the values are related helps you check them and helps on exams. The row for 150° has the same sine as the row for 30° because the two points are reflections across the y-axis, while the cosine changes sign. Formula V3 summarizes these relations for every quadrant. When an angle falls between two rows, use linear interpolation, which is accurate to the fourth or fifth decimal place because trigonometric functions change slowly over 1°.
 
 V3 Reduction formulas
 
@@ -490,14 +490,14 @@ How do I find an angle from a sine value?
 Switch the lookup to “value → angle”, choose sin and type the value, for example 0.6. It returns the principal value arcsin 0.6 ≈ 36.87° and every angle from 0° to 360°, namely 36.87° and 143.13°, together with the general solution and a link to the nearest row of the table.
 
 Why did old printed tables stop at 90°?
-Because the value at any other angle follows from its reference angle between 0° and 90°, with the sign set by the quadrant, and the identity sin(90° − θ) = cos θ halves the table again. This page lists the full 360° so you can check an answer at once without converting, but it is still worth practising reference angles.
+Because the value at any other angle follows from its reference angle between 0° and 90°, with the sign set by the quadrant, and the identity sin(90° − θ) = cos θ halves the table again. This page lists the full 360° so you can check an answer at once without converting, but it is still worth practicing reference angles.
 
 How do I find the value at an angle between rows, such as 37.4°?
-Use linear interpolation between the two neighbouring rows: sin 37.4° ≈ sin 37° + 0.4(sin 38° − sin 37°) ≈ 0.607354, which differs from the true value 0.607376 only in the fifth decimal place. Or type 37.4 into the lookup to get the exact value.
+Use linear interpolation between the two neighboring rows: sin 37.4° ≈ sin 37° + 0.4(sin 38° − sin 37°) ≈ 0.607354, which differs from the true value 0.607376 only in the fifth decimal place. Or type 37.4 into the lookup to get the exact value.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -509,7 +509,7 @@ It gives every degree from 0° to 360° for all six functions, rounded to six de
 Switch the lookup to “value → angle”, choose sin and type the value, for example 0.6. It returns the principal value arcsin 0.6 ≈ 36.87° and every angle from 0° to 360°, namely 36.87° and 143.13°, together with the general solution and a link to the nearest row of the table.
 
 **Why did old printed tables stop at 90°?**
-Because the value at any other angle follows from its reference angle between 0° and 90°, with the sign set by the quadrant, and the identity sin(90° − θ) = cos θ halves the table again. This page lists the full 360° so you can check an answer at once without converting, but it is still worth practising reference angles.
+Because the value at any other angle follows from its reference angle between 0° and 90°, with the sign set by the quadrant, and the identity sin(90° − θ) = cos θ halves the table again. This page lists the full 360° so you can check an answer at once without converting, but it is still worth practicing reference angles.
 
 **How do I find the value at an angle between rows, such as 37.4°?**
-Use linear interpolation between the two neighbouring rows: sin 37.4° ≈ sin 37° + 0.4(sin 38° − sin 37°) ≈ 0.607354, which differs from the true value 0.607376 only in the fifth decimal place. Or type 37.4 into the lookup to get the exact value.
+Use linear interpolation between the two neighboring rows: sin 37.4° ≈ sin 37° + 0.4(sin 38° − sin 37°) ≈ 0.607354, which differs from the true value 0.607376 only in the fifth decimal place. Or type 37.4 into the lookup to get the exact value.

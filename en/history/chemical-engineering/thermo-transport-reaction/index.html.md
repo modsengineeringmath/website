@@ -1,23 +1,23 @@
 ---
-title: "History of chemical thermodynamics, transport phenomena and reaction engineering"
+title: "History of Chemical Thermodynamics and Transport Phenomena"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/thermo-transport-reaction/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The scientific history of chemical engineering: Gibbs's thermodynamics, Fick's law, the Arrhenius equation, McCabe–Thiele, the Thiele modulus, Danckwerts's residence time distribution, the Transport Phenomena textbook and process simulation software.
+> Gibbs's thermodynamics, Fick's law, the Arrhenius equation, McCabe–Thiele, the Thiele modulus, Danckwerts's residence times and process simulation.
 
 Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering/thermo-transport-reaction/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of chemical thermodynamics, transport phenomena and reaction engineering
+# History of Chemical Thermodynamics and Transport Phenomena
 
-// History · History of Chemical Engineering · 2/4
+// History of chemical engineering · Part 2 of 4
 
 
 Heat, mass and momentum are transferred by equations of the same form, the same form as Ohm's law in a circuit. Seeing that likeness is what turned chemical engineering from a set of formulas into an engineering science.
 
-Chemical Engineering1. Origins & unit operations2. Thermodynamics & transport3. Industrial processes4. Process control & safety
+Chemical Engineering1. Origins and unit operations2. Thermodynamics and transport3. Industrial processes4. Process control and safety
 
 ## Gibbs and equilibrium
 
@@ -116,7 +116,7 @@ They have the same form: flux proportional to driving force over resistance. Fic
 
 - Peppas, N. A., ed. One Hundred Years of Chemical Engineering. Kluwer, 1989.
 
-← PreviousOrigins & unit operationsNext →Industrial processes
+← PreviousOrigins and unit operationsNext →Industrial processes
 
 ## Frequently asked questions
 

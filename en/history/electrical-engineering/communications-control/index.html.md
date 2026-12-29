@@ -1,23 +1,23 @@
 ---
-title: "History of communications, signals and control: from the telegraph to the Kalman filter"
+title: "History of Communications and Control: From the Telegraph to Kalman"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/communications-control/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of the telegraph, telephone, radio and Shannon's information theory, and of control from Watt's governor and Maxwell's On Governors to Routh–Hurwitz, Nyquist, Bode, PID, Ziegler–Nichols, the root locus and Kalman.
+> From the telegraph and radio to Shannon's information theory, and from Watt's governor to Nyquist, Bode, PID, the root locus and the Kalman filter.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/communications-control/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of communications, signals and control: from the telegraph to the Kalman filter
+# History of Communications and Control: From the Telegraph to Kalman
 
-// History · History of Electrical Engineering · 5/5
+// History of electrical engineering · Part 5 of 5
 
 
 Signals and control have the same parents: the problems of the telephone company. Nyquist, Bode, Black and Shannon all came out of Bell Labs. This page explains why.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
 ## Two subjects born of one problem
 
@@ -29,21 +29,21 @@ That is why students of signals and of control meet the same toolkit, the Laplac
 
 - 1788James Watt fits the flyball governor to steam engines, the first widely used feedback controller.
 
-- 1844Samuel Morse sends a telegraph message from Washington to Baltimore (24 May).
+- 1844Samuel Morse sends a telegraph message from Washington to Baltimore (May 24).
 
 - 1866A transatlantic telegraph cable works reliably after the 1858 failure; William Thomson (Lord Kelvin) supplies the theory.
 
 - 1868Maxwell publishes On Governors, the first mathematical stability analysis of a control system.
 
-- 1876Alexander Graham Bell is granted the telephone patent (7 March).
+- 1876Alexander Graham Bell is granted the telephone patent (March 7).
 
 - 1877 / 1895Edward Routh (1877) and Adolf Hurwitz (1895) give stability tests based on polynomial coefficients.
 
 - 1901Guglielmo Marconi receives a radio signal across the Atlantic.
 
-- 1922Nicolas Minorsky analyses automatic ship steering and arrives at the PID control law.
+- 1922Nicolas Minorsky analyzes automatic ship steering and arrives at the PID control law.
 
-- 1928Harry Nyquist publishes on telegraph signalling rates, a root of the sampling theorem.
+- 1928Harry Nyquist publishes on telegraph signaling rates, a root of the sampling theorem.
 
 - 1932Nyquist publishes his stability criterion based on the frequency response.
 
@@ -63,9 +63,9 @@ Bell was granted the telephone patent in 1876, and Marconi received a radio sign
 
 ## Control: from the governor to the root locus
 
-Feedback is much older than electricity. Ktesibios's water clock in Alexandria used a float to regulate water level more than two thousand years ago. The example that forced engineers to think hard was Watt's flyball governor of 1788. As engines grew larger and faster, some governors made the speed hunt up and down without settling. Maxwell analysed the problem in 1868, and Routh and Hurwitz gave tests for stability that did not require finding the polynomial's roots.
+Feedback is much older than electricity. Ktesibios's water clock in Alexandria used a float to regulate water level more than two thousand years ago. The example that forced engineers to think hard was Watt's flyball governor of 1788. As engines grew larger and faster, some governors made the speed hunt up and down without settling. Maxwell analyzed the problem in 1868, and Routh and Hurwitz gave tests for stability that did not require finding the polynomial's roots.
 
-Between the 1920s and 1940s knowledge arrived from several directions at once. Minorsky analysed PID from warship steering; Nyquist and Bode got frequency-domain tools from telephone amplifiers; Ziegler and Nichols drew tuning rules from chemical plants; and the Second World War pushed everyone together at the MIT Radiation Laboratory to build radar-directed anti-aircraft fire control. After the war Evans introduced the root locus in 1948 and Kálmán opened the state-space era in 1960, before digital control became routine in every microcontroller.
+Between the 1920s and 1940s knowledge arrived from several directions at once. Minorsky analyzed PID from warship steering; Nyquist and Bode got frequency-domain tools from telephone amplifiers; Ziegler and Nichols drew tuning rules from chemical plants; and the Second World War pushed everyone together at the MIT Radiation Laboratory to build radar-directed anti-aircraft fire control. After the war Evans introduced the root locus in 1948 and Kálmán opened the state-space era in 1960, before digital control became routine in every microcontroller.
 
 ## Shannon and the bit
 
@@ -101,7 +101,7 @@ A Cambridge mathematics coach who trained more Senior Wranglers than anyone else
 
 - What is a PID controller?
 
-- PID tuning guide, from Ziegler–Nichols onwards
+- PID tuning guide, from Ziegler–Nichols onward
 
 - Root locus, Bode and Nyquist plotter with draggable poles and zeros
 
@@ -115,7 +115,7 @@ Who invented the PID controller?
 The first systematic analysis of PID came from Nicolas Minorsky in 1922, in a study of automatic ship steering. Pneumatic controllers with full PID action were on the industrial market in the 1930s, and Ziegler and Nichols published their tuning rules in 1942.
 
 Why does Nyquist's name appear in both signals and control?
-Because Harry Nyquist at AT&T and Bell Labs worked on both: telegraph signalling rates (1928), a root of the sampling theorem, and the stability of feedback amplifiers (1932), which became the Nyquist stability criterion.
+Because Harry Nyquist at AT&T and Bell Labs worked on both: telegraph signaling rates (1928), a root of the sampling theorem, and the stability of feedback amplifiers (1932), which became the Nyquist stability criterion.
 
 When did modern control theory begin?
 It is usually dated to Rudolf Kálmán's work around 1960 on state space, the Kalman filter, controllability and observability. The transfer-function tools (Nyquist, Bode, root locus) are called classical control.
@@ -142,7 +142,7 @@ It is usually dated to Rudolf Kálmán's work around 1960 on state space, the Ka
 The first systematic analysis of PID came from Nicolas Minorsky in 1922, in a study of automatic ship steering. Pneumatic controllers with full PID action were on the industrial market in the 1930s, and Ziegler and Nichols published their tuning rules in 1942.
 
 **Why does Nyquist's name appear in both signals and control?**
-Because Harry Nyquist at AT&T and Bell Labs worked on both: telegraph signalling rates (1928), a root of the sampling theorem, and the stability of feedback amplifiers (1932), which became the Nyquist stability criterion.
+Because Harry Nyquist at AT&T and Bell Labs worked on both: telegraph signaling rates (1928), a root of the sampling theorem, and the stability of feedback amplifiers (1932), which became the Nyquist stability criterion.
 
 **When did modern control theory begin?**
 It is usually dated to Rudolf Kálmán's work around 1960 on state space, the Kalman filter, controllability and observability. The transfer-function tools (Nyquist, Bode, root locus) are called classical control.

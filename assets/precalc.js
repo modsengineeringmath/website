@@ -894,7 +894,7 @@
         var lo = Math.min.apply(null, fin.map(function (p) { return p[1]; })), hi = Math.max.apply(null, fin.map(function (p) { return p[1]; }));
         rows.push([L("y ต่ำสุด–สูงสุดในกรอบนี้", "Lowest–highest y in this window"), fmt(lo, 3) + " … " + fmt(hi, 3)]);
       }
-      if (bands.length) rows.push([L("แถบสีเทา", "Grey bands"), L("ช่วงของ x ที่ฟังก์ชันไม่นิยาม คือส่วนที่อยู่นอกโดเมน", "values of x where the function is undefined, i.e. outside its domain")]);
+      if (bands.length) rows.push([L("แถบสีเทา", "Gray bands"), L("ช่วงของ x ที่ฟังก์ชันไม่นิยาม คือส่วนที่อยู่นอกโดเมน", "values of x where the function is undefined, i.e. outside its domain")]);
       ui.out.innerHTML = dl(rows);
     }, { title: L("แล็บฟังก์ชัน: พิมพ์ f และ g", "Function lab: type f and g"), hint: L("รองรับ sqrt abs ln log sin cos ^ เช่น 2x^2-3, 1/(x-1), |x|", "supports sqrt abs ln log sin cos ^, e.g. 2x^2-3, 1/(x-1), |x|") });
   });
@@ -916,8 +916,8 @@
   PC.widget("pc-tr", function (box) {
     return PC.make(box, { parent: "x2", a: 1, b: 1, h: 0, k: 0 }, [
       { k: "parent", t: "sel", lab: L("ฟังก์ชันต้นแบบ f(x)", "Parent function f(x)"), opts: Object.keys(PARENTS).map(function (k) { return [k, PARENTS[k].name]; }) },
-      { k: "a", t: "range", lab: L("a (ยืดแนวตั้ง · สะท้อนแกน x)", "a (vertical stretch · reflect in x-axis)"), min: -4, max: 4, step: 0.25 },
-      { k: "b", t: "range", lab: L("b (ยืด-หดแนวนอน · สะท้อนแกน y)", "b (horizontal stretch · reflect in y-axis)"), min: -4, max: 4, step: 0.25 },
+      { k: "a", t: "range", lab: L("a (ยืดแนวตั้ง · สะท้อนแกน x)", "a (vertical stretch · reflect across x-axis)"), min: -4, max: 4, step: 0.25 },
+      { k: "b", t: "range", lab: L("b (ยืด-หดแนวนอน · สะท้อนแกน y)", "b (horizontal stretch · reflect across y-axis)"), min: -4, max: 4, step: 0.25 },
       { k: "h", t: "range", lab: L("h (เลื่อนซ้าย-ขวา)", "h (shift left/right)"), min: -6, max: 6, step: 0.5 },
       { k: "k", t: "range", lab: L("k (เลื่อนขึ้น-ลง)", "k (shift up/down)"), min: -6, max: 6, step: 0.5 }
     ], function (st, ui) {
@@ -946,9 +946,9 @@
       var steps = [];
       if (h !== 0) steps.push(L("เลื่อนกราฟไปทาง" + (h > 0 ? "ขวา " : "ซ้าย ") + fmt(Math.abs(h)) + " หน่วย (แทน x ด้วย x − h)", "shift " + (h > 0 ? "right " : "left ") + fmt(Math.abs(h)) + (Math.abs(h) === 1 ? " unit" : " units") + " (replace x with x − h)"));
       if (Math.abs(b) !== 1) steps.push(Math.abs(b) > 1 ? L("หดเข้าหาแกน y ในแนวนอน เหลือ 1/" + fmt(Math.abs(b)) + " เท่า", "compress horizontally toward the y-axis by a factor 1/" + fmt(Math.abs(b))) : L("ยืดออกจากแกน y ในแนวนอน " + fmt(1 / Math.abs(b), 3) + " เท่า", "stretch horizontally away from the y-axis by a factor " + fmt(1 / Math.abs(b), 3)));
-      if (b < 0) steps.push(L("สะท้อนกับแกน y (เพราะ b < 0)", "reflect in the y-axis (b < 0)"));
+      if (b < 0) steps.push(L("สะท้อนกับแกน y (เพราะ b < 0)", "reflect across the y-axis (b < 0)"));
       if (Math.abs(a) !== 1) steps.push(Math.abs(a) > 1 ? L("ยืดในแนวตั้ง " + fmt(Math.abs(a)) + " เท่า", "stretch vertically by a factor " + fmt(Math.abs(a))) : L("หดในแนวตั้งเหลือ " + fmt(Math.abs(a)) + " เท่า", "compress vertically by a factor " + fmt(Math.abs(a))));
-      if (a < 0) steps.push(L("สะท้อนกับแกน x (เพราะ a < 0)", "reflect in the x-axis (a < 0)"));
+      if (a < 0) steps.push(L("สะท้อนกับแกน x (เพราะ a < 0)", "reflect across the x-axis (a < 0)"));
       if (k !== 0) steps.push(L("เลื่อนกราฟ" + (k > 0 ? "ขึ้น " : "ลง ") + fmt(Math.abs(k)) + " หน่วย", "shift " + (k > 0 ? "up " : "down ") + fmt(Math.abs(k)) + (Math.abs(k) === 1 ? " unit" : " units")));
       if (!steps.length) steps.push(L("ยังไม่มีการแปลง กราฟทับกราฟต้นแบบ", "no transformation yet, the graph is the parent"));
       var domTxt = function (d, isRange) {

@@ -1,21 +1,21 @@
 ---
-title: "Derivative Calculator: f′(x) with the Rules Used, Tangent Line and Graph"
+title: "Derivative Calculator With Steps and Graph"
 url: https://modsengineeringmath.com/en/tools/derivative-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Differentiate a function online, free, up to the 4th order. See which rule applies to each term (product, quotient, chain), the value at a point, the tangent line, and a graph of f and f′. Handles trigonometric, exponential, logarithmic and inverse functions. Every answer is checked numerically.
+> Differentiate any function up to the fourth order and see the rule used for each term, the tangent line and the graph. Every answer is checked numerically.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/derivative-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Derivative Calculator: f′(x) with the Rules Used, Tangent Line and Graph
+# Derivative Calculator With Steps and Graph
 
-// Tool · Derivative Calculator
+// Free online calculator
 
 
-Type $f(x)$ and get a tidy $f'(x)$ with term-by-term working that names each rule. Choose the order up to 4, evaluate at a point for the slope and tangent line, and see $f$ and its derivative on one graph.
+Type $f(x)$ and get a tidy $f'(x)$ with term-by-term steps that name each rule. Choose the order up to 4, evaluate at a point for the slope and tangent line, and see $f$ and its derivative on one graph.
 
 ## Calculator
 
@@ -97,7 +97,7 @@ Integral calculator
 Area calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

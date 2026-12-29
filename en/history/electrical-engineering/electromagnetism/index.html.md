@@ -1,23 +1,23 @@
 ---
-title: "History of electromagnetism: from lodestones to Maxwell's equations"
+title: "History of Electromagnetism: From Lodestones to Maxwell's Equations"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/electromagnetism/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of electromagnetism from Gilbert, Franklin, Coulomb and Volta to Ørsted, Ampère, Faraday, Maxwell, Heaviside and Hertz, with a timeline and the story behind each law taught in electrical engineering.
+> The story behind the laws of electromagnetism: Gilbert, Franklin, Coulomb, Volta, Ørsted, Ampère, Faraday, Maxwell, Heaviside and Hertz, with a timeline.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/electromagnetism/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of electromagnetism: from lodestones to Maxwell's equations
+# History of Electromagnetism: From Lodestones to Maxwell's Equations
 
-// History · History of Electrical Engineering · 1/5
+// History of electrical engineering · Part 1 of 5
 
 
 Every law in an electromagnetics course has an owner, and most of them appeared in a span of little more than sixty years, between Volta's battery in 1800 and Maxwell's paper of 1865. This page shows how the pieces fit together.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
 ## Electricity and magnetism used to be separate subjects
 
@@ -41,7 +41,7 @@ The eighteenth century made electricity measurable. The Leyden jar stored charge
 
 - 1820Hans Christian Ørsted sees a compass needle deflect near a current-carrying wire. Within weeks Ampère turns the observation into a law of force between currents.
 
-- 1831Michael Faraday discovers electromagnetic induction (29 August) and builds the Faraday disc, the first dynamo. Joseph Henry finds the same effect in America at about the same time.
+- 1831Michael Faraday discovers electromagnetic induction (August 29) and builds the Faraday disk, the first dynamo. Joseph Henry finds the same effect in America at about the same time.
 
 - 1834Heinrich Lenz states the direction of induced current, the origin of the minus sign in Faraday's law.
 
@@ -53,13 +53,13 @@ The eighteenth century made electricity measurable. The Leyden jar stored charge
 
 ## A steady current changed everything
 
-The quarrel between Galvani and Volta over twitching frogs' legs had an outcome neither expected. To show that the electricity did not come from animal tissue, Volta stacked two kinds of metal disc with brine-soaked cloth in between. The pile delivered a continuous current. Experimenters across Europe built copies, and within the same year someone had used one to split water into hydrogen and oxygen.
+The quarrel between Galvani and Volta over twitching frogs' legs had an outcome neither expected. To show that the electricity did not come from animal tissue, Volta stacked two kinds of metal disk with brine-soaked cloth in between. The pile delivered a continuous current. Experimenters across Europe built copies, and within the same year someone had used one to split water into hydrogen and oxygen.
 
 In April 1820 Ørsted showed his students that a compass needle swings when placed near a wire carrying current. The popular story of an accidental discovery mid-lecture is probably too neat, since he had suspected a link for years, but the result was clear enough for Ampère to start work the moment the news reached Paris. Ampère soon showed that two current-carrying wires attract or repel with no magnet present at all. The SI ampere was defined through exactly that force until 2019.
 
 ## Faraday and induction
 
-If a current produces magnetism, magnetism ought to produce a current. Faraday spent the better part of a decade looking. What everyone had missed was that the magnetism has to change. On 29 August 1831 he wound two coils on one iron ring and saw his galvanometer kick only at the moment he closed or opened the first circuit. That ring was the world's first transformer.
+If a current produces magnetism, magnetism ought to produce a current. Faraday spent the better part of a decade looking. What everyone had missed was that the magnetism has to change. On August 29, 1831, he wound two coils on one iron ring and saw his galvanometer kick only at the moment he closed or opened the first circuit. That ring was the world's first transformer.
 
 Faraday left more than a law. He left a way of thinking. He saw the space around a magnet as filled with lines of force, and he did not believe that forces leap across empty distance, as the mathematicians of his day assumed. Many contemporaries thought the picture unscientific. The person who took it seriously was Maxwell.
 
@@ -85,7 +85,7 @@ Heard of Ørsted's result at the Paris Academy and within weeks had a law for th
 
 ### Alessandro Volta
 1745–1827 · Italy
-Argued with Galvani over animal electricity. To prove the effect came from two different metals he stacked zinc and copper discs separated by brine-soaked cloth, and built the first battery.
+Argued with Galvani over animal electricity. To prove the effect came from two different metals he stacked zinc and copper disks separated by brine-soaked cloth, and built the first battery.
 
 ### Oliver Heaviside
 1850–1925 · England
@@ -93,7 +93,7 @@ A self-taught telegraph engineer who condensed Maxwell's theory into four equati
 
 ### Heinrich Hertz
 1857–1894 · Germany
-Proved experimentally that electromagnetic waves exist and that they reflect, refract and polarise like light. He thought the discovery had no practical use; within a few years Marconi was sending radio across the Atlantic.
+Proved experimentally that electromagnetic waves exist and that they reflect, refract and polarize like light. He thought the discovery had no practical use; within a few years Marconi was sending radio across the Atlantic.
 
 ## Where this continues on the site
 

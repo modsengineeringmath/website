@@ -1,23 +1,23 @@
 ---
-title: "History of mechanical engineering: from the steam engine to robots and 3D printing"
+title: "History of Mechanical Engineering, Branch by Branch"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
-> The history of mechanical engineering by branch: mechanics and machines, thermodynamics and engines, fluid mechanics and flight, manufacturing and automation, with timelines, inventors and the scientists who laid the foundations.
+> The history of mechanical engineering: machines, thermodynamics and engines, fluid mechanics and flight, and manufacturing, with timelines and inventors.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineering/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of mechanical engineering: from the steam engine to robots and 3D printing
+# History of Mechanical Engineering, Branch by Branch
 
-// History · History of Mechanical Engineering
+// History
 
 
 Mechanical engineering grew out of steam engines pumping water from coal mines and became the discipline of everything that moves, heats up or flows. This section shows how machines ran ahead of theory, and how theory came back to make the machines better.
 
-Mechanical Engineering1. Mechanics & machines2. Thermodynamics & engines3. Fluid mechanics & flight4. Manufacturing & automation
+Mechanical Engineering1. Mechanics and machines2. Thermodynamics and engines3. Fluid mechanics and flight4. Manufacturing and automation
 
 ## Overview: machines first, theory after
 
@@ -27,14 +27,14 @@ A defining feature of the discipline is that machines often came before the theo
 
 ## Branches of mechanical engineering
 
-F=ma1. Mechanics & machinesArchimedes, al-Jazari, Newton, Lagrange, Coriolis, metal fatigue and the kinematics of mechanisms.Read →
-η=1−Tc/Th2. Thermodynamics & enginesNewcomen, Watt, Carnot, Joule, Clausius and entropy, Otto and Diesel engines, steam turbines and air conditioning.Read →
-Re=ρvL/μ3. Fluid mechanics & flightBernoulli, Navier–Stokes, Reynolds, the Wright brothers, Prandtl's boundary layer, the jet engine and supersonic flight.Read →
-G014. Manufacturing & automationMaudslay's lathe, standard threads, Ford's assembly line, NC machining, the Unimate robot, the PLC and 3D printing.Read →
+F=ma1. Mechanics and machinesArchimedes, al-Jazari, Newton, Lagrange, Coriolis, metal fatigue and the kinematics of mechanisms.Read →
+η=1−Tc/Th2. Thermodynamics and enginesNewcomen, Watt, Carnot, Joule, Clausius and entropy, Otto and Diesel engines, steam turbines and air conditioning.Read →
+Re=ρvL/μ3. Fluid mechanics and flightBernoulli, Navier–Stokes, Reynolds, the Wright brothers, Prandtl's boundary layer, the jet engine and supersonic flight.Read →
+G014. Manufacturing and automationMaudslay's lathe, standard threads, Ford's assembly line, NC machining, the Unimate robot, the PLC and 3D printing.Read →
 
 ## Mechanical engineering and Thailand
 
-Steam engines reached Siam in the reigns of Kings Mongkut and Chulalongkorn through rice mills and steamships; the steam rice mills along the Chao Phraya were the country's first industrial plants. Today Thailand is one of the region's largest centres for cars and parts, so Thai mechanical engineers work daily with CNC machine tools, robots, air conditioning and power plants, all of which have their history in the pages of this section.
+Steam engines reached Siam in the reigns of Kings Mongkut and Chulalongkorn through rice mills and steamships; the steam rice mills along the Chao Phraya were the country's first industrial plants. Today Thailand is one of Southeast Asia's largest centers for cars and parts, so Thai mechanical engineers work daily with CNC machine tools, robots, air conditioning and power plants, all of which have their history in the pages of this section.
 
 ## Frequently asked questions
 

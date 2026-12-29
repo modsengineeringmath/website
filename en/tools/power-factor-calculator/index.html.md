@@ -1,18 +1,18 @@
 ---
-title: "Power Factor Calculator: cos φ, Correction Capacitor Size and the Utility's Power Factor Charge"
+title: "Power Factor Calculator: PF, kvar and Capacitor Size"
 url: https://modsengineeringmath.com/en/tools/power-factor-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Calculate power factor online, free, from kW and PF, from voltage, current and power, or from kW and kvar. Get P, Q, S, the phase angle, the capacitor size in kvar and µF for a target PF, the drop in current, and the Thai utility charge of 56.07 baht per kvar.
+> Calculate power factor from kW, kVA, kvar or voltage and current, then find the capacitor size in kvar and µF for a target PF and the drop in current.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/power-factor-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Power Factor Calculator: cos φ, Correction Capacitor Size and the Utility's Power Factor Charge
+# Power Factor Calculator: PF, kvar and Capacitor Size
 
-// Tool · Power Factor Calculator
+// Free online calculator
 
 
 Enter what you know (a motor nameplate, a meter reading or an electricity bill) and get the power factor, the real, reactive and apparent power, the capacitor needed to reach a target PF, the reduction in current and losses, and the power factor charge a Thai utility would bill.
@@ -45,15 +45,15 @@ $$\tan\varphi_1 = \tan(\cos^{-1}0.75) = 0.8819, \qquad \tan\varphi_2 = \tan(\cos
 
 $$Q_C = 100(0.8819 - 0.3287) = 55.3\ \text{kvar}$$
 
-The line current falls from $\dfrac{100{,}000}{\sqrt{3}(400)(0.75)} = 192.5$ A to $\dfrac{100{,}000}{\sqrt{3}(400)(0.95)} = 151.9$ A, a 21 % drop. Line losses, which go as $I^{2}$, fall by 37.7 %.
+The line current falls from $\dfrac{100{,}000}{\sqrt{3}(400)(0.75)} = 192.5$ A to $\dfrac{100{,}000}{\sqrt{3}(400)(0.95)} = 151.9$ A, a 21% drop. Line losses, which go as $I^{2}$, fall by 37.7%.
 
 ## The power factor charge in Thailand (MEA and PEA)
 
-Customers billed on demand (medium and large general service, specific business, and the TOU rates of categories 6 and 7) pay a power factor charge when the highest 15-minute reactive demand in the month exceeds 61.97 % of the highest 15-minute active demand. The excess is charged at 56.07 baht per kvar. A fraction below 0.5 kvar is dropped; 0.5 kvar or more counts as 1 kvar.
+Customers billed on demand (medium and large general service, specific business, and the TOU rates of categories 6 and 7) pay a power factor charge when the highest 15-minute reactive demand in the month exceeds 61.97% of the highest 15-minute active demand. The excess is charged at 56.07 baht per kvar. A fraction below 0.5 kvar is dropped; 0.5 kvar or more counts as 1 kvar.
 
 $$\frac{Q}{P} = 0.6197 \iff \tan\varphi = 0.6197 \iff \cos\varphi = 0.85$$
 
-So the 61.97 % limit is simply a power factor of 0.85. In the example above, $Q = 88.19$ kvar exceeds the allowed $61.97$ kvar by 26.22 kvar, billed as 26 kvar: $26 \times 56.07 = 1{,}457.82$ baht a month before VAT.
+So the 61.97% limit is simply a power factor of 0.85. In the example above, $Q = 88.19$ kvar exceeds the allowed $61.97$ kvar by 26.22 kvar, billed as 26 kvar: $26 \times 56.07 = 1{,}457.82$ baht a month before VAT.
 
 ## Practical cautions
 
@@ -97,7 +97,7 @@ Derivative calculator
 Integral calculator
 Area calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

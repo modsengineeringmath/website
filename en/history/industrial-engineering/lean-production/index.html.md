@@ -1,18 +1,18 @@
 ---
-title: "History of the Toyota Production System and lean: from a loom to Industry 4.0"
+title: "History of the Toyota Production System and Lean"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/lean-production/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of the Toyota Production System: Sakichi Toyoda's Type G loom, Kiichiro's just-in-time, Taiichi Ohno's kanban and seven wastes, Shingo's SMED and poka-yoke, TPM, the theory of constraints, the birth of the word lean, and Toyota in Thailand.
+> Sakichi Toyoda's loom, just-in-time, Taiichi Ohno's kanban and seven wastes, Shingo's SMED and poka-yoke, the theory of constraints and the word lean.
 
 Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineering/lean-production/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of the Toyota Production System and lean: from a loom to Industry 4.0
+# History of the Toyota Production System and Lean
 
-// History · History of Industrial Engineering · 4/4
+// History of industrial engineering · Part 4 of 4
 
 
 The production system that changed industry worldwide in the second half of the twentieth century did not start in a car plant. It started with a loom that stopped itself when a thread broke.
@@ -23,7 +23,7 @@ Industrial Engineering1. Scientific management2. Operations research3. Quality c
 
 An ordinary loom keeps weaving when a thread breaks, spoiling the whole roll unless someone is watching. Sakichi Toyoda devised a mechanism that stops the loom the instant a thread breaks. The 1924 Type G worked so well that a British firm bought the patent. The idea had two consequences: one person could tend many looms, and problems came to light the moment they happened instead of hiding in scrap at the end of the line.
 
-His son Kiichiro founded Toyota Motor in 1937. Post-war Japan lacked capital, had no market big enough to build one model in Ford-sized volumes, and had no room for stockpiles. The only option was to build many models in small quantities with nothing waiting between steps, which Kiichiro called just-in-time.
+His son Kiichiro founded Toyota Motor in 1937. Postwar Japan lacked capital, had no market big enough to build one model in Ford-sized volumes, and had no room for stockpiles. The only option was to build many models in small quantities with nothing waiting between steps, which Kiichiro called just-in-time.
 
 ## Timeline
 
@@ -53,11 +53,11 @@ His son Kiichiro founded Toyota Motor in 1937. Post-war Japan lacked capital, ha
 
 Taiichi Ohno made just-in-time work. In the 1950s he took an idea from American supermarkets, where customers take what they need and the store restocks only what was taken. He reversed it in the plant: each downstream process collects parts from the process upstream and sends back a kanban card ordering replacement of exactly what was used. This pull system cut work-in-process inventory sharply.
 
-Ohno named seven wastes: overproduction, waiting, transport, unnecessary processing, inventory, unnecessary motion and defects. He considered overproduction the worst, because it hides all the others. Shingo's SMED made die changes fast enough that small batches paid. The whole system took almost thirty years, and the outside world hardly noticed until the 1973 oil crisis, from which Toyota recovered visibly faster than its rivals.
+Ohno named seven wastes: overproduction, waiting, transportation, unnecessary processing, inventory, unnecessary motion and defects. He considered overproduction the worst, because it hides all the others. Shingo's SMED made die changes fast enough that small batches paid. The whole system took almost thirty years, and the outside world hardly noticed until the 1973 oil crisis, from which Toyota recovered visibly faster than its rivals.
 
 ## From Toyota to lean
 
-In the 1980s researchers on MIT's International Motor Vehicle Program compared car assembly plants worldwide and found that plants using Toyota-style methods needed far fewer labour hours, less space and less inventory, with better quality. John Krafcik, a researcher on the programme, called the system lean in a 1988 article, and The Machine That Changed the World (1990) spread the word globally. Lean has since moved into hospitals, software development and services.
+In the 1980s researchers on MIT's International Motor Vehicle Program compared car assembly plants worldwide and found that plants using Toyota-style methods needed far fewer labor hours, less space and less inventory, with better quality. John Krafcik, a researcher on the program, called the system lean in a 1988 article, and The Machine That Changed the World (1990) spread the word globally. Lean has since moved into hospitals, software development and services.
 
 In Thailand, Toyota Motor Thailand dates from 1962, and the car and parts industry that grew around it made kanban, kaizen, 5S, TPM and poka-yoke everyday words in Thai factories. Industry 4.0 in the 2010s did not replace lean; it added sensors, data and automation, which is where industrial engineers now work more closely than ever with electrical and control engineers.
 

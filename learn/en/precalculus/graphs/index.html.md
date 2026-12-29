@@ -1,18 +1,18 @@
 ---
-title: "Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines"
+title: "Graph Transformations: Shifts, Stretches and Reflections"
 url: https://modsengineeringmath.com/learn/en/precalculus/graphs/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Read a graph completely, use slope and every form of the equation of a line, parallel and perpendicular lines, circles, ten parent functions, vertical and horizontal shifts, stretches and compressions, reflections, the order of transformations in y = a·f(b(x − h)) + k, and even and odd functions, with a slider transformation lab that works on a phone.
+> Shift, stretch and reflect graphs with y = a·f(b(x − h)) + k: ten parent functions, lines, circles, even and odd functions, and a transformation lab.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/graphs/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines
+# Graph Transformations: Shifts, Stretches and Reflections
 
-// Precalculus · Chapter 3 · Graphs & Transformations
+// Precalculus · Chapter 3
 
 
 If you know the shapes of ten parent graphs and understand what the numbers a, b, h and k do in $y = a\,f\big(b(x - h)\big) + k$, you can sketch hundreds of other functions without plotting point after point. This page starts by reading a graph for all the information it holds, reviews lines and circles, the graphs you meet most often, and then takes shifts, stretches and reflections one at a time, with a lab where dragging a slider visibly moves each point of the graph.
@@ -21,7 +21,7 @@ In 30 seconds
 
 - $f(x) + k$ up k · $f(x - h)$ right h · $a f(x)$ vertical stretch by a · $f(bx)$ horizontal compression by 1/b
 
-- $-f(x)$ reflects in the x-axis · $f(-x)$ reflects in the y-axis
+- $-f(x)$ reflects across the x-axis · $f(-x)$ reflects across the y-axis
 
 - The parent point $(x, y)$ goes to $\left(\tfrac{x}{b} + h,\ a y + k\right)$
 
@@ -45,11 +45,11 @@ G2 Lines
 
 $$m = \frac{y_2 - y_1}{x_2 - x_1},\quad y - y_1 = m(x - x_1),\quad y = mx + c,\quad Ax + By = C$$
 
-G3 Parallel & perpendicular
+G3 Parallel and perpendicular
 
 $$\ell_1 \parallel \ell_2 \iff m_1 = m_2,\qquad \ell_1 \perp \ell_2 \iff m_1 m_2 = -1$$
 
-G4 Distance & midpoint
+G4 Distance and midpoint
 
 $$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2},\quad M = \left(\tfrac{x_1 + x_2}{2},\ \tfrac{y_1 + y_2}{2}\right)$$
 
@@ -73,7 +73,7 @@ $y = -\tfrac43x + \tfrac53$, or $4x + 3y = 5$ (check: $4(2) + 3(-1) = 5$)
 
 Example G-2 · Circle from general form
 
-### Find the centre and radius of $x^2 + y^2 - 6x + 4y - 12 = 0$
+### Find the center and radius of $x^2 + y^2 - 6x + 4y - 12 = 0$
 
 - Group: $(x^2 - 6x) + (y^2 + 4y) = 12$
 
@@ -81,7 +81,7 @@ Example G-2 · Circle from general form
 
 - So $(x - 3)^2 + (y + 2)^2 = 25$
 
-Centre $(3, -2)$, radius 5
+Center $(3, -2)$, radius 5
 
 ## Parent functions to know by sight
 
@@ -123,7 +123,7 @@ $$y = a f(x):\ \text{vertical stretch by } |a|,\qquad y = f(bx):\ \text{horizont
 
 G8 Reflections
 
-$$y = -f(x):\ \text{reflect in the } x\text{-axis},\qquad y = f(-x):\ \text{reflect in the } y\text{-axis}$$
+$$y = -f(x):\ \text{reflect across the } x\text{-axis},\qquad y = f(-x):\ \text{reflect across the } y\text{-axis}$$
 
 G9 Combined
 
@@ -137,7 +137,7 @@ Example G-3 · Describing a transformation
 
 - Compare with G9: $a = -2,\ b = 1,\ h = -3,\ k = 1$
 
-- Steps: shift left 3 → stretch vertically by 2 → reflect in the x-axis → shift up 1
+- Steps: shift left 3 → stretch vertically by 2 → reflect across the x-axis → shift up 1
 
 - Move points $(x, y) \mapsto (x - 3,\ -2y + 1)$: $(0, 0) \mapsto (-3, 1)$, $(1, 1) \mapsto (-2, -1)$, $(4, 2) \mapsto (1, -3)$
 
@@ -169,7 +169,7 @@ $(2, -2)$
 
 ## Transformation lab: drag and watch the points move
 
-Grey open circles are key points of the parent graph and orange dots are where those same points end up. The table under the graph lists both coordinates. Make b negative to see a reflection in the y-axis, and choose 1/x, 2ˣ or log₂x to watch the asymptotes move with h and k.
+Gray open circles are key points of the parent graph and orange dots are where those same points end up. The table under the graph lists both coordinates. Make b negative to see a reflection across the y-axis, and choose 1/x, 2ˣ or log₂x to watch the asymptotes move with h and k.
 
 JavaScript is needed for the lab
 
@@ -179,7 +179,7 @@ Common traps(1) Reading $f(x + 3)$ as a shift right by 3 · (2) reading $f(2x - 
 
 Knowing that a graph is symmetric halves the work, since you can draw the right half and reflect it. In calculus, symmetry also gives integrals over symmetric intervals for free; the integral of an odd function from −a to a is zero. To test, replace x by −x and compare with the original formula.
 
-G10 Even & odd
+G10 Even and odd
 
 $$\text{even: } f(-x) = f(x)\ \ (y\text{-axis}),\qquad \text{odd: } f(-x) = -f(x)\ \ (\text{origin})$$
 
@@ -241,15 +241,15 @@ y = f(x − 2) reproduces the old value f(0) only when x − 2 = 0, that is at x
 In what order should I apply several transformations?
 For y = a·f(b(x − h)) + k, do the horizontal changes from the inside out (stretch or compress by b, then shift by h) and the vertical changes in the usual order (stretch or reflect by a, then shift by k). The method that never fails is to move each key point (x, y) of the parent graph to (x/b + h, a·y + k).
 
-How do I recognise even and odd functions?
+How do I recognize even and odd functions?
 An even function satisfies f(−x) = f(x) and is symmetric about the y-axis, like x² and cos x. An odd function satisfies f(−x) = −f(x) and is symmetric about the origin, like x³ and sin x. If replacing x by −x gives neither, the function is neither even nor odd, which is the case for most functions.
 
 When are two lines perpendicular?
-When the product of their slopes is −1, so one slope is the negative reciprocal of the other: 3/4 is perpendicular to −4/3. The exception is a horizontal line and a vertical line, which are perpendicular although a vertical line has no slope.
+When the product of their slopes is −1, so one slope is the negative reciprocal of the other: 3/4 is perpendicular to −4/3. The exception is a horizontal line and a vertical line, which are perpendicular, although a vertical line has no slope.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -260,8 +260,8 @@ y = f(x − 2) reproduces the old value f(0) only when x − 2 = 0, that is at x
 **In what order should I apply several transformations?**
 For y = a·f(b(x − h)) + k, do the horizontal changes from the inside out (stretch or compress by b, then shift by h) and the vertical changes in the usual order (stretch or reflect by a, then shift by k). The method that never fails is to move each key point (x, y) of the parent graph to (x/b + h, a·y + k).
 
-**How do I recognise even and odd functions?**
+**How do I recognize even and odd functions?**
 An even function satisfies f(−x) = f(x) and is symmetric about the y-axis, like x² and cos x. An odd function satisfies f(−x) = −f(x) and is symmetric about the origin, like x³ and sin x. If replacing x by −x gives neither, the function is neither even nor odd, which is the case for most functions.
 
 **When are two lines perpendicular?**
-When the product of their slopes is −1, so one slope is the negative reciprocal of the other: 3/4 is perpendicular to −4/3. The exception is a horizontal line and a vertical line, which are perpendicular although a vertical line has no slope.
+When the product of their slopes is −1, so one slope is the negative reciprocal of the other: 3/4 is perpendicular to −4/3. The exception is a horizontal line and a vertical line, which are perpendicular, although a vertical line has no slope.

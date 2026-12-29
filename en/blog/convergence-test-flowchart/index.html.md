@@ -1,21 +1,21 @@
 ---
-title: "How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step"
+title: "How to Choose a Convergence Test: 8-Step Flowchart"
 url: https://modsengineeringmath.com/en/blog/convergence-test-flowchart/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root, integral, alternating) with examples and traps.
+> Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/convergence-test-flowchart/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
+# How to Choose a Convergence Test: 8-Step Flowchart
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
-In a Calculus 2 exam, the students who finish the series questions quickly are not the ones who memorised the most theorems; they are the ones who look at a term and know at once which tool to use. This article turns that experience into an 8-step flowchart, ordered from the fastest check to the one that takes the most work, with one example per step.
+In a Calculus 2 exam, the students who finish the series questions quickly are not the ones who memorized the most theorems; they are the ones who look at a term and know at once which tool to use. This article turns that experience into an 8-step flowchart, ordered from the fastest check to the one that takes the most work, with one example per step.
 
 In 30 seconds
 
@@ -63,7 +63,7 @@ $\sum\dfrac{1}{n\ln n}$: $\int_2^\infty\dfrac{dx}{x\ln x} = [\ln\ln x]_2^\infty 
 
 $\sum\dfrac{(-1)^n}{\sqrt n}$: the absolute values $\sum\tfrac{1}{\sqrt n}$ diverge, but $\tfrac{1}{\sqrt n}$ decreases to 0, so Leibniz says the series converges — it converges conditionally.
 
-## Summary table for exam revision
+## Summary table for exam review
 
 | Test | Use when | Inconclusive when |
 
@@ -79,7 +79,7 @@ $\sum\dfrac{(-1)^n}{\sqrt n}$: the absolute values $\sum\tfrac{1}{\sqrt n}$ dive
 
 | Alternating series | (−1)ⁿ bₙ | bₙ is not decreasing |
 
-## Three traps that cost marks
+## Three traps that cost points
 
 - $\sum\dfrac{1}{n^{1 + 1/n}}$ looks like a p-series with p > 1, but the exponent tends to 1; the limit comparison with $\tfrac1n$ gives 1, so it diverges.
 
@@ -113,22 +113,22 @@ Test the absolute values $\sum|a_n|$ first. If that converges, the series conver
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
-Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to…
-24 Oct 2026Read the article →
+Sequences and series
+Laurent Series vs. Taylor Series, Explained With Pictures
+How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step…
+Oct 24, 2026Read the article →
 
-Sequences & series
-How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
-Three ways to find the radius of convergence of a power series (ratio test, root test, nearest complex singularity), plus the endpoint checks for…
-24 Oct 2026Read the article →
+Sequences and series
+How to Find the Radius of Convergence: 3 Methods
+Three ways to find the radius of convergence of a power series: the ratio test, the root test and the nearest singularity, plus how to check the…
+Oct 24, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 

@@ -1,29 +1,29 @@
 ---
-title: "History of manufacturing and automation: from the lathe to Industry 4.0"
+title: "History of Manufacturing and Automation: From Lathe to Industry 4.0"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/manufacturing-automation/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of machine tools and automation: Wilkinson's boring mill, Maudslay's lathe, Jacquard's punched cards, Whitworth threads, Ford's assembly line, MIT's NC machine, the Unimate robot, the Modicon 084 PLC, CAD and 3D printing.
+> Wilkinson's boring mill, Maudslay's lathe, Jacquard's punched cards, Ford's assembly line, the first NC machine, the Unimate robot, the PLC and 3D printing.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineering/manufacturing-automation/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of manufacturing and automation: from the lathe to Industry 4.0
+# History of Manufacturing and Automation: From Lathe to Industry 4.0
 
-// History · History of Mechanical Engineering · 4/4
+// History of mechanical engineering · Part 4 of 4
 
 
 Watt's steam engine could not have existed without a machine to bore its cylinders round. The history of manufacturing is the story of machines that build other machines, and of the device electrical engineers in Thai factories use every day: the PLC.
 
-Mechanical Engineering1. Mechanics & machines2. Thermodynamics & engines3. Fluid mechanics & flight4. Manufacturing & automation
+Mechanical Engineering1. Mechanics and machines2. Thermodynamics and engines3. Fluid mechanics and flight4. Manufacturing and automation
 
 ## Machines that build machines
 
-Watt's biggest problem was not design but finding someone who could make a cylinder round enough that steam would not leak past the piston. John Wilkinson, a cannon maker, had a boring machine that supported the cutter at both ends, so it could bore a long hole straight and round. Watt's engines then became saleable. The lesson: engineering innovation always waits on manufacturing precision.
+Watt's biggest problem was not design but finding someone who could make a cylinder round enough that steam would not leak past the piston. John Wilkinson, a cannon maker, had a boring machine that supported the cutter at both ends, so it could bore a long hole straight and round. Watt's engines then became marketable. The lesson: engineering innovation always waits on manufacturing precision.
 
-Around 1800 Maudslay in London built a screw-cutting lathe whose tool slide followed a lead screw rather than a human hand, so every thread came out the same. His pupil Whitworth proposed a standard thread in 1841, and interchangeable parts became the basis of mass production, developed further in US government armouries in the mid-nineteenth century until it was called the American system.
+Around 1800 Maudslay in London built a screw-cutting lathe whose tool slide followed a lead screw rather than a human hand, so every thread came out the same. His pupil Whitworth proposed a standard thread in 1841, and interchangeable parts became the basis of mass production, developed further in US government armories in the mid-nineteenth century until it was called the American system.
 
 ## Timeline
 
@@ -55,7 +55,7 @@ Around 1800 Maudslay in London built a screw-cutting lathe whose tool slide foll
 
 In the late nineteenth century Taylor spent over twenty years systematically testing metal cutting to find the best speed, depth and feed. With White he found that heat-treating tool steel almost to its melting point let tools cut several times faster. That work matters as much as the management work for which he is better known.
 
-In 1913 Ford combined interchangeable parts, division of labour and the moving line borrowed from Chicago meatpackers at the Highland Park plant. Model T chassis assembly fell from about twelve hours to under two. Cars became cheap enough for workers to buy, but the monotony drove staff turnover so high that Ford raised wages to five dollars a day in 1914. The rest of that story is in the industrial engineering section.
+In 1913 Ford combined interchangeable parts, division of labor and the moving line borrowed from Chicago meatpackers at the Highland Park plant. Model T chassis assembly fell from about twelve hours to under two. Cars became cheap enough for workers to buy, but the monotony drove staff turnover so high that Ford raised wages to five dollars a day in 1914. The rest of that story is in the industrial engineering section.
 
 ## NC machines and robots
 
@@ -75,7 +75,7 @@ Called the father of the machine tool. His lathe with a lead screw made accurate
 
 ### Joseph Marie Jacquard
 1752–1834 · France
-His loom read punched cards one by one to choose which threads to lift, so complex patterns could be woven without a person memorising them. Storing instructions on cards passed on to Babbage, Hollerith's tabulators and early computers.
+His loom read punched cards one by one to choose which threads to lift, so complex patterns could be woven without a person memorizing them. Storing instructions on cards passed on to Babbage, Hollerith's tabulators and early computers.
 
 ### Frederick Winslow Taylor
 1856–1915 · United States
@@ -122,7 +122,7 @@ From John Parsons's project with MIT's Servomechanisms Laboratory, which demonst
 
 - Nof, S. Y., ed. Handbook of Industrial Robotics, 2nd ed. Wiley, 1999 (history chapter).
 
-← PreviousFluid mechanics & flightNext →History
+← PreviousFluid mechanics and flightNext →History
 
 ## Frequently asked questions
 

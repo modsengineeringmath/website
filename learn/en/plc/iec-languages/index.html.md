@@ -1,18 +1,18 @@
 ---
-title: "PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language"
+title: "PLC Programming Languages (IEC 61131-3): LD, FBD, ST, SFC"
 url: https://modsengineeringmath.com/learn/en/plc/iec-languages/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The standard languages of every PLC brand under IEC 61131-3: Ladder Diagram (LD), Function Block Diagram (FBD), Structured Text (ST), Sequential Function Chart (SFC) and the withdrawn Instruction List (IL). The same motor-control program written in every language, the BOOL, INT, DINT, REAL and TIME data types, literals such as T#5s, functions versus function blocks, building a reusable motor FB, and when to use which language.
+> The IEC 61131-3 languages compared by writing one motor program in each: ladder, function blocks, structured text and SFC, with data types explained.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/iec-languages/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language
+# PLC Programming Languages (IEC 61131-3): LD, FBD, ST, SFC
 
-// PLC · Chapter 5 · IEC 61131-3 Languages
+// PLC automation · Chapter 5
 
 
 IEC 61131-3 defines five languages for every PLC brand, so that someone who learned on one brand can read another. This page writes the same task — a self-holding motor with a 5-second warning horn — in every language, so you can see what each one is good at.
@@ -160,7 +160,7 @@ A function has no memory and always gives the same result for the same inputs, e
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

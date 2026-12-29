@@ -1,16 +1,16 @@
 ---
-title: "Cramer's Rule: How to Use It, Why It Works, and When Not to Use It"
+title: "Cramer's Rule: Formula, Examples and When Not to Use It"
 url: https://modsengineeringmath.com/en/blog/cramers-rule/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0 case and why computers avoid it.
+> Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid it.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/cramers-rule/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
+# Cramer's Rule: Formula, Examples and When Not to Use It
 
 // Article · Linear algebra
 
@@ -59,7 +59,7 @@ Seen another way, Cramer's rule is $\mathbf x = A^{-1}\mathbf b = \dfrac{\operat
 
 ## When Δ = 0, and parameter-k problems
 
-If $\Delta = 0$ the formula fails, and the system has either no solution or infinitely many. A favourite exam example:
+If $\Delta = 0$ the formula fails, and the system has either no solution or infinitely many. A favorite exam example:
 
 $$\begin{aligned} kx + y &= 1 \\ x + ky &= 1 \end{aligned}\qquad \Delta = k^2 - 1,\quad \Delta_x = \Delta_y = k - 1$$
 
@@ -100,7 +100,7 @@ Cost is the main reason. With determinants by cofactor expansion, Cramer's rule 
 When can Cramer's rule be used?
 When the number of equations equals the number of unknowns (a square coefficient matrix) and the determinant of the coefficient matrix is non-zero. If Δ = 0 the system has either no solution or infinitely many, and row reduction is needed to tell which.
 
-Why is Cramer's rule fast in exams?
+Why is Cramer's rule fast on exams?
 If the question asks for only one unknown you need just two determinants, Δ and the determinant for that unknown, instead of solving for everything or inverting the whole matrix. It is ideal for 2–3 unknowns by hand.
 
 Why don't computer programs use Cramer's rule?
@@ -112,28 +112,28 @@ Yes. It uses only addition, subtraction, multiplication and division, so it work
 ## More articles worth reading
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Linear algebra
-Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
-A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university…
-25 Oct 2026Read the article →
+Matrices and Determinants: A 7-Step Learning Roadmap
+What to learn first in matrices and determinants: a 7-step roadmap from high school to engineering mathematics, with a 7-day practice plan.
+Oct 25, 2026Read the article →
 
 Linear algebra
-What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System
-The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or…
-25 Oct 2026Read the article →
+What Is the Rank of a Matrix and How Do You Find It?
+The rank of a matrix explained visually: find it by row reduction or minors, then use it to tell whether Ax = b has one, infinitely many or no…
+Oct 25, 2026Read the article →
 
-All 7 articles in Vectors & Linear Algebra → · All articles
+All 7 articles in Vectors and linear algebra → · All articles
 
 ## Frequently asked questions
 
 **When can Cramer's rule be used?**
 When the number of equations equals the number of unknowns (a square coefficient matrix) and the determinant of the coefficient matrix is non-zero. If Δ = 0 the system has either no solution or infinitely many, and row reduction is needed to tell which.
 
-**Why is Cramer's rule fast in exams?**
+**Why is Cramer's rule fast on exams?**
 If the question asks for only one unknown you need just two determinants, Δ and the determinant for that unknown, instead of solving for everything or inverting the whole matrix. It is ideal for 2–3 unknowns by hand.
 
 **Why don't computer programs use Cramer's rule?**

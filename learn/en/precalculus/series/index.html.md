@@ -1,21 +1,21 @@
 ---
-title: "Series in Precalculus: Sigma Notation, Arithmetic Series, Geometric Series, Infinite Geometric Series, and Savings and Loan Payments"
+title: "Series: Sigma Notation, Arithmetic and Geometric Sums"
 url: https://modsengineeringmath.com/learn/en/precalculus/series/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Series for precalculus: reading and writing sigma notation, properties of sigma, the formulas for Σk, Σk² and Σk³, the sum of n terms of arithmetic and geometric series, infinite geometric series and the condition |r| < 1, repeating decimals, telescoping series, the bouncing ball, savings plans and loan payments, with a partial-sum lab and a sigma calculator.
+> Read sigma notation and add up arithmetic, geometric and infinite series, with repeating decimals, telescoping sums, savings plans and loan payments.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/series/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Series in Precalculus: Sigma Notation, Arithmetic Series, Geometric Series, Infinite Geometric Series, and Savings and Loan Payments
+# Series: Sigma Notation, Arithmetic and Geometric Sums
 
-// Precalculus · Chapter 13 · Series
+// Precalculus · Chapter 13
 
 
-A series is what you get when you add up the terms of a sequence. The favourite story is of the young Gauss adding 1 to 100 in seconds by pairing the first number with the last, and that same idea gives the sum of every arithmetic series. Geometric series have their own trick, multiplying by r and subtracting, which makes almost all the middle terms cancel. This page practises sigma notation and the standard sum formulas, explains how an infinite geometric series can add forever and still give a finite value, and then uses series to compute savings plans and car or mortgage payments, the place where most people meet series in real life.
+A series is what you get when you add up the terms of a sequence. The favorite story is of the young Gauss adding 1 to 100 in seconds by pairing the first number with the last, and that same idea gives the sum of every arithmetic series. Geometric series have their own trick, multiplying by r and subtracting, which makes almost all the middle terms cancel. This page practices sigma notation and the standard sum formulas, explains how an infinite geometric series can add forever and still give a finite value, and then uses series to compute savings plans and car or mortgage payments, the place where most people meet series in real life.
 
 In 30 seconds
 
@@ -59,9 +59,9 @@ S3 Arithmetic series
 
 $$S_n = \frac{n}{2}\left(a_1 + a_n\right) = \frac{n}{2}\big(2a_1 + (n - 1)d\big)$$
 
-Example S-2 · Theatre seats
+Example S-2 · Theater seats
 
-### A theatre has 20 seats in the first row, and each row has 2 more than the row in front. With 25 rows, how many seats are there?
+### A theater has 20 seats in the first row, and each row has 2 more than the row in front. With 25 rows, how many seats are there?
 
 - $a_1 = 20,\ d = 2,\ n = 25$ · $a_{25} = 20 + 24(2) = 68$
 
@@ -118,7 +118,7 @@ Example S-5 · A bouncing ball
 
 ## Savings plans and loan payments
 
-If you deposit the same amount every period, the first deposit earns compound interest for the longest time and the last one earns none, so the total is a geometric series with ratio $1 + i$, where i is the interest rate per period. A loan works the other way round: the amount borrowed must equal the present value of all the payments added together. These two formulas cover mortgages, car loans and retirement plans.
+If you deposit the same amount every period, the first deposit earns compound interest for the longest time and the last one earns none, so the total is a geometric series with ratio $1 + i$, where i is the interest rate per period. A loan works the other way around: the amount borrowed must equal the present value of all the payments added together. These two formulas cover mortgages, car loans and retirement plans.
 
 S7 Savings (future value)
 
@@ -207,7 +207,7 @@ From a geometric series. The present values of all the payments R must add up to
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

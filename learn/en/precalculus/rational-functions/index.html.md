@@ -1,25 +1,25 @@
 ---
-title: "Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them"
+title: "Rational Functions: Asymptotes, Holes and Graphs"
 url: https://modsengineeringmath.com/learn/en/precalculus/rational-functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Rational functions p(x)/q(x) step by step: the reciprocal functions 1/x and 1/x², the domain, telling holes from vertical asymptotes, the degree rule for horizontal asymptotes, long division for slant (oblique) asymptotes, intercepts, crossing an asymptote, sign charts and rational inequalities, with an analyzer that graphs any rational function with its asymptotes.
+> Graph a rational function step by step: domain, holes, vertical, horizontal and slant asymptotes, intercepts and sign charts, with an analyzer tool.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/rational-functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them
+# Rational Functions: Asymptotes, Holes and Graphs
 
-// Precalculus · Chapter 5 · Rational Functions
+// Precalculus · Chapter 5
 
 
 A rational function is a polynomial divided by a polynomial. It looks like an ordinary fraction, yet its graph has features polynomials never have: asymptotes that the graph approaches without end, and holes where a single point is missing. Such functions turn up often, in the average cost per item that falls as production grows, in intensity that weakens with distance, and in the transfer functions of control systems. This page gives a seven-step graphing method that works for every exercise, and an analyzer that checks your answer immediately.
 
 In 30 seconds
 
-- Cancel common factors first: fully cancelled → hole · left in the denominator → vertical asymptote
+- Cancel common factors first: fully canceled → hole · left in the denominator → vertical asymptote
 
 - Horizontal asymptote: deg top < deg bottom → y = 0 · equal → ratio of leading coefficients
 
@@ -49,7 +49,7 @@ Example R-1 · As a transformation of 1/x
 
 - $f(x) = \dfrac{2(x + 1) - 5}{x + 1} = 2 - \dfrac{5}{x + 1}$
 
-- That is $1/x$ stretched by 5, reflected in the x-axis, shifted left 1 and up 2
+- That is $1/x$ stretched by 5, reflected across the x-axis, shifted left 1 and up 2
 
 VA $x = -1$, HA $y = 2$; the branches sit upper-left and lower-right of where the asymptotes meet
 
@@ -63,7 +63,7 @@ $$f(x) = \frac{(x - c)\,g(x)}{(x - c)\,h(x)},\ h(c) \ne 0 \ \Rightarrow\ \text{h
 
 R4 Vertical asymptote
 
-$$\text{after cancelling: } q(c) = 0,\ p(c) \ne 0 \ \Rightarrow\ x = c$$
+$$\text{after canceling: } q(c) = 0,\ p(c) \ne 0 \ \Rightarrow\ x = c$$
 
 R5 Horizontal asymptote
 
@@ -74,9 +74,9 @@ $$\deg p = \deg q + 1:\ \frac{p}{q} = (mx + c) + \frac{r(x)}{q(x)} \Rightarrow y
 
 Example R-2 · A hole and asymptotes
 
-### Analyse $f(x) = \dfrac{x^2 - 4}{x^2 - x - 2}$
+### Analyze $f(x) = \dfrac{x^2 - 4}{x^2 - x - 2}$
 
-- Factor: $\dfrac{(x - 2)(x + 2)}{(x - 2)(x + 1)}$; cancelling $x - 2$ gives $\dfrac{x + 2}{x + 1}$ for $x \ne 2$
+- Factor: $\dfrac{(x - 2)(x + 2)}{(x - 2)(x + 1)}$; canceling $x - 2$ gives $\dfrac{x + 2}{x + 1}$ for $x \ne 2$
 
 - Hole at x = 2: $y = \dfrac{2 + 2}{2 + 1} = \dfrac43$ · VA from the remaining factor: $x = -1$
 
@@ -160,7 +160,7 @@ Example R-6 · Average cost
 
 $\bar C(x) = 20 + \tfrac{5000}{x}$, approaching 20 per item
 
-Common trapsFinding vertical asymptotes before cancelling, so that a hole is counted as an asymptote, and answering “no horizontal asymptote” whenever the top degree is larger without checking for a slant asymptote.
+Common trapsFinding vertical asymptotes before canceling, so that a hole is counted as an asymptote, and answering “no horizontal asymptote” whenever the top degree is larger without checking for a slant asymptote.
 
 ## Practice (with answers)
 
@@ -197,7 +197,7 @@ $f(x) = -\dfrac{2}{x - 2} - 1 = \dfrac{-x}{x - 2}$
 ## Frequently asked questions
 
 What is the difference between a hole and a vertical asymptote?
-Both come from a value that makes the denominator zero. If that factor cancels completely with the numerator, the graph has a single missing point, a hole, because the function still approaches a finite value there. If the factor is still in the denominator after cancelling, the function blows up and there is a vertical asymptote.
+Both come from a value that makes the denominator zero. If that factor cancels completely with the numerator, the graph has a single missing point, a hole, because the function still approaches a finite value there. If the factor is still in the denominator after canceling, the function blows up and there is a vertical asymptote.
 
 What are the rules for horizontal asymptotes?
 Compare the degree n of the numerator with the degree m of the denominator: n m gives no horizontal asymptote, and if n = m + 1 there is a slant asymptote equal to the quotient from long division.
@@ -210,13 +210,13 @@ The denominator may be positive or negative depending on x, and multiplying by a
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
 
 **What is the difference between a hole and a vertical asymptote?**
-Both come from a value that makes the denominator zero. If that factor cancels completely with the numerator, the graph has a single missing point, a hole, because the function still approaches a finite value there. If the factor is still in the denominator after cancelling, the function blows up and there is a vertical asymptote.
+Both come from a value that makes the denominator zero. If that factor cancels completely with the numerator, the graph has a single missing point, a hole, because the function still approaches a finite value there. If the factor is still in the denominator after canceling, the function blows up and there is a vertical asymptote.
 
 **What are the rules for horizontal asymptotes?**
 Compare the degree n of the numerator with the degree m of the denominator: n  m gives no horizontal asymptote, and if n = m + 1 there is a slant asymptote equal to the quotient from long division.

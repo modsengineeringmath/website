@@ -1,18 +1,18 @@
 ---
-title: "How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example"
+title: "How to Size a Power Factor Correction Capacitor"
 url: https://modsengineeringmath.com/en/blog/power-factor-correction-capacitor-calculation/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The formula Qc = P(tan φ1 − tan φ2) with a 100 kW, 400 V load corrected from PF 0.75 to 0.95 giving 55.3 kvar, microfarads per phase, a multiplier table and cautions about harmonics.
+> Size a power factor correction capacitor with Qc = P(tan φ1 − tan φ2): a 100 kW worked example, microfarads per phase, a multiplier table and harmonics.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-correction-capacitor-calculation/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example
+# How to Size a Power Factor Correction Capacitor
 
-// Article · Power Factor Correction
+// Article · Power factor
 
 
 Correcting the PF means installing capacitors that supply the reactive power (kvar) to inductive loads, instead of drawing it from the grid. The size you need follows from a single formula and can be checked with the power triangle.
@@ -51,7 +51,7 @@ $$I_1=\frac{100000}{\sqrt{3}\,(400)(0.75)}\approx192.5\ \text{A},\qquad I_2=\fra
 
 $$C=\frac{Q_c}{3\,\omega V^2}=\frac{55323}{3\,(2\pi\cdot50)(400)^2}\approx367\ \mu\text{F}$$
 
-About 55.3 kvar of capacitors is needed. Choose the next standard size up, for example 60 kvar in several switched steps. The line current falls from 192.5 A to 151.9 A (about 21 % lower). If connected in wye, the capacitance per phase would be three times larger, about 1,101 µF.
+About 55.3 kvar of capacitors is needed. Choose the next standard size up, for example 60 kvar in several switched steps. The line current falls from 192.5 A to 151.9 A (about 21% lower). If connected in wye, the capacitance per phase would be three times larger, about 1,101 µF.
 
 ## Multiplier table: Qc = P × k for a target PF of 0.95
 
@@ -85,9 +85,9 @@ Multiply the real power in kW by $k=\tan\varphi_1-\tan\varphi_2$ to get kvar dir
 
 - Read first: what is power factor?
 
-- Lesson: why the mains carries harmonics, the thing to check before adding capacitors
+- Lesson: why the power line carries harmonics, the thing to check before adding capacitors
 
-- Lesson: the 400 V 50 Hz supply, earthing and power quality
+- Lesson: the 400 V 50 Hz supply, grounding and power quality
 
 ## Frequently asked questions
 
@@ -106,21 +106,21 @@ They reduce the PF penalty on the bill under the utility's criteria, and they re
 ## More articles worth reading
 
 Power factor
-What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar
-Power factor is the ratio of real power to apparent power. See the P Q S power triangle, a worked current calculation at PF 0.8 versus 1.0, lagging…
-16 Oct 2026Read the article →
+What Is Power Factor? kW, kVA and kvar Explained
+Power factor is real power divided by apparent power. See the power triangle, how a low power factor raises the current, and lagging vs. leading…
+Oct 16, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
 3-phase motors
-Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
-U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours,…
-14 Nov 2026Read the article →
+U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
+What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
+Nov 14, 2026Read the article →
 
-All 6 articles in Power Systems & Motors → · All articles
+All 6 articles in Power systems and motors → · All articles
 
 ## Frequently asked questions
 

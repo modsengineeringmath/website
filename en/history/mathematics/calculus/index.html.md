@@ -1,23 +1,23 @@
 ---
-title: "History of calculus: Newton, Leibniz and the two centuries it took to define a limit"
+title: "History of Calculus: Newton, Leibniz and the Limit"
 url: https://modsengineeringmath.com/en/history/mathematics/calculus/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Who invented calculus, the Newton–Leibniz dispute, where dy/dx and ∫ come from, l'Hôpital's first textbook, Euler, and the rigorous foundations of Cauchy, Riemann and Weierstrass, with a timeline.
+> Who invented calculus, Newton or Leibniz? The dispute, the origin of dy/dx and ∫, Euler, and the rigor of Cauchy, Riemann and Weierstrass, with a timeline.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mathematics/calculus/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of calculus: Newton, Leibniz and the two centuries it took to define a limit
+# History of Calculus: Newton, Leibniz and the Limit
 
-// History · History of Mathematics · 3/6
+// History of mathematics · Part 3 of 6
 
 
 Calculus was invented twice by two men who never met, then used with great success for nearly two hundred years without anyone being able to define a limit properly. Students struggling with ε–δ may find that reassuring.
 
-Mathematics1. Ancient mathematics2. Algebra & analytic geometry3. Calculus4. Fourier & Laplace5. Linear algebra & vectors6. Probability & computing
+Mathematics1. Ancient mathematics2. Algebra and analytic geometry3. Calculus4. Fourier and Laplace5. Linear algebra and vectors6. Probability and computing
 
 ## Before Newton: the ideas existed, but not the system
 
@@ -47,7 +47,7 @@ Seeing that relationship, now called the fundamental theorem of calculus, and tu
 
 - 1734Bishop Berkeley mocks infinitesimals as the ghosts of departed quantities.
 
-- 1821Cauchy publishes the Cours d'analyse, defining limits and continuity more rigorously.
+- 1821Cauchy publishes the Cours d'analyze, defining limits and continuity more rigorously.
 
 - 1854 / 1860sRiemann defines the integral (1854), and Weierstrass teaches the ε–δ definition of the limit (1860s).
 
@@ -67,7 +67,7 @@ The foundations, though, were shaky. Was an infinitesimal $dx$ zero or not? In 1
 
 Cauchy began rewriting calculus in his 1821 textbook for École Polytechnique students, making the limit the central idea instead of the infinitesimal. Bolzano in Prague had similar ideas that nobody read. Riemann gave the definition of the integral in 1854 that engineering textbooks still use, and Weierstrass made the ε–δ definition of the limit precise in his Berlin lectures of the 1860s.
 
-The lesson for engineers is that a tool can work before it is fully explained, but the full explanation is what tells you when the tool will fail. Divergent series, discontinuous functions and limits that cannot be swapped are all traps that nineteenth-century rigour lets us see.
+The lesson for engineers is that a tool can work before it is fully explained, but the full explanation is what tells you when the tool will fail. Divergent series, discontinuous functions and limits that cannot be swapped are all traps that nineteenth-century rigor lets us see.
 
 ## Key people
 
@@ -97,7 +97,7 @@ Wrote the Instituzioni Analitiche of 1748, a clear textbook covering both differ
 
 ## Where this continues on the site
 
-- Derivative calculator with working
+- Derivative calculator with steps
 
 - Integral calculator, checked by differentiation
 
@@ -132,7 +132,7 @@ Cauchy began using ε and δ language in the 1820s, but the rigorous definition 
 
 - Dunham, W. Euler: The Master of Us All. Mathematical Association of America, 1999.
 
-← PreviousAlgebra & analytic geometryNext →Fourier & Laplace
+← PreviousAlgebra and analytic geometryNext →Fourier and Laplace
 
 ## Frequently asked questions
 

@@ -1,18 +1,18 @@
 ---
-title: "Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition"
+title: "Functions: Domain, Range, Notation and Composition"
 url: https://modsengineeringmath.com/learn/en/precalculus/functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> What makes a relation a function, the vertical line test, how to find the domain from denominators, square roots and logarithms, how to find the range, piecewise functions, sum, difference, product and quotient of functions, composition f∘g and g∘f, the difference quotient and average rate of change, with a lab where you type f and g and see the graph.
+> What makes a relation a function, how to find domain and range, function notation, piecewise functions, composition f∘g and the average rate of change.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition
+# Functions: Domain, Range, Notation and Composition
 
-// Precalculus · Chapter 2 · Functions
+// Precalculus · Chapter 2
 
 
 A function is a rule that takes one input and always returns one output, like a vending machine that gives the same drink every time you press the same button. If one day the same button produced two different drinks, the machine would stop being a function. This page lays the foundation that every later page uses: reading $f(x)$, deciding which inputs are allowed (the domain) and which outputs occur (the range), combining functions, and chaining them with composition. It ends with the average rate of change, the doorway to derivatives.
@@ -43,7 +43,7 @@ F2 Function notation
 
 $$f(x) = x^2 - 3x \ \Rightarrow\ f(a + 1) = (a + 1)^2 - 3(a + 1) = a^2 - a - 2$$
 
-Substitute the whole input into every x, inside brackets
+Substitute the whole input into every x, inside parentheses
 
 ## Finding the domain
 
@@ -79,7 +79,7 @@ $D_g = (-2,\ 2)$
 
 ## Finding the range
 
-The range is harder than the domain because the question runs backwards: which y-values are actually produced by some x? Three methods cover most cases: (1) solve $y = f(x)$ for x and see which y allow a solution, (2) use the vertex for quadratics, (3) start from a known graph, for instance $\sqrt{x} \ge 0$ or $b^x > 0$, and apply the shifts and stretches.
+The range is harder than the domain because the question runs backward: which y-values are actually produced by some x? Three methods cover most cases: (1) solve $y = f(x)$ for x and see which y allow a solution, (2) use the vertex for quadratics, (3) start from a known graph, for instance $\sqrt{x} \ge 0$ or $b^x > 0$, and apply the shifts and stretches.
 
 F4 Finding the range
 
@@ -102,7 +102,7 @@ Example F-3 · Two ranges
 
 A piecewise function uses different formulas on different intervals of x. Real examples are everywhere: tiered electricity prices, postage by weight, income tax bands. When evaluating, decide which interval x is in first, and watch the < and ≤ signs at each boundary. The absolute value $|x|$ and the floor function $\lfloor x \rfloor$ are piecewise functions too.
 
-F5 Piecewise & floor
+F5 Piecewise and floor
 
 $$f(x) = \begin{cases} f_1(x), & x $\lfloor 2.7 \rfloor = 2$ · $\lfloor -2.7 \rfloor = -3$ (not −2)
 
@@ -186,7 +186,7 @@ $2x + h - 3$ · $\tfrac13$
 
 ## Function lab: type f and g
 
-Type functions the usual way, for example 2x^2-3, 1/(x-1), sqrt(4-x^2), |x| or log(x) (base 10), then choose to plot f, g, their sum, product, quotient or a composition. Grey bands mark the x-values where the function is undefined, which checks a domain answer instantly. Move x₁ and x₂ to see the secant line and the average rate of change.
+Type functions the usual way, for example 2x^2-3, 1/(x-1), sqrt(4-x^2), |x| or log(x) (base 10), then choose to plot f, g, their sum, product, quotient or a composition. Gray bands mark the x-values where the function is undefined, which checks a domain answer instantly. Move x₁ and x₂ to see the secant line and the average rate of change.
 
 JavaScript is needed for the lab
 
@@ -236,11 +236,11 @@ Is f∘g the same as g∘f?
 Usually not. f∘g means apply g first and feed the result into f. With f(x) = √(x + 2) and g(x) = x² − 1, f∘g = √(x² + 1) but g∘f = x + 1 for x ≥ −2: both the formula and the domain differ. The domain of f∘g is the set of x in the domain of g for which g(x) lies in the domain of f.
 
 How is the average rate of change related to calculus?
-The average rate of change (f(b) − f(a))/(b − a) is the slope of the secant line through two points of the graph. As b approaches a, the secant line turns into the tangent line and its slope is the derivative. The difference quotient (f(x + h) − f(x))/h practised here is exactly the definition of the derivative as h → 0.
+The average rate of change (f(b) − f(a))/(b − a) is the slope of the secant line through two points of the graph. As b approaches a, the secant line turns into the tangent line and its slope is the derivative. The difference quotient (f(x + h) − f(x))/h practiced here is exactly the definition of the derivative as h → 0.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -255,4 +255,4 @@ Look for the three things that break a real-valued formula: a denominator that c
 Usually not. f∘g means apply g first and feed the result into f. With f(x) = √(x + 2) and g(x) = x² − 1, f∘g = √(x² + 1) but g∘f = x + 1 for x ≥ −2: both the formula and the domain differ. The domain of f∘g is the set of x in the domain of g for which g(x) lies in the domain of f.
 
 **How is the average rate of change related to calculus?**
-The average rate of change (f(b) − f(a))/(b − a) is the slope of the secant line through two points of the graph. As b approaches a, the secant line turns into the tangent line and its slope is the derivative. The difference quotient (f(x + h) − f(x))/h practised here is exactly the definition of the derivative as h → 0.
+The average rate of change (f(b) − f(a))/(b − a) is the slope of the secant line through two points of the graph. As b approaches a, the secant line turns into the tangent line and its slope is the derivative. The difference quotient (f(x + h) − f(x))/h practiced here is exactly the definition of the derivative as h → 0.

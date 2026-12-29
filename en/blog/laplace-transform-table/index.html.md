@@ -1,21 +1,21 @@
 ---
-title: "Laplace Transform Table: The Most Commonly Used Pairs"
+title: "Laplace Transform Table: Common Pairs and Properties"
 url: https://modsengineeringmath.com/en/blog/laplace-transform-table/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The 15 most common Laplace transform pairs and a table of properties (time shift, frequency shift, derivative, integral, convolution, initial and final value), with tips for remembering them.
+> The 15 Laplace transform pairs used most often and a table of properties (shifts, derivatives, integrals, convolution), with tips for remembering them.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/laplace-transform-table/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Laplace Transform Table: The Most Commonly Used Pairs
+# Laplace Transform Table: Common Pairs and Properties
 
-// Article · Laplace Transform Table
+// Article · Laplace transform
 
 
-A summary of the transform pairs and properties used in almost every circuit and control problem. Every pair is the unilateral Laplace transform ($t \ge 0$), with tips so you do not have to memorise the whole table.
+A summary of the transform pairs and properties used in almost every circuit and control problem. Every pair is the unilateral Laplace transform ($t \ge 0$), with tips so you do not have to memorize the whole table.
 
 ## Table of basic transform pairs
 
@@ -125,19 +125,19 @@ Remember three main pairs first: $1/s$, $1/(s+a)$ and $\omega/(s^2+\omega^2)$. T
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
-25 Nov 2026Read the article →
+Nov 25, 2026Read the article →
 
 Laplace
-How to Find the Inverse Laplace Transform: 3 Partial-Fraction Cases with Examples
-Invert the Laplace transform with partial fractions for distinct, repeated and complex poles, with checked examples and what to do when the…
-16 Oct 2026Read the article →
+Inverse Laplace Transform by Partial Fractions: 3 Cases
+Find the inverse Laplace transform with partial fractions: distinct, repeated and complex poles, with checked examples and how to treat improper…
+Oct 16, 2026Read the article →
 
 Laplace
 What Is the Laplace Transform and What Is It Used For?
-The Laplace transform turns differential equations into algebraic equations. See the definition, the 3-step method, a worked y′ + 3y = 6 example…
-16 Oct 2026Read the article →
+The Laplace transform turns a differential equation into algebra. See the definition, the three-step method, a worked example and an RC circuit.
+Oct 16, 2026Read the article →
 
-All 4 articles in Laplace Transform → · All articles
+All 4 articles in Laplace transform → · All articles
 
 ## Frequently asked questions
 

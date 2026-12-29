@@ -241,7 +241,7 @@ def iter_conv(lang):
             out.append(max(abs(x[i] - xs[i]) for i in range(3)))
         return out
     J, G = run(False), run(True)
-    c = LS(440, 250, T("Error after each sweep: Jacobi vs Gauss–Seidel (log scale)", "ความคลาดเคลื่อนแต่ละรอบ: จาโคบีเทียบเกาส์-ไซเดล (สเกล log)", lang))
+    c = LS(440, 250, T("Error after each sweep: Jacobi vs. Gauss–Seidel (log scale)", "ความคลาดเคลื่อนแต่ละรอบ: จาโคบีเทียบเกาส์-ไซเดล (สเกล log)", lang))
     p = Plot(c, 46, 14, 380, 196, (0, 14), (-8, 1.5), xt=[0, 2, 4, 6, 8, 10, 12, 14], yt=[-8, -6, -4, -2, 0],
              xl=T("sweep k", "รอบที่ k", lang), yl=T("log₁₀ error", "log₁₀ ความคลาดเคลื่อน", lang))
     pj = [(k, math.log10(max(e, 1e-12))) for k, e in enumerate(J)]
@@ -307,7 +307,7 @@ def roadmap(lang):
     steps = [
         (T("Matrices", "เมทริกซ์", lang), T("size, +, ×, transpose", "ขนาด บวก คูณ ทรานสโพส", lang), 0),
         (T("Determinants", "ดีเทอร์มิแนนต์", lang), T("Sarrus, cofactors, rules", "ซาร์รัส โคแฟกเตอร์ สมบัติ", lang), 0),
-        (T("Inverse & Cramer", "อินเวอร์ส · คราเมอร์", lang), T("2×2 formula, AX = B", "สูตร 2×2 · AX = B", lang), 0),
+        (T("Inverse and Cramer", "อินเวอร์ส · คราเมอร์", lang), T("2×2 formula, AX = B", "สูตร 2×2 · AX = B", lang), 0),
         (T("Row reduction", "ลดแถว · ระบบสมการ", lang), T("Gauss, Gauss–Jordan", "เกาส์ เกาส์-จอร์แดน", lang), 1),
         (T("Rank", "แรงก์ (ค่าลำดับขั้น)", lang), T("one · infinite · none · k", "เดียว ไม่จำกัด ไม่มี · k", lang), 1),
         (T("Numerical methods", "วิธีเชิงตัวเลข", lang), T("LU, Jacobi, Gauss–Seidel", "LU จาโคบี เกาส์-ไซเดล", lang), 2),

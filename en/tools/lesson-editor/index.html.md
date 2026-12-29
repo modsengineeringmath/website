@@ -1,18 +1,18 @@
 ---
-title: "Maths Lesson Editor: Markdown and LaTeX With Live Preview"
+title: "Math Lesson Editor: Markdown and LaTeX With Live Preview"
 url: https://modsengineeringmath.com/en/tools/lesson-editor/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
-> Write maths lessons and handouts in Markdown with LaTeX formulas and see the result as you type. Save .md files, export a standalone HTML page or print to PDF. Free, no sign-up, and your text stays in your browser.
+> Write math lessons and handouts in Markdown with LaTeX formulas and see the result as you type. Export to HTML or PDF. Free, and nothing is uploaded.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/lesson-editor/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Maths Lesson Editor: Markdown and LaTeX With Live Preview
+# Math Lesson Editor: Markdown and LaTeX With Live Preview
 
-// Tools · Lesson Editor
+// Free online editor
 
 
 Write in Markdown with LaTeX formulas on the left and read the finished lesson on the right. Save it as an .md file, export a standalone HTML page, or print it to PDF. Everything runs in your browser, and your text is not sent anywhere.
@@ -49,6 +49,6 @@ Loading…
 
 ## Need a formula as an image?
 
-The equation editor turns typed maths or LaTeX into a transparent PNG or an SVG for slides and worksheets, and its image board lays formulas and graphs out for posts and posters.
+The equation editor turns typed math or LaTeX into a transparent PNG or an SVG for slides and worksheets, and its image board lays formulas and graphs out for posts and posters.
 
 Open the equation editor →

@@ -1,18 +1,18 @@
 ---
-title: "Fourier Series Calculator: Find a₀, aₙ, bₙ and Watch the Partial Sums Converge"
+title: "Fourier Series Calculator: a₀, aₙ, bₙ With Graph"
 url: https://modsengineeringmath.com/en/tools/fourier-series-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Find the Fourier series coefficients a0, an, bn of a periodic piecewise function online, free. Ready-made square, sawtooth, triangle, rectified-sine and pulse waves; closed forms such as 4/π; a harmonic table, RMS, THD, and a graph with a slider for the number of harmonics.
+> Find the Fourier coefficients a₀, aₙ and bₙ of a piecewise periodic function, with closed forms, a harmonic table, RMS, THD and a graph of partial sums.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/fourier-series-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Fourier Series Calculator: Find a₀, aₙ, bₙ and Watch the Partial Sums Converge
+# Fourier Series Calculator: a₀, aₙ, bₙ With Graph
 
-// Tool · Fourier Series Calculator
+// Free online calculator
 
 
 Define one period piece by piece, or pick a ready-made waveform, and get $a_0$, $a_n$, $b_n$ in closed form (for example $\frac{4}{\pi}$) with a harmonic table, RMS, THD, and a graph of $f(t)$ against the partial sum with a slider for the number of terms.
@@ -53,7 +53,7 @@ The calculator detects symmetry from the computed coefficients and reports it, a
 
 ## Example: the square wave
 
-The square wave $f(t) = 1$ for $0 \le t The THD of a square wave is 48.34 %, which is what the calculator reports. The overshoot near each jump, about 9 % of the jump, is the Gibbs phenomenon; it does not disappear as harmonics are added.
+The square wave $f(t) = 1$ for $0 \le t The THD of a square wave is 48.34%, which is what the calculator reports. The overshoot near each jump, about 9% of the jump, is the Gibbs phenomenon; it does not disappear as harmonics are added.
 
 ## Read more
 
@@ -89,7 +89,7 @@ Integral calculator
 Area calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 

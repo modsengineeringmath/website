@@ -1,21 +1,21 @@
 ---
-title: "Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and the Basic Identities"
+title: "Trigonometric Functions: Unit Circle, Graphs and Identities"
 url: https://modsengineeringmath.com/learn/en/precalculus/trigonometric-functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Trigonometric functions for precalculus: degrees and radians, arc length and sector area, a draggable unit circle, reference angles and the ASTC sign rule, exact values of special angles, graphs of y = A sin(B(x − C)) + D with amplitude, period, phase shift and midline, the graphs of tan, cot, sec and csc, the Pythagorean identities and inverse trigonometric functions, with a sinusoid lab.
+> Radians, the unit circle, reference angles and the graphs of sine, cosine and tangent: amplitude, period, phase shift, identities and inverse functions.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trigonometric-functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and the Basic Identities
+# Trigonometric Functions: Unit Circle, Graphs and Identities
 
-// Precalculus · Chapter 9 · Trigonometric Functions
+// Precalculus · Chapter 9
 
 
-Trigonometry starts with right triangles, but a right triangle only has angles from 0° to 90°. To handle angles of every size, including negative angles and angles of more than a full turn, the definitions move onto the unit circle, and sine and cosine become periodic functions of a real number. These functions are the language of anything that repeats, from 50 Hz or 60 Hz mains electricity to sound waves and the temperature over a day. This page uses a draggable unit circle to explain the definitions, reference angles and signs, and then moves on to sinusoids whose amplitude, period and phase you can adjust.
+Trigonometry starts with right triangles, but a right triangle only has angles from 0° to 90°. To handle angles of every size, including negative angles and angles of more than a full turn, the definitions move onto the unit circle, and sine and cosine become periodic functions of a real number. These functions are the language of anything that repeats, from 50 Hz or 60 Hz household electricity to sound waves and the temperature over a day. This page uses a draggable unit circle to explain the definitions, reference angles and signs, and then moves on to sinusoids whose amplitude, period and phase you can adjust.
 
 In 30 seconds
 
@@ -39,7 +39,7 @@ $$\theta_{\text{rad}} = \theta_{\text{deg}}\cdot\frac{\pi}{180},\qquad \theta_{\
 
 1 rad ≈ 57.2958° · coterminal angles $\theta + 360^\circ k$ or $\theta + 2\pi k$
 
-T2 Arc & sector
+T2 Arc and sector
 
 $$s = r\theta,\qquad A = \tfrac12 r^2\theta,\qquad v = r\omega \quad (\theta \text{ in radians})$$
 
@@ -91,7 +91,7 @@ $$\sin 0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ = \frac{\sqrt0}{2}, \frac
 
 cos is the same list in reverse · $\tan 30^\circ = \tfrac{\sqrt3}{3}$, $\tan 45^\circ = 1$, $\tan 60^\circ = \sqrt3$
 
-T9 Symmetry & period
+T9 Symmetry and period
 
 $$\sin(-\theta) = -\sin\theta,\quad \cos(-\theta) = \cos\theta,\quad \sin(\theta + 2\pi) = \sin\theta,\quad \tan(\theta + \pi) = \tan\theta$$
 
@@ -131,7 +131,7 @@ True for every θ with $\sin\theta \ne 0$
 
 ## Graphs of sine and cosine: amplitude, period, phase and midline
 
-As P travels round the circle, sine rises from 0 to 1, falls to −1 and returns to 0 every 2π radians, so the graph of $y = \sin x$ is a repeating wave. The graph of $y = \cos x$ has the same shape shifted π/2 to the left, because $\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$. The four numbers A, B, C and D in the general form are the graph transformations from chapter 3, given special names in the study of waves. In electrical engineering the same idea is written $v(t) = V_m\sin(\omega t + \varphi)$ with $\omega = 2\pi f$.
+As P travels around the circle, sine rises from 0 to 1, falls to −1 and returns to 0 every 2π radians, so the graph of $y = \sin x$ is a repeating wave. The graph of $y = \cos x$ has the same shape shifted π/2 to the left, because $\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$. The four numbers A, B, C and D in the general form are the graph transformations from chapter 3, given special names in the study of waves. In electrical engineering the same idea is written $v(t) = V_m\sin(\omega t + \varphi)$ with $\omega = 2\pi f$.
 
 T10 Sinusoid
 
@@ -159,23 +159,23 @@ Amplitude 3 · period π · shift right $\tfrac{\pi}{6}$ · range $[-2, 4]$
 
 Example T-6 · Modeling data
 
-### One day the temperature peaks at 34 °C at 14:00 and bottoms out at 24 °C at 02:00. Write a sinusoidal model for the temperature T at time t (hours)
+### One day the temperature peaks at 34 °C at 2 p.m. and bottoms out at 24 °C at 2 a.m. Write a sinusoidal model for the temperature T at time t (hours after midnight)
 
 - Amplitude $\tfrac{34 - 24}{2} = 5$, midline $\tfrac{34 + 24}{2} = 29$, period 24 hours ⇒ $B = \tfrac{2\pi}{24} = \tfrac{\pi}{12}$
 
-- Use cosine, which starts at its maximum, and shift the maximum to t = 14
+- Use cosine, which starts at its maximum, and shift the maximum to t = 14 (2 p.m.)
 
 $T(t) = 5\cos\left(\tfrac{\pi}{12}(t - 14)\right) + 29$ (check: t = 2 gives $5\cos(-\pi) + 29 = 24$)
 
-Example T-7 · Mains voltage
+Example T-7 · Household voltage
 
-### Household mains in Thailand is 220 V (RMS) at 50 Hz. Write the voltage as a sinusoid and find its period
+### Household voltage in Thailand is 220 V (RMS) at 50 Hz. Write the voltage as a sinusoid and find its period
 
 - Peak value $V_m = 220\sqrt2 \approx 311$ V · $\omega = 2\pi(50) = 100\pi$ rad/s
 
 - Period $T = \tfrac{1}{f} = 0.02$ s
 
-$v(t) \approx 311\sin(100\pi t)$ V with period 20 ms (for 120 V, 60 Hz mains: $\approx 170\sin(120\pi t)$, period ≈ 16.7 ms)
+$v(t) \approx 311\sin(100\pi t)$ V with period 20 ms (for 120 V, 60 Hz power: $\approx 170\sin(120\pi t)$, period ≈ 16.7 ms)
 
 JavaScript is needed for the lab
 
@@ -201,7 +201,7 @@ Example T-8 · Principal values
 
 $-\tfrac{\pi}{6},\ \tfrac{2\pi}{3},\ \tfrac45$
 
-Common trapsCalculator in degree mode while entering radians (or the other way round) · reading the period of $\sin 2x$ as 4π instead of π · using $\tfrac{\pi}{3}$ as the phase shift of $\sin(2x - \tfrac{\pi}{3})$ without factoring out the 2 · and thinking $\sin^{-1}x = \tfrac{1}{\sin x}$.
+Common trapsCalculator in degree mode while entering radians (or the other way around) · reading the period of $\sin 2x$ as 4π instead of π · using $\tfrac{\pi}{3}$ as the phase shift of $\sin(2x - \tfrac{\pi}{3})$ without factoring out the 2 · and thinking $\sin^{-1}x = \tfrac{1}{\sin x}$.
 
 ## Practice (with answers)
 
@@ -253,7 +253,7 @@ Because sin x is not one-to-one on all real numbers, its domain has to be restri
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

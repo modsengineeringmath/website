@@ -1,60 +1,60 @@
 ---
-title: "Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods"
+title: "Articles on Vectors and Linear Algebra"
 url: https://modsengineeringmath.com/en/blog/category/linear-algebra/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Articles on vectors and linear algebra: dot and cross products, determinants, the inverse matrix, rank, Cramer's rule and Jacobi vs Gauss–Seidel, each with step-by-step worked examples.
+> Short articles on vectors and matrices: determinants, inverses, rank, Cramer's rule, the dot and cross products, and numerical methods for linear systems.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/category/linear-algebra/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods
+# Articles on Vectors and Linear Algebra
 
 // Article category · 7 articles
 
 
-Vectors and matrices are the common language of circuits, forces and control systems. The articles in this category answer the questions people search for most: how to find a determinant and an inverse, what rank tells you, and which method to use for a large linear system.
+Vectors and matrices are the common language of circuits, forces and control systems. These articles explain how to find a determinant and an inverse, what the rank tells you, and which method to use for a large linear system.
 
-✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
+✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
 
-## All articles in Vectors & Linear Algebra
-
-Linear algebra
-Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
-Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0…
-25 Oct 2026Read the article →
+## All articles in Vectors and linear algebra
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+Cramer's Rule: Formula, Examples and When Not to Use It
+Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid…
+Oct 25, 2026Read the article →
+
+Linear algebra
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Numerical methods
-Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?
-Numerical methods for linear systems compared: Gaussian elimination with pivoting, LU, Cholesky, Jacobi, Gauss–Seidel, SOR, convergence and the…
-25 Oct 2026Read the article →
+Gauss, LU, Jacobi or Gauss–Seidel: Which Method to Use?
+Numerical methods for linear systems compared: Gaussian elimination, LU, Cholesky, Jacobi, Gauss–Seidel and SOR, with convergence tests and a…
+Oct 25, 2026Read the article →
 
 Linear algebra
-Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
-A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university…
-25 Oct 2026Read the article →
+Matrices and Determinants: A 7-Step Learning Roadmap
+What to learn first in matrices and determinants: a 7-step roadmap from high school to engineering mathematics, with a 7-day practice plan.
+Oct 25, 2026Read the article →
 
 Linear algebra
-What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System
-The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or…
-25 Oct 2026Read the article →
+What Is the Rank of a Matrix and How Do You Find It?
+The rank of a matrix explained visually: find it by row reduction or minors, then use it to tell whether Ax = b has one, infinitely many or no…
+Oct 25, 2026Read the article →
 
 Linear algebra
-How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples
-Learn to find 2×2 and 3×3 determinants by cofactors and the inverse matrix with the adjugate formula, with numeric examples checked by multiplying…
-16 Oct 2026Read the article →
+How to Find the Determinant and Inverse of a Matrix
+Find 2×2 and 3×3 determinants by cofactors and the inverse matrix from the adjugate, with worked examples checked by multiplying back.
+Oct 16, 2026Read the article →
 
 Vectors
-Dot Product vs Cross Product: Formulas, Meaning and Examples
-Compare the dot product (scalar product) and cross product (vector product): formulas, geometric meaning, calculation from components, and how they…
-16 Oct 2026Read the article →
+Dot Product vs. Cross Product: Formulas and Examples
+Dot product vs. cross product: the formulas, what each one means geometrically, and how they give work, torque, area and the angle between two…
+Oct 16, 2026Read the article →
 
 // Keep reading
 

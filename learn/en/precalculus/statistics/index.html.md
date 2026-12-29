@@ -1,18 +1,18 @@
 ---
-title: "Statistics: Measures of Center and Spread, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression"
+title: "Statistics: From the Mean to the Normal Distribution"
 url: https://modsengineeringmath.com/learn/en/precalculus/statistics/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Statistics for high school and first-year university: frequency tables and histograms, mean, median and mode for raw and grouped data, range, population and sample variance and standard deviation, quartiles, percentiles, box plots and outliers, z-scores, the normal distribution and the 68–95–99.7 rule, correlation and the least-squares regression line, with a statistics calculator that draws the graphs.
+> Mean, median, standard deviation, quartiles, box plots, z-scores, the normal distribution and linear regression, with a calculator that draws the graphs.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/statistics/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Statistics: Measures of Center and Spread, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression
+# Statistics: From the Mean to the Normal Distribution
 
-// Precalculus · Chapter 15 · Statistics
+// Precalculus · Chapter 15
 
 
 Descriptive statistics answers three questions about a data set: where most of the values lie (center), how widely they are spread (spread), and what shape they have (histogram, box plot). After that, the normal distribution tells you how unusual a value is, and linear regression lets you predict one variable from another. This page explains what each measure measures, how to compute it for raw and grouped data, and when to choose which. The statistics calculator below accepts data pasted straight from a spreadsheet.
@@ -71,7 +71,7 @@ $\bar x = 68.25$ · median ≈ 67.83
 
 Two data sets with the same mean can be very different. Two machines may both make parts 50 mm long on average, but one is accurate to ±0.1 mm and the other only to ±2 mm. The standard deviation measures the typical distance from the center in the same units as the data. Quartiles split the sorted data into four equal parts, and a box plot shows five numbers (minimum, Q₁, median, Q₃, maximum) in one picture, so skewness and outliers are visible at a glance.
 
-D3 Variance & SD
+D3 Variance and SD
 
 $$\sigma^2 = \frac{\sum(x - \mu)^2}{N} = \frac{\sum x^2}{N} - \mu^2,\qquad s^2 = \frac{\sum(x - \bar x)^2}{n - 1}$$
 
@@ -79,11 +79,11 @@ D4 Quartiles
 
 $$Q_r:\ \frac{r(n + 1)}{4},\qquad P_r:\ \frac{r(n + 1)}{100},\qquad IQR = Q_3 - Q_1$$
 
-D5 Outliers & box plot
+D5 Outliers and box plot
 
 $$x Q_3 + 1.5\,IQR$$
 
-D6 CV & transforms
+D6 CV and transforms
 
 $$CV = \frac{s}{\bar x}\times100\%,\qquad y = ax + b \Rightarrow \bar y = a\bar x + b,\ s_y = |a|s_x$$
 
@@ -152,7 +152,7 @@ To look values up yourself, see the z tables, both Φ(z) and the area from 0 to 
 
 With paired data, such as hours of study and test scores, a scatter plot shows whether the two variables have a linear relationship. The correlation coefficient r lies between −1 and 1 and gives both the direction and the strength. The least-squares regression line is the line that makes the sum of the squared vertical distances from the points to the line as small as possible, and it is used to predict y from x within the range of the data.
 
-D9 Regression & correlation
+D9 Regression and correlation
 
 $$S_{xy} = \sum xy - \frac{\sum x\sum y}{n},\ \ b = \frac{S_{xy}}{S_{xx}},\ \ a = \bar y - b\bar x,\ \ r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$$
 
@@ -206,7 +206,7 @@ What is the difference between population and sample standard deviation?
 The population SD (σ) divides by N, the total number of values. The sample SD (s) divides by n − 1, because using the sample mean in place of the true mean makes the sum of squares slightly too small, and dividing by n − 1 corrects for that. Use σ when the data are everything you care about, and s when they are a sample used to estimate a larger group.
 
 How do I find quartiles of raw data?
-Sort the data in increasing order. The position of Q_r is r(n + 1)/4. If it is a whole number, read the value at that position; if not, interpolate between the two neighbouring positions. That is the method used in many textbooks and in the calculator on this page; some software uses other definitions and may give slightly different values.
+Sort the data in increasing order. The position of $Q_r$ is $r(n + 1)/4$. If it is a whole number, read the value at that position; if not, interpolate between the two neighboring positions. That is the method used in many textbooks and in the calculator on this page; some software uses other definitions and may give slightly different values.
 
 What is a z-score used for?
 A z-score tells you how many standard deviations a value lies from the mean. It lets you compare values from different data sets with different units or spreads, such as a math score and a physics score, and it is what you look up in a z table to find areas under the normal curve.
@@ -216,7 +216,7 @@ No. Correlation only measures a linear relationship; it says nothing about cause
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -225,7 +225,7 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 The population SD (σ) divides by N, the total number of values. The sample SD (s) divides by n − 1, because using the sample mean in place of the true mean makes the sum of squares slightly too small, and dividing by n − 1 corrects for that. Use σ when the data are everything you care about, and s when they are a sample used to estimate a larger group.
 
 **How do I find quartiles of raw data?**
-Sort the data in increasing order. The position of Q_r is r(n + 1)/4. If it is a whole number, read the value at that position; if not, interpolate between the two neighbouring positions. That is the method used in many textbooks and in the calculator on this page; some software uses other definitions and may give slightly different values.
+Sort the data in increasing order. The position of $Q_r$ is $r(n + 1)/4$. If it is a whole number, read the value at that position; if not, interpolate between the two neighboring positions. That is the method used in many textbooks and in the calculator on this page; some software uses other definitions and may give slightly different values.
 
 **What is a z-score used for?**
 A z-score tells you how many standard deviations a value lies from the mean. It lets you compare values from different data sets with different units or spreads, such as a math score and a physics score, and it is what you look up in a z table to find areas under the normal curve.

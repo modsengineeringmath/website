@@ -1,16 +1,16 @@
 ---
-title: "3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate"
+title: "3-Phase Motor Delta Connection: U1–W2, V1–U2, W1–V2"
 url: https://modsengineeringmath.com/en/blog/3-phase-motor-delta-connection/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> What U1 V1 W1 U2 V2 W2 mean on a 3-phase motor (IEC 60034-8), which wire colours go where, and how to link U1-W2, V1-U2, W1-V2 for delta, with line vs phase values and the nameplate check.
+> How to wire a 3-phase motor in delta: what U1, V1, W1, U2, V2 and W2 mean, where each link and supply wire goes, and how to check the nameplate first.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/3-phase-motor-delta-connection/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# 3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate
+# 3-Phase Motor Delta Connection: U1–W2, V1–U2, W1–V2
 
 // Article · 3-phase motors
 
@@ -32,11 +32,11 @@ U1–W2 · V1–U2 · W1–V2
 ### 3-Phase Motor Delta Connection
 YouTube Shorts · 16 seconds · over 66,000 views · Thai narration
 
-Taught by Ajarn ModOpen on YouTube ↗
+Taught by Teerawut SavangboonOpen on YouTube ↗
 
 ## How to remember U1–W2, V1–U2, W1–V2
 
-Each phase winding has a start (number 1) and an end (number 2): U1–U2, V1–V2 and W1–W2. A delta connection joins the start of one phase to the end of the previous phase, going round in the order U → V → W → U, and the supply is connected to the three junctions.
+Each phase winding has a start (number 1) and an end (number 2): U1–U2, V1–V2 and W1–W2. A delta connection joins the start of one phase to the end of the previous phase, going around in the order U → V → W → U, and the supply is connected to the three junctions.
 
 - Start of U (U1) joins the end of W (W2) and is fed from L1
 
@@ -44,29 +44,29 @@ Each phase winding has a start (number 1) and an end (number 2): U1–U2, V1–V
 
 - Start of W (W1) joins the end of V (V2) and is fed from L3
 
-Left: the delta circuit, three windings joined end to end in a closed loop · Right: the terminal box to IEC 60034-8 with three vertical links; terminal colours match each phase winding
+Left: the delta circuit, three windings joined end to end in a closed loop · Right: the terminal box to IEC 60034-8 with three vertical links; terminal colors match each phase winding
 
-## What U1 V1 W1 U2 V2 W2 mean, and which wire colours go where
+## What U1 V1 W1 U2 V2 W2 mean, and which wire colors go where
 
 Under IEC 60034-8 the letters U V W name the three phase windings and the number gives the end of the winding: 1 = start and 2 = end. A six-terminal motor therefore has U1 V1 W1 (the starts) and U2 V2 W2 (the ends). Older motors and American motors use other names, which map across as follows.
 
-| Winding | Start – end (IEC) | Older marking | NEMA (US) | Supply conductor (IEC 60445 colour) |
+| Winding | Start – end (IEC) | Older marking | NEMA (US) | Supply conductor (IEC 60445 color) |
 
 | Phase U | U1 – U2 | U – X | T1 – T4 | L1 brown → U1 |
 
 | Phase V | V1 – V2 | V – Y | T2 – T5 | L2 black → V1 |
 
-| Phase W | W1 – W2 | W – Z | T3 – T6 | L3 grey → W1 |
+| Phase W | W1 – W2 | W – Z | T3 – T6 | L3 gray → W1 |
 
-| Earth | earth terminal in the box ⏚ | – | – | PE green-yellow |
+| Ground | ground terminal in the box ⏚ | – | – | PE green-yellow |
 
-- The leads inside the motor have no standard colour. IEC 60034-8 identifies terminals by letters and numbers, not by the colour of the winding leads. Many manufacturers use one colour for every lead and print the marking on a sleeve; others use colours, but the schemes differ between brands. Go by the printed marking and the diagram inside the terminal-box lid, not by colour.
+- The leads inside the motor have no standard color. IEC 60034-8 identifies terminals by letters and numbers, not by the color of the winding leads. Many manufacturers use one color for every lead and print the marking on a sleeve; others use colors, but the schemes differ between brands. Go by the printed marking and the diagram inside the terminal-box lid, not by color.
 
-- The supply cable follows IEC 60445 (in Thailand, TIS 11-2553): L1 brown, L2 black, L3 grey, N blue, PE green-yellow. Connecting brown → U1, black → V1, grey → W1 makes the work easy to inspect, but colour does not guarantee phase sequence: older installations may follow an earlier colour code. Check with a phase-sequence meter or by a test run.
+- The supply cable follows IEC 60445 (in Thailand, TIS 11-2553): L1 brown, L2 black, L3 gray, N blue, PE green-yellow. Connecting brown → U1, black → V1, gray → W1 makes the work easy to inspect, but color does not guarantee phase sequence: older installations may follow an earlier color code. Check with a phase-sequence meter or by a test run.
 
 - Direction of rotation under IEC 60034-8. With L1, L2, L3 connected to U1, V1, W1 in phase sequence, the motor turns clockwise seen from the shaft (drive) end. To reverse it, swap any two supply conductors.
 
-- Markings lost? An ohmmeter finds which leads are connected, giving three pairs (the three windings) of similar resistance. Telling the start (1) from the end (2) of each winding needs a polarity test, done the way a motor-rewind shop or the manufacturer's manual describes. If one winding is reversed in a delta, the voltages round the delta no longer cancel and a large current circulates in the loop even with no load.
+- Markings lost? An ohmmeter finds which leads are connected, giving three pairs (the three windings) of similar resistance. Telling the start (1) from the end (2) of each winding needs a polarity test, done the way a motor-rewind shop or the manufacturer's manual describes. If one winding is reversed in a delta, the voltages around the delta no longer cancel and a large current circulates in the loop even with no load.
 
 A complete guide to the six terminals, star wiring, single-phase U1 U2 Z1 Z2 and identifying unmarked leads is in Motor Terminals U1 V1 W1 U2 V2 W2.
 
@@ -118,7 +118,7 @@ Rule of thumb: the Δ figure on the nameplate must equal the supply's line volta
 
 - Fit three vertical links U1–W2, V1–U2, W1–V2 and tighten the nuts
 
-- Connect L1 → U1, L2 → V1, L3 → W1 and the protective earth (PE) to the motor's earth terminal
+- Connect L1 → U1, L2 → V1, L3 → W1 and the protective earth (PE) to the motor's ground terminal
 
 - Test run. If it turns the wrong way, swap any two supply lines; see forward-reverse control of a 3-phase motor
 
@@ -143,8 +143,8 @@ Rule of thumb: the Δ figure on the nameplate must equal the supply's line volta
 What do U1 V1 W1 U2 V2 W2 mean on a motor?
 Under IEC 60034-8 the letters U, V and W are the three phase windings, the number 1 is the start of a winding and 2 is its end, so phase U has terminals U1 and U2. Older motors use U-X, V-Y, W-Z, and NEMA motors in the United States use T1-T4, T2-T5, T3-T6.
 
-What colour are the U1 V1 W1 wires?
-IEC 60034-8 identifies terminals by letters and numbers, not by colour, and many manufacturers use one colour for every lead with the marking printed on a sleeve, so go by the marking, not the colour. For the supply cable, the IEC 60445 colours (also used in Thailand under TIS 11-2553) are brown for L1 to U1, black for L2 to V1, grey for L3 to W1, and green-yellow for protective earth.
+What color are the U1 V1 W1 wires?
+IEC 60034-8 identifies terminals by letters and numbers, not by color, and many manufacturers use one color for every lead with the marking printed on a sleeve, so go by the marking, not the color. For the supply cable, the IEC 60445 colors (also used in Thailand under TIS 11-2553) are brown for L1 to U1, black for L2 to V1, gray for L3 to W1, and green-yellow for protective earth.
 
 Which terminals are linked for a delta connection?
 Three pairs: U1–W2, V1–U2 and W1–V2. In a standard IEC terminal box this means three vertical links, with L1 to U1, L2 to V1 and L3 to W1.
@@ -155,35 +155,35 @@ No. The 230 V figure is the line voltage for delta. On a 400 V supply it must be
 How do line current and winding current differ in delta?
 In delta the winding voltage equals the line voltage, and the line current is √3 times the winding current. For example, a 15 A line current means about 8.66 A in each winding.
 
-The motor runs backwards after connecting in delta. What should I do?
+The motor runs backward after connecting in delta. What should I do?
 Switch off and swap any two supply lines, for example L1 and L2. The links in the terminal box stay as they are.
 
 ## More articles worth reading
 
 3-phase motors
-Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
-U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours,…
-14 Nov 2026Read the article →
+U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
+What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
+Nov 14, 2026Read the article →
 
 Motors · research
-How Many Seconds Should a Star–Delta Timer Be Set To? Numerical Experiments on a Squirrel-Cage Induction Motor: Changeover Time, Dead Time, Current and Energy
-How many seconds for a star–delta timer? Research simulating a 7.5 kW squirrel-cage motor: t = c·τm, a c table by load, dead time, KM3 phase order,…
-19 Oct 2026Read the article →
+Star–Delta Timer Setting: How Many Seconds?
+How many seconds should a star–delta timer run? Simulations of a 7.5 kW motor give the rule t = c·τm, with a table by load, dead time and surge…
+Oct 19, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
-All 6 articles in Power Systems & Motors → · All articles
+All 6 articles in Power systems and motors → · All articles
 
 ## Frequently asked questions
 
 **What do U1 V1 W1 U2 V2 W2 mean on a motor?**
 Under IEC 60034-8 the letters U, V and W are the three phase windings, the number 1 is the start of a winding and 2 is its end, so phase U has terminals U1 and U2. Older motors use U-X, V-Y, W-Z, and NEMA motors in the United States use T1-T4, T2-T5, T3-T6.
 
-**What colour are the U1 V1 W1 wires?**
-IEC 60034-8 identifies terminals by letters and numbers, not by colour, and many manufacturers use one colour for every lead with the marking printed on a sleeve, so go by the marking, not the colour. For the supply cable, the IEC 60445 colours (also used in Thailand under TIS 11-2553) are brown for L1 to U1, black for L2 to V1, grey for L3 to W1, and green-yellow for protective earth.
+**What color are the U1 V1 W1 wires?**
+IEC 60034-8 identifies terminals by letters and numbers, not by color, and many manufacturers use one color for every lead with the marking printed on a sleeve, so go by the marking, not the color. For the supply cable, the IEC 60445 colors (also used in Thailand under TIS 11-2553) are brown for L1 to U1, black for L2 to V1, gray for L3 to W1, and green-yellow for protective earth.
 
 **Which terminals are linked for a delta connection?**
 Three pairs: U1–W2, V1–U2 and W1–V2. In a standard IEC terminal box this means three vertical links, with L1 to U1, L2 to V1 and L3 to W1.
@@ -194,5 +194,5 @@ No. The 230 V figure is the line voltage for delta. On a 400 V supply it must be
 **How do line current and winding current differ in delta?**
 In delta the winding voltage equals the line voltage, and the line current is √3 times the winding current. For example, a 15 A line current means about 8.66 A in each winding.
 
-**The motor runs backwards after connecting in delta. What should I do?**
+**The motor runs backward after connecting in delta. What should I do?**
 Switch off and swap any two supply lines, for example L1 and L2. The links in the terminal box stay as they are.

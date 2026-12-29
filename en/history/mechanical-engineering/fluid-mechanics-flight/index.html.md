@@ -1,23 +1,23 @@
 ---
-title: "History of fluid mechanics and flight: from Bernoulli's principle to the jet engine"
+title: "History of Fluid Mechanics and Flight: From Bernoulli to the Jet Age"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/fluid-mechanics-flight/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of fluid mechanics: Torricelli, Bernoulli, Euler, d'Alembert's paradox, the Navier–Stokes equations, Reynolds's experiment, the Wright brothers, Prandtl's boundary layer, lift theory, the jet engine and supersonic flight.
+> Bernoulli, Euler, d'Alembert's paradox, the Navier–Stokes equations, Reynolds, the Wright brothers, Prandtl's boundary layer and the jet engine.
 
 Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineering/fluid-mechanics-flight/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of fluid mechanics and flight: from Bernoulli's principle to the jet engine
+# History of Fluid Mechanics and Flight: From Bernoulli to the Jet Age
 
-// History · History of Mechanical Engineering · 3/4
+// History of mechanical engineering · Part 3 of 4
 
 
 Eighteenth-century mathematicians proved that air offers no resistance to a moving body, which everyone knew was false. The contradiction took a century and a half to resolve, and in the meantime two bicycle makers learned to fly.
 
-Mechanical Engineering1. Mechanics & machines2. Thermodynamics & engines3. Fluid mechanics & flight4. Manufacturing & automation
+Mechanical Engineering1. Mechanics and machines2. Thermodynamics and engines3. Fluid mechanics and flight4. Manufacturing and automation
 
 ## Equations that said there was no drag
 
@@ -39,7 +39,7 @@ Navier in 1822 and Stokes in 1845 added viscosity, giving the correct Navier–S
 
 - 1891–1896Otto Lilienthal makes over two thousand glider flights, dying in a crash in 1896.
 
-- 1903The Wright brothers make the first powered, controlled aeroplane flights at Kitty Hawk (17 December).
+- 1903The Wright brothers make the first powered, controlled airplane flights at Kitty Hawk (December 17).
 
 - 1902–1906Martin Kutta and Nikolai Zhukovsky give the theory of wing lift from circulation.
 
@@ -49,7 +49,7 @@ Navier in 1822 and Stokes in 1845 added viscosity, giving the correct Navier–S
 
 - 1944Lewis Moody publishes the Moody chart for pipe friction.
 
-- 1947Chuck Yeager makes the first supersonic flight in the Bell X-1 (14 October).
+- 1947Chuck Yeager makes the first supersonic flight in the Bell X-1 (October 14).
 
 ## Reynolds puts dye in a pipe
 
@@ -57,7 +57,7 @@ In Manchester in 1883 Reynolds injected a fine thread of dye into water flowing 
 
 ## The Wrights and Prandtl, less than a year apart
 
-The Wrights learned from Lilienthal, who died when his glider went out of control. They saw that the real problem was not getting airborne but controlling the machine in the air, and devised wing warping. Finding the accepted lift tables wrong, they built their own wind tunnel in 1901. On 17 December 1903 Orville flew for 12 seconds over 37 metres, and Wilbur covered about 260 metres on the fourth flight that day.
+The Wrights learned from Lilienthal, who died when his glider went out of control. They saw that the real problem was not getting airborne but controlling the machine in the air, and devised wing warping. Finding the accepted lift tables wrong, they built their own wind tunnel in 1901. On December 17, 1903, Orville flew for 12 seconds over 37 meters, and Wilbur covered about 260 meters on the fourth flight that day.
 
 Less than a year later Prandtl presented an eight-page paper at the International Congress of Mathematicians in Heidelberg: viscosity matters only in a thin layer next to the surface, and outside it Euler's equations will do. The boundary layer explained drag, flow separation and wing stall. Together with the lift theory of Kutta and Zhukovsky, it made aerodynamics a calculable subject.
 
@@ -81,7 +81,7 @@ Resolved d'Alembert's paradox by splitting the flow in two: a thin layer at the 
 
 ### Theodore von Kármán
 1881–1963 · Hungary / United States
-A Prandtl student who explained the alternating vortex street behind a cylinder, which is why overhead power lines vibrate in wind, and who helped analyse the Tacoma Narrows collapse. He founded the Jet Propulsion Laboratory at Caltech.
+A Prandtl student who explained the alternating vortex street behind a cylinder, which is why overhead power lines vibrate in wind, and who helped analyze the Tacoma Narrows collapse. He founded the Jet Propulsion Laboratory at Caltech.
 
 ### Frank Whittle
 1907–1996 · England
@@ -99,8 +99,8 @@ An RAF cadet whose thesis argued that aircraft would have to fly high and fast o
 
 ## Frequently asked questions
 
-Who flew the first aeroplane?
-The Wright brothers, Wilbur and Orville, made the first powered, controlled aeroplane flights on 17 December 1903 at Kitty Hawk, North Carolina.
+Who flew the first airplane?
+The Wright brothers, Wilbur and Orville, made the first powered, controlled airplane flights on December 17, 1903, at Kitty Hawk, North Carolina.
 
 What is the Reynolds number and where does it come from?
 It is the dimensionless ratio ρvL/μ that tells whether flow is laminar or turbulent, from Osborne Reynolds's 1883 dye experiment in a glass pipe. In an ordinary pipe, flow is laminar below roughly 2,300.
@@ -120,12 +120,12 @@ Frank Whittle in England (patent 1930) and Hans von Ohain in Germany, independen
 
 - Prandtl, L. “Über Flüssigkeitsbewegung bei sehr kleiner Reibung.” Verhandlungen des III. Internationalen Mathematiker-Kongresses, Heidelberg, 1904.
 
-← PreviousThermodynamics & enginesNext →Manufacturing & automation
+← PreviousThermodynamics and enginesNext →Manufacturing and automation
 
 ## Frequently asked questions
 
-**Who flew the first aeroplane?**
-The Wright brothers, Wilbur and Orville, made the first powered, controlled aeroplane flights on 17 December 1903 at Kitty Hawk, North Carolina.
+**Who flew the first airplane?**
+The Wright brothers, Wilbur and Orville, made the first powered, controlled airplane flights on December 17, 1903, at Kitty Hawk, North Carolina.
 
 **What is the Reynolds number and where does it come from?**
 It is the dimensionless ratio ρvL/μ that tells whether flow is laminar or turbulent, from Osborne Reynolds's 1883 dye experiment in a glass pipe. In an ordinary pipe, flow is laminar below roughly 2,300.

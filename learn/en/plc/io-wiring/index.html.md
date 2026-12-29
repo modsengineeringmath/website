@@ -1,21 +1,21 @@
 ---
-title: "PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply"
+title: "PLC I/O Wiring: Sinking, Sourcing, PNP and NPN Sensors"
 url: https://modsengineeringmath.com/learn/en/plc/io-wiring/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Wire PLC I/O correctly every time: 24 VDC Type 1, 2 and 3 inputs to IEC 61131-2, sinking and sourcing inputs, 3-wire PNP and NPN sensors with brown, black and blue wire colours, 2-wire sensors and leakage current, relay, transistor and triac outputs, flyback diodes, RC snubbers, interposing relays, 4–20 mA analog signals, shielding, earthing the 0 V, and sizing the power supply.
+> Wire PLC inputs and outputs correctly: sinking and sourcing, PNP and NPN sensors, relay and transistor outputs, flyback diodes and the 24 VDC supply.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/io-wiring/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply
+# PLC I/O Wiring: Sinking, Sourcing, PNP and NPN Sensors
 
-// PLC · Chapter 2 · I/O Wiring
+// PLC automation · Chapter 2
 
 
-A correct program is worthless if the inputs read wrong or the outputs burn out. This page explains wiring by the direction of current, not by memorising rules. Once you understand “who supplies and who receives”, sinking versus sourcing and PNP versus NPN will never confuse you again.
+A correct program is worthless if the inputs read wrong or the outputs burn out. This page explains wiring by the direction of current, not by memorizing rules. Once you understand “who supplies and who receives”, sinking versus sourcing and PNP versus NPN will never confuse you again.
 
 In 30 seconds
 
@@ -51,7 +51,7 @@ W2 Two-wire sensor compatibility
 
 $$I_{leak,sensor} \le I_{OFF,max} \qquad V_{drop,sensor} \le 24 - V_{ON,min}$$
 
-## 3-wire sensors and wire colours Basic
+## 3-wire sensors and wire colors Basic
 
 | Wire (IEC 60947-5-2) | Function | PNP | NPN |
 
@@ -99,13 +99,13 @@ When a load exceeds the output rating, needs a different voltage, or the PLC cir
 
 ## Analog signal wiring Intermediate
 
-- Use shielded twisted-pair cable and earth the shield at the panel end only (unless the manual specifies both ends with an equipotential bonding conductor).
+- Use shielded twisted-pair cable and ground the shield at the panel end only (unless the manual specifies both ends with an equipotential bonding conductor).
 
 - 4–20 mA tolerates noise and long cable runs better than 0–10 V and can detect a broken wire (below 3.6 mA, the NAMUR NE 43 fault limit).
 
 - A 2-wire transmitter is wired as a loop: +24 V → transmitter → current input → 0 V. Check the loop voltage budget as well.
 
-## The 24 VDC power supply and earthing Intermediate
+## The 24 VDC power supply and grounding Intermediate
 
 W4 24 VDC supply sizing
 
@@ -117,9 +117,9 @@ Example W-2
 
 - Total $0.4 + 0.12 + 0.2 + 0.2 + 1.2 = 2.12$ A
 
-- W4: $1.25 \times 2.12 = 2.65$ A → a 24 V 5 A power supply (or put the solenoids on a separate supply so their inrush current does not disturb the CPU)
+- W4: $1.25 \times 2.12 = 2.65$ A → a 24 V 5 A power supply (or put the solenoids on a separate supply so that their inrush current does not disturb the CPU)
 
-IEC 60204-1 recommends that the 24 VDC circuit be a PELV system with the 0 V terminal earthed at a single point in the panel, so that an earth fault on a control wire blows a fuse instead of making a device operate unintentionally. Fit separate 24 V fuses or circuit-breakers for the input group, the output group and the CPU.
+IEC 60204-1 recommends that the 24 VDC circuit be a PELV system with the 0 V terminal grounded at a single point in the panel, so that a ground fault on a control wire blows a fuse instead of making a device operate unintentionally. Fit separate 24 V fuses or circuit-breakers for the input group, the output group and the CPU.
 
 Emergency stop: never rely on an ordinary PLC input alone for an emergency stop. It must be wired through a safety relay or a safety PLC that removes power directly, with the PLC only reading its status (see Safety).
 
@@ -133,7 +133,7 @@ A 2-wire sensor needs current to power itself even in the OFF state (a leakage c
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

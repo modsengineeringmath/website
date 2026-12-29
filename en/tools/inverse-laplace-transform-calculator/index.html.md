@@ -1,21 +1,21 @@
 ---
-title: "Inverse Laplace Transform Calculator: Partial Fractions, Step by Step"
+title: "Inverse Laplace Transform Calculator With Steps"
 url: https://modsengineeringmath.com/en/tools/inverse-laplace-transform-calculator/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Find f(t) from F(s) online, free. Partial fractions are worked step by step for real, repeated and complex-conjugate poles, improper fractions and time delays e^{-as}, with a graph of f(t) and a numerical check of the answer.
+> Find f(t) from F(s) with partial fractions worked step by step: real, repeated and complex poles, improper fractions and time delays, with a graph.
 
 Markdown copy of https://modsengineeringmath.com/en/tools/inverse-laplace-transform-calculator/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Inverse Laplace Transform Calculator: Partial Fractions, Step by Step
+# Inverse Laplace Transform Calculator With Steps
 
-// Tool · Inverse Laplace Calculator
+// Free online calculator
 
 
-Type $F(s)$ as a ratio of polynomials and get $f(t)$ with the partial-fraction working: long division when needed, factoring the denominator, finding the coefficients, and inverting term by term. The result is checked by transforming the answer numerically and comparing it with $F(s)$.
+Type $F(s)$ as a ratio of polynomials and get $f(t)$ with the partial-fraction steps: long division when needed, factoring the denominator, finding the coefficients, and inverting term by term. The result is checked by transforming the answer numerically and comparing it with $F(s)$.
 
 ## Calculator
 
@@ -23,7 +23,7 @@ This calculator needs JavaScript.
 
 ## How to type F(s)
 
-- Use the variable s and put brackets around numerator and denominator: (s+3)/((s+1)(s+2)^2).
+- Use the variable s and put parentheses around the numerator and the denominator: (s+3)/((s+1)(s+2)^2).
 
 - An expanded denominator is fine: 1/(s^2+2s+5). The poles are found for you.
 
@@ -77,7 +77,7 @@ What do complex poles give?
 A conjugate pair σ ± jω gives e^{σt}(B cos ωt + C sin ωt). The calculator also writes it in amplitude–phase form, M e^{σt} cos(ωt + φ).
 
 What if the numerator's degree is too high?
-Long division comes first. A constant quotient gives δ(t), and a quotient containing s gives derivatives of δ(t). The calculator does this automatically and shows it in the working.
+Long division comes first. A constant quotient gives δ(t), and a quotient containing s gives derivatives of δ(t). The calculator does this automatically and shows it in the steps.
 
 What does e^{-2s} mean?
 A delay of 2 seconds. Invert the rest to get g(t), then replace t with t − 2 and multiply by u(t − 2).
@@ -95,7 +95,7 @@ Integral calculator
 Area calculator
 Power factor calculator
 Thailand electricity bill calculator
-All tools →
+All calculators →
 
 ## Frequently asked questions
 
@@ -103,7 +103,7 @@ All tools →
 A conjugate pair σ ± jω gives e^{σt}(B cos ωt + C sin ωt). The calculator also writes it in amplitude–phase form, M e^{σt} cos(ωt + φ).
 
 **What if the numerator's degree is too high?**
-Long division comes first. A constant quotient gives δ(t), and a quotient containing s gives derivatives of δ(t). The calculator does this automatically and shows it in the working.
+Long division comes first. A constant quotient gives δ(t), and a quotient containing s gives derivatives of δ(t). The calculator does this automatically and shows it in the steps.
 
 **What does e^{-2s} mean?**
 A delay of 2 seconds. Invert the rest to get g(t), then replace t with t − 2 and multiply by u(t − 2).

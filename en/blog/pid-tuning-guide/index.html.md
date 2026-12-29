@@ -1,18 +1,18 @@
 ---
-title: "PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup"
+title: "PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC"
 url: https://modsengineeringmath.com/en/blog/pid-tuning-guide/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the results by simulation, then fix windup and noise.
+> Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and noise.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/pid-tuning-guide/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
+# PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 
-// Guide · PID Academy · Control systems
+// Guide · Control systems
 
 
 Tuning decides whether a PID loop runs quietly for ten years or rings every shift. This is the whole course in one article: how to read your controller's equation, how to measure the process, seven tuning methods with their formulas and limits, a simulated head-to-head comparison on one plant, the practical fixes that real loops need, and a troubleshooting table you can take to the plant floor. Every number is worked out and checked by simulation.
@@ -39,7 +39,7 @@ Tuning is choosing $K_p$, $T_i$ and $T_d$ so that the closed loop meets a specif
 
 - Control effort: how much the valve, motor or heater moves, including noise. Excess movement wears actuators.
 
-Aggressive tuning improves the first two and costs the last two. Most process loops are regulatory: the setpoint rarely moves and disturbances dominate, so integral action and disturbance rejection matter most. Motion-control loops are servo loops: the setpoint moves constantly and overshoot is the main enemy. If both matter, use setpoint weighting (section 13) to tune the two behaviours separately.
+Aggressive tuning improves the first two and costs the last two. Most process loops are regulatory: the setpoint rarely moves and disturbances dominate, so integral action and disturbance rejection matter most. Motion-control loops are servo loops: the setpoint moves constantly and overshoot is the main enemy. If both matter, use setpoint weighting (section 13) to tune the two behaviors separately.
 
 Rule of thumb. Start from a smooth, robust tuning and speed it up only if the process demands it. It is much easier to explain a slightly slow loop than an oscillating one.
 
@@ -65,7 +65,7 @@ When $T_d$ is small compared with $T_i$ the two forms nearly agree, but with str
 
 - Integral units: $T_i$ may be in seconds or minutes, and some vendors use repeats per minute $=1/T_i$. A larger number then means more integral action, the opposite of $T_i$.
 
-- Engineering units vs percent: if the controller works on percent of span, the process gain $K$ must be expressed in the same percent. A gain measured in °C per % must be divided by the span of the measurement before you use a rule.
+- Engineering units vs. percent: if the controller works on percent of span, the process gain $K$ must be expressed in the same percent. A gain measured in °C per % must be divided by the span of the measurement before you use a rule.
 
 Check before you enter. Read the manual's equation, confirm the time units, and confirm whether the output is direct or reverse acting. A reverse-acting controller on a direct-acting process turns negative feedback into positive feedback within seconds.
 
@@ -99,7 +99,7 @@ Every tuning rule assumes a process model. Nearly all industrial processes can b
 
 - Integrating: $G(s)=\dfrac{K'e^{-Ls}}{s}$. The measurement ramps for as long as the input is nonzero. Tank level with a pump, the position of a motor driven by velocity.
 
-The three FOPDT numbers are the process gain $K$ (change in measurement per change in output), the dead time $L$ (also called delay or $\theta$) and the time constant $T$ (also $\tau$). Dead time is the enemy: no controller can react before the measurement moves, and every extra second of delay lowers the gain you can safely use. The ratio $L/T$ summarises how hard the loop is.
+The three FOPDT numbers are the process gain $K$ (change in measurement per change in output), the dead time $L$ (also called delay or $\theta$) and the time constant $T$ (also $\tau$). Dead time is the enemy: no controller can react before the measurement moves, and every extra second of delay lowers the gain you can safely use. The ratio $L/T$ summarizes how hard the loop is.
 
 | $L/T$ | Character | What it means for tuning |
 
@@ -326,14 +326,14 @@ Example 6
 A relay of $d=5\%$ makes the oven temperature oscillate with amplitude $a=1.2\,^\circ\text{C}$ and period $P_u=7.5$ s.
 
 -
-$$K_u=\frac{4d}{\pi a}=\frac{4\times5}{\pi\times1.2}=5.31\ \%/^\circ\text{C}$$
+$$K_u=\frac{4d}{\pi a}=\frac{4\times5}{\pi\times1.2}=5.31\%/^\circ\text{C}$$
 
 - Tyreus–Luyben PI:
 $$K_p=\frac{K_u}{3.2}=1.66,\qquad T_i=2.2P_u=16.5\ \text{s}$$
 
-PI: $K_p=1.66\ \%/^\circ\text{C}$, $T_i=16.5$ s.
+PI: $K_p=1.66\%/^\circ\text{C}$, $T_i=16.5$ s.
 
-Practical points: use some hysteresis on the relay so measurement noise does not cause false switching; choose $d$ small enough that the oscillation is harmless but large enough to be clear of noise; and keep in mind that the approximation assumes the process filters out the harmonics of the square wave, which is true for most lag-type processes.
+Practical points: use some hysteresis on the relay so that measurement noise does not cause false switching; choose $d$ small enough that the oscillation is harmless but large enough to be clear of noise; and keep in mind that the approximation assumes the process filters out the harmonics of the square wave, which is true for most lag-type processes.
 
 ## 12. Head-to-head: the same plant, many rules
 
@@ -403,11 +403,11 @@ The same $K_p$ that rejects disturbances makes the setpoint response overshoot. 
 
 - Back-calculation: feed the saturation difference back into the integrator, $\dot I=K_ie+\dfrac{u_{sat}-u}{T_t}$. A common choice is $T_t\approx T_i$ for PI and $T_t=\sqrt{T_iT_d}$ for PID.
 
-Figure 4. The same SIMC PI controller ($K_p=1.25$, $T_i=10$ s) with the actuator limited to $0\le u\le1$ and a setpoint step to 1.6. Without anti-windup the measurement overshoots by 19% and needs 57 s to settle; with back-calculation ($T_t=T_i$) the overshoot is 0.5% and it settles in 17.5 s.
+Figure 4. The same SIMC PI controller ($K_p=1.25$, $T_i=10$ s) with the actuator limited to $0\le u\le1$ and a setpoint step to 1.6. Without anti-windup the measurement overshoots by 19% and needs 57 s to settle; with back-calculation ($T_t=T_i$) the overshoot is 0.5%, and it settles in 17.5 s.
 
 ### Bumpless transfer
 
-When switching from manual to auto (or changing a setpoint source), initialise the integrator so that the output starts from its present value. Otherwise the output jumps and the process is bumped.
+When switching from manual to auto (or changing a setpoint source), initialize the integrator so that the output starts from its present value. Otherwise the output jumps and the process is bumped.
 
 ### Sample time
 
@@ -463,7 +463,7 @@ Quick robustness test in the field. Increase $K_p$ by 50% and run a setpoint ste
 
 | Symptom | Check | Action |
 
-| Loop runs away immediately after switching to auto | Direct/reverse action, sensor scaling, setpoint source | Fix action and scaling; initialise for bumpless transfer |
+| Loop runs away immediately after switching to auto | Direct/reverse action, sensor scaling, setpoint source | Fix action and scaling; initialize for bumpless transfer |
 
 | Steady oscillation with period near $P_u$ | Is $K_p$ near $K_u$? | Halve $K_p$; verify with a 50% gain test |
 
@@ -576,7 +576,7 @@ Why does my loop oscillate even with small gains?
 Suspect the hardware first: valve stiction, backlash or a dead band produces a limit cycle that no gain setting removes, and a noisy or badly filtered measurement can do the same. Look at the controller output: a sawtooth in the measurement with a square-wave output is the classic sign of stiction.
 
 What is integral windup and how do I stop it?
-Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterwards. Stop it with anti-windup: clamp the integrator, or use back-calculation $\dot I=K_ie+(u_{sat}-u)/T_t$. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%.
+Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterward. Stop it with anti-windup: clamp the integrator, or use back-calculation $\dot I=K_ie+(u_{sat}-u)/T_t$. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%.
 
 How can I tell whether a tuning is robust enough?
 Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sensitivity $M_s$ of 1.4–2. A quick field check is to raise $K_p$ by 50% (or let the process gain double) and confirm that the response stays damped.
@@ -584,21 +584,21 @@ Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sens
 ## More articles worth reading
 
 Control systems
-What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them
-A PID controller adds proportional, integral and derivative action on the error. See what Kp, Ki and Kd do, the step-response table, a…
-16 Oct 2026Read the article →
+What Is a PID Controller? Kp, Ki and Kd Explained
+How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
+Oct 16, 2026Read the article →
 
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
-25 Nov 2026Read the article →
+Nov 25, 2026Read the article →
 
 EV battery
-EV Battery Myths: 12 Beliefs That Research Has Already Answered
-Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked…
-9 Dec 2026Read the article →
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
 
-All 2 articles in Control Systems & PID → · All articles
+All 2 articles in Control systems and PID → · All articles
 
 ## Frequently asked questions
 
@@ -621,7 +621,7 @@ Roughly one tenth of the process time constant or smaller, and no more than abou
 Suspect the hardware first: valve stiction, backlash or a dead band produces a limit cycle that no gain setting removes, and a noisy or badly filtered measurement can do the same. Look at the controller output: a sawtooth in the measurement with a square-wave output is the classic sign of stiction.
 
 **What is integral windup and how do I stop it?**
-Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterwards. Stop it with anti-windup: clamp the integrator, or use back-calculation $\dot I=K_ie+(u_{sat}-u)/T_t$. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%.
+Windup is the integral term growing while the actuator is saturated, which causes large overshoot afterward. Stop it with anti-windup: clamp the integrator, or use back-calculation $\dot I=K_ie+(u_{sat}-u)/T_t$. In the simulation in this guide, back-calculation cut the overshoot from 19% to 0.5%.
 
 **How can I tell whether a tuning is robust enough?**
 Aim for a gain margin of at least 2, a phase margin of 45–60° and a peak sensitivity $M_s$ of 1.4–2. A quick field check is to raise $K_p$ by 50% (or let the process gain double) and confirm that the response stays damped.

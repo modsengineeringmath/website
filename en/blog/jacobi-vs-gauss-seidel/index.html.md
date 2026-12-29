@@ -1,16 +1,16 @@
 ---
-title: "Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?"
+title: "Gauss, LU, Jacobi or Gauss–Seidel: Which Method to Use?"
 url: https://modsengineeringmath.com/en/blog/jacobi-vs-gauss-seidel/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Numerical methods for linear systems compared: Gaussian elimination with pivoting, LU, Cholesky, Jacobi, Gauss–Seidel, SOR, convergence and the condition number, plus a decision table.
+> Numerical methods for linear systems compared: Gaussian elimination, LU, Cholesky, Jacobi, Gauss–Seidel and SOR, with convergence tests and a decision table.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/jacobi-vs-gauss-seidel/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?
+# Gauss, LU, Jacobi or Gauss–Seidel: Which Method to Use?
 
 // Article · Numerical methods
 
@@ -41,7 +41,7 @@ $$\begin{aligned} 0.0001x + y &= 1 \\ x + y &= 2 \end{aligned} \qquad \text{no p
 
 The multiplier $1/0.0001 = 10^4$ makes $1 - 10^4$ round to $-1.00\times10^4$, wiping out the information in the first equation.
 
-- LU factorisation is Gaussian elimination that keeps the multipliers in $L$. Factor once, then each new $\mathbf b$ costs only $\approx 2n^2$ — ideal for a circuit whose sources change but whose structure does not.
+- LU factorization is Gaussian elimination that keeps the multipliers in $L$. Factor once, then each new $\mathbf b$ costs only $\approx 2n^2$ — ideal for a circuit whose sources change but whose structure does not.
 
 - Cholesky $A = LL^T$ is for symmetric positive definite matrices such as the conductance matrix of a resistor network: twice as fast as LU and no pivoting.
 
@@ -108,7 +108,7 @@ $$\frac{\lVert\delta\mathbf x\rVert}{\lVert\mathbf x\rVert} \le \kappa(A)\,\frac
 ## Frequently asked questions
 
 What is the difference between Jacobi and Gauss–Seidel?
-Jacobi computes every unknown of the new sweep from the previous sweep's values, while Gauss–Seidel uses each newly computed value immediately within the same sweep. Gauss–Seidel therefore usually converges about twice as fast and needs less memory, while Jacobi is easier to parallelise.
+Jacobi computes every unknown of the new sweep from the previous sweep's values, while Gauss–Seidel uses each newly computed value immediately within the same sweep. Gauss–Seidel therefore usually converges about twice as fast and needs less memory, while Jacobi is easier to parallelize.
 
 When should an iterative method be used instead of LU?
 When the system is very large and the matrix is mostly zeros (sparse), as in heat, electric-field or finite-element simulations with tens of thousands to millions of unknowns. Iterative methods need no full matrix storage and cause no fill-in. For dense systems of moderate size, use LU with partial pivoting.
@@ -122,26 +122,26 @@ If the matrix is strictly diagonally dominant, Jacobi and Gauss–Seidel are gua
 ## More articles worth reading
 
 Linear algebra
-Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
-Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0…
-25 Oct 2026Read the article →
+Cramer's Rule: Formula, Examples and When Not to Use It
+Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid…
+Oct 25, 2026Read the article →
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Linear algebra
-Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
-A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university…
-25 Oct 2026Read the article →
+Matrices and Determinants: A 7-Step Learning Roadmap
+What to learn first in matrices and determinants: a 7-step roadmap from high school to engineering mathematics, with a 7-day practice plan.
+Oct 25, 2026Read the article →
 
-All 7 articles in Vectors & Linear Algebra → · All articles
+All 7 articles in Vectors and linear algebra → · All articles
 
 ## Frequently asked questions
 
 **What is the difference between Jacobi and Gauss–Seidel?**
-Jacobi computes every unknown of the new sweep from the previous sweep's values, while Gauss–Seidel uses each newly computed value immediately within the same sweep. Gauss–Seidel therefore usually converges about twice as fast and needs less memory, while Jacobi is easier to parallelise.
+Jacobi computes every unknown of the new sweep from the previous sweep's values, while Gauss–Seidel uses each newly computed value immediately within the same sweep. Gauss–Seidel therefore usually converges about twice as fast and needs less memory, while Jacobi is easier to parallelize.
 
 **When should an iterative method be used instead of LU?**
 When the system is very large and the matrix is mostly zeros (sparse), as in heat, electric-field or finite-element simulations with tens of thousands to millions of unknowns. Iterative methods need no full matrix storage and cause no fill-in. For dense systems of moderate size, use LU with partial pivoting.

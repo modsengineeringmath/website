@@ -8,6 +8,7 @@ Usage (after `node build.mjs`; needs Python Playwright and Chrome or Chromium):
 It serves the built site itself. Reported, page by page:
   THAI    a Thai letter in the page, its attributes, on a canvas, in copied text, a file name or a dialog, even for a moment,
           while buttons, sliders, lists, check boxes and text fields (also with nonsense in them) are used
+  STYLE   a British spelling or "50 %" in what a calculator or a lab writes (README "Style of the English pages")
   LABEL   in an SVG drawing: two labels that cover each other, or a label that runs out of the picture
   WIDE    a page wider than the screen
   ERROR   a JavaScript error
@@ -29,7 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://modsengineeringmath.com"
 
 # Runs before the page's own scripts: watches the page, canvases, the clipboard and dialogs for Thai letters.
-WATCH = r'''(()=>{const T=/[\u0E01-\u0E3A\u0E40-\u0E7F]/;const F=window.__thai={};const add=(k,v,w)=>{if(typeof v!=='string'||!T.test(v))return;const s=k+' | '+v.trim().replace(/\s+/g,' ').slice(0,140);if(!F[s])F[s]=w||window.__step||'load'};window.__add=add;
+WATCH = r'''(()=>{const T=/[\u0E01-\u0E3A\u0E40-\u0E7F]/;const F=window.__thai={},ST=window.__style={};const BR=/\b(?:(?:colour|behaviour|neighbour|favour|vapour|labour)\w*|centre[sd]?|(?:kilo|centi|milli)?metres?|litres?|fibres?|aluminium|sulph\w*|grey|catalogues?|analogues?|programmes?|(?:model|cancel|label|travel|signal|level)l(?:ed|ing)|(?:organ|recogn|optim|minim|maxim|normal|linear|magnet|energ|synchron|stabil|summar|visual|general|special|standard|character|util|initial|discret|parametr|real|emphas)is(?:e|es|ed|ing|ation)|(?:un)?earth(?:ed|ing)|towards|whilst|maths|straight away)\b|\d %(?![A-Z])/i,OKS=/ageing mechanisms|Stabilisation of the Leaning|Modelling Switching|Rigorise It|Grounding \(Earthing\)/i;const add=(k,v,w)=>{if(typeof v!=='string')return;const t=T.test(v);if(!t&&(!BR.test(v)||OKS.test(v)))return;const s=k+' | '+v.trim().replace(/\s+/g,' ').slice(0,140),G=t?F:ST;if(!G[s])G[s]=w||window.__step||'load'};window.__add=add;
 const skip=e=>e&&e.closest&&e.closest('.lang-sw,.nav-lang,script,style,template');
 const where=e=>{let p=e&&e.closest?e.closest('[class]'):null;return (window.__step||'load')+' @ '+(p?p.tagName.toLowerCase()+'.'+String(p.getAttribute('class')).split(' ').slice(0,2).join('.'):'')};
 const A=['title','aria-label','placeholder','alt','value','data-tip','aria-valuetext','content','label'];
@@ -135,6 +136,7 @@ async def sweep(base, pages, args):
                         totals[k] = totals.get(k, 0) + (v if isinstance(v, (int, float)) else 0)
                     await page.wait_for_timeout(300)
                     notes += [f"THAI   {text}   [{where}]" for text, where in list((await page.evaluate("window.__thai")).items())[:12]]
+                    notes += [f"STYLE  {text}   [{where}]" for text, where in list((await page.evaluate("window.__style")).items())[:8]]
                 except Exception as e:  # a page that hangs or crashes is a finding too
                     notes.append("ERROR  the page did not finish: " + str(e).splitlines()[0][:160])
                 notes += ["ERROR  " + e for e in sorted(set(errors))[:4]]

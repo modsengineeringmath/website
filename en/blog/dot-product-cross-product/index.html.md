@@ -1,16 +1,16 @@
 ---
-title: "Dot Product vs Cross Product: Formulas, Meaning and Examples"
+title: "Dot Product vs. Cross Product: Formulas and Examples"
 url: https://modsengineeringmath.com/en/blog/dot-product-cross-product/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Compare the dot product (scalar product) and cross product (vector product): formulas, geometric meaning, calculation from components, and how they are used for work, torque and angles.
+> Dot product vs. cross product: the formulas, what each one means geometrically, and how they give work, torque, area and the angle between two vectors.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/dot-product-cross-product/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Dot Product vs Cross Product: Formulas, Meaning and Examples
+# Dot Product vs. Cross Product: Formulas and Examples
 
 // Article · Vectors
 
@@ -132,21 +132,21 @@ Because the direction of the result is set by the right-hand rule. Swapping the 
 ## More articles worth reading
 
 Linear algebra
-Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
-Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0…
-25 Oct 2026Read the article →
+Cramer's Rule: Formula, Examples and When Not to Use It
+Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid…
+Oct 25, 2026Read the article →
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Numerical methods
-Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?
-Numerical methods for linear systems compared: Gaussian elimination with pivoting, LU, Cholesky, Jacobi, Gauss–Seidel, SOR, convergence and the…
-25 Oct 2026Read the article →
+Gauss, LU, Jacobi or Gauss–Seidel: Which Method to Use?
+Numerical methods for linear systems compared: Gaussian elimination, LU, Cholesky, Jacobi, Gauss–Seidel and SOR, with convergence tests and a…
+Oct 25, 2026Read the article →
 
-All 7 articles in Vectors & Linear Algebra → · All articles
+All 7 articles in Vectors and linear algebra → · All articles
 
 ## Frequently asked questions
 

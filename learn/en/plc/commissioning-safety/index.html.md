@@ -1,18 +1,18 @@
 ---
-title: "PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation"
+title: "PLC Commissioning, Machine Safety and Troubleshooting"
 url: https://modsengineeringmath.com/learn/en/plc/commissioning-safety/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The steps for testing and commissioning a PLC system: pre-energisation checks, point-by-point I/O testing, analog loop checks, the dangers of forcing bits, program backup and version control, stop categories 0, 1 and 2 per IEC 60204-1, emergency stop with a dual-channel safety relay, Performance Level (PL) per ISO 13849-1 and SIL per IEC 62061, light-curtain safety distances per ISO 13855, and a troubleshooting flow for when a machine will not run.
+> Commission a PLC system step by step: I/O and loop checks, forcing, backups, emergency stop to IEC 60204-1, ISO 13849 levels and troubleshooting.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/plc/commissioning-safety/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation
+# PLC Commissioning, Machine Safety and Troubleshooting
 
-// PLC · Chapter 9 · Commissioning & Safety
+// PLC automation · Chapter 9
 
 
 A program that passes in the simulator is not yet a machine ready for use. Commissioning is when accidents happen most often, because the wiring is incomplete, people are not yet familiar with the machine and the program is being edited live. This page gives a systematic procedure, the safety principles the standards require, and a disciplined way to find faults.
@@ -31,7 +31,7 @@ In 30 seconds
 
 - Before power-up: check the wiring against the drawings, PE continuity, power-cable insulation resistance (with electronics disconnected) and that terminals are tight
 
-- Energise section by section: 24 VDC control power first, measure the voltage at every I/O group · power circuit still isolated
+- Energize section by section: 24 VDC control power first, measure the voltage at every I/O group · power circuit still isolated
 
 - Test inputs one at a time: press the real button / trigger the real sensor in the field, watch the bit change in the software, record it on the I/O check sheet
 
@@ -127,7 +127,7 @@ Not with a standard PLC. An emergency stop needs a reliability level assessed to
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions

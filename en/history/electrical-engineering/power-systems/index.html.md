@@ -1,23 +1,23 @@
 ---
-title: "History of power systems: the war of the currents and the birth of the grid"
+title: "History of Power Systems: The War of the Currents | Mod's Engineering Math"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/power-systems/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The real story of the war of the currents: Edison, Tesla, Westinghouse, the Ganz transformer, three-phase 50 Hz power, Niagara Falls, HVDC, and electricity in Thailand from 1884 to the founding of MEA, PEA and EGAT.
+> Edison, Tesla and Westinghouse, the Ganz transformer, three-phase power, Niagara Falls and HVDC: how the electric grid was born and reached Thailand.
 
 Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineering/power-systems/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of power systems: the war of the currents and the birth of the grid
+# History of Power Systems: The War of the Currents | Mod's Engineering Math
 
-// History · History of Electrical Engineering · 3/5
+// History of electrical engineering · Part 3 of 5
 
 
 The war of the currents is usually told as Edison against Tesla. The real story is more interesting. The people who made alternating current win included Hungarian, German and Russian engineers, and what actually decided it was the transformer and the three-phase motor.
 
-Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications & control
+Electrical Engineering1. Electromagnetism2. Circuit theory3. Power systems4. Electronics5. Communications and control
 
 ## Electricity is a product, so it needs delivery
 
@@ -29,7 +29,7 @@ Low-voltage DC cannot be sent far because the $I^2R$ loss in the wires is too hi
 
 - 1881Godalming in England gets the first public electricity supply, a Siemens generator driven by a water wheel.
 
-- 1882Edison's Pearl Street station in New York begins supplying 110 V direct current (4 September).
+- 1882Edison's Pearl Street station in New York begins supplying 110 V direct current (September 4).
 
 - 1884Siam switches on its first electric lights at the Chakri Maha Prasat Throne Hall (B.E. 2427).
 
@@ -55,17 +55,17 @@ Low-voltage DC cannot be sent far because the $I^2R$ loss in the wires is too hi
 
 The first transformers sold for power distribution came from Gaulard and Gibbs in the early 1880s, but they had open cores and were inefficient. Three engineers at Ganz in Budapest made the closed iron core work in 1884–1885, and with it a parallel connection that allowed any number of customers. In America William Stanley improved the Gaulard–Gibbs design enough to demonstrate a working system for Westinghouse in 1886.
 
-AC still lacked a good motor, and factories wanted power more than light. In 1888 Tesla received his patents for the polyphase induction motor, and Galileo Ferraris in Turin had reached the rotating field at about the same time. The system that became the world standard, though, was the three-phase design of Dolivo-Dobrovolsky at AEG. In 1891 it carried power roughly 175 km from Lauffen to Frankfurt with an efficiency that silenced the sceptics.
+AC still lacked a good motor, and factories wanted power more than light. In 1888 Tesla received his patents for the polyphase induction motor, and Galileo Ferraris in Turin had reached the rotating field at about the same time. The system that became the world standard, though, was the three-phase design of Dolivo-Dobrovolsky at AEG. In 1891 it carried power roughly 175 km from Lauffen to Frankfurt with an efficiency that silenced the skeptics.
 
 ## The war of the currents, without the myths
 
 In the late 1880s Edison's camp tried to frighten the public away from AC, with animal electrocutions and a campaign for an AC electric chair. All of that happened and was every bit as ugly as it sounds, but it did not change the outcome. The economics of long-distance transmission beat everything. The 1893 Chicago World's Fair ran on Westinghouse power, and the Niagara Falls plant that began supplying Buffalo in 1896 was polyphase.
 
-The argument is not really over. In 1954 Sweden opened the first commercial high-voltage DC link to Gotland, and today HVDC is the default for submarine cables and for joining grids that run at different frequencies. Solar panels, batteries and data centres are all DC. Power electronics has given Edison's old question a new answer.
+The argument is not really over. In 1954 Sweden opened the first commercial high-voltage DC link to Gotland, and today HVDC is the default for submarine cables and for joining grids that run at different frequencies. Solar panels, batteries and data centers are all DC. Power electronics has given Edison's old question a new answer.
 
 ## Why Thailand runs at 50 Hz
 
-Early systems used dozens of frequencies, from 25 Hz for large motors to 133 Hz for lighting. As grids grew, each manufacturer pulled towards its own choice. Westinghouse settled on 60 Hz in America; AEG in Germany chose 50 Hz, which suited the metric system. Countries that bought mainly European equipment, Thailand among them, ended up on 50 Hz. Japan is split down the middle to this day: the east runs at 50 Hz from AEG machines, the west at 60 Hz from GE machines.
+Early systems used dozens of frequencies, from 25 Hz for large motors to 133 Hz for lighting. As grids grew, each manufacturer pulled toward its own choice. Westinghouse settled on 60 Hz in America; AEG in Germany chose 50 Hz, which suited the metric system. Countries that bought mainly European equipment, Thailand among them, ended up on 50 Hz. Japan is split down the middle to this day: the east runs at 50 Hz from AEG machines, the west at 60 Hz from GE machines.
 
 ## Key people
 

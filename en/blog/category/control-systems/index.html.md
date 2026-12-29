@@ -1,35 +1,35 @@
 ---
-title: "Control Systems & PID Articles: How PID Works and How to Tune It"
+title: "Articles on Control Systems and PID"
 url: https://modsengineeringmath.com/en/blog/category/control-systems/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Articles on control systems: what a PID controller is and how it works, and a complete PID tuning guide from the step test and Ziegler–Nichols to anti-windup, with checked simulations.
+> How a PID controller works and how to tune it: step tests, Ziegler–Nichols, SIMC, anti-windup and the effect of Kp, Ki and Kd, with checked simulations.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/category/control-systems/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Control Systems & PID Articles: How PID Works and How to Tune It
+# Articles on Control Systems and PID
 
 // Article category · 2 articles
 
 
-A PID controller sits inside almost every machine. This category explains what the P, I and D terms do and teaches real tuning step by step on a checked plant model.
+There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.
 
-✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
+✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
 
-## All articles in Control Systems & PID
-
-Control systems
-PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
-A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the…
-16 Oct 2026Read the article →
+## All articles in Control systems and PID
 
 Control systems
-What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them
-A PID controller adds proportional, integral and derivative action on the error. See what Kp, Ki and Kd do, the step-response table, a…
-16 Oct 2026Read the article →
+PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
+Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
+Oct 16, 2026Read the article →
+
+Control systems
+What Is a PID Controller? Kp, Ki and Kd Explained
+How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
+Oct 16, 2026Read the article →
 
 // Keep reading
 

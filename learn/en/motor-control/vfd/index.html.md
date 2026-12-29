@@ -1,18 +1,18 @@
 ---
-title: "Variable-Frequency Drives (VFDs) for Motors: Rectifier, DC Bus, IGBT PWM, V/f and Vector Control, and Correct Wiring"
+title: "Variable-Frequency Drives (VFDs): How They Work and How to Wire Them"
 url: https://modsengineeringmath.com/learn/en/motor-control/vfd/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> How a variable-frequency drive works for 400 V 50 Hz motors: six-diode rectifier, 540–565 V DC bus, IGBT PWM inverter, constant V/f control, voltage boost, field weakening, sensorless vector control, input and output wiring, shielded cable and EMC, cable length and dv/dt, Type B RCDs, braking resistors, single-phase-in three-phase-out drives, and what must never be connected on the output.
+> Inside a VFD: rectifier, DC bus and IGBT inverter, V/f and vector control, input and output wiring, shielded cable, RCD type, braking and what to avoid.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Variable-Frequency Drives (VFDs) for Motors: Rectifier, DC Bus, IGBT PWM, V/f and Vector Control, and Correct Wiring
+# Variable-Frequency Drives (VFDs): How They Work and How to Wire Them
 
-// AC Motor Control · Chapter 12 · VFD Principles
+// AC motor control · Chapter 12
 
 
 A contactor can only switch a motor on or off. A VFD creates a new three-phase supply whose frequency and voltage are both adjustable, so the motor can run at any speed with controlled current. This page explains what is inside the box, why V/f must be held constant, and the wiring rules that let a drive run for years without disturbing other systems.
@@ -25,7 +25,7 @@ In 30 seconds
 
 - Above 50 Hz the voltage stays constant, the flux falls and torque falls as 1/f
 
-- Output side: no capacitors, never switch a contactor while running, shielded cable earthed 360°
+- Output side: no capacitors, never switch a contactor while running, shielded cable grounded 360°
 
 - A single-phase 230 V supply can drive a 230/400 V motor connected in Δ
 
@@ -59,7 +59,7 @@ V4 Speed with a VFD
 
 $$n = \frac{120 f}{p} - \Delta n \qquad \Delta n \approx s_n\,n_{s,n}\ \ (\text{constant at rated torque})$$
 
-V5 Field weakening (f > f_n)
+V5 Field weakening (f > fn)
 
 $$T_{cont} \approx T_n\,\frac{f_n}{f} \qquad T_{max} \approx T_{max,n}\left(\frac{f_n}{f}\right)^2 \qquad P \approx P_n$$
 
@@ -71,33 +71,33 @@ Example V-1
 
 - V4: rated speed drop $\Delta n = 1500 - 1470 = 30$ rpm → 30 Hz: $n = 900 - 30 = 870$ rpm · 60 Hz: $n \approx 1800 - 35 \approx 1765$ rpm (in field weakening the slip at rated power rises slightly)
 
-- V5: at 60 Hz the continuous torque ≈ $48.7 \times 50/60 = 40.6$ N·m; power is still ~7.5 kW, but the maximum torque falls to $(5/6)^2 = 69\,\%$
+- V5: at 60 Hz the continuous torque ≈ $48.7 \times 50/60 = 40.6$ N·m; power is still ~7.5 kW, but the maximum torque falls to $(5/6)^2 = 69\%$
 
-- At 30 Hz the full 48.7 N·m is available electrically, but the shaft-mounted fan turns at 60 % speed and cools less; with a constant-torque load the motor must be derated
+- At 30 Hz the full 48.7 N·m is available electrically, but the shaft-mounted fan turns at 60% speed and cools less; with a constant-torque load the motor must be derated
 
 ### V/f versus sensorless vector control
 
-V/f simply commands a voltage and frequency without knowing what the motor is doing. It suits pumps and fans and can drive several motors in parallel. Vector control (FOC) estimates flux and torque from the measured currents and controls the flux-producing and torque-producing currents separately, giving high torque at low speed (150 % at 1 Hz) and fast response — suited to conveyors, mixers and hoists. It requires auto-tuning so the drive can measure the motor parameters before use, and works with one motor per drive.
+V/f simply commands a voltage and frequency without knowing what the motor is doing. It suits pumps and fans and can drive several motors in parallel. Vector control (FOC) estimates flux and torque from the measured currents and controls the flux-producing and torque-producing currents separately, giving high torque at low speed (150% at 1 Hz) and fast response — suited to conveyors, mixers and hoists. It requires auto-tuning so that the drive can measure the motor parameters before use, and works with one motor per drive.
 
 JavaScript is needed for the simulator
 
 ## Wiring Basic
 
-Figure 3 · Terminal names differ between brands but the functions are the same: R S T (L1 L2 L3) input, U V W output, digital inputs, analog inputs, fault relay and braking-resistor terminals
+Figure 3 · Terminal names differ between brands, but the functions are the same: R S T (L1 L2 L3) input, U V W output, digital inputs, analog inputs, fault relay and braking-resistor terminals
 
 ### Power-side rules
 
-- Feed the input through the MCCB or fuses specified in the manual (gG/gR fuses protect IGBTs/diodes better). An input contactor (if fitted) is for isolation, not for run/stop (use the digital inputs), because the DC bus capacitors charge every time power is applied
+- Feed the input through the MCCB or fuses specified in the manual (gG/gR fuses protect IGBTs/diodes better). An input contactor (if installed) is for isolation, not for run/stop (use the digital inputs), because the DC bus capacitors charge every time power is applied
 
 - No separate overload is needed: the drive protects the motor with a thermal model once the nameplate current is entered correctly (except where several motors share one drive — then each motor needs its own overload)
 
-- Use symmetrical shielded motor cable with the shield bonded to earth 360° at the clamps at both ends; the motor PE conductor returns to the drive's PE terminal
+- Use symmetrical shielded motor cable with the shield bonded to ground 360° at the clamps at both ends; the motor PE conductor returns to the drive's PE terminal
 
 - Keep motor cables at least 20–30 cm from signal cables; where they must cross, cross at right angles
 
 - For cables longer than the manual allows (often about 50–100 m for shielded cable), use an output reactor, dv/dt filter or sine filter
 
-Never on the U V W output: no power-factor correction capacitors or snubbers · never open or close a contactor while the drive is delivering output · never apply mains to U V W (e.g. a bypass without an interlock) · never insulation-test with a megger while the cable is still connected to the drive
+Never on the U V W output: no power-factor correction capacitors or snubbers · never open or close a contactor while the drive is delivering output · never apply line voltage to U V W (e.g. a bypass without an interlock) · never insulation-test with a megger while the cable is still connected to the drive
 
 ### The DC bus is dangerous even after switch-off
 
@@ -105,17 +105,17 @@ The DC bus capacitors hold a charge of 540–565 V for several minutes after pow
 
 ## EMC, leakage current and RCDs Intermediate
 
-The steep voltage edges of PWM (thousands of volts per microsecond) drive high-frequency current through the capacitance of the cable and motor to earth and radiate interference. An input EMC filter prevents interference from flowing back into the supply, but increases the earth leakage current.
+The steep voltage edges of PWM (thousands of volts per microsecond) drive high-frequency current through the capacitance of the cable and motor to ground and radiate interference. An input EMC filter prevents interference from flowing back into the supply, but increases the ground leakage current.
 
 - Three-phase drives can produce smooth DC leakage current, so a Type B RCD is required · single-phase drives use Type F or Type B
 
-- On an IT system (unearthed), the Y capacitors of the internal filter must be disconnected as described in the manual
+- On an IT system (ungrounded), the Y capacitors of the internal filter must be disconnected as described in the manual
 
-- Bearing currents from common-mode voltage cause fluting of the bearings in large motors; use insulated bearings or a shaft earthing brush
+- Bearing currents from common-mode voltage cause fluting of the bearings in large motors; use insulated bearings or a shaft grounding brush
 
 ## Braking and braking resistors Advanced
 
-When the drive is told to decelerate faster than the load would coast to a stop, the motor becomes a generator and energy flows back into the DC bus. A diode rectifier cannot return it to the mains, so the bus voltage rises until the drive trips on “DC overvoltage”. Remedies: lengthen the deceleration time, use a braking resistor via a brake chopper, or use a regenerative (AFE) drive.
+When the drive is told to decelerate faster than the load would coast to a stop, the motor becomes a generator and energy flows back into the DC bus. A diode rectifier cannot return it to the supply, so the bus voltage rises until the drive trips on “DC overvoltage”. Remedies: lengthen the deceleration time, use a braking resistor via a brake chopper, or use a regenerative (AFE) drive.
 
 V6 Braking resistor
 
@@ -141,14 +141,14 @@ Can I put a contactor between the VFD and the motor?
 Only for isolation or bypass, and it may be opened or closed only when the drive is not delivering output (command a stop and wait for the output to switch off first). Opening the output while current flows causes voltage spikes that destroy the IGBTs and the contacts, and closing it while the drive is running causes a current surge that trips the drive.
 
 Why does the residual-current device trip when a VFD is installed?
-The EMC filter and the capacitance of the shielded cable cause high-frequency leakage current to earth, and DC leakage is also possible. Use an RCD designed for drives (Type B for three-phase drives, Type F for single-phase drives), rated 30 mA only where needed for personal protection, or 100–300 mA for fire protection, following the manufacturer's recommendations.
+The EMC filter and the capacitance of the shielded cable cause high-frequency leakage current to ground, and DC leakage is also possible. Use an RCD designed for drives (Type B for three-phase drives, Type F for single-phase drives), rated 30 mA only where needed for personal protection, or 100–300 mA for fire protection, following the manufacturer's recommendations.
 
 Can a VFD be used with an old motor?
 Usually yes, but fast IGBT switching produces high peak voltages at the motor terminals when the cable is long, and the insulation of an old motor may not withstand them. Keep the cable short, use a dv/dt filter or sine filter for long runs, and check cooling when running at low speed.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -157,7 +157,7 @@ Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan �
 Only for isolation or bypass, and it may be opened or closed only when the drive is not delivering output (command a stop and wait for the output to switch off first). Opening the output while current flows causes voltage spikes that destroy the IGBTs and the contacts, and closing it while the drive is running causes a current surge that trips the drive.
 
 **Why does the residual-current device trip when a VFD is installed?**
-The EMC filter and the capacitance of the shielded cable cause high-frequency leakage current to earth, and DC leakage is also possible. Use an RCD designed for drives (Type B for three-phase drives, Type F for single-phase drives), rated 30 mA only where needed for personal protection, or 100–300 mA for fire protection, following the manufacturer's recommendations.
+The EMC filter and the capacitance of the shielded cable cause high-frequency leakage current to ground, and DC leakage is also possible. Use an RCD designed for drives (Type B for three-phase drives, Type F for single-phase drives), rated 30 mA only where needed for personal protection, or 100–300 mA for fire protection, following the manufacturer's recommendations.
 
 **Can a VFD be used with an old motor?**
 Usually yes, but fast IGBT switching produces high peak voltages at the motor terminals when the cable is long, and the insulation of an old motor may not withstand them. Keep the cable short, use a dv/dt filter or sine filter for long runs, and check cooling when running at low speed.

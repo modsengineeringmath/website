@@ -1,16 +1,16 @@
 ---
-title: "How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples"
+title: "How to Find the Determinant and Inverse of a Matrix"
 url: https://modsengineeringmath.com/en/blog/determinant-and-inverse-matrix/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Learn to find 2×2 and 3×3 determinants by cofactors and the inverse matrix with the adjugate formula, with numeric examples checked by multiplying back, and the condition for a singular matrix.
+> Find 2×2 and 3×3 determinants by cofactors and the inverse matrix from the adjugate, with worked examples checked by multiplying back.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/determinant-and-inverse-matrix/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples
+# How to Find the Determinant and Inverse of a Matrix
 
 // Article · Linear algebra
 
@@ -122,26 +122,26 @@ Why do we divide by the determinant when finding the inverse?
 Because $A\,\operatorname{adj}(A)=\det(A)\,I$, so we must divide by $\det(A)$ to get the identity matrix. That is impossible when $\det(A)=0$.
 
 Which method is preferred for finding an inverse in practice?
-By hand, use the shortcut formula for 2×2, and the adjugate or row operations (Gauss–Jordan) for 3×3. In computer programs one usually solves $A\mathbf{x}=\mathbf{b}$ by factorisation without forming the inverse explicitly, for better accuracy.
+By hand, use the shortcut formula for 2×2, and the adjugate or row operations (Gauss–Jordan) for 3×3. In computer programs one usually solves $A\mathbf{x}=\mathbf{b}$ by factorization without forming the inverse explicitly, for better accuracy.
 
 ## More articles worth reading
 
 Linear algebra
-Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
-Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0…
-25 Oct 2026Read the article →
+Cramer's Rule: Formula, Examples and When Not to Use It
+Cramer's rule for 2×2 and 3×3 systems, step by step: the formula, a two-line proof, the case where the determinant is zero, and why computers avoid…
+Oct 25, 2026Read the article →
 
 Linear algebra
-12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
-The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the…
-25 Oct 2026Read the article →
+12 Determinant Properties With Examples and Common Traps
+The 12 determinant properties you need for exams: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and common…
+Oct 25, 2026Read the article →
 
 Linear algebra
-Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
-A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university…
-25 Oct 2026Read the article →
+Matrices and Determinants: A 7-Step Learning Roadmap
+What to learn first in matrices and determinants: a 7-step roadmap from high school to engineering mathematics, with a 7-day practice plan.
+Oct 25, 2026Read the article →
 
-All 7 articles in Vectors & Linear Algebra → · All articles
+All 7 articles in Vectors and linear algebra → · All articles
 
 ## Frequently asked questions
 
@@ -155,4 +155,4 @@ No. The Sarrus rule (drawing diagonals) works only for 3×3. Larger matrices use
 Because $A\,\operatorname{adj}(A)=\det(A)\,I$, so we must divide by $\det(A)$ to get the identity matrix. That is impossible when $\det(A)=0$.
 
 **Which method is preferred for finding an inverse in practice?**
-By hand, use the shortcut formula for 2×2, and the adjugate or row operations (Gauss–Jordan) for 3×3. In computer programs one usually solves $A\mathbf{x}=\mathbf{b}$ by factorisation without forming the inverse explicitly, for better accuracy.
+By hand, use the shortcut formula for 2×2, and the adjugate or row operations (Gauss–Jordan) for 3×3. In computer programs one usually solves $A\mathbf{x}=\mathbf{b}$ by factorization without forming the inverse explicitly, for better accuracy.

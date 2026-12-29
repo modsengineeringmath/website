@@ -1,21 +1,21 @@
 ---
 title: "What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines"
 url: https://modsengineeringmath.com/en/learn/fourier-series/introduction/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Fourier series explained from scratch: periodic signals, the fundamental frequency, the 3rd, 5th and 7th harmonics, the line spectrum, building a square wave from sine waves, reading coefficients from sin³ and cos², why 50 Hz mains carries 150 Hz and 250 Hz, and where engineers use it.
+> Fourier series from scratch: the fundamental and its harmonics, the line spectrum, a square wave built from sines, and why 50 Hz power carries 150 Hz.
 
 Markdown copy of https://modsengineeringmath.com/en/learn/fourier-series/introduction/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
 
-// Fourier series · What Is a Fourier Series?
+// Lesson · Fourier series
 
 
-The square wave from a function generator, the output voltage of an inverter, the current a computer draws from the wall socket: none of them is a sine wave. Yet any shape that repeats itself can always be written as a sum of sine waves. That is Joseph Fourier's idea, and it is the language electrical engineers use whenever they talk about harmonics, filters and power quality. This page builds the picture first and leaves the integrals to the Fourier series calculator.
+The square wave from a function generator, the output voltage of an inverter, the current a computer draws from the wall outlet: none of them is a sine wave. Yet any shape that repeats itself can always be written as a sum of sine waves. That is Joseph Fourier's idea, and it is the language electrical engineers use whenever they talk about harmonics, filters and power quality. This page builds the picture first and leaves the integrals to the Fourier series calculator.
 
 The 30-second version
 
@@ -35,11 +35,11 @@ Think of a chord on a guitar. What you hear is several notes sounding at once, a
 
 There is only one condition: the signal must be periodic. The waveform has to repeat itself exactly every $T$ seconds. That means the only sine waves allowed in the mix are the ones that fit a whole number of times into that period, namely $f_0, 2f_0, 3f_0, \dots$, and nothing in between.
 
-F1 Periodic signal & fundamental frequency
+F1 Periodic signal and fundamental frequency
 
 $$x(t + T) = x(t), \qquad f_0 = \frac{1}{T}, \qquad \omega_0 = 2\pi f_0 = \frac{2\pi}{T}$$
 
-$T$ is the shortest time after which the shape repeats. For the 50 Hz mains: $f_0 = 50$ Hz, $T = 20$ ms, $\omega_0 = 314.16$ rad/s.
+$T$ is the shortest time after which the shape repeats. For 50 Hz power: $f_0 = 50$ Hz, $T = 20$ ms, $\omega_0 = 314.16$ rad/s.
 
 F2 Harmonic frequencies
 
@@ -85,11 +85,11 @@ $$x_5\!\left(\tfrac{T}{8}\right) = \frac{4}{\pi}\Big(0.7071 + \tfrac{0.7071}{3} 
 
 $$\frac{1}{2}\Big(\frac{4}{\pi}\Big)^2\Big(1 + \tfrac19 + \tfrac1{25}\Big) = 0.8106 \times 1.1511 = 0.9331$$
 
-At T/4 the three-term sum overshoots by 10 %, at T/8 by 2 %, yet those three terms already carry 93.3 % of the total power. The fundamental alone carries 81.1 %; the rest is what makes the corners sharp.
+At T/4 the three-term sum overshoots by 10%, at T/8 by 2%, yet those three terms already carry 93.3% of the total power. The fundamental alone carries 81.1%; the rest is what makes the corners sharp.
 
-Check: in the calculator, “Square wave ±1” with N = 5 reports 93.306 % of the power ✓
+Check: in the calculator, “Square wave ±1” with N = 5 reports 93.306% of the power ✓
 
-Notice: the more harmonics you add, the sharper the corners get, but the spike next to each jump never goes away. It always reaches about 9 % of the size of the jump. This is the Gibbs phenomenon; the story of its discovery starts with a machine that was thought to be faulty.
+Notice: the more harmonics you add, the sharper the corners get, but the spike next to each jump never goes away. It always reaches about 9% of the size of the jump. This is the Gibbs phenomenon; the story of its discovery starts with a machine that was thought to be faulty.
 
 ## The language of harmonics: terms you need to know Basic
 
@@ -133,7 +133,7 @@ One signal, two views. Left: the time domain (what a scope shows). Right: the fr
 
 ## Reading off the coefficients without integrating Basic
 
-If a signal is already written as a sum of sinusoids, it is its own Fourier series: just rearrange it to match F3. If it is a power of a sine, the power-reduction formulas from trigonometry turn it into a sum straight away.
+If a signal is already written as a sum of sinusoids, it is its own Fourier series: just rearrange it to match F3. If it is a power of a sine, the power-reduction formulas from trigonometry turn it into a sum in one step.
 
 Example F-2 · Read it directly
 
@@ -218,7 +218,7 @@ A little history: Joseph Fourier put forward the idea in his work on heat conduc
 
 - Why Re{s} > 0? Where the Laplace integral converges, with an s-plane lab
 
-- What is a Taylor series? and Laurent series vs Taylor series: series of powers instead of sines
+- What is a Taylor series? and Laurent series vs. Taylor series: series of powers instead of sines
 
 - History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT
 
@@ -238,7 +238,7 @@ A switch-mode power supply without PFC draws its current in sharp pulses near th
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
 
 ## Frequently asked questions

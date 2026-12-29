@@ -1,27 +1,27 @@
 ---
-title: "History of process control and safety: from pneumatic controllers to SIL"
+title: "History of Process Control and Safety: From Pneumatics to SIL"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/process-control-safety/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of process control in the chemical industry: pneumatic controllers, Ziegler–Nichols tuning, 4–20 mA, the DCS, model predictive control, and the safety lessons of Flixborough, Seveso, Bhopal and Piper Alpha that led to HAZOP and IEC 61511.
+> Pneumatic controllers, Ziegler–Nichols tuning, 4–20 mA, the DCS and model predictive control, and the lessons of Flixborough, Bhopal and Piper Alpha.
 
 Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering/process-control-safety/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of process control and safety: from pneumatic controllers to SIL
+# History of Process Control and Safety: From Pneumatics to SIL
 
-// History · History of Chemical Engineering · 4/4
+// History of chemical engineering · Part 4 of 4
 
 
 A chemical plant is where chemical, electrical and control engineers work most closely together, and where a small mistake can become a disaster. This part of the history is about both progress and lessons paid for in lives.
 
-Chemical Engineering1. Origins & unit operations2. Thermodynamics & transport3. Industrial processes4. Process control & safety
+Chemical Engineering1. Origins and unit operations2. Thermodynamics and transport3. Industrial processes4. Process control and safety
 
 ## Compressed air as a signal
 
-Before electronics were reliable on the plant floor, control in the chemical industry ran on compressed air. Instruments turned temperature or pressure into an air pressure, pneumatic controllers did the arithmetic with bellows and nozzles, and the output air pressure opened and closed valves. The advantage was no sparks in areas full of flammable vapour. In the 1930s makers such as Taylor and Foxboro added reset (integral) and pre-act (derivative) action, giving full PID.
+Before electronics were reliable on the plant floor, control in the chemical industry ran on compressed air. Instruments turned temperature or pressure into an air pressure, pneumatic controllers did the arithmetic with bellows and nozzles, and the output air pressure opened and closed valves. The advantage was no sparks in areas full of flammable vapor. In the 1930s makers such as Taylor and Foxboro added reset (integral) and pre-act (derivative) action, giving full PID.
 
 The trouble was that nobody knew how to set the three terms. Ziegler and Nichols ran a great many experiments and published their rules in 1942. One method raises the gain until the loop oscillates steadily, then computes the settings from that gain and period. The result is rather oscillatory, but it is a workable starting point and is still taught.
 
@@ -37,7 +37,7 @@ The trouble was that nobody knew how to set the three terms. Ziegler and Nichols
 
 - 1970sThe 4–20 mA current loop becomes the standard in place of pneumatic signals.
 
-- 1974The Flixborough explosion in England kills 28, caused by a temporary pipe fitted without assessing the change.
+- 1974The Flixborough explosion in England kills 28, caused by a temporary pipe installed without assessing the change.
 
 - 1975Honeywell's TDC 2000 and Yokogawa's CENTUM, the first distributed control systems (DCS), reach the market.
 
@@ -53,13 +53,13 @@ The trouble was that nobody knew how to set the three terms. Ziegler and Nichols
 
 ## From control rooms full of dials to the DCS
 
-In the late 1950s refineries and chemical plants began trying computers, some only adjusting the setpoints of analogue controllers, others driving valves directly. But a single computer was a single point of failure for the whole plant. In 1975 Honeywell and Yokogawa launched distributed control systems, spreading control over many networked units with the displays gathered in the control room. The DCS became the standard of the process industries, while the PLC ruled discrete manufacturing.
+In the late 1950s refineries and chemical plants began trying computers, some only adjusting the setpoints of analog controllers, others driving valves directly. But a single computer was a single point of failure for the whole plant. In 1975 Honeywell and Yokogawa launched distributed control systems, spreading control over many networked units with the displays gathered in the control room. The DCS became the standard of the process industries, while the PLC ruled discrete manufacturing.
 
 Signals between instruments and the control system moved from 3–15 psi air to 4–20 mA current in the 1970s; the live zero at 4 mA lets the system tell a true zero from a broken wire. HART, fieldbus and plant Ethernet followed. Model predictive control, developed at Shell and in France in the late 1970s, handled several variables at once within constraints, and could raise a refinery's margin enough to pay for itself in months.
 
 ## Lessons paid for in lives
 
-In 1974 a nylon intermediate plant at Flixborough in England had to take one reactor out for repair. Engineers bridged the gap with a temporary pipe that was never properly designed or assessed. It ruptured, cyclohexane escaped as a vapour cloud and exploded, killing 28. The lesson was management of change. In 1976 dioxin escaped at Seveso in Italy, leading to Europe's Seveso Directive. In 1984 methyl isocyanate leaked from a pesticide plant at Bhopal in India, killing thousands in one night and many more in the years after; several layers of protection were not working or had been switched off.
+In 1974 a nylon intermediate plant at Flixborough in England had to take one reactor out for repair. Engineers bridged the gap with a temporary pipe that was never properly designed or assessed. It ruptured, cyclohexane escaped as a vapor cloud and exploded, killing 28. The lesson was management of change. In 1976 dioxin escaped at Seveso in Italy, leading to Europe's Seveso Directive. In 1984 methyl isocyanate leaked from a pesticide plant at Bhopal in India, killing thousands in one night and many more in the years after; several layers of protection were not working or had been switched off.
 
 In 1988 the Piper Alpha platform in the North Sea exploded after a new shift started a pump whose relief valve had been removed for maintenance, because of a breakdown in the permit-to-work system; 167 died. From these events came methods such as HAZOP, developed at ICI and spread by Trevor Kletz, the idea of inherently safer design, and the IEC 61508/61511 standards with their SIL levels for safety instrumented systems, which electrical and instrument engineers in Thai petrochemical plants use every day.
 
@@ -71,7 +71,7 @@ A Taylor Instrument engineer who, with Nathaniel Nichols, tuned controllers on m
 
 ### Trevor Kletz
 1922–2013 · England
-An ICI chemist who spent most of his career on process safety. He popularised the hazard and operability study (HAZOP) and the idea of inherently safer design. His line that what you don't have can't leak is still the first principle of plant design.
+An ICI chemist who spent most of his career on process safety. He popularized the hazard and operability study (HAZOP) and the idea of inherently safer design. His line that what you don't have can't leak is still the first principle of plant design.
 
 ### Charles R. Cutler
 Key work 1979 · United States

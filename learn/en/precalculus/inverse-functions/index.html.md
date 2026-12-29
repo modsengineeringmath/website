@@ -1,18 +1,18 @@
 ---
-title: "Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x"
+title: "Inverse Functions: How to Find f⁻¹(x) and Graph It"
 url: https://modsengineeringmath.com/learn/en/precalculus/inverse-functions/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Inverse functions on one page: one-to-one functions, the horizontal line test, finding f⁻¹(x) by swapping x and y, checking with f(f⁻¹(x)) = x, domain and range swapping places, restricting the domain of x² and sin x, the inverse of a composition, and a reflection lab where you drag a horizontal line and count intersections.
+> How to find an inverse function by swapping x and y, the horizontal line test, restricting the domain, and why the graph reflects across the line y = x.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/inverse-functions/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x
+# Inverse Functions: How to Find f⁻¹(x) and Graph It
 
-// Precalculus · Chapter 6 · Inverse Functions
+// Precalculus · Chapter 6
 
 
 If one function converts Celsius to Fahrenheit, its inverse is the formula that converts back. The idea sounds simple, but it hides a condition: converting back must give a single answer, and that is not true for every function. This page explains when a function can be reversed, how to find the inverse systematically, how to check it with composition, and how restricting the domain turns an irreversible function into a reversible one. That knowledge is the basis for logarithms on chapter 8 and for the inverse trigonometric functions on chapter 9.
@@ -31,7 +31,7 @@ In 30 seconds
 
 ## One-to-one functions and the horizontal line test
 
-Every function gives one y for each x, but reversing it needs the opposite condition: each y must come from only one x. Functions with that property are called one-to-one (injective). On a graph, a horizontal line $y = c$ that meets the graph twice means two x-values share the output c, and going backwards you could not say which one to return. A function that is always increasing or always decreasing on its domain is therefore always one-to-one.
+Every function gives one y for each x, but reversing it needs the opposite condition: each y must come from only one x. Functions with that property are called one-to-one (injective). On a graph, a horizontal line $y = c$ that meets the graph twice means two x-values share the output c, and going backward you could not say which one to return. A function that is always increasing or always decreasing on its domain is therefore always one-to-one.
 
 I1 One-to-one
 
@@ -41,7 +41,7 @@ I2 Inverse
 
 $$f^{-1}(y) = x \iff f(x) = y,\qquad f\big(f^{-1}(x)\big) = x,\ \ f^{-1}\big(f(x)\big) = x$$
 
-I3 Swap & reflect
+I3 Swap and reflect
 
 $$D_{f^{-1}} = R_f,\quad R_{f^{-1}} = D_f,\quad (a, b) \in f \iff (b, a) \in f^{-1}$$
 
@@ -129,7 +129,7 @@ Example I-5 · Values without a formula
 
 ## Reflection and horizontal line lab
 
-The orange curve is f, the blue curve is its reflection in the dotted line $y = x$. Drag the horizontal line up and down to count intersections; where it meets the graph twice the points turn red and the lab reports that the inverse is not a function. Choose “x² (all x)” and then “x², x ≥ 0” to watch restricting the domain turn the reflection into the graph of $\sqrt x$. Move t to see a point P and its reflection P′ with swapped coordinates.
+The orange curve is f, the blue curve is its reflection across the dotted line $y = x$. Drag the horizontal line up and down to count intersections; where it meets the graph twice the points turn red and the lab reports that the inverse is not a function. Choose “x² (all x)” and then “x², x ≥ 0” to watch restricting the domain turn the reflection into the graph of $\sqrt x$. Move t to see a point P and its reflection P′ with swapped coordinates.
 
 JavaScript is needed for the lab
 
@@ -172,14 +172,14 @@ Which functions have inverses?
 Only one-to-one functions, where each y comes from exactly one x. On a graph, use the horizontal line test: if some horizontal line meets the graph twice or more, the inverse is not a function. A function that is always increasing or always decreasing on its domain always passes the test.
 
 Why does x² have no inverse while √x works?
-x² sends both 2 and −2 to 4, so going backwards from 4 is ambiguous. Restricting the domain to x ≥ 0 makes the function one-to-one, and its inverse is √x. The same idea is why arcsin returns values only between −π/2 and π/2.
+x² sends both 2 and −2 to 4, so going backward from 4 is ambiguous. Restricting the domain to x ≥ 0 makes the function one-to-one, and its inverse is √x. The same idea is why arcsin returns values only between −π/2 and π/2.
 
-Why are the graphs of f and f⁻¹ reflections in y = x?
-If (a, b) is on the graph of f, then f(a) = b, which means f⁻¹(b) = a, so (b, a) is on the graph of f⁻¹. Swapping the coordinates of every point is exactly a reflection in the line y = x.
+Why are the graphs of f and f⁻¹ reflections across y = x?
+If (a, b) is on the graph of f, then f(a) = b, which means f⁻¹(b) = a, so (b, a) is on the graph of f⁻¹. Swapping the coordinates of every point is exactly a reflection across the line y = x.
 
 Mod
 
-Ajarn Mod · Teerawut Savangboon
+Teerawut Savangboon
 Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan · Profile
 
 ## Frequently asked questions
@@ -191,7 +191,7 @@ No. The −1 in f⁻¹ denotes the inverse function, the function that undoes f.
 Only one-to-one functions, where each y comes from exactly one x. On a graph, use the horizontal line test: if some horizontal line meets the graph twice or more, the inverse is not a function. A function that is always increasing or always decreasing on its domain always passes the test.
 
 **Why does x² have no inverse while √x works?**
-x² sends both 2 and −2 to 4, so going backwards from 4 is ambiguous. Restricting the domain to x ≥ 0 makes the function one-to-one, and its inverse is √x. The same idea is why arcsin returns values only between −π/2 and π/2.
+x² sends both 2 and −2 to 4, so going backward from 4 is ambiguous. Restricting the domain to x ≥ 0 makes the function one-to-one, and its inverse is √x. The same idea is why arcsin returns values only between −π/2 and π/2.
 
-**Why are the graphs of f and f⁻¹ reflections in y = x?**
-If (a, b) is on the graph of f, then f(a) = b, which means f⁻¹(b) = a, so (b, a) is on the graph of f⁻¹. Swapping the coordinates of every point is exactly a reflection in the line y = x.
+**Why are the graphs of f and f⁻¹ reflections across y = x?**
+If (a, b) is on the graph of f, then f(a) = b, which means f⁻¹(b) = a, so (b, a) is on the graph of f⁻¹. Swapping the coordinates of every point is exactly a reflection across the line y = x.

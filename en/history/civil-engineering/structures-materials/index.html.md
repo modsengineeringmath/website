@@ -1,16 +1,16 @@
 ---
-title: "History of structural engineering and materials: beams, columns, concrete and finite elements"
+title: "History of Structural Engineering: From Galileo to Finite Elements"
 url: https://modsengineeringmath.com/en/history/civil-engineering/structures-materials/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> The history of structural engineering: Galileo's beam, Hooke's law, Euler buckling, Navier and elastic stress, Portland cement, reinforced concrete, the Eiffel Tower, Hardy Cross, the Tacoma Narrows Bridge and the finite element method.
+> Galileo's beam, Hooke's law, Euler buckling, Portland cement, reinforced concrete, the Eiffel Tower, the Tacoma Narrows collapse and finite elements.
 
 Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/structures-materials/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# History of structural engineering and materials: beams, columns, concrete and finite elements
+# History of Structural Engineering: From Galileo to Finite Elements
 
 ## Theories of beams, columns and elasticity
 
@@ -20,19 +20,19 @@ The person who made it all usable for design was Navier. In his 1826 lectures at
 
 ## Cement, steel and reinforced concrete
 
-While building the Eddystone Lighthouse in the 1750s, Smeaton found that limestone containing clay gave a lime that set under water. Joseph Aspdin, a bricklayer in Leeds, patented Portland cement in 1824, named after Portland stone, which it resembled in colour. Mass-produced steel arrived with the Bessemer process of 1856, making the tall steel-framed buildings of 1880s Chicago possible.
+While building the Eddystone Lighthouse in the 1750s, Smeaton found that limestone containing clay gave a lime that set under water. Joseph Aspdin, a bricklayer in Leeds, patented Portland cement in 1824, named after Portland stone, which it resembled in color. Mass-produced steel arrived with the Bessemer process of 1856, making the tall steel-framed buildings of 1880s Chicago possible.
 
 Concrete is strong in compression and weak in tension; steel is strong in tension but rusts and buckles. Combining them began with outsiders: Lambot built a concrete boat in 1848 and Monier made flower pots in 1867. Hennebique turned it into a building system in 1892, and Eugène Freyssinet developed prestressed concrete in the late 1920s. Concrete is now the most used material on Earth after water.
 
 ## From hand calculation to finite elements
 
-Multi-storey, multi-bay frames produce systems of equations too large to solve by hand. Hardy Cross's moment distribution of 1930 got round this by repeated corrections that converge, and ruled design offices for decades. Computers brought the matrix stiffness method and finite elements. The name finite element is Clough's, from 1960, after his work with Turner at Boeing, though the idea of dividing a region into small triangles appears in a 1943 paper by Richard Courant. Structural engineers now use software that solves millions of unknowns, but they still need enough basic mechanics to know when the computer is wrong.
+Multi-story, multi-bay frames produce systems of equations too large to solve by hand. Hardy Cross's moment distribution of 1930 got around this by repeated corrections that converge, and ruled design offices for decades. Computers brought the matrix stiffness method and finite elements. The name finite element is Clough's, from 1960, after his work with Turner at Boeing, though the idea of dividing a region into small triangles appears in a 1943 paper by Richard Courant. Structural engineers now use software that solves millions of unknowns, but they still need enough basic mechanics to know when the computer is wrong.
 
 ## Key people
 
 ### John Smeaton
 1724–1792 · England
-An instrument maker turned builder of bridges, canals and harbours. He would not trust a rule of thumb until he had tested it, for example with model water wheels to measure efficiency, and by testing limestones until he found that clay in the stone made lime set under water, the road to cement.
+An instrument maker turned builder of bridges, canals and harbors. He would not trust a rule of thumb until he had tested it, for example with model water wheels to measure efficiency, and by testing limestones until he found that clay in the stone made lime set under water, the road to cement.
 
 ### Claude-Louis Navier
 1785–1836 · France
@@ -40,7 +40,7 @@ An engineer of the French Corps des Ponts et Chaussées. His 1826 lectures moved
 
 ### Gustave Eiffel
 1832–1923 · France
-His firm specialised in iron bridges and designed the internal frame of the Statue of Liberty. Parisian artists protested that the tower was ugly; he saved it from demolition by using it for radio and weather experiments, and late in life built a wind tunnel for aerodynamic research.
+His firm specialized in iron bridges and designed the internal frame of the Statue of Liberty. Parisian artists protested that the tower was ugly; he saved it from demolition by using it for radio and weather experiments, and late in life built a wind tunnel for aerodynamic research.
 
 ### François Hennebique
 1842–1921 · France
@@ -52,7 +52,7 @@ His moment distribution method let engineers solve rigid frames with many unknow
 
 ### Ray W. Clough
 1920–2016 · United States
-A UC Berkeley professor who worked at Boeing on analysing wings as assemblies of small triangles and named the approach the finite element method in 1960. He went on to apply it to dams and earthquake-resistant buildings.
+A UC Berkeley professor who worked at Boeing on analyzing wings as assemblies of small triangles and named the approach the finite element method in 1960. He went on to apply it to dams and earthquake-resistant buildings.
 
 ## Where this continues on the site
 
@@ -73,7 +73,7 @@ When was Portland cement invented?
 Joseph Aspdin, an English bricklayer, patented it in 1824, naming it after Portland stone, which it resembled. Modern cement developed from it with higher burning temperatures.
 
 Why did the Tacoma Narrows Bridge collapse?
-It failed in 1940 from wind-driven torsional oscillation (aeroelastic flutter), because the deck was too thin and narrow for its long span. Afterwards, wind-tunnel model testing became standard practice for suspension bridges.
+It failed in 1940 from wind-driven torsional oscillation (aeroelastic flutter), because the deck was too thin and narrow for its long span. Afterward, wind-tunnel model testing became standard practice for suspension bridges.
 
 ## Sources and further reading
 
@@ -98,4 +98,4 @@ Several people experimented with it, including Joseph-Louis Lambot (a concrete b
 Joseph Aspdin, an English bricklayer, patented it in 1824, naming it after Portland stone, which it resembled. Modern cement developed from it with higher burning temperatures.
 
 **Why did the Tacoma Narrows Bridge collapse?**
-It failed in 1940 from wind-driven torsional oscillation (aeroelastic flutter), because the deck was too thin and narrow for its long span. Afterwards, wind-tunnel model testing became standard practice for suspension bridges.
+It failed in 1940 from wind-driven torsional oscillation (aeroelastic flutter), because the deck was too thin and narrow for its long span. Afterward, wind-tunnel model testing became standard practice for suspension bridges.

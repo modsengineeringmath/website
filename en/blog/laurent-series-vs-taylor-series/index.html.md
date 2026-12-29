@@ -1,25 +1,25 @@
 ---
-title: "What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)"
+title: "Laurent Series vs. Taylor Series, Explained With Pictures"
 url: https://modsengineeringmath.com/en/blog/laurent-series-vs-taylor-series/
-site: "Mod's Engineering Mathematics (Ajarn Mod)"
+site: "Mod's Engineering Math"
 language: en
 updated: 2026-12-29
 ---
 
-> Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to the z-transform, with step-by-step examples.
+> How a Laurent series differs from a Taylor series: negative powers, the annulus of convergence, singularities and residues, with step-by-step examples.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/laurent-series-vs-taylor-series/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
-# What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
+# Laurent Series vs. Taylor Series, Explained With Pictures
 
-// Article · Sequences & series
+// Article · Sequences and series
 
 
 A Taylor series writes a function as an endless polynomial around a point where the function is well behaved. In engineering, though, we usually care about the points where a function blows up, such as the poles of a transfer function. A Laurent series fixes this with one idea: allow negative powers. This article compares the two series visually and ends with the reason electrical engineers use Laurent series every day, through the z-transform.
 
 In 30 seconds
 
-- Taylor: $\sum_{n\ge0} a_n(z-c)^n$ converges on a disc · Laurent: $\sum_{n=-\infty}^{\infty} a_n(z-c)^n$ converges on an annulus
+- Taylor: $\sum_{n\ge0} a_n(z-c)^n$ converges on a disk · Laurent: $\sum_{n=-\infty}^{\infty} a_n(z-c)^n$ converges on an annulus
 
 - One function can have several Laurent series, one per annulus
 
@@ -31,15 +31,15 @@ In 30 seconds
 
 | Form | $\sum_{n=0}^{\infty} a_n(z-c)^n$ | $\sum_{n=-\infty}^{\infty} a_n(z-c)^n$ |
 
-| Region of convergence | Disc $|z - c| < R$ | Annulus $r_1 < |z - c| < r_2$ |
+| Region of convergence | Disk $|z - c| < R$ | Annulus $r_1 < |z - c| < r_2$ |
 
 | Requires | f analytic at c | f analytic on the annulus (anything may happen at c) |
 
 | Coefficients | $a_n = f^{(n)}(c)/n!$ | $a_n = \frac{1}{2\pi i}\oint\frac{f(z)}{(z-c)^{n+1}}dz$ |
 
-| How many per function | One per centre c | One per annulus |
+| How many per function | One per center c | One per annulus |
 
-| Used for | Approximation, limits, linearisation | Classifying singularities, residues, integrals, the z-transform |
+| Used for | Approximation, limits, linearization | Classifying singularities, residues, integrals, the z-transform |
 
 ## Why negative powers are needed
 
@@ -53,7 +53,7 @@ The first two negative-power terms describe everything that happens near 0: the 
 
 This is what confuses students most. $f(z) = \dfrac{1}{(z-1)(z-2)}$ has poles at 1 and 2. The circles through the poles split the plane around 0 into three regions, and each region has its own series.
 
-Three regions about 0: (a) the disc |z| < 1 gives the Taylor series, (b) the annulus 1 < |z| < 2, (c) the outside |z| > 2.
+Three regions about 0: (a) the disk |z| < 1 gives the Taylor series, (b) the annulus 1 < |z| < 2, (c) the outside |z| > 2.
 
 There is one trick: split into partial fractions, $f = \dfrac{1}{z-2} - \dfrac{1}{z-1}$, and expand each with the geometric series, where a pole inside the region gives negative powers and a pole outside gives positive powers.
 
@@ -67,7 +67,7 @@ You can check by substitution: at $z = 1.5$ series (b) converges to $f(1.5) = -4
 
 ## Reading the type of singularity from the principal part
 
-Removable: bounded · pole: blows up from every direction · essential: the behaviour depends on the direction of approach.
+Removable: bounded · pole: blows up from every direction · essential: the behavior depends on the direction of approach.
 
 - No negative powers → removable, e.g. $\tfrac{\sin z}{z} = 1 - \tfrac{z^2}{6} + \cdots$
 
@@ -91,9 +91,9 @@ Same formula, two signals, different annuli. And the system is stable when the a
 
 ## Summary: which one to use
 
-- Approximating, linearising, finding limits → Taylor
+- Approximating, linearizing, finding limits → Taylor
 
-- Behaviour near a pole, residues, contour integrals, inverse transforms → Laurent
+- Behavior near a pole, residues, contour integrals, inverse transforms → Laurent
 
 - If the region of interest contains no singularity, the two are the same series
 
@@ -122,27 +122,27 @@ The z-transform is defined as $X(z) = \sum x[n]z^{-n}$, which is a Laurent serie
 
 ## More articles worth reading
 
-Sequences & series
-Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
-Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five…
-14 Nov 2026Read the article →
+Sequences and series
+Arithmetic Series Formula: Sum of n Terms With Examples
+The arithmetic series formula Sₙ = n/2 (a₁ + aₙ) and the general term, derived with Gauss's pairing trick, with five worked examples and common…
+Nov 14, 2026Read the article →
 
-Sequences & series
-How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
-Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root,…
-24 Oct 2026Read the article →
+Sequences and series
+How to Choose a Convergence Test: 8-Step Flowchart
+Pick the right convergence test the first time: an 8-step flowchart covering the p-series, comparison, ratio, root and integral tests, with examples.
+Oct 24, 2026Read the article →
 
-Sequences & series
-How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
-Three ways to find the radius of convergence of a power series (ratio test, root test, nearest complex singularity), plus the endpoint checks for…
-24 Oct 2026Read the article →
+Sequences and series
+How to Find the Radius of Convergence: 3 Methods
+Three ways to find the radius of convergence of a power series: the ratio test, the root test and the nearest singularity, plus how to check the…
+Oct 24, 2026Read the article →
 
-All 8 articles in Sequences & Series → · All articles
+All 8 articles in Sequences and series → · All articles
 
 ## Frequently asked questions
 
 **When should I use a Laurent series instead of a Taylor series?**
-When you need to expand a function around a point where it is not analytic (a singularity), or on a region that has a singularity inside it, such as the annulus $1 < |z| < 2$ of $1/((z-1)(z-2))$. If the function is analytic on the whole disc, the Laurent series simply becomes the Taylor series.
+When you need to expand a function around a point where it is not analytic (a singularity), or on a region that has a singularity inside it, such as the annulus $1 < |z| < 2$ of $1/((z-1)(z-2))$. If the function is analytic on the whole disk, the Laurent series simply becomes the Taylor series.
 
 **What is the principal part?**
 It is the group of negative-power terms $\sum_{n\ge1} a_{-n}(z-c)^{-n}$ of a Laurent series. It describes how the function blows up near c: no principal part means a removable singularity, finitely many terms mean a pole, infinitely many mean an essential singularity.
