@@ -1,9 +1,9 @@
 ---
 title: "Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss"
 url: https://modsengineeringmath.com/en/learn/electromagnetics/transformer-integrals/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-04
+updated: 2026-12-29
 ---
 
 > Understand the transformer from one sentence: the core flux is the integral of the applied voltage, Φ = (1/N)∫v dt. Why a transformer cannot run on DC, designing the number of turns from V = 4.44 fNBA, square-wave drive V = 4fNBA, the constant of integration behind inrush current and residual flux, magnetizing current from the magnetic circuit, hysteresis loss as the B–H loop area ∮H dB, and eddy-current loss π²f²B²t²/6ρ in laminations, with an interactive saturating-core lab. Follows Chapman and Fitzgerald.
@@ -12,8 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/trans
 
 # Transformers Through Integrals: Flux, the 4.44 Equation, Inrush Current and Core Loss
 
-THThaiENEnglish
-// Lesson 29.9 · Electromagnetics through integrals ⑨
+// Electromagnetics through integrals · Transformers
 
 
 Most machinery books open the transformer chapter with the equivalent circuit, so students learn to calculate without knowing what is happening inside the iron. This page starts from one sentence instead: the flux in the core is the integral of the applied voltage. From it we answer, one by one, the questions technicians and engineers actually ask. Why does a transformer burn on DC? Where does the number of turns come from? Why does a breaker sometimes trip at switch-on with no load connected? And where does the heat in the core come from?
@@ -30,7 +29,7 @@ The 30-second version
 
 ## Faraday's law read backwards: flux is the integral of voltage Basic
 
-A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law, lesson 29.8, in Thai). There we knew the flux and differentiated to get the voltage. In a transformer we know the voltage (the mains) and want the flux, so we integrate.
+A basic transformer is a window-shaped iron core with two windings. The flux Φ circulates in the core through both of them. Neglecting winding resistance and leakage flux, the voltage at the primary terminals equals the induced EMF, $v_1 = N_1\,d\Phi/dt$ (Faraday's law). Most Faraday's-law problems give the flux and ask for the voltage, so you differentiate. In a transformer we know the voltage (the mains) and want the flux, so we integrate.
 
 TR1 Core flux from voltage the flux set by the applied voltage
 
@@ -72,7 +71,7 @@ Example TR-2 · how long before the core saturates
 
 About 0.12 s · after that the secondary has no voltage (the flux stops changing) and the primary current is limited only by the winding resistance · with normal AC the flux rises for half a cycle (10 ms) and then the voltage reverses, so nothing accumulates
 
-This generalises into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter (in Thai).
+This generalises into a rule used for every switching circuit, volt-second balance: in the steady state the integral of the winding voltage over one period must be zero, $\oint v\,dt = 0$. Otherwise the flux creeps a little further every cycle until the core saturates. The same rule gives the voltage ratio of a buck converter: $(V_{in} - V_o)D = V_o(1 - D)$, so $V_o = D\,V_{in}$.
 
 ## Designing the number of turns: 50 Hz sine and inverter square wave Intermediate
 
@@ -104,7 +103,7 @@ Example TR-4 · a 20 kHz ferrite transformer
 
 ## Magnetizing current: Ampère's law says what current builds this flux Intermediate
 
-Once B(t) is known from the integral of the voltage, some current must produce it. From the magnetic circuit (Ampère's law, lesson 29.7, in Thai), $H\ell_c = N i_m$, where H is read from the B–H curve of the steel. Cause and effect in a transformer therefore run
+Once B(t) is known from the integral of the voltage, some current must produce it. From the magnetic circuit (Ampère's law around the core), $H\ell_c = N i_m$, where H is read from the B–H curve of the steel. Cause and effect in a transformer therefore run
 
 voltage v(t) → (integrate) → B(t) → (B–H curve) → H(t) → (Ampère) → magnetizing current $i_m(t) = H\ell_c/N$
 
@@ -154,7 +153,7 @@ Example TR-5 · estimating the loop area from the lab
 
 ### ② Eddy currents in laminations: why the sheets are paper-thin
 
-The changing flux in a steel sheet induces a circulating electric field (lesson 29.8), and steel conducts, so eddy currents flow. Take a sheet of thickness t, very wide, with its mid-plane at x = 0. The current loop at ±x encloses a flux of width 2x, so the electric field is $E(x) = x\,dB/dt$. The power density is $\sigma E^2$; integrate across the thickness and divide by t for the average per volume.
+The changing flux in a steel sheet induces a circulating electric field (Faraday's law again), and steel conducts, so eddy currents flow. Take a sheet of thickness t, very wide, with its mid-plane at x = 0. The current loop at ±x encloses a flux of width 2x, so the electric field is $E(x) = x\,dB/dt$. The power density is $\sigma E^2$; integrate across the thickness and divide by t for the average per volume.
 
 TR8 Eddy-current loss in a lamination per unit volume (ρ_e = resistivity of the steel)
 
@@ -220,7 +219,7 @@ Hysteresis ×2 · eddy currents ×4
 
 | Reducing eddy-current loss by enlarging the core | Thinner sheets (t²) or higher resistivity | TR8 |
 
-Before this page: 3D vectors for electromagnetics (29.2). Next: electric machines through integrals, lesson 29.10 (in Thai), where the iron can rotate and the energy becomes torque.
+Before this page: 3D vectors for electromagnetics. Next: how an induction motor works, a transformer whose secondary is free to turn.
 
 ## Frequently asked questions
 

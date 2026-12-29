@@ -1,9 +1,9 @@
 ---
 title: "Exponential Functions: Graphs, Growth and Decay, Compound Interest, the Number e, Half-Life and Exponential Equations"
 url: https://modsengineeringmath.com/learn/en/precalculus/exponential-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Exponential functions f(x) = bˣ on one page: graphs for b > 1 and 0 < b < 1, the horizontal asymptote, transformations, growth and decay models, annual, monthly and continuous compound interest, where the number e comes from, half-life, doubling time, exponential equations and inequalities, with a lab for interest and radioactive decay.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/exponentia
 
 # Exponential Functions: Graphs, Growth and Decay, Compound Interest, the Number e, Half-Life and Exponential Equations
 
-THThaiENEnglish
-
-// Chapter 27.7 · Precalculus · Exponential Functions
+// Precalculus · Chapter 7 · Exponential Functions
 
 
 A linear function grows by adding the same amount again and again, while an exponential function grows by multiplying by the same factor again and again. At first the two can look close, but before long the multiplying one leaves the adding one far behind. This is the mathematics of compound interest, the spread of an infection, population growth and the discharge of a capacitor in an RC circuit. The page starts with the two shapes of the graph of $b^x$, explains where the number e comes from, and then uses it to compute interest and half-lives and to solve equations in which the unknown sits in the exponent.
@@ -94,7 +92,7 @@ Example E-3 · Doubling time
 
 - $1.2(1.03)^t = 2.4 \Rightarrow 1.03^t = 2$
 
-- Use logarithms (page 27.8): $t = \dfrac{\ln 2}{\ln 1.03} \approx 23.45$ years
+- Use logarithms (chapter 8): $t = \dfrac{\ln 2}{\ln 1.03} \approx 23.45$ years
 
 - Compare with the rule of 72: $72/3 = 24$ years, very close
 
@@ -124,7 +122,7 @@ Example E-4 · Carbon-14
 
 ## Exponential equations and inequalities
 
-If both sides can be written with the same base, compare the exponents directly, because $b^x$ is one-to-one. If they cannot, take logarithms of both sides as on page 27.8. Equations that mix $b^{2x}$ and $b^x$ become quadratics after the substitution $u = b^x$. For inequalities, look at the base: a base greater than 1 keeps the direction, a base between 0 and 1 reverses it.
+If both sides can be written with the same base, compare the exponents directly, because $b^x$ is one-to-one. If they cannot, take logarithms of both sides as on chapter 8. Equations that mix $b^{2x}$ and $b^x$ become quadratics after the substitution $u = b^x$. For inequalities, look at the base: a base greater than 1 keeps the direction, a base between 0 and 1 reverses it.
 
 E9 Same base
 
@@ -195,7 +193,7 @@ $1/8 = (1/2)^3$, so three half-lives have passed
 
 ## Read next
 
-- 27.8 Logarithmic functions — the tool for equations whose bases cannot be matched
+- Chapter 8: Logarithmic functions — the tool for equations whose bases cannot be matched
 
 - Savings plans and loan payments — compound interest combined with a geometric series
 

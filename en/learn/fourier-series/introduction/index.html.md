@@ -1,9 +1,9 @@
 ---
 title: "What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines"
 url: https://modsengineeringmath.com/en/learn/fourier-series/introduction/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-01
+updated: 2026-12-29
 ---
 
 > Fourier series explained from scratch: periodic signals, the fundamental frequency, the 3rd, 5th and 7th harmonics, the line spectrum, building a square wave from sine waves, reading coefficients from sin³ and cos², why 50 Hz mains carries 150 Hz and 250 Hz, and where engineers use it.
@@ -12,11 +12,10 @@ Markdown copy of https://modsengineeringmath.com/en/learn/fourier-series/introdu
 
 # What Is a Fourier Series? Every Periodic Wave Is a Sum of Sines
 
-THThaiENEnglish
-// Fourier series · Lesson 1 · What Is a Fourier Series?
+// Fourier series · What Is a Fourier Series?
 
 
-The square wave from a function generator, the output voltage of an inverter, the current a computer draws from the wall socket: none of them is a sine wave. Yet any shape that repeats itself can always be written as a sum of sine waves. That is Joseph Fourier's idea, and it is the language electrical engineers use whenever they talk about harmonics, filters and power quality. This page builds the picture first; the calculations come in the next lessons.
+The square wave from a function generator, the output voltage of an inverter, the current a computer draws from the wall socket: none of them is a sine wave. Yet any shape that repeats itself can always be written as a sum of sine waves. That is Joseph Fourier's idea, and it is the language electrical engineers use whenever they talk about harmonics, filters and power quality. This page builds the picture first and leaves the integrals to the Fourier series calculator.
 
 The 30-second version
 
@@ -52,19 +51,23 @@ F3 Fourier series (trigonometric form)
 
 $$x(t) = a_0 + \sum_{n=1}^{\infty} \Big[\, a_n \cos(n\omega_0 t) + b_n \sin(n\omega_0 t) \,\Big]$$
 
-$a_0$ is the average (DC) value; $a_n$ and $b_n$ say how much cosine and sine at frequency $nf_0$ the signal contains. How to find them: T6 (in Thai) or the Fourier series calculator. · Some textbooks write $a_0/2$ instead of $a_0$. This series uses $a_0$ = the average over one period, because you can read it straight off as a DC voltage.
+$a_0$ is the average (DC) value; $a_n$ and $b_n$ say how much cosine and sine at frequency $nf_0$ the signal contains. To find them, use the Fourier series calculator, which also lists the coefficient integrals. · Some textbooks write $a_0/2$ instead of $a_0$. This page uses $a_0$ = the average over one period, because you can read it straight off as a DC voltage.
 
 F4 Amplitude–phase form (one sine per harmonic)
 
 $$x(t) = a_0 + \sum_{n=1}^{\infty} A_n \cos(n\omega_0 t + \varphi_n), \qquad A_n = \sqrt{a_n^2 + b_n^2}$$
 
-A cosine and a sine of the same frequency combine into a single sinusoid (harmonic addition, see applications of trigonometry). $A_n$ is the amplitude (peak value) of the n-th harmonic. The angle $\varphi_n$ is treated in C3 (in Thai).
+A cosine and a sine of the same frequency combine into a single sinusoid (harmonic addition, see applications of trigonometry). $A_n$ is the amplitude (peak value) of the n-th harmonic. The phase angle is $\varphi_n = \operatorname{atan2}(-b_n,\, a_n)$.
 
 A square wave (dashed) and sine waves at $f_0$, $3f_0$ and $5f_0$, with sizes $1, \tfrac13, \tfrac15$ of the first one. The sum of just these three (orange) is already getting square corners.
 
 ## Synthesis: adding sines until you get a square wave Basic
 
-A square wave that swings between $\pm A$ has the series $x(t) = \tfrac{4A}{\pi}\big[\sin\omega_0 t + \tfrac13 \sin 3\omega_0 t + \tfrac15 \sin 5\omega_0 t + \cdots\big]$: odd harmonics only, with sizes falling off as $1/n$. Where the formula comes from is worked out in example T-1 (in Thai). For now, take it on trust and check with your own eyes that the terms really add up to a square. The synthesis lab (Thai interface) lets you add one harmonic at a time; the Fourier series calculator gives the coefficients of any waveform you type in.
+A square wave that swings between $\pm A$ has the series $x(t) = \tfrac{4A}{\pi}\big[\sin\omega_0 t + \tfrac13 \sin 3\omega_0 t + \tfrac15 \sin 5\omega_0 t + \cdots\big]$: odd harmonics only, with sizes falling off as $1/n$. The sizes come from one integral. The square wave is odd, so only sines are needed, and both half-cycles contribute the same area:
+
+$$b_n = \frac{2}{T}\int_0^{T} x(t)\sin(n\omega_0 t)\,dt = \frac{4A}{T}\int_0^{T/2}\sin(n\omega_0 t)\,dt = \frac{2A}{n\pi}\,(1 - \cos n\pi) = \begin{cases} \dfrac{4A}{n\pi}, & n \text{ odd} \\[1ex] 0, & n \text{ even} \end{cases}$$
+
+To see that the terms really add up to a square, open the Fourier series calculator, choose “Square wave ±1” and drag the slider under the graph: it adds one harmonic at a time. It also gives the coefficients of any waveform you type in.
 
 Example F-1 · Three terms
 
@@ -78,15 +81,15 @@ $$x_5\!\left(\tfrac{T}{4}\right) = \frac{4}{\pi}\Big(1 - \tfrac13 + \tfrac15\Big
 
 $$x_5\!\left(\tfrac{T}{8}\right) = \frac{4}{\pi}\Big(0.7071 + \tfrac{0.7071}{3} - \tfrac{0.7071}{5}\Big) = 1.0204\ \text{V}$$
 
-- The power (RMS²) of the square wave is $A^2 = 1$. Harmonic $n$ carries $A_n^2/2$ (P5):
+- The power (RMS²) of the square wave is $A^2 = 1$. Harmonic $n$ carries $A_n^2/2$ (Parseval's theorem):
 
 $$\frac{1}{2}\Big(\frac{4}{\pi}\Big)^2\Big(1 + \tfrac19 + \tfrac1{25}\Big) = 0.8106 \times 1.1511 = 0.9331$$
 
 At T/4 the three-term sum overshoots by 10 %, at T/8 by 2 %, yet those three terms already carry 93.3 % of the total power. The fundamental alone carries 81.1 %; the rest is what makes the corners sharp.
 
-Check in the lab: set N = 5 and read “power included”: 93.31 % ✓
+Check: in the calculator, “Square wave ±1” with N = 5 reports 93.306 % of the power ✓
 
-Notice: the more harmonics you add, the sharper the corners get, but the spike next to each jump never goes away. It always reaches about 9 % of the size of the jump. This is the Gibbs phenomenon, explained in convergence and Parseval (in Thai).
+Notice: the more harmonics you add, the sharper the corners get, but the spike next to each jump never goes away. It always reaches about 9 % of the size of the jump. This is the Gibbs phenomenon; the story of its discovery starts with a machine that was thought to be faulty.
 
 ## The language of harmonics: terms you need to know Basic
 
@@ -102,7 +105,7 @@ F6 Odd, even and triplen harmonics
 
 $$\text{odd: } n = 1, 3, 5, \dots \quad \text{even: } n = 2, 4, \dots \quad \text{triplen: } n = 3, 9, 15, \dots$$
 
-If the negative half-cycle is the positive half-cycle turned upside down, only odd harmonics exist (S4). · Triplen harmonics (odd multiples of 3) add up in the neutral conductor (H10).
+If the negative half-cycle is the positive half-cycle turned upside down, $x(t + T/2) = -x(t)$, only odd harmonics exist. · Triplen harmonics (odd multiples of 3) are in phase in all three phases, so they add up in the neutral conductor.
 
 F7 Line spectrum: looking at a signal in the frequency domain
 
@@ -122,11 +125,11 @@ One signal, two views. Left: the time domain (what a scope shows). Right: the fr
 
 | 3 | 150 Hz | 180 Hz | computer SMPS, LED lamps, saturated transformers → hot neutral |
 
-| 5, 7 | 250, 350 Hz | 300, 420 Hz | 6-pulse three-phase rectifiers, VFDs, UPS (rectifiers, in Thai) |
+| 5, 7 | 250, 350 Hz | 300, 420 Hz | 6-pulse three-phase rectifiers, VFDs, UPS |
 
 | 11, 13 | 550, 650 Hz | 660, 780 Hz | 6-pulse (next pair) and 12-pulse rectifiers |
 
-| around $m_f$ | kHz | kHz | switching of PWM inverters (inverters, in Thai) |
+| around $m_f$ | kHz | kHz | switching of PWM inverters |
 
 ## Reading off the coefficients without integrating Basic
 
@@ -140,7 +143,7 @@ Example F-2 · Read it directly
 
 - Compare with F3: $a_0 = 12$, $a_1 = 5$, $b_3 = -2$; every other coefficient is zero (there is no 2nd harmonic).
 
-- RMS from Parseval (P6): DC counts in full, each sinusoid as $A/\sqrt2$
+- RMS from Parseval's theorem: DC counts in full, each sinusoid as $A/\sqrt2$
 
 $$V_{rms} = \sqrt{12^2 + \tfrac{5^2}{2} + \tfrac{2^2}{2}} = \sqrt{144 + 12.5 + 2} = 12.59\ \text{V}$$
 
@@ -150,7 +153,7 @@ Example F-3 · Non-linearity creates harmonics
 
 ### Feed $x = \sin\omega t$ into a device whose output is $y = x^2$, and into one whose output is $y = x^3$. Which harmonics come out?
 
-- Power-reduction formula from trigonometry (in Thai):
+- Power-reduction formula, the double-angle identity solved for the square:
 
 $$\sin^2\omega t = \tfrac12 - \tfrac12\cos 2\omega t$$
 
@@ -159,61 +162,65 @@ $$\sin^3\omega t = \tfrac34\sin\omega t - \tfrac14\sin 3\omega t$$
 
 - Read off: $x^2$ has $a_0 = \tfrac12$, $a_2 = -\tfrac12$ · $x^3$ has $b_1 = \tfrac34$, $b_3 = -\tfrac14$
 
-Squaring (not symmetric) creates DC and even harmonics. Cubing (odd symmetry) creates odd harmonics only. That is why a saturated transformer core (odd characteristic) produces a 3rd harmonic, while a diode (one-sided) produces even harmonics. See S7 (in Thai).
+Squaring (not symmetric) creates DC and even harmonics. Cubing (odd symmetry) creates odd harmonics only. That is why a saturated transformer core (odd characteristic) produces a 3rd harmonic, while a diode (one-sided) produces even harmonics.
 
 ## Why electrical engineers need Fourier series Basic
 
-The same principle works from the circuits lab all the way to the substation. Every job in this table has its own lesson in the series (in Thai).
+The same principle works from the circuits lab all the way to the substation.
 
-| Field | The question Fourier answers | Read on |
+| Field | The question Fourier answers |
 
-| Power quality | What is the THD? Does it pass IEEE 519? Why is the power factor low although cos φ looks fine? | power & harmonics |
+| Power quality | What is the THD? Does it pass IEEE 519? Why is the power factor low although cos φ looks fine? |
 
-| Office buildings | Why do the neutral and the transformer run hot when the load is not even full? | H10 |
+| Office buildings | Why do the neutral and the transformer run hot when the load is not even full? |
 
-| Factories | Why do power-factor capacitors fail, and what % detuning reactor is needed? | mitigation |
+| Factories | Why do power-factor capacitors fail, and what % detuning reactor is needed? |
 
-| Power electronics | Where are the harmonics of a PWM inverter, and at what frequency should the filter sit? | inverters |
+| Power electronics | Where are the harmonics of a PWM inverter, and at what frequency should the filter sit? |
 
-| Power supplies | How big is the ripple of a buck converter, and how high in MHz does its EMI reach? | DC-DC converters |
+| Power supplies | How big is the ripple of a buck converter, and how high in MHz does its EMI reach? |
 
-| Signal filters | What comes out when a square wave goes through an RC filter, and why are the corners rounded? | circuit analysis |
+| Signal filters | What comes out when a square wave goes through an RC filter, and why are the corners rounded? |
 
-| Instruments | How do the FFT on a scope and a power analyzer compute their numbers, and why are they sometimes wrong? | DFT & FFT |
+| Instruments | How do the FFT on a scope and a power analyzer compute their numbers, and why are they sometimes wrong? |
 
-| Control systems | Predicting limit cycles from the fundamental alone (describing function) | U1 |
+| Control systems | Predicting limit cycles from the fundamental alone (describing function) |
+
+Where to read on:
+
+- True power factor with harmonics: how THD lowers the power factor even when cos φ is 1
+
+- Sizing power factor correction capacitors, and why harmonics must be checked first
+
+- Variable-frequency drives: a three-phase rectifier, a DC bus and a PWM inverter in one box
+
+- Transformer magnetizing current: where the third harmonic comes from
 
 A teacher's view: a technician can read THD off a meter. An engineer has to be able to say where that number comes from, what to change in the circuit to bring it down, and by how much it will fall. Every one of those answers comes from Fourier's three-line formula.
 
 ## What a Fourier series can and cannot handle Intermediate
 
-- Works: periodic signals in steady state that meet the Dirichlet conditions. Every real electrical signal does, even with jumps and sharp corners (P1).
+- Works: periodic signals in steady state that meet the Dirichlet conditions. Every real electrical signal does, even with jumps and sharp corners.
 
-- Not periodic, such as a single pulse: use the Fourier transform, which gives a continuous spectrum. See the signals lab (in Thai).
+- Not periodic, such as a single pulse: use the Fourier transform, which gives a continuous spectrum.
 
 - Transients, such as the moment a switch closes: use the Laplace transform, then apply Fourier to the steady-state part.
 
-- Unrelated frequencies, such as 50 Hz plus 173 Hz: the sum has no short period. 173 Hz is called an interharmonic, and standard-compliant meters group it separately (D8).
+- Unrelated frequencies, such as 50 Hz plus 173 Hz: the sum has no short period. 173 Hz is called an interharmonic, and standard-compliant meters group it separately.
 
 A little history: Joseph Fourier put forward the idea in his work on heat conduction (1807) and published Théorie analytique de la chaleur in 1822. The question of when the series actually converges was answered later by Dirichlet. More in the history of the Fourier and Laplace transforms.
 
 ## What to learn next Basic
 
-The rest of the series is in Thai for now; formulas, figures and numbers read the same in any language.
+- Fourier series calculator: type in a waveform and get $a_0, a_n, b_n$, the harmonic table, RMS, THD and the partial sums
 
-- Finding the coefficients step by step: needs integration (by parts) and trigonometry
+- What is the Laplace transform? The tool for everything that happens before the steady state
 
-- Symmetry: cuts the work in half or more
+- Why Re{s} > 0? Where the Laplace integral converges, with an s-plane lab
 
-- Complex form and the spectrum and Parseval's theorem: the bridge to RMS and THD
+- What is a Taylor series? and Laurent series vs Taylor series: series of powers instead of sines
 
-- Table of waveforms: ready-made results for real work
-
-- Applications: circuits → power → rectifiers → inverters → buck converters → mitigation
-
-- Measuring: FFT and the virtual analyzer lab
-
-- Related, in English: Fourier series calculator · What is a Taylor series? · Laurent series vs Taylor series
+- History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT
 
 ## Frequently asked questions
 

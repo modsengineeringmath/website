@@ -1,9 +1,9 @@
 ---
 title: "3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through"
 url: https://modsengineeringmath.com/en/learn/electromagnetics/vectors-3d-em/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > A slow, visual explanation of the 3D vectors used in Physics 2 and engineering electromagnetics: source point r′ and field point r, the distance vector R = r − r′ and its unit vector, what dot and cross do in field integrals, Cartesian, cylindrical (ρ, φ, z) and spherical (r, θ, φ) coordinates, unit vectors that change with position, the elements dl, dS and dV = ρ dρ dφ dz = r² sin θ dr dθ dφ, and a five-step recipe for setting up any field integral, with 3D labs you can rotate.
@@ -12,11 +12,10 @@ Markdown copy of https://modsengineeringmath.com/en/learn/electromagnetics/vecto
 
 # 3D Vectors and Coordinate Systems for Electromagnetics: the Part Textbooks Rush Through
 
-THThaiENEnglish
-// Lesson 29.2 · Electromagnetics through integrals ②
+// Electromagnetics through integrals · 3D vectors
 
 
-Ask students what confuses them most in electromagnetics and the answer is rarely Maxwell's equations. It is the first few lines of every problem: $\mathbf R = \mathbf r - \mathbf r'$, $\hat{\mathbf R}$, $\mathbf a_\rho$, $\rho\,d\phi$, which most books pass over in a sentence. This page has one job: make those symbols readable and visible, with labs you can turn around in 3D, and finish with a five-step recipe that sets up every field integral in the lessons that follow.
+Ask students what confuses them most in electromagnetics and the answer is rarely Maxwell's equations. It is the first few lines of every problem: $\mathbf R = \mathbf r - \mathbf r'$, $\hat{\mathbf R}$, $\mathbf a_\rho$, $\rho\,d\phi$, which most books pass over in a sentence. This page has one job: make those symbols readable and visible, with labs you can turn around in 3D, and finish with a five-step recipe that sets up any field integral.
 
 The 30-second version
 
@@ -30,7 +29,7 @@ The 30-second version
 
 ## Why electromagnetics needs vectors in three dimensions Basic
 
-In the previous lesson (29.1, in Thai) everything we added up was a scalar. Charges add, resistances in series add. Electric and magnetic fields, however, have a size and a direction. Two pieces of charge can produce fields of the same size pointing different ways, so the total is not the sum of the sizes. That is why every Physics 2 textbook has a vector appendix, and why an engineering electromagnetics course opens with Vector Analysis and Coordinate Systems.
+Many quantities in circuits are scalars, so adding them up is easy: charges add, and resistances in series add. Electric and magnetic fields, however, have a size and a direction. Two pieces of charge can produce fields of the same size pointing different ways, so the total is not the sum of the sizes. That is why every Physics 2 textbook has a vector appendix, and why an engineering electromagnetics course opens with Vector Analysis and Coordinate Systems.
 
 The good news is that the toolkit is small: subtracting vectors, magnitude, unit vectors, dot, cross and three coordinate systems. Notation differs between books, so here is a translation table.
 
@@ -104,9 +103,9 @@ V5 Cross product = perpendicular, right-hand
 
 $$|\mathbf A\times\mathbf B| = AB\sin\theta,\quad \mathbf a_x\times\mathbf a_y = \mathbf a_z$$
 
-Use the dot when the question is “how much goes through” or “how much along”. Flux $\mathbf E\cdot d\mathbf A$ asks how much field pierces a surface (Gauss's law, 29.4, in Thai). Work and voltage $\mathbf E\cdot d\mathbf l$ ask how much the field helps or opposes a walk along a path (29.5). The result is a scalar, so the pieces simply add.
+Use the dot when the question is “how much goes through” or “how much along”. Flux $\mathbf E\cdot d\mathbf A$ asks how much field pierces a surface (Gauss's law). Work and voltage $\mathbf E\cdot d\mathbf l$ ask how much the field helps or opposes a walk along a path. The result is a scalar, so the pieces simply add.
 
-Use the cross with currents and magnetic fields. The field of a current element $I\,d\mathbf l\times\hat{\mathbf R}$ (Biot–Savart, 29.6) and the force on a wire $I\,d\mathbf l\times\mathbf B$ (29.10). The result is perpendicular to both factors, so you must picture three dimensions.
+Use the cross with currents and magnetic fields. The field of a current element $I\,d\mathbf l\times\hat{\mathbf R}$ (the Biot–Savart law) and the force on a wire $I\,d\mathbf l\times\mathbf B$ are both of this kind. The result is perpendicular to both factors, so you must picture three dimensions.
 
 ## Three coordinate systems: Cartesian, cylindrical, spherical Intermediate
 
@@ -156,7 +155,7 @@ Example V-3 · why you convert to x, y, z first
 
 $$\int_0^{2\pi}\big(\cos\phi\,\mathbf a_x + \sin\phi\,\mathbf a_y\big)d\phi = \big[\sin\phi\big]_0^{2\pi}\mathbf a_x + \big[-\cos\phi\big]_0^{2\pi}\mathbf a_y = \mathbf 0$$
 
-$\mathbf 0$ · arrows pointing outward all round the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part (lesson 29.3)
+$\mathbf 0$ · arrows pointing outward all round the circle cancel completely. This is the mathematical reason the field of a ring on its axis has no transverse part
 
 See it in the lab: choose cylindrical coordinates and drag the angle φ. The arrows $\mathbf a_\rho$ (blue) and $\mathbf a_\phi$ (green) turn with the point P, yet stay perpendicular to each other everywhere, while $\mathbf a_z$ never moves.
 
@@ -198,7 +197,7 @@ $$V = \int_0^{2\pi}\!d\phi\int_0^{\pi}\!\sin\theta\,d\theta\int_0^R\! r^2dr = (2
 
 - Note $\int_0^\pi\sin\theta\,d\theta = 2$. Forget the sin θ and you get π instead of 2, which is wrong immediately
 
-$\tfrac43\pi R^3$ and $4\pi R^2$ ✓ · the thin shell $4\pi r^2dr$ used in lesson 29.1 is V12 with both angles already integrated
+$\tfrac43\pi R^3$ and $4\pi R^2$ ✓ · the thin shell $4\pi r^2dr$ that textbooks use for spheres is V12 with both angles already integrated
 
 Example V-5 · density that depends on angle
 
@@ -246,7 +245,7 @@ $$E_x = \frac{k\lambda a}{R^3}\int_0^{2\pi}(-a\cos\phi')\,d\phi' = 0,\quad E_y =
 
 $\mathbf E = \dfrac{kQz}{(a^2+z^2)^{3/2}}\,\mathbf a_z$ · the same result physics books get by drawing the cancellation, but with no guessing: $\int\cos\phi' = 0$ does the work
 
-See the pieces and the vector R of this example in 3D below. Choose “Ring of charge”, move the chosen piece, then switch on the field of every piece. The full treatment of each shape is lesson 29.3 (in Thai).
+See the pieces and the vector R of this example in 3D below. Choose “Ring of charge”, move the chosen piece, then switch on the field of every piece.
 
 ## Eight practice problems Basic → Intermediate
 
@@ -298,7 +297,7 @@ $\int_0^{\pi/2}\rho\,d\phi = 0.5\cdot\tfrac\pi2$
 
 | Find φ with $\tan^{-1}(y/x)$ without checking the quadrant | Use atan2(y, x) | V-2 |
 
-Next: the electric field of continuous charge distributions, lesson 29.3 (in Thai), which uses everything on this page on rods, rings, disks and arcs. In English, the series continues with Transformers through integrals (29.9).
+Next: transformers through integrals, where Faraday's law and Ampère's law do real work in an iron core.
 
 ## Frequently asked questions
 

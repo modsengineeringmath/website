@@ -1,9 +1,9 @@
 ---
 title: "History of operations research: the mathematics of the best decision"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/operations-research/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of operations research: Erlang's queueing theory, the EOQ formula, wartime operational research teams, Kantorovich's and Dantzig's linear programming, the simplex method, Bellman's dynamic programming, CPM, PERT and Little's law.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of operations research: the mathematics of the best decision
 
-THThaiENEnglish
 // History · History of Industrial Engineering · 2/4
 
 
@@ -86,13 +85,13 @@ A RAND mathematician who invented dynamic programming, breaking multi-stage deci
 
 ## Where this continues on the site
 
-- Linear algebra, the basis of linear programming (in Thai)
+- A roadmap for matrices and linear systems, the basis of linear programming
 
-- Multivariable optimisation and Lagrange multipliers (in Thai)
+- Matrix calculator with every row operation shown
+
+- Counting and probability: combinations, Bayes' theorem and expected value
 
 - Statistical tables and probability distributions
-
-- AI and reinforcement learning in control (in Thai)
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples"
 url: https://modsengineeringmath.com/en/blog/arithmetic-series-formula/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-14
+updated: 2026-12-29
 ---
 
 > Arithmetic series formula Sₙ = n/2 (a₁ + aₙ) = n/2 [2a₁ + (n − 1)d] and general term aₙ = a₁ + (n − 1)d, with Gauss's pairing derivation, five worked examples, common mistakes and engineering uses.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/arithmetic-series-formu
 
 # Arithmetic Series: Sum of n Terms, General Term, Derivation and Examples
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -150,17 +149,13 @@ For the geometric side, with its derivation and examples, read Geometric Series 
 
 ## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Lesson: sigma notation, arithmetic and geometric series, savings plans and loans, with a series lab
 
-- Arithmetic, geometric and recursive sequences in full (in Thai)
+- Lesson: arithmetic, geometric and recursive sequences
 
-- Sum formulas Σk, Σk², Σk³ and arithmetic–geometric series (in Thai)
+- Next article: the geometric series formula
 
-- Sequence and series calculators with worked steps (in Thai)
-
-- Sequences and series exam practice, set A (in Thai)
-
-- Next article: geometric series formula
+- Article: 14 induction examples, including proofs of sum formulas
 
 ## Frequently asked questions
 

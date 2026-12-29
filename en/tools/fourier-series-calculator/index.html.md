@@ -1,9 +1,9 @@
 ---
 title: "Fourier Series Calculator: Find a₀, aₙ, bₙ and Watch the Partial Sums Converge"
 url: https://modsengineeringmath.com/en/tools/fourier-series-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Find the Fourier series coefficients a0, an, bn of a periodic piecewise function online, free. Ready-made square, sawtooth, triangle, rectified-sine and pulse waves; closed forms such as 4/π; a harmonic table, RMS, THD, and a graph with a slider for the number of harmonics.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/fourier-series-calcula
 
 # Fourier Series Calculator: Find a₀, aₙ, bₙ and Watch the Partial Sums Converge
 
-THThaiENEnglish
 // Tool · Fourier Series Calculator
 
 
@@ -56,15 +55,15 @@ The calculator detects symmetry from the computed coefficients and reports it, a
 
 The square wave $f(t) = 1$ for $0 \le t The THD of a square wave is 48.34 %, which is what the calculator reports. The overshoot near each jump, about 9 % of the jump, is the Gibbs phenomenon; it does not disappear as harmonics are added.
 
-## Learn the theory
+## Read more
+
+- Lesson: what is a Fourier series? Every periodic wave is a sum of sines
+
+- The history of the Fourier and Laplace transforms
+
+- Integral calculator, for the coefficient integrals
 
 - Laplace transform calculator
-
-- Integral calculator
-
-- Fourier series lessons, 14 pages (in Thai)
-
-- Harmonic analyzer lab (in Thai)
 
 ## Frequently asked questions
 

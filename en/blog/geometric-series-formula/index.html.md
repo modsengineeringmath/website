@@ -1,9 +1,9 @@
 ---
 title: "Geometric Series: Formula, Examples and How to Find the Sum"
 url: https://modsengineeringmath.com/en/blog/geometric-series-formula/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-14
+updated: 2026-12-29
 ---
 
 > Geometric series formula for the sum of n terms and the infinite sum a₁/(1 − r) when |r| < 1, with the derivation, step-by-step examples, common mistakes and engineering uses.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/geometric-series-formul
 
 # Geometric Series: Formula, Examples and How to Find the Sum
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -116,23 +115,15 @@ $40\ \text{m}$: infinitely many bounces, but a finite total distance.
 
 - Forgetting that $r$ can be negative: a sequence with alternating signs can still be geometric.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Lesson: geometric series, infinite sums, savings plans and loan payments, with a series lab
 
-- The full geometric sequence and series lesson, with a visual proof (in Thai)
-
-- Sequence lab: explore terms, partial sums and limits interactively (in Thai)
-
-- Infinite series in depth: geometric, telescoping, harmonic and p-series (in Thai)
-
-- Every convergence test for series, with a decision chart and practice game (in Thai)
+- Lesson: arithmetic, geometric and recursive sequences
 
 - Next article: how to choose a convergence test
 
-- Proving the geometric series formula by mathematical induction (in Thai)
-
-- Companion article: arithmetic series formula
+- Companion article: the arithmetic series formula
 
 ## Frequently asked questions
 

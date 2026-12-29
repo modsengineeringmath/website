@@ -1,9 +1,9 @@
 ---
 title: "Dot Product vs Cross Product: Formulas, Meaning and Examples"
 url: https://modsengineeringmath.com/en/blog/dot-product-cross-product/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > Compare the dot product (scalar product) and cross product (vector product): formulas, geometric meaning, calculation from components, and how they are used for work, torque and angles.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/dot-product-cross-produ
 
 # Dot Product vs Cross Product: Formulas, Meaning and Examples
 
-THThaiENEnglish
 // Article · Vectors
 
 
@@ -106,17 +105,15 @@ $\sqrt{14\times18}\,\sin79.1^\circ\approx15.87\times0.982\approx15.59$ ✓ and $
 
 - Motor torque: $\boldsymbol{\tau}=\mathbf{r}\times\mathbf{F}$.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Lesson: 3D vectors for electromagnetics, what the dot and the cross do in a field integral, with labs you can turn
 
-- Dot product: angle, work and projection (in Thai)
+- Lesson: the law of cosines, where the dot product formula comes from
 
-- Cross product: right-hand rule, torque and area (in Thai)
+- Article: 3×3 determinants, the tool behind the cross product
 
-- 3D vector studio: drag vectors and see the dot and cross products instantly (in Thai)
-
-- Phasors and AC circuit analysis (in Thai)
+- History: how vectors and matrices were invented
 
 ## Frequently asked questions
 

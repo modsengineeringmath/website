@@ -1,9 +1,9 @@
 ---
 title: "What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series"
 url: https://modsengineeringmath.com/en/blog/sequences-and-series-roadmap/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-24
+updated: 2026-12-29
 ---
 
 > The whole sequences and series chapter on one page: what each topic answers, its key formula and typical exam questions, from sequences and convergence tests to Taylor and Laurent series.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/sequences-and-series-ro
 
 # What Do You Learn in Sequences and Series? A Roadmap from Sequences to Laurent Series
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -43,7 +42,7 @@ Think of filling a bucket one glass at a time. Each glass is a term $a_n$; the w
 7 · LaurentWhat about where the function blows up?Negative powers · annulus · residue $a_{-1}$
 8 · EngineeringWhat is it used for?Small angles · diode small-signal model · sin on a chip · z-transform
 
-All lesson pages linked above are in Thai. Stops 1–2 are high-school material; university entrance exams ask for terms, sums and limits of sequences, for example “a geometric sequence has $a_2 = 12,\ a_5 = 96$; find $S_6$” or “write $0.1\overline{23}$ as a fraction”. Stops 3–6 are Calculus 2; exams ask how a series converges, for the interval of convergence, and for limits or approximations using Taylor series. Stops 7–8 are engineering mathematics; exams ask for the Laurent series on a given region, residues and inverse z-transforms.
+Stops 1–2 are high-school material; university entrance exams ask for terms, sums and limits of sequences, for example “a geometric sequence has $a_2 = 12,\ a_5 = 96$; find $S_6$” or “write $0.1\overline{23}$ as a fraction”. Stops 3–6 are Calculus 2; exams ask how a series converges, for the interval of convergence, and for limits or approximations using Taylor series. Stops 7–8 are engineering mathematics; exams ask for the Laurent series on a given region, residues and inverse z-transforms.
 
 ## Two rulers that measure every series
 
@@ -57,15 +56,13 @@ Know these two well and the remaining tests become a matter of “finding which 
 
 ## What to study, by goal
 
-| Goal | Suggested order | Practice |
+| Goal | Suggested order | You are ready when you can |
 
-| University entrance exam | Sequences → infinite series (sigma notation, geometric, telescoping) | Set A |
+| University entrance exam | Sequences → series (arithmetic, geometric, sigma notation) | find a sum from two given terms, and write a repeating decimal as a fraction |
 
-| Calculus 2 | Add tests → alternating series → power series → Taylor | Set B |
+| Calculus 2 | Add convergence tests → power series → Taylor | name the right test on sight, and find an interval of convergence with both endpoints checked |
 
-| Engineering mathematics | Add Laurent → engineering (then the Laplace and z-transforms) | Set C |
-
-All pages in the table are in Thai; the formulas and worked numbers can be followed without reading the text.
+| Engineering mathematics | Add Laurent → the Laplace transform → Fourier series | expand a function on a given annulus and read off its residue |
 
 ## Why engineers should care about series
 
@@ -77,27 +74,25 @@ All pages in the table are in Thai; the formulas and worked numbers can be follo
 
 - A digital system is stable when a series converges absolutely — $\sum|h[n]| < \infty$, and the z-transform is a Laurent series.
 
-Every example has an interactive lab in Series in engineering (in Thai).
-
 ## Common misconceptions
 
 - “The terms go to zero, so the sum is finite.” Wrong: the harmonic series $1 + \tfrac12 + \tfrac13 + \cdots$ diverges (it needs 12,367 terms to pass 10, but never stops growing).
 
-- “The order of addition does not matter.” True only for absolutely convergent series; $1 - \tfrac12 + \tfrac13 - \cdots$ can be rearranged to any sum (try the rearrangement lab).
+- “The order of addition does not matter.” True only for absolutely convergent series; $1 - \tfrac12 + \tfrac13 - \cdots$ can be rearranged to any sum.
 
 - “If a function is smooth on the real line, its Taylor series converges everywhere.” $\tfrac{1}{1+x^2}$ has radius 1 because of the complex singularities ±i (read Radius of convergence).
 
 - “A function has one Laurent series.” It has one per annulus (read Laurent vs Taylor).
 
-## Continue in the library (in Thai)
+## Keep learning
 
-- The full sequences and series chapter: 10 pages and an index of 122 formulas
+- Lesson: sequences, with a lab that plots the points (n, aₙ)
 
-- Lab bench with 12 tools: partial sums, radius of convergence, Taylor, Laurent
+- Lesson: sigma notation, arithmetic and geometric series, with a partial-sum lab
 
-- 60 exam-style problems with solutions and a random problem generator
+- Article: how to choose a convergence test, an example at every step
 
-- One-page summary of sequences and series
+- Article: 14 mathematical induction examples
 
 ## Frequently asked questions
 
@@ -111,7 +106,7 @@ Why do engineers need sequences and series?
 To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyse digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
 
 Where can I practise sequences and series problems with solutions?
-The sequences and series chapter on this site (in Thai) has 60 exam-style problems at three levels with step-by-step solutions, plus an unlimited random problem generator that checks your answers automatically.
+The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the working and try each one yourself first.
 
 ## More articles worth reading
 
@@ -144,4 +139,4 @@ A power series is any series of the form $\sum c_n (x-a)^n$. A Taylor series is 
 To approximate functions by polynomials (small angles, small-signal models), to compute sin and exp on microcontrollers, to analyse digital filters and the z-transform, for Fourier series of signals, and to solve differential equations that have no closed-form solution.
 
 **Where can I practise sequences and series problems with solutions?**
-The sequences and series chapter on this site (in Thai) has 60 exam-style problems at three levels with step-by-step solutions, plus an unlimited random problem generator that checks your answers automatically.
+The precalculus lessons on sequences and on series each end with practice problems and answers, and have a lab that draws the terms and the partial sums. For Calculus 2, the articles on convergence tests, radius of convergence, Taylor series and Laurent series work through an example at every step; cover the working and try each one yourself first.

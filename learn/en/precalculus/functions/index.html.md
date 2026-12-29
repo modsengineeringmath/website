@@ -1,9 +1,9 @@
 ---
 title: "Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition"
 url: https://modsengineeringmath.com/learn/en/precalculus/functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > What makes a relation a function, the vertical line test, how to find the domain from denominators, square roots and logarithms, how to find the range, piecewise functions, sum, difference, product and quotient of functions, composition f∘g and g∘f, the difference quotient and average rate of change, with a lab where you type f and g and see the graph.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/functions/
 
 # Functions in Precalculus: Relations, Domain, Range, Function Notation, Operations and Composition
 
-THThaiENEnglish
-
-// Chapter 27.2 · Precalculus · Functions
+// Precalculus · Chapter 2 · Functions
 
 
 A function is a rule that takes one input and always returns one output, like a vending machine that gives the same drink every time you press the same button. If one day the same button produced two different drinks, the machine would stop being a function. This page lays the foundation that every later page uses: reading $f(x)$, deciding which inputs are allowed (the domain) and which outputs occur (the range), combining functions, and chaining them with composition. It ends with the average rate of change, the doorway to derivatives.
@@ -222,9 +220,9 @@ $-\dfrac{1}{x(x + h)}$
 
 ## Read next
 
-- 27.3 Graphs and transformations — see the domain and range in a picture and move graphs with a, b, h, k
+- Chapter 3: Graphs and transformations — see the domain and range in a picture and move graphs with a, b, h, k
 
-- 27.6 Inverse functions — compositions that give back x
+- Chapter 6: Inverse functions — compositions that give back x
 
 ## Frequently asked questions
 

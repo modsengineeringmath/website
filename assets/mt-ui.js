@@ -411,7 +411,7 @@
   function area(root) {
     var tab = QS.get("m") || root.dataset.m || "shape";
     var tabs = [["shape", L("รูปทรงเรขาคณิต", "Shapes")], ["curve", L("ใต้กราฟ / ระหว่างกราฟ", "Under / between curves")], ["poly", L("รูปหลายเหลี่ยมจากพิกัด", "Polygon from coordinates")], ["land", L("แปลงหน่วย ไร่ งาน ตารางวา", "Thai land units")]];
-    root.innerHTML = '<div class="seg mt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + "</button>"; }).join("") + '</div><div class="mt-pane"></div>';
+    root.innerHTML = '<div class="seg mt-tabs" role="group" aria-label="' + L("ชนิดของการคำนวณ", "What to calculate") + '">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + "</button>"; }).join("") + '</div><div class="mt-pane"></div>';
     var pane = root.querySelector(".mt-pane");
     var units = [["m", L("เมตร (m)", "metre (m)")], ["cm", L("เซนติเมตร (cm)", "centimetre (cm)")], ["mm", L("มิลลิเมตร (mm)", "millimetre (mm)")], ["km", L("กิโลเมตร (km)", "kilometre (km)")], ["wa", L("วา", "wa (2 m)")], ["ft", L("ฟุต (ft)", "foot (ft)")], ["in", L("นิ้ว (in)", "inch (in)")]];
     function shape() {

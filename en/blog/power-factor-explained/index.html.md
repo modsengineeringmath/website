@@ -1,9 +1,9 @@
 ---
 title: "What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar"
 url: https://modsengineeringmath.com/en/blog/power-factor-explained/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > Power factor is the ratio of real power to apparent power. See the P Q S power triangle, a worked current calculation at PF 0.8 versus 1.0, lagging versus leading PF, and the effect of harmonics.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-explained/
 
 # What Is Power Factor? The cos φ Formula and the Relationship between kW, kVA and kvar
 
-THThaiENEnglish
 // Article · Power Factor
 
 
@@ -84,19 +83,15 @@ $$\text{PF}_{true}=\underbrace{\cos\varphi_1}_{\text{displacement}}\times\frac{1
 
 Example: $\cos\varphi_1=1$ and $\text{THD}_I=30\,\%$ give $\text{PF}_{true}=1/\sqrt{1.09}\approx0.958$. Installing PF-correction capacitors alone is therefore not enough, and may cause resonance with the harmonics, so THD must be considered as well.
 
-## Keep learning in the library
-
-The full lessons are in Thai, with English technical terms and the same formulas.
-
-- What is power factor: analogies and the complete power triangle (in Thai)
-
-- Power factor simulator: see the waveforms and phasors (in Thai)
-
-- PF and the electricity bill: kvar penalties and the 0.85 criterion (in Thai)
-
-- Harmonics and true PF (in Thai)
+## Keep learning
 
 - Next: how to calculate a PF-correction capacitor
+
+- Power factor calculator: from a nameplate, a meter reading or a bill
+
+- Lesson: how an induction motor works, and why it needs reactive power
+
+- Lesson: Fourier series, the way to see the harmonics that capacitors cannot correct
 
 ## Frequently asked questions
 

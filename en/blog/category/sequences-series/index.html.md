@@ -1,9 +1,9 @@
 ---
 title: "Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series"
 url: https://modsengineeringmath.com/en/blog/category/sequences-series/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on sequences and series: a convergence-test flowchart, the geometric series formula, radius of convergence, Taylor and Laurent series and mathematical induction, with checked examples.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/sequences-seri
 
 # Sequences & Series Articles: Convergence Tests, Taylor and Laurent Series
 
-THThaiENEnglish
 // Article category · 8 articles
 
 
@@ -64,9 +63,9 @@ What a Taylor series is, the Maclaurin series table to memorise, and 8 worked ex
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Sequences & series, 12 pages (Thai) →
-Sequence & series calculators with steps (Thai)
-Strong induction, 17 examples (Thai)
+Lesson: series and sigma notation →
+Lesson: sequences
+The whole chapter on one page
 All articles

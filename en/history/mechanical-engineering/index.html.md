@@ -1,7 +1,7 @@
 ---
 title: "History of mechanical engineering: from the steam engine to robots and 3D printing"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of mechanical engineering: from the steam engine to robots and 3D printing
 
-THThaiENEnglish
 // History · History of Mechanical Engineering
 
 

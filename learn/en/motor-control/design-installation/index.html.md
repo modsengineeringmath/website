@@ -1,9 +1,9 @@
 ---
 title: "Motor Circuit Design and Installation: Device Selection, Cable Size, Starting Voltage Drop, Control Panels, Testing and a Troubleshooting Table"
 url: https://modsengineeringmath.com/learn/en/motor-control/design-installation/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > A 10-step motor circuit design procedure for 400 V 50 Hz systems: deriving power from the load, choosing the motor and starting method, contactor, overload relay, circuit-breaker and breaking capacity, cable size by current and voltage drop (EIT wiring code of Thailand and IEC 60364), earth-fault current at the cable end, IEC 61439 control panels, IP ratings, panel heat and fans, insulation resistance testing, commissioning, maintenance, and a table of fault symptoms with causes.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/design-i
 
 # Motor Circuit Design and Installation: Device Selection, Cable Size, Starting Voltage Drop, Control Panels, Testing and a Troubleshooting Table
 
-THThaiENEnglish
-
-// Chapter 21.14 · AC Motor Control · Design, Installation & Troubleshooting
+// AC Motor Control · Chapter 14 · Design, Installation & Troubleshooting
 
 
 This page brings every previous chapter together into one design job, from the load to commissioning, with what to check on site and a troubleshooting table compiled from the most common symptoms. Every number in the examples can be calculated from the formulas on the page.

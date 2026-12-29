@@ -1,9 +1,9 @@
 ---
 title: "Three-Phase Motor Reversing Circuit: Swapping Two Phases, Electrical, Mechanical and Push-Button Interlocks, and Automatic Reversing with Limit Switches"
 url: https://modsengineeringmath.com/learn/en/motor-control/forward-reverse/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-15
+updated: 2026-12-29
 ---
 
 > The forward–reverse circuit for a 400 V three-phase motor: why swapping L1 and L3 reverses the motor, the two-contactor power circuit, three layers of interlocking (NC contacts, double push-buttons and a mechanical interlock), reversing through STOP versus instant reversal, plugging and AC-4 duty, roller shutters, electric hoists, conveyors and limit switches.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/forward-
 
 # Three-Phase Motor Reversing Circuit: Swapping Two Phases, Electrical, Mechanical and Push-Button Interlocks, and Automatic Reversing with Limit Switches
 
-THThaiENEnglish
-
-// Chapter 21.7 · AC Motor Control · Forward–Reverse
+// AC Motor Control · Chapter 7 · Forward–Reverse
 
 
 Roller shutters, electric hoists, two-way conveyors and lathes all need to reverse. This circuit is two DOL starters connected to one motor. The hard part is not making the motor turn the other way — it is guaranteeing that the two contactors can never close at the same time, because that is a phase-to-phase short circuit.

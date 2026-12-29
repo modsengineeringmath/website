@@ -1,9 +1,9 @@
 ---
 title: "Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra"
 url: https://modsengineeringmath.com/learn/en/plc/ladder-basics/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > Learn to write ladder diagrams (Ladder Diagram) for PLCs from scratch: read ladder like a relay circuit, NO and NC contacts, coils, AND, OR and NOT circuits, truth tables, seal-in (latching) circuits, why a STOP button wired NC needs an NO contact in the program, SET and RESET, rising and falling edges, double coils, De Morgan's theorem and the address formats of Siemens, Mitsubishi, Omron and IEC, with a simulator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/ladder-basics/ for
 
 # Ladder Logic Basics: NO and NC Contacts, Coils, AND, OR, Latching, SET/RESET, Edge Detection and Boolean Algebra
 
-THThaiENEnglish
-
-// Chapter 22.3 · PLC · Ladder Basics
+// PLC · Chapter 3 · Ladder Basics
 
 
 Ladder logic was designed so that an electrician who can read relay circuits can read a program straight away. The left rail is the “positive supply”, the right rail is “zero”, and each rung is a path along which power can reach the coil if all its contacts are closed. The one thing you must rethink is that a contact in the program tests a bit value, not a button.

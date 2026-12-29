@@ -1,9 +1,9 @@
 ---
 title: "Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads"
 url: https://modsengineeringmath.com/en/blog/motor-terminal-markings-u1-v1-w1/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > U1 V1 W1 U2 V2 W2 name the 3-phase motor windings (IEC 60034-8): letter = phase, 1 = start, 2 = end. Star and delta box layouts, wire colours, reversing, single-phase U1 U2 Z1 Z2 and finding leads.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/motor-terminal-markings
 
 # Motor Terminals U1 V1 W1 U2 V2 W2: Meaning, Star and Delta Wiring, Wire Colours and Identifying Leads
 
-THThaiENEnglish
 // Article · 3-phase motors
 
 
@@ -117,8 +116,6 @@ If one winding is reversed in a delta connection, the voltages round the delta n
 - A short test run to check direction before coupling the load
 
 ## Keep learning
-
-The full lessons are available in English, with Thai versions alongside.
 
 - 3-Phase Motor Delta Connection: U1–W2, V1–U2, W1–V2
 

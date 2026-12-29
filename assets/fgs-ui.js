@@ -19,7 +19,7 @@
       '<button type="button" class="kn-b" data-d="1" aria-label="เพิ่ม ' + esc(opt.label) + '">+</button></div>' +
       '<output class="kn-v" for="' + id + '"></output>';
     var dial = w.querySelector(".kn-dial"), out = w.querySelector(".kn-v"), ang = 0;
-    function show() { var t = opt.get(); out.textContent = t; dial.setAttribute("aria-valuetext", t); dial.style.setProperty("--a", ang + "deg"); }
+    function show() { var t = opt.get(); out.textContent = t; dial.setAttribute("aria-valuetext", t); dial.setAttribute("aria-valuenow", parseFloat(t) || 0); dial.style.setProperty("--a", ang + "deg"); }
     function go(d, fine) { ang += d * 24; opt.step(d, fine); show(); }
     w.querySelectorAll(".kn-b").forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.d, false); }); });
     dial.addEventListener("keydown", function (e) {

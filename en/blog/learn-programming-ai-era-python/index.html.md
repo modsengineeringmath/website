@@ -1,9 +1,9 @@
 ---
 title: "Learning to Program in the AI Era: Why Start with Python"
 url: https://modsengineeringmath.com/en/blog/learn-programming-ai-era-python/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > AI writes code in any language, but if you cannot read code you cannot tell whether it is right. Why Python is the best first language, six core concepts, an RC-circuit check and a 4-week plan.
@@ -12,11 +12,10 @@ Markdown copy of https://modsengineeringmath.com/en/blog/learn-programming-ai-er
 
 # Learning to Program in the AI Era: Why Start with Python
 
-THThaiENEnglish
 // Article · Programming & AI
 
 
-Today you can type a request in plain Thai or English, “write a program that calculates my electricity bill,” and get runnable code in seconds. Programming languages are no longer the wall they were ten years ago. But code that runs is not code that is right. AI can use the wrong formula, mix up units or miss an edge case, and someone who cannot read code will never notice.
+Today you can type a request in plain English, “write a program that calculates my electricity bill,” and get runnable code in seconds. Programming languages are no longer the wall they were ten years ago. But code that runs is not code that is right. AI can use the wrong formula, mix up units or miss an edge case, and someone who cannot read code will never notice.
 
 The 30-second summary
 
@@ -58,7 +57,7 @@ Python is the most readable of the major languages, and it is the main language 
 
 - The main language of AI work. GitHub's Octoverse 2025 report ↗ says Python powers nearly half of all new AI repositories.
 
-- Covers real engineering work. NumPy and SciPy for numerical computing, Matplotlib for plots, pandas for lab data, and MicroPython for microcontrollers such as the ESP32. See NumPy/SciPy solving linear systems in the numerical methods chapter of the linear algebra lessons (in Thai).
+- Covers real engineering work. NumPy and SciPy for numerical computing, Matplotlib for plots, pandas for lab data, and MicroPython for microcontrollers such as the ESP32. What NumPy does behind solve() is explained in solving linear systems numerically.
 
 - Start in a minute. Open Google Colab ↗ in a browser and you can write and run code with nothing to install.
 
@@ -84,13 +83,13 @@ Every program in every language is built from these six concepts. Master them an
 
 | Testing and debugging | Prove the code is right and find faults | assert abs(tau - 0.1) < 1e-9 | Has it been tested against a case with a known answer? |
 
-The last column is the heart of learning in the AI era: these are the questions you must answer yourself before trusting the output. The same concepts appear in PLC languages too; see one task written in five IEC 61131-3 languages (in Thai).
+The last column is the heart of learning in the AI era: these are the questions you must answer yourself before trusting the output. The same concepts appear in PLC languages too; see one task written in five IEC 61131-3 languages.
 
 ## Engineering example: let AI write it, then verify it yourself
 
 AI does only one step in this loop; prompting, reading and testing are your job. The example below follows the loop step by step.
 
-The task: an RC circuit charges from a 10 V source through R = 1 kΩ and C = 100 µF. We want a plot of the capacitor voltage from 0 to 0.5 s (review the theory in transients in DC circuits, in Thai).
+The task: an RC circuit charges from a 10 V source through R = 1 kΩ and C = 100 µF. We want a plot of the capacitor voltage from 0 to 0.5 s.
 
 -
 Give a clear instruction. Any language works, but state the values, the units and the output you want.
@@ -133,7 +132,7 @@ Write those checks into the code so they run again after every change.
 assert abs(tau - 0.1) < 1e-9 # τ = RC = 0.1 s
 assert abs(np.interp(0.1, t, v) - 6.32) < 0.01 # at t = τ expect ≈ 6.32 V
 
-If the AI misreads µ as m and writes C = 100e-3, the code still runs with no error. But τ becomes 100 s and the plot is an almost flat line near 0 V (only about 0.05 V at 0.5 s). Anyone who knows τ should be 0.1 s catches it at once; anyone who does not ships a wrong answer. Compare the result with a real waveform on an oscilloscope in measuring the RC time constant τ (in Thai).
+If the AI misreads µ as m and writes C = 100e-3, the code still runs with no error. But τ becomes 100 s and the plot is an almost flat line near 0 V (only about 0.05 V at 0.5 s). Anyone who knows τ should be 0.1 s catches it at once; anyone who does not ships a wrong answer.
 
 ## A four-week starter plan, learning alongside AI
 
@@ -173,13 +172,13 @@ Once you understand the concepts through Python, a second language comes much fa
 
 | Language | Best for | Learn it next when |
 
-| C / C++ | Firmware and microcontrollers (Arduino, ESP32, STM32) and speed-critical work, such as a PI controller in C for a converter (in Thai) | You need direct control of hardware, timing and memory |
+| C / C++ | Firmware and microcontrollers (Arduino, ESP32, STM32) and speed-critical work | You need direct control of hardware, timing and memory |
 
 | JavaScript / TypeScript | Websites, dashboards, browser apps | You want to build web pages or user interfaces |
 
-| MATLAB / Simulink | Control systems (in Thai) and system simulation | Your course or workplace uses it as the standard |
+| MATLAB / Simulink | Control systems and system simulation | Your course or workplace uses it as the standard |
 
-| Ladder / Structured Text (IEC 61131-3) | PLCs and factory automation (English edition) | You work in industrial control |
+| Ladder / Structured Text (IEC 61131-3) | PLCs and factory automation | You work in industrial control |
 
 Every language in this table still uses the same six concepts; only the notation and the environment the program runs in change.
 
@@ -191,15 +190,15 @@ Start with Python, get the six core concepts solid, and practice checking AI's w
 
 Sources: GitHub, Octoverse 2025 (Oct 28, 2025, updated Feb 28, 2026) ↗ · TechRepublic, TIOBE Index for October 2026 (Oct 12, 2026) ↗
 
-## Keep reading in the library
+## Keep learning
 
-- Numerical methods for linear systems, with NumPy/SciPy/MATLAB code (in Thai)
-
-- Circuit lab: try the RC circuit and compare it with your code's output
-
-- PLC programming languages under IEC 61131-3 (English edition)
+- Differential equation solver: check the RC curve your code draws against the exact answer
 
 - Article: Gauss, LU, Jacobi or Gauss–Seidel — which should you use?
+
+- Lesson: PLC programming languages under IEC 61131-3
+
+- Article: the PID tuning guide, with anti-windup you can write in code
 
 ## Frequently asked questions
 

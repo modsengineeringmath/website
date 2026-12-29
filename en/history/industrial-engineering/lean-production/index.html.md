@@ -1,9 +1,9 @@
 ---
 title: "History of the Toyota Production System and lean: from a loom to Industry 4.0"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/lean-production/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of the Toyota Production System: Sakichi Toyoda's Type G loom, Kiichiro's just-in-time, Taiichi Ohno's kanban and seven wastes, Shingo's SMED and poka-yoke, TPM, the theory of constraints, the birth of the word lean, and Toyota in Thailand.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of the Toyota Production System and lean: from a loom to Industry 4.0
 
-THThaiENEnglish
 // History · History of Industrial Engineering · 4/4
 
 
@@ -90,9 +89,9 @@ A physicist who wrote The Goal, a novel about a plant manager with three months 
 
 - Sequential control and SFC
 
-- Smart sensors and IIoT (in Thai)
-
 - Motor control in industrial machines
+
+- Statistics: spread and the normal distribution
 
 ## Frequently asked questions
 

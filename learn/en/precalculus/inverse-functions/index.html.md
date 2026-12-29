@@ -1,9 +1,9 @@
 ---
 title: "Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x"
 url: https://modsengineeringmath.com/learn/en/precalculus/inverse-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Inverse functions on one page: one-to-one functions, the horizontal line test, finding f⁻¹(x) by swapping x and y, checking with f(f⁻¹(x)) = x, domain and range swapping places, restricting the domain of x² and sin x, the inverse of a composition, and a reflection lab where you drag a horizontal line and count intersections.
@@ -12,12 +12,10 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/inverse-fu
 
 # Inverse Functions: One-to-One Functions, the Horizontal Line Test, Finding f⁻¹(x) and Graphing by Reflection in y = x
 
-THThaiENEnglish
-
-// Chapter 27.6 · Precalculus · Inverse Functions
+// Precalculus · Chapter 6 · Inverse Functions
 
 
-If one function converts Celsius to Fahrenheit, its inverse is the formula that converts back. The idea sounds simple, but it hides a condition: converting back must give a single answer, and that is not true for every function. This page explains when a function can be reversed, how to find the inverse systematically, how to check it with composition, and how restricting the domain turns an irreversible function into a reversible one. That knowledge is the basis for logarithms on page 27.8 and for the inverse trigonometric functions on page 27.9.
+If one function converts Celsius to Fahrenheit, its inverse is the formula that converts back. The idea sounds simple, but it hides a condition: converting back must give a single answer, and that is not true for every function. This page explains when a function can be reversed, how to find the inverse systematically, how to check it with composition, and how restricting the domain turns an irreversible function into a reversible one. That knowledge is the basis for logarithms on chapter 8 and for the inverse trigonometric functions on chapter 9.
 
 In 30 seconds
 
@@ -161,7 +159,7 @@ Yes, $g^{-1} = g$ (its graph is symmetric about y = x)
 
 ## Read next
 
-- 27.7 Exponential functions → 27.8 Logarithms — the most important inverse pair
+- Chapter 7: Exponential functions → Chapter 8: Logarithms — the most important inverse pair
 
 - Inverse trigonometric functions — arcsin, arccos and arctan by restricting the domain
 

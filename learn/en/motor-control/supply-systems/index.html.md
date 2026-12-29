@@ -1,9 +1,9 @@
 ---
 title: "The 230/400 V 50 Hz Low-Voltage Supply in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore for Motor Control"
 url: https://modsengineeringmath.com/learn/en/motor-control/supply-systems/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > The three-phase four-wire 230/400 V 50 Hz supply under IEC 60038 and the voltages actually found in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore: phase versus line voltage, ±10 % tolerance, TN-C-S and TT earthing, phase sequence, voltage unbalance and motor derating, and running 60 Hz motors on a 50 Hz supply.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/supply-s
 
 # The 230/400 V 50 Hz Low-Voltage Supply in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore for Motor Control
 
-THThaiENEnglish
-
-// Chapter 21.2 · AC Motor Control · 230/400 V 50 Hz Supply
+// AC Motor Control · Chapter 2 · 230/400 V 50 Hz Supply
 
 
 Motors and control gear are designed for one particular voltage and frequency. If you understand the supply on site — its real voltage, its earthing system and its power quality — you can choose the terminal connection and set the devices correctly from the start. This page collects what you need to know for seven countries that share the same kind of supply.
@@ -145,7 +143,7 @@ The most flexible solution is a VFD: you can set the base frequency and base vol
 
 - Voltage sags: AC contactors may drop out when the coil voltage falls below ~60 %, stopping a whole line — think about safe automatic restart.
 
-- Harmonics: from drives and electronic loads; they add heating in direct-on-line motors and put PF-correction capacitors at risk of resonance (see True PF and harmonics (Thai)).
+- Harmonics: from drives and electronic loads; they add heating in direct-on-line motors and put PF-correction capacitors at risk of resonance (see true power factor with harmonics).
 
 ## Frequently asked questions
 

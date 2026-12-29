@@ -1,9 +1,9 @@
 ---
 title: "Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and the Basic Identities"
 url: https://modsengineeringmath.com/learn/en/precalculus/trigonometric-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Trigonometric functions for precalculus: degrees and radians, arc length and sector area, a draggable unit circle, reference angles and the ASTC sign rule, exact values of special angles, graphs of y = A sin(B(x − C)) + D with amplitude, period, phase shift and midline, the graphs of tan, cot, sec and csc, the Pythagorean identities and inverse trigonometric functions, with a sinusoid lab.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trigonomet
 
 # Trigonometric Functions: the Unit Circle, Radians, Reference Angles, Graphs of Sine, Cosine and Tangent, and the Basic Identities
 
-THThaiENEnglish
-
-// Chapter 27.9 · Precalculus · Trigonometric Functions
+// Precalculus · Chapter 9 · Trigonometric Functions
 
 
 Trigonometry starts with right triangles, but a right triangle only has angles from 0° to 90°. To handle angles of every size, including negative angles and angles of more than a full turn, the definitions move onto the unit circle, and sine and cosine become periodic functions of a real number. These functions are the language of anything that repeats, from 50 Hz or 60 Hz mains electricity to sound waves and the temperature over a day. This page uses a draggable unit circle to explain the definitions, reference angles and signs, and then moves on to sinusoids whose amplitude, period and phase you can adjust.
@@ -133,7 +131,7 @@ True for every θ with $\sin\theta \ne 0$
 
 ## Graphs of sine and cosine: amplitude, period, phase and midline
 
-As P travels round the circle, sine rises from 0 to 1, falls to −1 and returns to 0 every 2π radians, so the graph of $y = \sin x$ is a repeating wave. The graph of $y = \cos x$ has the same shape shifted π/2 to the left, because $\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$. The four numbers A, B, C and D in the general form are the graph transformations from page 27.3, given special names in the study of waves. In electrical engineering the same idea is written $v(t) = V_m\sin(\omega t + \varphi)$ with $\omega = 2\pi f$.
+As P travels round the circle, sine rises from 0 to 1, falls to −1 and returns to 0 every 2π radians, so the graph of $y = \sin x$ is a repeating wave. The graph of $y = \cos x$ has the same shape shifted π/2 to the left, because $\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$. The four numbers A, B, C and D in the general form are the graph transformations from chapter 3, given special names in the study of waves. In electrical engineering the same idea is written $v(t) = V_m\sin(\omega t + \varphi)$ with $\omega = 2\pi f$.
 
 T10 Sinusoid
 
@@ -183,7 +181,7 @@ JavaScript is needed for the lab
 
 ## Inverse trigonometric functions
 
-For sin, cos and tan to have inverses, their domains must first be restricted so that they are one-to-one (see page 27.6). The standard intervals are the ones that cover the whole range and sit closest to zero, and the values returned by arcsin, arccos and arctan are called principal values. On a calculator they are the sin⁻¹, cos⁻¹ and tan⁻¹ keys.
+For sin, cos and tan to have inverses, their domains must first be restricted so that they are one-to-one (see page chapter 6). The standard intervals are the ones that cover the whole range and sit closest to zero, and the values returned by arcsin, arccos and arctan are called principal values. On a calculator they are the sin⁻¹, cos⁻¹ and tan⁻¹ keys.
 
 T12 Inverse trig
 
@@ -233,9 +231,9 @@ $-\tfrac{\pi}{3}$
 
 ## Read next
 
-- 27.10 Applications of trigonometry — the laws of sines and cosines and trigonometric equations
+- Chapter 10: Applications of trigonometry — the laws of sines and cosines and trigonometric equations
 
-- 27.11 Trigonometric table 0°–360° — all six functions for every degree, and finding an angle from a value
+- Chapter 11: Trigonometric table 0°–360° — all six functions for every degree, and finding an angle from a value
 
 - Power factor explained — phase angles between voltage and current sinusoids
 

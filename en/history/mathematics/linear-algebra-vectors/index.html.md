@@ -1,9 +1,9 @@
 ---
 title: "History of linear algebra and vectors: from Chinese counting boards to the QR algorithm"
 url: https://modsengineeringmath.com/en/history/mathematics/linear-algebra-vectors/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of matrices and linear algebra: elimination in the Nine Chapters, Seki's and Leibniz's determinants, Cramer's rule, Gauss and Ceres, Sylvester's word matrix, Hamilton's quaternions and the vectors of Gibbs and Heaviside.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/linear-a
 
 # History of linear algebra and vectors: from Chinese counting boards to the QR algorithm
 
-THThaiENEnglish
 // History · History of Mathematics · 5/6
 
 
@@ -96,15 +95,17 @@ A secondary school teacher who worked out n-dimensional linear spaces, linear in
 
 ## Where this continues on the site
 
-- Linear algebra: matrices, determinants, eigenvalues (in Thai)
+- A 7-step roadmap for matrices and determinants
 
-- Cramer's rule (in Thai)
-
-- Numerical methods: Jacobi, Gauss–Seidel (in Thai)
-
-- Vector algebra, dot and cross products (in Thai)
+- Cramer's rule: when to use it and when not to
 
 - Dot product versus cross product
+
+- Jacobi, Gauss–Seidel, LU or Gauss: solving large systems
+
+- Matrix calculator with steps
+
+- 3D vectors and coordinate systems for electromagnetics
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "Applications of Trigonometry: the Law of Sines, the Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trigonometric Equations"
 url: https://modsengineeringmath.com/learn/en/precalculus/applications-of-trigonometry/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Applications of trigonometry for precalculus: solving right triangles, angles of elevation and depression, the law of sines and the ambiguous SSA case, the law of cosines, area ½ab sin C and Heron's formula, bearings, solving trigonometric equations on 0 to 2π, combining a sin x + b cos x into one sinusoid, and a triangle solver for every case that draws the triangle.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/applicatio
 
 # Applications of Trigonometry: the Law of Sines, the Law of Cosines, Triangle Area, Angles of Elevation and Depression, Bearings and Trigonometric Equations
 
-THThaiENEnglish
-
-// Chapter 27.10 · Precalculus · Applications of Trigonometry
+// Precalculus · Chapter 10 · Applications of Trigonometry
 
 
 A surveyor measuring the width of a river without crossing it, an engineer finding the resultant of two cable tensions and a navigator fixing a position from bearings and distances all use the same tool: solving a triangle from partial information. This page starts with right triangles and angles of elevation and depression, extends to any triangle with the laws of sines and cosines, including the ambiguous case that exams love, and ends with trigonometric equations and with combining two sine waves into one. A triangle solver draws the result, even when there are two solutions.
@@ -231,7 +229,7 @@ $R = \sqrt{1 + 3}$
 
 ## Read next
 
-- 27.11 Trigonometric table 0°–360° — sin, cos and tan for every degree, for angles that are not special
+- Chapter 11: Trigonometric table 0°–360° — sin, cos and tan for every degree, for angles that are not special
 
 - Dot product and cross product — the law of cosines written in vector form
 

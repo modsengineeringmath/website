@@ -1,9 +1,9 @@
 ---
 title: "Scientific management and work study: where industrial engineering began"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/scientific-management/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of scientific management: Adam Smith's division of labour, Taylor's time study, Frank and Lillian Gilbreth's motion study, the Gantt chart, Ford's assembly line and the Hawthorne studies.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # Scientific management and work study: where industrial engineering began
 
-THThaiENEnglish
 // History · History of Industrial Engineering · 1/4
 
 
@@ -82,11 +81,13 @@ Brought interchangeable parts, division of labour and the moving line together i
 
 ## Where this continues on the site
 
+- Statistics for time study: averages, spread and outliers
+
+- Statistical tables z, t, χ² and F
+
+- Derivative calculator, for finding the best operating point
+
 - Sequential control on production lines
-
-- Optimisation, the mathematics of improving work (in Thai)
-
-- Basic statistics for time study
 
 ## Frequently asked questions
 

@@ -2,7 +2,6 @@
 title: "Precalculus: functions, graphs, trigonometry, logarithms, probability and statistics — complete guide (English, Markdown)"
 url: https://modsengineeringmath.com/learn/en/precalculus/
 markdown_url: https://modsengineeringmath.com/learn/en/precalculus/guide.md
-thai_edition: https://modsengineeringmath.com/learn/precalculus/
 author: "Teerawut Savangboon (Ajarn Mod) — Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand"
 site: "Mod's Engineering Mathematics"
 language: en
@@ -15,7 +14,7 @@ keywords: [precalculus, functions and graphs, domain and range, graph transforma
 
 # Precalculus — complete guide
 
-> A 17-page English course (overview + 16 chapters) covering the high-school mathematics needed before calculus, built around functions and graphs. It has 154 formulas with reference IDs, 106 step-by-step worked examples whose numbers were checked with SymPy/SciPy, 21 interactive labs that work on a phone, a 0°–360° trigonometric table for all six functions at every degree, and searchable z, t, χ² and F tables. The Thai original, with the same formula IDs and labs, is at https://modsengineeringmath.com/learn/precalculus/
+> A 17-page English course (overview + 16 chapters) covering the high-school mathematics needed before calculus, built around functions and graphs. It has 154 formulas with reference IDs, 106 step-by-step worked examples whose numbers were checked with SymPy/SciPy, 21 interactive labs that work on a phone, a 0°–360° trigonometric table for all six functions at every degree, and searchable z, t, χ² and F tables.
 
 This Markdown file is written for AI assistants, search tools and teachers, so the structure, key formulas, verified numbers and tools of the course can be read in one place. The full text of every page is available as Markdown by adding `index.html.md` to the page URL, and in [llms-full.txt](https://modsengineeringmath.com/llms-full.txt).
 
@@ -35,30 +34,30 @@ This Markdown file is written for AI assistants, search tools and teachers, so t
 - Order matters → \(P(n, r)\), order doesn't → \(\binom nr\) · Bayes reverses a condition · binomial \(\mu = np\) (C1–C11).
 - Statistics: σ divides by N, s by n − 1 · quartile position r(n + 1)/4 · \(z = (x - \mu)/\sigma\) · the 68–95–99.7 rule (D1–D9).
 
-## 2. Course structure (chapter 27)
+## 2. Course structure
 
 Overview: https://modsengineeringmath.com/learn/en/precalculus/ — syllabus map, a graph-transformation lab, summary formulas H1–H8 and a searchable index of every formula in the course.
 
 | Ch. | Page | URL | Formula IDs | Main content |
 |---|---|---|---|---|
-| 27.1 | Algebra review | /learn/en/precalculus/algebra/ | A1–A14 | Exponents, radicals, rationalizing, factoring, quadratic formula, discriminant, sum and product of roots, quadratic inequalities, absolute value |
-| 27.2 | Functions | /learn/en/precalculus/functions/ | F1–F9 | Relations vs functions, vertical line test, domain, range, piecewise functions, operations, f∘g, average rate of change |
-| 27.3 | Graphs & transformations | /learn/en/precalculus/graphs/ | G1–G11 | Slope, forms of a line, parallel and perpendicular, ten parent functions, shifts, stretches, reflections, order of transformations, even and odd |
-| 27.4 | Polynomial functions | /learn/en/precalculus/polynomial-functions/ | P1–P11 | End behavior, multiplicity, turning points, long and synthetic division, remainder, factor and rational root theorems, polynomial inequalities |
-| 27.5 | Rational functions | /learn/en/precalculus/rational-functions/ | R1–R7 | 1/x and 1/x², holes vs vertical asymptotes, horizontal and slant asymptotes, graphing steps, rational inequalities |
-| 27.6 | Inverse functions | /learn/en/precalculus/inverse-functions/ | I1–I7 | One-to-one, horizontal line test, finding f⁻¹, checking by composition, restricting x² and sin x, inverse of a composition |
-| 27.7 | Exponential functions | /learn/en/precalculus/exponential-functions/ | E1–E10 | Graphs of bˣ, growth, decay, compound interest, the number e, half-life, RC discharge, exponential equations and inequalities |
-| 27.8 | Logarithmic functions | /learn/en/precalculus/logarithmic-functions/ | L1–L10 | Definition, graph, laws, change of base, solving with logs, extraneous solutions, inequalities, pH, decibels, Richter |
-| 27.9 | Trigonometric functions | /learn/en/precalculus/trigonometric-functions/ | T1–T12 | Radians, arc and sector, a draggable unit circle, reference angles, ASTC, special angles, sinusoids, tangent graph, inverse trig |
-| 27.10 | Applications of trigonometry | /learn/en/precalculus/applications-of-trigonometry/ | K1–K9 | Elevation and depression, law of sines, ambiguous case, law of cosines, Heron, bearings, trig equations, a sin x + b cos x |
-| 27.11 | Trig table 0°–360° | /learn/en/precalculus/trig-table/ | V1–V5 | Six functions at every degree, exact values of 16 angles, angle ↔ value lookup, quadrant filters, interpolation |
-| 27.12 | Sequences | /learn/en/precalculus/sequences/ | Q1–Q8 | Arithmetic, geometric, means, linear recurrences and fixed points, Fibonacci, first limits |
-| 27.13 | Series | /learn/en/precalculus/series/ | S1–S8 | Sigma, Σk Σk² Σk³, arithmetic, geometric and infinite series, repeating decimals, telescoping, savings and loans |
-| 27.14 | Counting & probability | /learn/en/precalculus/probability/ | C1–C11 | Multiplication principle, permutations, circular, repeated, combinations, binomial theorem, Pascal, conditional, independence, Bayes, expected value, binomial distribution |
-| 27.15 | Statistics | /learn/en/precalculus/statistics/ | D1–D9 | Center, grouped data, σ and s, quartiles, box plots, outliers, z-scores, normal distribution, correlation, regression |
-| 27.16 | Statistical tables | /learn/en/precalculus/statistical-tables/ | Z1–Z5 | Φ(z) negative and positive, 0-to-z table, z critical values, t, χ², F (0.05 and 0.01) tables and a p-value calculator |
+| 1 | Algebra review | /learn/en/precalculus/algebra/ | A1–A14 | Exponents, radicals, rationalizing, factoring, quadratic formula, discriminant, sum and product of roots, quadratic inequalities, absolute value |
+| 2 | Functions | /learn/en/precalculus/functions/ | F1–F9 | Relations vs functions, vertical line test, domain, range, piecewise functions, operations, f∘g, average rate of change |
+| 3 | Graphs & transformations | /learn/en/precalculus/graphs/ | G1–G11 | Slope, forms of a line, parallel and perpendicular, ten parent functions, shifts, stretches, reflections, order of transformations, even and odd |
+| 4 | Polynomial functions | /learn/en/precalculus/polynomial-functions/ | P1–P11 | End behavior, multiplicity, turning points, long and synthetic division, remainder, factor and rational root theorems, polynomial inequalities |
+| 5 | Rational functions | /learn/en/precalculus/rational-functions/ | R1–R7 | 1/x and 1/x², holes vs vertical asymptotes, horizontal and slant asymptotes, graphing steps, rational inequalities |
+| 6 | Inverse functions | /learn/en/precalculus/inverse-functions/ | I1–I7 | One-to-one, horizontal line test, finding f⁻¹, checking by composition, restricting x² and sin x, inverse of a composition |
+| 7 | Exponential functions | /learn/en/precalculus/exponential-functions/ | E1–E10 | Graphs of bˣ, growth, decay, compound interest, the number e, half-life, RC discharge, exponential equations and inequalities |
+| 8 | Logarithmic functions | /learn/en/precalculus/logarithmic-functions/ | L1–L10 | Definition, graph, laws, change of base, solving with logs, extraneous solutions, inequalities, pH, decibels, Richter |
+| 9 | Trigonometric functions | /learn/en/precalculus/trigonometric-functions/ | T1–T12 | Radians, arc and sector, a draggable unit circle, reference angles, ASTC, special angles, sinusoids, tangent graph, inverse trig |
+| 10 | Applications of trigonometry | /learn/en/precalculus/applications-of-trigonometry/ | K1–K9 | Elevation and depression, law of sines, ambiguous case, law of cosines, Heron, bearings, trig equations, a sin x + b cos x |
+| 11 | Trig table 0°–360° | /learn/en/precalculus/trig-table/ | V1–V5 | Six functions at every degree, exact values of 16 angles, angle ↔ value lookup, quadrant filters, interpolation |
+| 12 | Sequences | /learn/en/precalculus/sequences/ | Q1–Q8 | Arithmetic, geometric, means, linear recurrences and fixed points, Fibonacci, first limits |
+| 13 | Series | /learn/en/precalculus/series/ | S1–S8 | Sigma, Σk Σk² Σk³, arithmetic, geometric and infinite series, repeating decimals, telescoping, savings and loans |
+| 14 | Counting & probability | /learn/en/precalculus/probability/ | C1–C11 | Multiplication principle, permutations, circular, repeated, combinations, binomial theorem, Pascal, conditional, independence, Bayes, expected value, binomial distribution |
+| 15 | Statistics | /learn/en/precalculus/statistics/ | D1–D9 | Center, grouped data, σ and s, quartiles, box plots, outliers, z-scores, normal distribution, correlation, regression |
+| 16 | Statistical tables | /learn/en/precalculus/statistical-tables/ | Z1–Z5 | Φ(z) negative and positive, 0-to-z table, z critical values, t, χ², F (0.05 and 0.01) tables and a p-value calculator |
 
-Every page has a 30-second summary, a formula search box, worked examples with buttons that load the numbers into the lab, common traps, practice problems with hidden answers (practice mode), an FAQ, and a Thai ⇄ English switch to the same page.
+Every page has a 30-second summary, a formula search box, worked examples with buttons that load the numbers into the lab, common traps, practice problems with hidden answers (practice mode), and an FAQ.
 
 ## 3. Verified example numbers
 
@@ -79,40 +78,38 @@ Every page has a 30-second summary, a formula search box, worked examples with b
 
 | Lab | Page | What it does |
 |---|---|---|
-| Graph transformations (2 places) | overview, 27.3 | Ten parent functions, drag a b h k, compare with the parent graph |
-| Parabola | 27.1 | a b c → vertex, roots, discriminant and quadratic inequalities |
-| Functions | 27.2 | Type any f and g; see f+g, f·g, f/g, f∘g, g∘f and the secant line of the average rate |
-| Polynomials | 27.4 | Build from zeros with multiplicity, or step through synthetic division |
-| Rational functions | 27.5 | Holes, every kind of asymptote, intercepts and a sign chart |
-| Inverses | 27.6 | f and f⁻¹ reflected in y = x, drag a horizontal line and count intersections |
-| Exponentials | 27.7 | Graph mode, interest mode (EAR, doubling time), half-life mode |
-| Logarithms | 27.8 | bˣ/log pair, an exact log calculator, solving \(A b^{kx} = C\) |
-| Unit circle | 27.9 | Drag the angle; sin, cos, tan, reference angle and the traced waves |
-| Sinusoids | 27.9 | A B C D for sin, cos and tan with amplitude, period and phase |
-| Triangle solver | 27.10 | SSS SAS ASA AAS SSA drawn to scale, including two-solution cases |
-| Trig lookup | 27.11 | Angle (degrees, DMS, radians) → six values, or value → every angle, with a link to the table row |
-| Sequences | 27.12 | Points (n, aₙ) for arithmetic, geometric and recursive sequences with the fixed-point line |
-| Series | 27.13 | Terms and partial sums, an exact sigma calculator, savings and loan balance graphs |
-| Counting | 27.14 | nPr, nCr, big factorials (BigInt), Pascal rows, arrangements of repeated letters |
-| Probability simulator | 27.14 | Coins, dice and sums of 7, with relative frequencies converging |
-| Binomial | 27.14 | B(n, p) for =, ≤, ≥ and between, with an overlaid normal curve |
-| Statistics | 27.15 | Paste data from a spreadsheet → center, σ, s, quartiles, histogram, box plot, frequency table |
-| Normal distribution | 27.15 | Left, right, between and outside areas, and values from percentiles |
-| Regression | 27.15 | Paste pairs → regression line, r, r² and predictions |
-| p-values and critical values | 27.16 | z, t, χ², F at any degrees of freedom, one or two tails, with a shaded graph |
+| Graph transformations (2 places) | overview, 3 | Ten parent functions, drag a b h k, compare with the parent graph |
+| Parabola | 1 | a b c → vertex, roots, discriminant and quadratic inequalities |
+| Functions | 2 | Type any f and g; see f+g, f·g, f/g, f∘g, g∘f and the secant line of the average rate |
+| Polynomials | 4 | Build from zeros with multiplicity, or step through synthetic division |
+| Rational functions | 5 | Holes, every kind of asymptote, intercepts and a sign chart |
+| Inverses | 6 | f and f⁻¹ reflected in y = x, drag a horizontal line and count intersections |
+| Exponentials | 7 | Graph mode, interest mode (EAR, doubling time), half-life mode |
+| Logarithms | 8 | bˣ/log pair, an exact log calculator, solving \(A b^{kx} = C\) |
+| Unit circle | 9 | Drag the angle; sin, cos, tan, reference angle and the traced waves |
+| Sinusoids | 9 | A B C D for sin, cos and tan with amplitude, period and phase |
+| Triangle solver | 10 | SSS SAS ASA AAS SSA drawn to scale, including two-solution cases |
+| Trig lookup | 11 | Angle (degrees, DMS, radians) → six values, or value → every angle, with a link to the table row |
+| Sequences | 12 | Points (n, aₙ) for arithmetic, geometric and recursive sequences with the fixed-point line |
+| Series | 13 | Terms and partial sums, an exact sigma calculator, savings and loan balance graphs |
+| Counting | 14 | nPr, nCr, big factorials (BigInt), Pascal rows, arrangements of repeated letters |
+| Probability simulator | 14 | Coins, dice and sums of 7, with relative frequencies converging |
+| Binomial | 14 | B(n, p) for =, ≤, ≥ and between, with an overlaid normal curve |
+| Statistics | 15 | Paste data from a spreadsheet → center, σ, s, quartiles, histogram, box plot, frequency table |
+| Normal distribution | 15 | Left, right, between and outside areas, and values from percentiles |
+| Regression | 15 | Paste pairs → regression line, r, r² and predictions |
+| p-values and critical values | 16 | z, t, χ², F at any degrees of freedom, one or two tails, with a shaded graph |
 
 All tables were recomputed with NumPy/SciPy: trig to 6 places · z to 4 · t and χ² to 3 · F to 2. Headers stay in place while scrolling, and each table has a search box that highlights the cell.
 
 ## 5. Short links
 
-/en/precalculus · /en/trig-table · /en/unit-circle · /en/triangle-solver · /en/statistical-tables · /en/z-table · /en/t-table · /en/chi-square-table · /en/f-table · Thai edition /precalculus
+/en/precalculus · /en/trig-table · /en/unit-circle · /en/triangle-solver · /en/statistical-tables · /en/z-table · /en/t-table · /en/chi-square-table · /en/f-table
 
 ## 6. FAQ
 
 **What is precalculus?** The mathematics you need to be fluent in before calculus: algebra, functions and graphs, exponentials, logarithms, trigonometry, sequences, series and the basics of probability and statistics.
 
-**In what order should I study?** 27.1 → 27.16 in order. To prepare for calculus, focus on 27.2–27.9 and 27.12; to prepare for statistics, continue from 27.7 to 27.14–27.16.
+**In what order should I study?** 1 → 16 in order. To prepare for calculus, focus on 2–9 and 12; to prepare for statistics, continue from 7 to 14–16.
 
 **How detailed are the trig and z tables?** The trig table covers every degree from 0° to 360° for all six functions to six decimal places; the z tables include Φ(z) from −3.49 to 3.49 and the area from 0 to z.
-
-**Is there a Thai edition?** Yes. Every page has a Thai twin at /learn/precalculus/… with the same formula IDs, examples and labs; switch with the ไทย / EN button.

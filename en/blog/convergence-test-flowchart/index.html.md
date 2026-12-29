@@ -1,9 +1,9 @@
 ---
 title: "How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step"
 url: https://modsengineeringmath.com/en/blog/convergence-test-flowchart/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-24
+updated: 2026-12-29
 ---
 
 > Pick the right convergence test the first time: an 8-step flowchart (n-th term, geometric, p-series, telescoping, limit comparison, ratio, root, integral, alternating) with examples and traps.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/convergence-test-flowch
 
 # How to Choose a Convergence Test: an 8-Step Flowchart with an Example at Every Step
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -88,17 +87,15 @@ $\sum\dfrac{(-1)^n}{\sqrt n}$: the absolute values $\sum\tfrac{1}{\sqrt n}$ dive
 
 - $\sum\dfrac{1}{3^n - n}$: direct comparison with $\tfrac{1}{3^n}$ fails because the terms are larger; use the limit comparison test instead.
 
-Build the reflex with the 40-question test-choice game (in Thai), which checks both the test you choose and your verdict.
+## Keep learning
 
-## Continue in the library (in Thai)
+- Article: the geometric series, the yardstick behind the ratio and root tests
 
-- Convergence tests in full: theorems, examples, Raabe and Stirling
+- Article: how to find the radius of convergence of a power series
 
-- Alternating series: Leibniz, error bound, rearrangement
+- Article: the whole sequences and series chapter on one page
 
-- Interactive series tester
-
-- Calculus 2 practice set B
+- Lesson: sigma notation, partial sums and infinite geometric series, with a lab
 
 ## Frequently asked questions
 

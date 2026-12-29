@@ -1,9 +1,9 @@
 ---
 title: "AC Motor Control with Magnetic Contactors and VFDs"
 url: https://modsengineeringmath.com/learn/en/motor-control/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > A complete course on industrial three-phase motor control for 230/400 V 50 Hz systems in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore: induction motor principles, nameplates, star and delta connections, magnetic contactors and overload relays, IEC symbols and drawings, DOL, reversing, a detailed star–delta starter, soft starters, VFDs, design, installation and troubleshooting, with diagrams, calculators and a simulator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/ for AI 
 
 # AC Motor Control with Magnetic Contactors and VFDs
 
-THThaiENEnglish
-
-// Chapter 21 · AC Motor Control · electrician → student → engineer
+// Course · AC Motor Control · electrician → student → engineer
 
 
 Three-phase induction motors use more than half of industrial electricity. This course goes from how the motor turns, through reading the nameplate, connecting star or delta, choosing contactors and overloads and reading drawings, to designing a star–delta starter and setting up a VFD. Every example uses the real 230/400 V 50 Hz supply of Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore. There are formulas with citable IDs and worked examples.
@@ -116,19 +114,19 @@ Part 1
 ### Motors & Low-Voltage Supply
 Three-phase induction motor principles, nameplates, the 230/400 V 50 Hz systems of the region, and star/delta terminal connections
 
-n_s21.1
+n_s1
 Three-phase induction motors for industry: rotating field, slip, torque–speed curve, starting current and the nameplate
 Three-phase induction motors for industry
 Rotating field n_s = 120f/p, slip, equivalent circuit, torque–speed curve, 6–8× starting current, IE2–IE4 efficiency (IEC 60034-30-1), reading the nameplate and rated current from kW
 Open →Formulas M1, M2, …
 
-400 V21.2
+400 V2
 Low-voltage 230/400 V 50 Hz supply in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore: line and phase voltage, earthing systems and their effect on motors
 Low-voltage 230/400 V 50 Hz supply in Thailand, Laos, Cambodia, Vietnam, Myanmar, Malaysia and Singapore
 IEC 60038, declared voltages per country from 220/380 to 230/400 V, ±10 % tolerance, TN-C-S and TT earthing, phase sequence, voltage unbalance and 60 Hz motors on 50 Hz
 Open →Formulas S1, S2, …
 
-Y/Δ21.3
+Y/Δ3
 Star and delta motor connections: the U1 V1 W1 / W2 U2 V2 terminal box, 230/400 V vs 400/690 V motors, and reversing
 Star and delta motor connections
 Voltage per winding, line vs phase current, terminal-box links, choosing the connection from the nameplate, which motors can be star-delta started, checking rotation and the mistakes that burn motors
@@ -139,13 +137,13 @@ Part 2
 ### Control Devices & Diagrams
 AC-3 contactors, overload relays, MPCBs, breakers, timers, push-buttons, IEC 60617 symbols and IEC 81346 device codes
 
-K21.4
+K4
 Magnetic contactors, overload relays, motor-protection breakers and control devices: AC-3, trip class, timers, push-buttons and pilot lights
 Magnetic contactors, overload relays, motor-protection breakers and control devices
 Contactor construction, coil, main and auxiliary contacts, utilization categories AC-1 AC-3 AC-4 (IEC 60947-4-1), class 10/20 overloads, MPCBs, aM fuses, Type 1/2 coordination, timers and IEC 60204-1 colours
 Open →Formulas D1, D2, …
 
-⊣⊢21.5
+⊣⊢5
 Reading motor-control drawings: IEC 60617 vs NEMA symbols, IEC 81346 device codes, terminal markings, wire numbers and cross-references
 Reading motor-control drawings
 Power vs control circuits, contact, coil and timer symbols, terminal markings 1/L1–2/T1, A1–A2, 13–14, 21–22, device letters -Q -K -F -S -H -M, cross-referencing and European, American and Japanese drawing styles
@@ -156,37 +154,37 @@ Part 3
 ### Starter & Control Circuits
 DOL, reversing, a detailed star-delta starter, soft starters and field-proven applied circuits
 
-DOL21.6
+DOL6
 Direct-on-line starter: power circuit, self-holding control circuit, two-location control, jogging and step-by-step device selection
 Direct-on-line starter
 Self-holding (latching) contact, why STOP is a normally-closed button in series, multi-location control, jog, pilot lights, and selecting the MPCB, contactor and cable for a 7.5 kW 400 V motor
 Open →Formulas L1, L2, …
 
-⇄21.7
+⇄7
 Three-phase motor reversing circuits: swapping two phases, electrical, mechanical and push-button interlocks, and automatic reversing with limit switches
 Three-phase motor reversing circuits
 Why swapping L1 and L3 reverses rotation, three layers of interlock against a phase-to-phase short, reversing via STOP vs direct, roller doors, hoists, conveyors and limit switches
 Open →Formulas R1, R2, …
 
-Y→Δ21.8
+Y→Δ8
 The star–delta starter in detail: power and control circuits, 0.58·In contactor sizing, overload setting, timer and changeover time
 The star–delta starter in detail
 Current and torque reduced to 1/3, contactors KM1 KM2 KM3, overload at 0.58·In, timer setting, Y–Δ dead time, transition current peaks, phase order on the delta side, closed-transition starters and six-wire cabling
 Open →Formulas Y1, Y2, …
 
-τm21.9
+τm9
 Star–Delta Analysis: Timer Setting, Star or Delta Operation, Currents, Energy and Numerical Research
 Star–Delta Analysis
 Timer from the mechanical time constant τm = J·ωs/Tn, dead time and residual voltage, the lagging KM3 order, closed transition, I²t, rotor heat, voltage dip, running in star at light load, case studies, past, present and future, and a dynamic simulation lab
 Open →Formulas E1, E2, …
 
-∠α21.10
+∠α10
 Soft starters, autotransformer starters and a comparison of motor starting methods: current, torque, voltage dip and cost
 Soft starters, autotransformer starters and a comparison of motor starting methods
 Thyristor phase-angle control, voltage ramp, current limit, torque control, bypass contactor, soft stop against water hammer, autotransformer starting and a starting-method selection table
 Open →Formulas T1, T2, …
 
-⚙21.11
+⚙11
 Applied motor-control circuits from real plants: sequence starting, float-switch pumps, duty/standby alternation, pressure-switch compressors, two-speed motors and phase-failure relays
 Applied motor-control circuits from real plants
 Timed sequence starting, conveyor chains, float or electrode pump control, duty/standby alternation, Hand-Off-Auto, compressors, Dahlander two-speed motors and phase-loss/phase-reversal relays
@@ -197,13 +195,13 @@ Part 4
 ### Variable Frequency Drives
 V/f and PWM principles, wiring, parameters, pump and fan energy savings, and applications
 
-V/f21.12
+V/f12
 Variable frequency drives for motors: rectifier, DC bus, IGBT PWM, V/f and vector control, and correct wiring
 Variable frequency drives for motors
 540–565 V DC bus from 400 V, PWM, constant V/f and field weakening, sensorless vector, no contactor or capacitor on the output, shielded cable and EMC, cable length and dv/dt, RCD Type B, braking resistor, and single-phase-in three-phase-out drives
 Open →Formulas V1, V2, …
 
-n³21.13
+n³13
 Setting up and applying VFDs: basic parameters, multi-speed, 0–10 V / 4–20 mA, constant-pressure PID pumping and energy savings from the affinity laws
 Setting up and applying VFDs
 A 12-step commissioning procedure, accel/decel times, command source, preset speeds, analog inputs, constant-pressure pumps, conveyors, fans, P ∝ n³, energy-saving and payback calculation, temperature derating and bypass
@@ -214,13 +212,13 @@ Part 5
 ### Design, Installation & Lab
 Device selection, cable sizing, protection coordination, panels, testing, troubleshooting and the starter simulator
 
-✓21.14
+✓14
 Designing and installing motor circuits: breaker selection, cable size, starting voltage dip, control panels, megger testing and a troubleshooting table
 Designing and installing motor circuits
 A 10-step design procedure, cable sizing for current and voltage drop, Thai EIT wiring code and IEC 60364, IEC 61439 panels, IP rating, panel heat, insulation-resistance testing, loop checks and common faults with causes
 Open →Formulas K1, K2, …
 
-▶21.15
+▶15
 Motor starter simulator: DOL, reversing, star–delta, soft starter and VFD with live current, torque, speed and contacts
 Motor starter simulator
 Press START and STOP and watch power flow through the control circuit, contactors pull in, the timer run and current, torque and speed plotted in real time; inject faults such as overload and phase loss and compare starting methods
@@ -234,7 +232,11 @@ Prefixes: H overview · M motor · S supply · C connections · D devices · G d
 
 - PLC Automation — every contactor circuit in this course rewritten as ladder logic
 
-- Power factor (Thai) · Power systems & protection (Thai) · VFD harmonics (Thai)
+- Transformers through integrals — flux, inrush current and core loss of the machine that feeds the motor
+
+- What is power factor? and the power factor calculator — why motors need capacitors and how to size them
+
+- Motor terminal markings U1 V1 W1 and setting the star–delta timer — short answers to two everyday questions
 
 ## Standards and references
 

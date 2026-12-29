@@ -1,9 +1,9 @@
 ---
 title: "Cramer's Rule: How to Use It, Why It Works, and When Not to Use It"
 url: https://modsengineeringmath.com/en/blog/cramers-rule/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > Cramer's rule explained: replace a column by the constants and divide determinants, 2×2 and 3×3 examples, one unknown, a two-line proof, the Δ = 0 case and why computers avoid it.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/cramers-rule/ for AI as
 
 # Cramer's Rule: How to Use It, Why It Works, and When Not to Use It
 
-THThaiENEnglish
 // Article · Linear algebra
 
 
@@ -48,7 +47,7 @@ $$\Delta_y = \begin{vmatrix} 2 & 3 & -1 \\ 1 & 14 & 2 \\ 3 & 2 & 1 \end{vmatrix}
 
 $y = 75/25 = 3$ — no need to find $x$ and $z$ at all
 
-All three unknowns of a 3×3 system need four determinants. Always check by substituting back, or use the step-by-step Cramer calculator (in Thai).
+All three unknowns of a 3×3 system need four determinants. Always check by substituting back, or type the system into the matrix calculator, which shows Cramer's rule next to row reduction.
 
 ## Why the rule works (a two-line proof)
 
@@ -70,7 +69,7 @@ $$\begin{aligned} kx + y &= 1 \\ x + ky &= 1 \end{aligned}\qquad \Delta = k^2 - 
 
 - $k = -1$: $\Delta = 0$ but $\Delta_x = -2 \ne 0$ → parallel lines → no solution
 
-Trap Never cancel the factor $(k - 1)$ before checking $k = 1$. And for 3×3 systems, even if $\Delta$ and every $\Delta_i$ are zero the system can still have no solution — use rank to decide (in Thai).
+Trap Never cancel the factor $(k - 1)$ before checking $k = 1$. And for 3×3 systems, even if $\Delta$ and every $\Delta_i$ are zero the system can still have no solution — use rank to decide.
 
 ## When to use it, and when not to
 
@@ -84,19 +83,17 @@ Trap Never cancel the factor $(k - 1)$ before checking $k = 1$. And for 3×3 sys
 
 | 2×2 AC circuits with complex impedances | Software that needs speed and numerical accuracy |
 
-Cost is the main reason. With determinants by cofactor expansion, Cramer's rule needs about $(n + 1)!$ multiplications, so a 20-unknown system needs about $5\times10^{19}$ of them (roughly 1,600 years at a billion per second), while Gaussian elimination needs about $n^3/3 \approx 2{,}700$. Details are in numerical solution of linear systems (in Thai).
+Cost is the main reason. With determinants by cofactor expansion, Cramer's rule needs about $(n + 1)!$ multiplications, so a 20-unknown system needs about $5\times10^{19}$ of them (roughly 1,600 years at a billion per second), while Gaussian elimination needs about $n^3/3 \approx 2{,}700$. What to use for large systems is compared in solving linear systems numerically.
 
-## Continue in the library (in Thai)
+## Keep learning
 
-- Cramer's rule in full: three-mesh circuits, AC circuits and transfer functions
-
-- Determinants: Sarrus, cofactors and properties
-
-- The numerical methods used instead of Cramer for large systems
-
-- Cramer's rule and linear-system exam problems with solutions
+- Matrix calculator: solve Ax = b step by step in exact fractions
 
 - Article: 12 determinant properties for exams
+
+- Article: the rank of a matrix, and what it says when Δ = 0
+
+- Article: Gauss, LU, Jacobi or Gauss–Seidel for large systems
 
 ## Frequently asked questions
 

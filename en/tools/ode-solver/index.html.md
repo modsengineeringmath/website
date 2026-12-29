@@ -1,7 +1,7 @@
 ---
 title: "Differential Equation Solver (ODE Solver): First and Second Order, With Every Step"
 url: https://modsengineeringmath.com/en/tools/ode-solver/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-14
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/ode-solver/ for AI ass
 
 # Differential Equation Solver (ODE Solver): First and Second Order, With Every Step
 
-THThaiENEnglish
 // Tools · Differential Equation Solver
 
 

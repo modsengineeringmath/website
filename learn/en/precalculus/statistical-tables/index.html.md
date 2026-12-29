@@ -1,9 +1,9 @@
 ---
 title: "Statistical Tables: the z Table for the Standard Normal Distribution, the t Table, the Chi-Square Table, the F Table and a p-Value Calculator"
 url: https://modsengineeringmath.com/learn/en/precalculus/statistical-tables/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Statistical tables on one page: the cumulative z table Φ(z) for negative and positive z, the table of areas from 0 to z, critical values of z, Student's t table, the chi-square table, and F tables at α = 0.05 and 0.01, with how to read every table, worked examples, a search box that highlights the value in the table, and a p-value and critical-value calculator for any degrees of freedom.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/statistica
 
 # Statistical Tables: the z Table for the Standard Normal Distribution, the t Table, the Chi-Square Table, the F Table and a p-Value Calculator
 
-THThaiENEnglish
-
-// Chapter 27.16 · Precalculus · Statistical Tables
+// Precalculus · Chapter 16 · Statistical Tables
 
 
 Statistical tables let you answer the question “how unusual is this value?” without integrating a density function yourself. This page collects the tables used most often, from high-school statistics to engineering statistics at university: two kinds of z table, the t table, the chi-square table, and F tables at two significance levels. Each table comes with instructions for reading it, a worked example and a search box that highlights the value you want. The headers stay in place when you scroll on a phone, and at the top there is a p-value and critical-value calculator for values the tables do not list.

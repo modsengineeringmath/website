@@ -20,7 +20,7 @@
     this.opt = { dist: d.dist !== "false", sat: false, umax: +(d.umax || 3), aw: true, dom: true };
     this.ghost = null;
     var sl = function (k, lab, max) {
-      return '<label class="sl"><span class="mono">' + lab + '</span><input type="range" data-g="' + k + '" min="0" max="1000" step="1" aria-label="' + lab + '"><output data-o="' + k + '"></output></label>';
+      return '<label class="sl"><span class="mono">' + lab + '</span><input type="range" data-g="' + k + '" min="0" max="1000" step="1" aria-label="' + lab.replace(/<[^>]*>/g, "") + '"><output data-o="' + k + '"></output></label>';
     };
     var h = '<div class="cs-bar"><label class="cs-f cs-f-tf"><span class="mono">G(s) =</span><input class="cs-tf pid-plant" type="text" spellcheck="false" autocomplete="off" aria-label="ฟังก์ชันถ่ายโอนของพลานต์"></label>';
     if (this.presets.length) h += '<label class="cs-f"><span class="mono">พลานต์</span><select class="cs-pre pid-pre">' + this.presets.map(function (p, i) { return '<option value="' + i + '">' + U.esc(p.n) + "</option>"; }).join("") + "</select></label>";

@@ -1,9 +1,9 @@
 ---
 title: "Laplace Transform Calculator with Step-by-Step Working and a Built-in Check"
 url: https://modsengineeringmath.com/en/tools/laplace-transform-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Find the Laplace transform F(s) of f(t) online, free. Handles tⁿ, e^{at}, sin, cos, sinh, cosh, the unit step u(t−a), the impulse δ(t−a) and their products. Shows the table working, poles and region of convergence, and checks every answer by numerical integration.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/laplace-transform-calc
 
 # Laplace Transform Calculator with Step-by-Step Working and a Built-in Check
 
-THThaiENEnglish
 // Tool · Laplace Transform Calculator
 
 
@@ -74,15 +73,15 @@ The poles are at $s = -2 \pm 3j$. Their real part is negative, so the response o
 
 Once $F(s)$ is found, the calculator picks a real $s$ to the right of every pole, evaluates $\int_0^\infty f(t)e^{-st}\,dt$ with adaptive Gauss–Kronrod quadrature, and compares it with the displayed $F(s)$. They must agree to at least six digits or no answer is shown. Functions outside the table, such as $e^{t^{2}}$ or $\ln t$, are reported as unsupported.
 
-## Learn the theory
+## Read more
 
 - What is the Laplace transform?
 
-- Full Laplace transform table
+- Laplace transform table
 
-- Inverse Laplace by partial fractions
+- The inverse Laplace transform by partial fractions
 
-- Laplace transform lessons (in Thai)
+- Lesson: where the condition Re{s} > 0 comes from
 
 ## Frequently asked questions
 

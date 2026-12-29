@@ -1,9 +1,9 @@
 ---
 title: "How Many Seconds Should a Star–Delta Timer Be Set To? Numerical Experiments on a Squirrel-Cage Induction Motor: Changeover Time, Dead Time, Current and Energy"
 url: https://modsengineeringmath.com/en/blog/star-delta-timer-setting/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > How many seconds for a star–delta timer? Research simulating a 7.5 kW squirrel-cage motor: t = c·τm, a c table by load, dead time, KM3 phase order, surge current, I²t, energy and case studies.
@@ -168,7 +168,7 @@ Change the timer, the dead time and the phase order yourself in the dynamic simu
 
 - I. Boldea, S. A. Nasar, The Induction Machine Handbook, CRC Press, 2002
 
-## Continue in the library
+## Keep learning
 
 - Star–delta analysis: timer, star or delta operation, currents, energy and a dynamic simulation lab
 

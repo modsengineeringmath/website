@@ -1,9 +1,9 @@
 ---
 title: "Statistics: Measures of Center and Spread, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression"
 url: https://modsengineeringmath.com/learn/en/precalculus/statistics/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Statistics for high school and first-year university: frequency tables and histograms, mean, median and mode for raw and grouped data, range, population and sample variance and standard deviation, quartiles, percentiles, box plots and outliers, z-scores, the normal distribution and the 68–95–99.7 rule, correlation and the least-squares regression line, with a statistics calculator that draws the graphs.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/statistics
 
 # Statistics: Measures of Center and Spread, Quartiles, Box Plots, z-Scores, the Normal Distribution, Correlation and Linear Regression
 
-THThaiENEnglish
-
-// Chapter 27.15 · Precalculus · Statistics
+// Precalculus · Chapter 15 · Statistics
 
 
 Descriptive statistics answers three questions about a data set: where most of the values lie (center), how widely they are spread (spread), and what shape they have (histogram, box plot). After that, the normal distribution tells you how unusual a value is, and linear regression lets you predict one variable from another. This page explains what each measure measures, how to compute it for raw and grouped data, and when to choose which. The statistics calculator below accepts data pasted straight from a spreadsheet.
@@ -198,7 +196,7 @@ $z = -2$ · $\Phi(-2)$
 
 ## Read next
 
-- 27.16 Statistical tables: z, t, χ² and F — full tables with a p-value calculator
+- Chapter 16: Statistical tables: z, t, χ² and F — full tables with a p-value calculator
 
 - The binomial distribution — the basis of the normal approximation
 

@@ -1,9 +1,9 @@
 ---
 title: "Laplace Transform Articles: Meaning, Table and Inverse Laplace"
 url: https://modsengineeringmath.com/en/blog/category/laplace-transform/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on the Laplace transform: what it is and why circuits and control use it, a table of the most used pairs, and the inverse Laplace transform by partial fractions, step by step.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/laplace-transf
 
 # Laplace Transform Articles: Meaning, Table and Inverse Laplace
 
-THThaiENEnglish
 // Article category · 4 articles
 
 
@@ -44,9 +43,10 @@ The Laplace transform turns differential equations into algebraic equations. See
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Laplace transform (Thai) →
+Lesson: why Re{s} > 0 →
+Laplace transform calculator
 Inverse Laplace calculator
-Solving ODEs with Laplace (Thai)
+Differential equation solver
 All articles

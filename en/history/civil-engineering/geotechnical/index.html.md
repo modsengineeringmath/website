@@ -1,9 +1,9 @@
 ---
 title: "History of soil mechanics and foundations: making soil calculable"
 url: https://modsengineeringmath.com/en/history/civil-engineering/geotechnical/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of soil mechanics from the Leaning Tower of Pisa, Coulomb's earth pressure, Darcy's law, Rankine, Mohr–Coulomb and Atterberg to Terzaghi's effective stress, Casagrande, Peck, the stabilisation of Pisa and Bangkok's soft clay.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/ge
 
 # History of soil mechanics and foundations: making soil calculable
 
-THThaiENEnglish
 // History · History of Civil Engineering · 2/4
 
 
@@ -92,13 +91,13 @@ Co-author with Terzaghi of a textbook used worldwide and consultant on many majo
 
 ## Where this continues on the site
 
-- Differential equations, the language of consolidation theory (in Thai)
+- What is a Fourier series? Terzaghi used one to solve the consolidation equation
 
-- Fourier series, which Terzaghi used to solve the consolidation equation (in Thai)
+- Logarithms and logarithmic scales, the axis of every grain-size curve
 
-- Pressure sensors, used as piezometers for pore pressure (in Thai)
+- Statistics: spread, correlation and regression for test data
 
-- Level measurement (in Thai)
+- Solving large linear systems numerically, as finite element programs do
 
 ## Frequently asked questions
 

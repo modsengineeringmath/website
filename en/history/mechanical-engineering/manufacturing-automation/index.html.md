@@ -1,9 +1,9 @@
 ---
 title: "History of manufacturing and automation: from the lathe to Industry 4.0"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/manufacturing-automation/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of machine tools and automation: Wilkinson's boring mill, Maudslay's lathe, Jacquard's punched cards, Whitworth threads, Ford's assembly line, MIT's NC machine, the Unimate robot, the Modicon 084 PLC, CAD and 3D printing.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of manufacturing and automation: from the lathe to Industry 4.0
 
-THThaiENEnglish
 // History · History of Mechanical Engineering · 4/4
 
 
@@ -96,11 +95,9 @@ Set a challenge by GM in 1968: replace relay panels that had to be rewired for e
 
 - Ladder logic simulator
 
+- Sequential control: conveyors, sorting and batch mixing
+
 - Motor control in the factory
-
-- Robotics and control (in Thai)
-
-- Smart sensors and IIoT in Industry 4.0 (in Thai)
 
 ## Frequently asked questions
 

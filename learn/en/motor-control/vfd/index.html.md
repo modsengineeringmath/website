@@ -1,9 +1,9 @@
 ---
 title: "Variable-Frequency Drives (VFDs) for Motors: Rectifier, DC Bus, IGBT PWM, V/f and Vector Control, and Correct Wiring"
 url: https://modsengineeringmath.com/learn/en/motor-control/vfd/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > How a variable-frequency drive works for 400 V 50 Hz motors: six-diode rectifier, 540–565 V DC bus, IGBT PWM inverter, constant V/f control, voltage boost, field weakening, sensorless vector control, input and output wiring, shielded cable and EMC, cable length and dv/dt, Type B RCDs, braking resistors, single-phase-in three-phase-out drives, and what must never be connected on the output.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd/ for
 
 # Variable-Frequency Drives (VFDs) for Motors: Rectifier, DC Bus, IGBT PWM, V/f and Vector Control, and Correct Wiring
 
-THThaiENEnglish
-
-// Chapter 21.12 · AC Motor Control · VFD Principles
+// AC Motor Control · Chapter 12 · VFD Principles
 
 
 A contactor can only switch a motor on or off. A VFD creates a new three-phase supply whose frequency and voltage are both adjustable, so the motor can run at any speed with controlled current. This page explains what is inside the box, why V/f must be held constant, and the wiring rules that let a drive run for years without disturbing other systems.

@@ -1,7 +1,7 @@
 ---
 title: "History of mathematics: the mathematicians behind the theories engineers use every day"
 url: https://modsengineeringmath.com/en/history/mathematics/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/ for AI 
 
 # History of mathematics: the mathematicians behind the theories engineers use every day
 
-THThaiENEnglish
 // History · History of Mathematics
 
 

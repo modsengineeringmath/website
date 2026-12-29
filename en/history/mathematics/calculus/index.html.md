@@ -1,9 +1,9 @@
 ---
 title: "History of calculus: Newton, Leibniz and the two centuries it took to define a limit"
 url: https://modsengineeringmath.com/en/history/mathematics/calculus/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > Who invented calculus, the Newton–Leibniz dispute, where dy/dx and ∫ come from, l'Hôpital's first textbook, Euler, and the rigorous foundations of Cauchy, Riemann and Weierstrass, with a timeline.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/calculus
 
 # History of calculus: Newton, Leibniz and the two centuries it took to define a limit
 
-THThaiENEnglish
 // History · History of Mathematics · 3/6
 
 
@@ -98,17 +97,17 @@ Wrote the Instituzioni Analitiche of 1748, a clear textbook covering both differ
 
 ## Where this continues on the site
 
-- Limits and continuity (in Thai)
-
-- Differential calculus and engineering applications (in Thai)
-
-- Integral calculus (in Thai)
-
 - Derivative calculator with working
 
-- Sequences and series, Taylor series (in Thai)
+- Integral calculator, checked by differentiation
 
-- Multivariable calculus (in Thai)
+- What is a Taylor series?
+
+- Sequences and series: the whole chapter on one page
+
+- Differential equation solver with every step
+
+- Precalculus, the groundwork for calculus
 
 ## Frequently asked questions
 

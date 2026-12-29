@@ -1,9 +1,9 @@
 ---
 title: "Star–Delta Starter in Detail: Power Circuit, Control Circuit, 0.58 In Contactor Sizing, Overload Setting, Timer and Changeover Timing"
 url: https://modsengineeringmath.com/learn/en/motor-control/star-delta/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > Design and wire a star–delta (Y-Δ) starter for 400/690 V motors on a 400 V 50 Hz supply, step by step: why current and torque fall to 1/3, the KM1 KM2 KM3 power circuit, overload position and the 0.58 In setting, contactor sizing, the control circuit with interlocks, timer and dead time, the current surge at changeover, the delta-side phase sequence, six-lead cabling, closed-transition star–delta and a troubleshooting table.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/star-del
 
 # Star–Delta Starter in Detail: Power Circuit, Control Circuit, 0.58 In Contactor Sizing, Overload Setting, Timer and Changeover Timing
 
-THThaiENEnglish
-
-// Chapter 21.8 · AC Motor Control · Star–Delta Starter
+// AC Motor Control · Chapter 8 · Star–Delta Starter
 
 
 Star–delta is the most popular way to reduce starting current in the region, because it uses ordinary devices and no electronics. It is also the circuit that is wired wrongly most often. This page goes through everything that has to be right: which motors can use it, where the overload goes, contactor sizes, the wiring sequence, the timer, and what really happens during the changeover.

@@ -1,9 +1,9 @@
 ---
 title: "The birth of chemical engineering: from soda ash works to unit operations"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/unit-operations/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > How chemical engineering began: lead-chamber sulphuric acid, the Leblanc and Solvay processes, Lavoisier and conservation of mass, George E. Davis, MIT Course X, Arthur D. Little's unit operations and the textbook of Walker, Lewis and McAdams.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # The birth of chemical engineering: from soda ash works to unit operations
 
-THThaiENEnglish
 // History · History of Chemical Engineering · 1/4
 
 
@@ -86,13 +85,13 @@ An MIT professor who co-wrote the first unit operations textbook and was one of 
 
 ## Where this continues on the site
 
-- Linear systems, the tool for multi-unit mass balances (in Thai)
+- Matrix calculator: solve the linear system of a multi-unit mass balance step by step
 
-- Differential equations of mixing tanks and reactors (in Thai)
+- Differential equation solver, for tanks and other first-order processes
 
-- First-order systems, the response of tanks and processes (in Thai)
+- Sequential control of a batch mixing tank
 
-- Sensors and instruments in process plants (in Thai)
+- Pump control circuits: float switches, alternation and pressure
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "Power Factor Calculator: cos φ, Correction Capacitor Size and the Utility's Power Factor Charge"
 url: https://modsengineeringmath.com/en/tools/power-factor-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Calculate power factor online, free, from kW and PF, from voltage, current and power, or from kW and kvar. Get P, Q, S, the phase angle, the capacitor size in kvar and µF for a target PF, the drop in current, and the Thai utility charge of 56.07 baht per kvar.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/power-factor-calculato
 
 # Power Factor Calculator: cos φ, Correction Capacitor Size and the Utility's Power Factor Charge
 
-THThaiENEnglish
 // Tool · Power Factor Calculator
 
 
@@ -64,15 +63,15 @@ So the 61.97 % limit is simply a power factor of 0.85. In the example above, $Q 
 
 - This calculation uses the displacement power factor at the fundamental frequency. Capacitors cannot correct the part caused by harmonics.
 
-## Learn the theory
+## Read more
 
 - What is power factor?
 
 - How to calculate a PF-correction capacitor
 
-- Thailand electricity bill calculator
+- Three-phase induction motors: why they draw reactive power
 
-- Power factor lessons (in Thai)
+- Thailand electricity bill calculator
 
 ## Frequently asked questions
 

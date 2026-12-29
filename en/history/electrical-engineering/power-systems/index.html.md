@@ -1,9 +1,9 @@
 ---
 title: "History of power systems: the war of the currents and the birth of the grid"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/power-systems/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The real story of the war of the currents: Edison, Tesla, Westinghouse, the Ganz transformer, three-phase 50 Hz power, Niagara Falls, HVDC, and electricity in Thailand from 1884 to the founding of MEA, PEA and EGAT.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of power systems: the war of the currents and the birth of the grid
 
-THThaiENEnglish
 // History · History of Electrical Engineering · 3/5
 
 
@@ -96,15 +95,15 @@ A noble in the court of King Chulalongkorn who bought a generator in England and
 
 ## Where this continues on the site
 
-- Power systems and protection fundamentals (in Thai)
+- The three-phase induction motor, the machine that won the war of the currents
 
-- The AC induction motor, the machine that won the war of the currents (in Thai)
+- Transformers through integrals: flux, inrush current and core loss
 
-- Power factor and the kvar charge (in Thai)
+- The 230/400 V 50 Hz supply in Southeast Asia
+
+- What is power factor?
 
 - Thailand electricity bill calculator
-
-- Solar PV systems, the newest chapter of power engineering (in Thai)
 
 ## Frequently asked questions
 

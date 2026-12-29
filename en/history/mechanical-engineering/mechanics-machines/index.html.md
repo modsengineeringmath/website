@@ -1,9 +1,9 @@
 ---
 title: "History of mechanics and machines: from the lever to the robot"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/mechanics-machines/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of engineering mechanics: Archimedes and the lever, al-Jazari's machines, Newton's laws, Lagrange's mechanics, Coriolis and the word work, metal fatigue from broken railway axles, and Reuleaux's kinematics of machinery.
@@ -52,15 +52,15 @@ Broke every mechanism into pairs of parts in relative motion, making mechanism d
 
 ## Where this continues on the site
 
-- Vectors, forces and moments in engineering (in Thai)
+- Dot product and cross product: work and torque
 
-- Derivatives, motion, velocity and acceleration (in Thai)
+- Derivative calculator, from position to velocity and acceleration
 
-- Robotics and Lagrangian dynamics (in Thai)
+- Differential equation solver, for springs and resonance
 
-- Mechatronics (in Thai)
+- The vibration modes of a two-mass system, in the matrix calculator
 
-- The induction motor, prime mover of factory machinery (in Thai)
+- The induction motor, prime mover of factory machinery
 
 ## Frequently asked questions
 

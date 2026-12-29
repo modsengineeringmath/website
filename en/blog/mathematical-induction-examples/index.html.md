@@ -1,9 +1,9 @@
 ---
 title: "Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction"
 url: https://modsengineeringmath.com/en/blog/mathematical-induction-examples/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-26
+updated: 2026-12-29
 ---
 
 > 14 worked proof-by-induction examples: writing the induction statement P(n), sums, divisibility, inequalities, recurrences and strong induction, with a four-step template and common mistakes.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/mathematical-induction-
 
 # Mathematical Induction Examples with Step-by-Step Solutions, Including Strong Induction
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -222,8 +221,6 @@ True for all $n \ge 1$. At $x = 0$ the nth derivative is $n$, which gives the Ma
 
 In strong induction (also called complete induction) the hypothesis is that every case $P(n_0), P(n_0 + 1), \dots, P(k)$ is true, not only $P(k)$. It proves exactly the same kind of result; it simply lets the step use an earlier case. Use it when getting to $k+1$ needs $P(k-1)$, $P(k-3)$ or some smaller case you cannot name in advance.
 
-Want more practice? See strong induction: 17 worked examples and 11 interactive proof labs (in Thai), and the recurrence solver that writes the strong-induction proof for you (in Thai).
-
 Example 12 · Strong induction
 
 ### Prove that every integer $n \ge 2$ is a prime or a product of primes.
@@ -308,21 +305,17 @@ Base case $9 > 5$. Then $3^{k+1} > 3(2k + 1) = 6k + 3 > 2k + 3$.
 Answer
 $N = 18$ (17 cannot be made). Base cases 18 to 21 (four of them, because the step is $k + 1 = (k - 3) + 4$).
 
-## Keep learning in the library
-
-The full lessons are in Thai, with English technical terms and the same formulas.
-
-- The full mathematical induction lesson: strong induction, calculus, Laplace and engineering (in Thai)
-
-- More strong induction: 4- and 5-cent stamps, a Fibonacci bound and a bounded recurrence (in Thai)
-
-- Induction checker: plug numbers into the inductive step and test your own summation formula (in Thai)
-
-- Find the wrong line in five flawed proofs (in Thai)
-
-- Sigma notation and the summation formulas proved by induction (in Thai)
+## Keep learning
 
 - Read next: the geometric series formula and when it converges
+
+- Article: the arithmetic series and the sum 1 + 2 + … + n
+
+- Article: Taylor series, where an nth-derivative formula is put to work
+
+- Lesson: recursive sequences and Fibonacci
+
+- Lesson: sigma notation and its properties
 
 ## Frequently asked questions
 

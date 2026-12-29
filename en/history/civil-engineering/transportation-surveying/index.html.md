@@ -1,9 +1,9 @@
 ---
 title: "History of transportation engineering and surveying: from Roman roads to GPS"
 url: https://modsengineeringmath.com/en/history/civil-engineering/transportation-surveying/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of transport and surveying: Roman roads, macadam, Stephenson's railways, the Brunels' Thames Tunnel, the Brooklyn Bridge, the Suez and Panama canals, Thailand's first railways, the Shinkansen, triangulation and GPS.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/tr
 
 # History of transportation engineering and surveying: from Roman roads to GPS
 
-THThaiENEnglish
 // History · History of Civil Engineering · 4/4
 
 
@@ -94,13 +93,13 @@ Superintendent of the Great Trigonometrical Survey of India, which measured a me
 
 ## Where this continues on the site
 
-- Trigonometry, the surveyor's main tool (in Thai)
+- The laws of sines and cosines, the surveyor's main tools
 
-- Area calculator from coordinates, in Thai land units
+- Trigonometric functions and the unit circle
 
-- Vectors in engineering (in Thai)
+- Area calculator: the area of a plot from the coordinates of its corners
 
-- Electric vehicles and home charging, the next chapter of transport (in Thai)
+- Electric vehicles, the next chapter of transport: battery myths and facts
 
 ## Frequently asked questions
 

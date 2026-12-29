@@ -1,9 +1,9 @@
 ---
 title: "Area Calculator: Shapes, Area Under and Between Curves, Polygons from Coordinates, Rai–Ngan–Wa"
 url: https://modsengineeringmath.com/en/tools/area-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Four area calculators on one page, free: 13 geometric shapes with formulas, the area under a curve or between two curves by integration, the area of a polygon from its coordinates (shoelace formula), and Thai land units (rai, ngan, square wa) to square metres.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/area-calculator/ for A
 
 # Area Calculator: Shapes, Area Under and Between Curves, Polygons from Coordinates, Rai–Ngan–Wa
 
-THThaiENEnglish
 // Tool · Area Calculator
 
 
@@ -84,15 +83,15 @@ $$A = \frac{1}{2}\left|\sum_{i=1}^{n}\left(x_i y_{i+1} - x_{i+1} y_i\right)\righ
 
 Coordinates can be in metres or wa, and the result is also given in rai, ngan and square wa. Treat it as an estimate: the legal area of a Thai plot is the one on the title deed, as surveyed by the Department of Lands.
 
-## Learn the theory
+## Read more
 
 - Integral calculator
 
-- Derivative calculator
+- Triangle area, the law of sines and the law of cosines
 
-- Precalculus in English
+- Precalculus: the full course
 
-- Applications of integration (in Thai)
+- The history of surveying, from Roman roads to GPS
 
 ## Frequently asked questions
 

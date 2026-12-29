@@ -1,9 +1,9 @@
 ---
 title: "Star–Delta Analysis: How Many Seconds to Set the Timer, Star or Delta Operation, Currents, Energy and Numerical Research on Squirrel-Cage Motors"
 url: https://modsengineeringmath.com/learn/en/motor-control/star-delta-analysis/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > How many seconds to set a star–delta timer, from τm = J·ωs/Tn, with dynamic simulations of a squirrel-cage induction motor: dead time, residual voltage, KM3 phase order, closed transition, I²t, rotor heat, voltage dip, running in star at light load, case studies, past, present and future, and a lab.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/star-del
 
 # Star–Delta Analysis: How Many Seconds to Set the Timer, Star or Delta Operation, Currents, Energy and Numerical Research on Squirrel-Cage Motors
 
-THThaiENEnglish
-
-// Chapter 21.9 · AC Motor Control · Star–Delta Analysis & Research
+// AC Motor Control · Chapter 9 · Star–Delta Analysis & Research
 
 
 The page Star–delta starter in detail teaches how to wire the circuit correctly. This page answers the questions electricians and engineers ask most but rarely find numbers for: how many seconds to set the timer, what the dead time should be, why the breaker trips at the change to delta, which KM3 phase order to use, and whether to run a motor in star (wye) or in delta. Every answer comes from mathematical experiments on a verified dynamic model of a squirrel-cage induction motor, and you can repeat them in the lab at the end of the page.
@@ -47,7 +45,7 @@ Star, wye (Y) and delta (Δ) are the ways of connecting the three windings of a 
 
 - How were past problems solved, and what is the future of motor starting?
 
-Model: a 7.5 kW 4-pole 400 V Δ 50 Hz motor with a double-cage rotor, the same motor used throughout the series and in the AC induction motor guide (in Thai) at /learn/ac-induction-motor/ (In 14.0 A, Tn 49.3 N·m, 1471 rpm, Is/In 6.53, Ts/Tn 2.15, Tk/Tn 3.0). It is simulated with a space-vector (αβ) dynamic model with five electrical states plus speed, solved with fourth-order Runge–Kutta every 0.1 ms. During the dead time the stator current is zero and only the fluxes of the two rotor cages are integrated. The steady state agrees with the equivalent circuit to 10⁻¹⁶ and the changeover transient agrees with scipy's LSODA solver within 0.3 %. Three example loads: a centrifugal pump at 80 % (total J 0.105 kg·m²), a large fan (total J 2.245 kg·m²) and a constant-torque conveyor at 50 % (total J 0.395 kg·m²).
+Model: a 7.5 kW 4-pole 400 V Δ 50 Hz motor with a double-cage rotor, the same motor used throughout the course (In 14.0 A, Tn 49.3 N·m, 1471 rpm, Is/In 6.53, Ts/Tn 2.15, Tk/Tn 3.0). It is simulated with a space-vector (αβ) dynamic model with five electrical states plus speed, solved with fourth-order Runge–Kutta every 0.1 ms. During the dead time the stator current is zero and only the fluxes of the two rotor cages are integrated. The steady state agrees with the equivalent circuit to 10⁻¹⁶ and the changeover transient agrees with scipy's LSODA solver within 0.3 %. Three example loads: a centrifugal pump at 80 % (total J 0.105 kg·m²), a large fan (total J 2.245 kg·m²) and a constant-torque conveyor at 50 % (total J 0.395 kg·m²).
 
 Timerc·τmc ≈ 2.1–3.4 for pumps/fans · 3.7 for a conveyor at 50 % (table E13)
 
@@ -479,7 +477,7 @@ Choose the swept variable (timer, dead time or closed-transition resistor) and p
 
 - “Running in star” calculator: find the load with the largest yearly saving subject to Tk,Y/TL ≥ 2.5 for a 15 kW motor running 7,000 hours a year.
 
-The control-circuit simulator (START/STOP buttons, contactors, timer) is in Starter simulator, the torque–speed lab with loads is in the AC motor guide (in Thai) at /learn/ac-induction-motor/#lab, and programming star–delta on a PLC is in PLC motor control.
+The control-circuit simulator (START/STOP buttons, contactors, timer) is in Starter simulator, and programming star–delta on a PLC is in PLC motor control.
 
 ## Case studies: common field problems analysed with the model Intermediate
 

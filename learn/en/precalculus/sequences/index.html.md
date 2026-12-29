@@ -1,9 +1,9 @@
 ---
 title: "Sequences in Precalculus: Arithmetic Sequences, Geometric Sequences, the nth Term Formula, Recursive Sequences and the Graph of a Sequence"
 url: https://modsengineeringmath.com/learn/en/precalculus/sequences/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Sequences for precalculus seen as functions and graphs: a sequence is a function on the counting numbers, arithmetic sequences lie on a line, geometric sequences lie on an exponential curve, nth term formulas, finding terms from two known terms, arithmetic and geometric means, recursive sequences, Fibonacci and a first look at limits, with a lab that plots the points (n, aₙ).
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/sequences/
 
 # Sequences in Precalculus: Arithmetic Sequences, Geometric Sequences, the nth Term Formula, Recursive Sequences and the Graph of a Sequence
 
-THThaiENEnglish
-
-// Chapter 27.12 · Precalculus · Sequences
+// Precalculus · Chapter 12 · Sequences
 
 
 A sequence is a special kind of function whose inputs are only the counting numbers 1, 2, 3 and so on, so its graph is a row of separate dots rather than a continuous curve. Seen this way, an arithmetic sequence is a linear function sampled at whole numbers, and a geometric sequence is an exponential function sampled the same way. This page uses that point of view to explain nth term formulas, how to find terms from partial information, means, recursive sequences and what happens when n becomes very large, which is the groundwork for series on the next page and for limits in calculus.
@@ -184,7 +182,7 @@ $L = \tfrac{100}{1 - 0.5}$
 
 ## Read next
 
-- 27.13 Series — adding up the terms of a sequence
+- Chapter 13: Series — adding up the terms of a sequence
 
 - Sequences and series roadmap — ε–N limits, the squeeze theorem, monotone sequences and beyond
 

@@ -1,9 +1,9 @@
 ---
 title: "Online LaTeX Equation Editor: Type an Equation, Download It as PNG or SVG"
 url: https://modsengineeringmath.com/en/tools/latex-equation-editor/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-05
+updated: 2026-12-29
 ---
 
 > Type maths in plain text or LaTeX and download a transparent PNG or vector SVG for Word, PowerPoint and Canva, or build a Facebook, YouTube, X, Instagram or TikTok-sized image with equations, notes, arrows and function graphs. Free, no sign-up, nothing uploaded.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/latex-equation-editor/
 
 # Online LaTeX Equation Editor: Type an Equation, Download It as PNG or SVG
 
-THThaiENEnglish
 // Tool · LaTeX Equation Editor
 
 
@@ -173,9 +172,6 @@ Feed posts: 1:1 (1080 × 1080 px) or portrait 4:5 (1080 × 1350 px). Shared link
 Can I put a function graph in the image?
 Yes. The graph tool on the board plots several functions such as sin(x) or x^2 - 2x, with your choice of line colour and width, LaTeX axis labels, ranges, tick steps, ticks in multiples of π, grid, shaded areas and labelled points, and the graph can be resized and zoomed.
 
-Is this page available in Thai?
-Yes. Use the TH / EN switch at the top of the page; the Thai edition has the same tool.
-
 How do I take an equation to ChatGPT, or ask an AI for an illustration?
 Use the section “Syntax, graph templates and AI prompts” below the editor. Pick a task (explain step by step, solve and check, practice set, plotting code or image prompt) and copy the prompt into the chat; it carries the equation as $$…$$ together with the graph window and key points. For illustrations, an English prompt with no text in the image works best; then lay the equation over it on the image board.
 
@@ -207,9 +203,6 @@ Feed posts: 1:1 (1080 × 1080 px) or portrait 4:5 (1080 × 1350 px). Shared link
 
 **Can I put a function graph in the image?**
 Yes. The graph tool on the board plots several functions such as sin(x) or x^2 - 2x, with your choice of line colour and width, LaTeX axis labels, ranges, tick steps, ticks in multiples of π, grid, shaded areas and labelled points, and the graph can be resized and zoomed.
-
-**Is this page available in Thai?**
-Yes. Use the TH / EN switch at the top of the page; the Thai edition has the same tool.
 
 **How do I take an equation to ChatGPT, or ask an AI for an illustration?**
 Use the section “Syntax, graph templates and AI prompts” below the editor. Pick a task (explain step by step, solve and check, practice set, plotting code or image prompt) and copy the prompt into the chat; it carries the equation as $$…$$ together with the graph window and key points. For illustrations, an English prompt with no text in the image works best; then lay the equation over it on the image board.

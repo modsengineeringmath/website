@@ -1,9 +1,9 @@
 ---
 title: "Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples"
 url: https://modsengineeringmath.com/learn/en/plc/timers-counters/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > The standard timers and counters found in every PLC brand: TON on-delay, TOF off-delay and TP pulse timers, timing diagrams, ET and PT, flasher circuits, a pre-start warning, a fan that runs on after stop, CTU, CTD and CTUD counters for counting parts, resetting, times longer than the maximum preset, accuracy that depends on scan time, high-speed counters, and the equivalent names in Siemens, Mitsubishi and Omron.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/timers-counters/ f
 
 # Timers and Counters to IEC 61131-3: TON, TOF, TP, CTU, CTD and CTUD with Timing Diagrams and Real-World Examples
 
-THThaiENEnglish
-
-// Chapter 22.4 · PLC · Timers & Counters
+// PLC · Chapter 4 · Timers & Counters
 
 
 Timers and counters are the main reason a PLC pays for itself against a relay panel. One timer in the program replaces a physical timer relay costing tens of dollars, and its time can be set precisely from the HMI. This page uses the names from IEC 61131-3, which is the template for the instructions of every brand.

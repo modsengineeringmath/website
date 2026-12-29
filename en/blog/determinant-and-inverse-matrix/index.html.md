@@ -1,9 +1,9 @@
 ---
 title: "How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples"
 url: https://modsengineeringmath.com/en/blog/determinant-and-inverse-matrix/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > Learn to find 2×2 and 3×3 determinants by cofactors and the inverse matrix with the adjugate formula, with numeric examples checked by multiplying back, and the condition for a singular matrix.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/determinant-and-inverse
 
 # How to Find the Determinant and Inverse Matrix (2×2 and 3×3) with Examples
 
-THThaiENEnglish
 // Article · Linear algebra
 
 
@@ -101,17 +100,15 @@ Check: the first row of $A$ times the first column of $A^{-1}$: $\dfrac{1}{19}\b
 
 - Eigenvalues: found from $\det(A-\lambda I)=0$, used in the stability analysis of state-space systems.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Matrix calculator: determinant, inverse and linear systems with every step shown
 
-- Determinants: properties, cofactors and row operations (in Thai)
+- Article: 12 determinant properties for exams
 
-- The inverse matrix, by both the adjugate and Gauss–Jordan (in Thai)
+- Article: Cramer's rule, when to use it and when not to
 
-- Matrix lab: a calculator that shows the working step by step (in Thai)
-
-- Applications in electric circuits and power systems (in Thai)
+- Article: what the rank of a matrix tells you about a linear system
 
 ## Frequently asked questions
 

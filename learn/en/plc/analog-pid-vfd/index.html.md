@@ -1,9 +1,9 @@
 ---
 title: "Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU"
 url: https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > Analog work in a PLC from start to finish: ADC resolution, scaling raw counts to engineering units (Siemens 0–27648, Mitsubishi, Omron), wire-break detection per NAMUR NE 43, the positional and discrete PID block, Kp Ti Td settings, basic tuning, a constant-pressure pump example, and commanding a VFD by digital, analog and Modbus RTU signals with an example register map, control and status words, and frequency in 0.01 Hz units.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/analog-pid-vfd/ fo
 
 # Analog, PID and Drive Control with a PLC: 4–20 mA Scaling, the PID Block, a Constant-Pressure Pump and Modbus RTU
 
-THThaiENEnglish
-
-// Chapter 22.8 · PLC · Analog, PID & VFD
+// PLC · Chapter 8 · Analog, PID & VFD
 
 
 The real world is not just 0 and 1: pressure, level, temperature and motor speed are continuous quantities. This page goes from the raw number in an analog module to a pressure-control loop that commands a drive — the most common job in buildings and factories.
@@ -81,7 +79,7 @@ The derivative term uses PV instead of e (derivative on measurement) so the outp
 
 - Test by actually opening and closing taps, watching both the dip and the overshoot
 
-Try the effect of Kp, Ti and Td in the PID lab (Thai), and a pressure loop with a VFD pump in the virtual instrumentation lab (Thai).
+What Kp, Ti and Td each do to the response is explained in What is a PID controller?, and systematic tuning methods in the PID tuning guide.
 
 ## Commanding a drive from the PLC Intermediate
 
@@ -115,7 +113,7 @@ Example register map (hypothetical, for learning — every brand differs; use th
 
 | 40014 | Fault code | R | Code per the manual |
 
-RS-485 wiring, CRC-16 calculation and a frame builder are in Modbus RTU · TCP (Thai). Remember: set the “communication timeout” in the drive so it stops if the PLC is silent for longer than the set time — otherwise, if the communication cable breaks, the drive keeps running at the last frequency.
+Remember: set the “communication timeout” in the drive so it stops if the PLC is silent for longer than the set time — otherwise, if the communication cable breaks, the drive keeps running at the last frequency.
 
 Example P-2
 

@@ -1,9 +1,9 @@
 ---
 title: "Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank"
 url: https://modsengineeringmath.com/learn/en/plc/sequential-control/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > Design sequential PLC programs systematically: state diagrams, steps and transitions per SFC/GRAFCET (IEC 60848), writing them as ladder with SET/RESET and as Structured Text with CASE, worked examples of a two-direction traffic light, a batch mixing tank and automatic tank filling, auto/manual modes, emergency stop, homing, and diagnosing which step a machine is stuck in, with a simulator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/sequential-control
 
 # Sequential Control: State Machines, SFC/GRAFCET, Traffic Lights, Sorting Conveyors and a Batch Mixing Tank
 
-THThaiENEnglish
-
-// Chapter 22.7 · PLC · Sequential Control
+// PLC · Chapter 7 · Sequential Control
 
 
 Most machines run as a sequence: wait → fill → mix → drain → wait. Writing a sequence with nested self-holding circuits works for small jobs but becomes a tangle as the machine grows. The engineer's method is to think of it as a state machine first, then translate it into any language.

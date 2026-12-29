@@ -1,9 +1,9 @@
 ---
 title: "Derivative Calculator: f′(x) with the Rules Used, Tangent Line and Graph"
 url: https://modsengineeringmath.com/en/tools/derivative-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Differentiate a function online, free, up to the 4th order. See which rule applies to each term (product, quotient, chain), the value at a point, the tangent line, and a graph of f and f′. Handles trigonometric, exponential, logarithmic and inverse functions. Every answer is checked numerically.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/derivative-calculator/
 
 # Derivative Calculator: f′(x) with the Rules Used, Tangent Line and Graph
 
-THThaiENEnglish
 // Tool · Derivative Calculator
 
 
@@ -64,15 +63,15 @@ At $x = 1$: $f'(1) = 3\sin 2 + 2\cos 2 \approx 1.8956$, the slope of the tangent
 
 The derivative comes from symbolic rules, so it is exact rather than an approximation. It is then checked against a 4th-order finite-difference derivative at 10 test points. The form may differ from a textbook's answer (a common factor may not be pulled out), but the value is the same.
 
-## Learn the theory
+## Read more
 
-- Integral calculator
+- What is a Taylor series? Higher derivatives put to work
 
-- Area calculator
+- The history of calculus: Newton, Leibniz and the limit
 
-- LaTeX equation editor
+- Graphs of functions and their transformations
 
-- Derivative lessons (in Thai)
+- Integral calculator, the way back from f′(x) to f(x)
 
 ## Frequently asked questions
 

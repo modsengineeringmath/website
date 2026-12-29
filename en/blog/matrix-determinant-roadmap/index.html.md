@@ -1,9 +1,9 @@
 ---
 title: "Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics"
 url: https://modsengineeringmath.com/en/blog/matrix-determinant-roadmap/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > A roadmap for matrices, determinants, rank, Cramer's rule and numerical methods: what to learn first, how far entrance exams go, what university adds, and a 7-day practice plan.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/matrix-determinant-road
 
 # Learning Matrices and Determinants: A 7-Step Roadmap from High School and Entrance Exams to Engineering Mathematics
 
-THThaiENEnglish
 // Article · Linear algebra
 
 
@@ -24,7 +23,7 @@ The 30-second summary
 
 - Entrance exams: steps 1–3 (matrices, determinants, inverse, Cramer) · university: add steps 4–5 (row reduction, rank) · engineering: steps 6–7
 
-- Practise with the 45 exam problems and random drill and check homework with the matrix lab (in Thai)
+- Work every problem by hand first, then check it with the matrix calculator, which shows each step in exact fractions
 
 ## Why matrices: systems of equations are everywhere
 
@@ -38,21 +37,21 @@ Here $A$ holds the coefficients, $\mathbf x$ the unknowns and $\mathbf b$ the gi
 
 The path from school to engineering; colour shows the level: orange = entrance exam · blue = undergraduate · green = engineering practice.
 
-| Step | Answers | Lesson (in Thai) |
+| Step | Answers | Read or try |
 
-| 1 Matrices | how to write a system as $A\mathbf x = \mathbf b$ and multiply | 7.1 |
+| 1 Matrices | how to write a system as $A\mathbf x = \mathbf b$ and multiply | How a matrix product is built |
 
-| 2 Determinants | is the solution unique ($\det A \ne 0$)? | 7.2 |
+| 2 Determinants | is the solution unique ($\det A \ne 0$)? | 12 determinant properties |
 
-| 3 Inverse · Cramer | what is the solution (small systems)? | 7.4 · 7.5 |
+| 3 Inverse · Cramer | what is the solution (small systems)? | Determinant and inverse · Cramer's rule |
 
-| 4 Row reduction | solve every case, even when $\det = 0$ | 7.3 |
+| 4 Row reduction | solve every case, even when $\det = 0$ | Solve Ax = b step by step |
 
-| 5 Rank | one, infinitely many or no solutions? | 7.10 |
+| 5 Rank | one, infinitely many or no solutions? | The rank of a matrix |
 
-| 6 Numerical methods | solve large systems fast and accurately | 7.11 |
+| 6 Numerical methods | solve large systems fast and accurately | Which method to use |
 
-| 7 Eigenvalues · applications | how does the system respond (poles, modes)? | 7.6 · 7.7 |
+| 7 Eigenvalues · applications | how does the system respond (poles, modes)? | Eigenvector lab · eight engineering problems |
 
 ## If your goal is a university entrance exam
 
@@ -78,29 +77,29 @@ The path from school to engineering; colour shows the level: orange = entrance e
 
 ## A 7-day practice plan (45–60 minutes a day)
 
-- Day 1: read matrices and use the cell-by-cell product viewer
+- Day 1: matrix sizes, addition, products and transposes; follow a few products entry by entry in the product viewer
 
-- Day 2: determinants up to the exam shortcuts; do set A, problems 1–6
+- Day 2: 2×2 and 3×3 determinants, then the 12 properties; do six determinants without a calculator
 
-- Day 3: inverse and Cramer's rule; set A, problems 7–12
+- Day 3: the inverse and Cramer's rule; solve three 2×2 and two 3×3 systems both ways
 
-- Day 4: row reduction; set A, problems 13–18
+- Day 4: row reduction; reduce five augmented matrices by hand and compare each step with the matrix calculator
 
-- Day 5: rank and the three-planes lab; set B, problems 1–8
+- Day 5: rank and systems with a parameter $k$: one, none or infinitely many solutions
 
-- Day 6: numerical methods; set C
+- Day 6: numerical methods; do three sweeps of Jacobi and of Gauss–Seidel on the same system
 
-- Day 7: the random drill at every level until you get 10 in a row; revisit the formula codes in the solutions you missed
+- Day 7: mix the problems of days 2–6 with a time limit, and redo the ones you missed until ten in a row are right
 
-## Continue in the library (in Thai)
-
-- The full 12-page linear algebra series with formula search
-
-- 45 exam problems on matrices, determinants, rank and Cramer's rule
-
-- Matrices in electric circuits and power systems
+## Keep learning
 
 - Article: how to find a determinant and an inverse matrix
+
+- Article: dot product and cross product, with a determinant at work
+
+- Matrix calculator with steps, and eight engineering problems to load
+
+- History: who invented matrices, determinants and vectors
 
 ## Frequently asked questions
 
@@ -114,7 +113,7 @@ What do engineers use matrices for?
 To solve the equations of electric circuits (nodal and mesh analysis), power systems, structures and vibrations, to find the poles of control systems from eigenvalues, and to run numerical methods such as LU or Gauss–Seidel inside simulators with thousands to millions of unknowns.
 
 Where can I practise matrix problems?
-The exam-practice page in the library has 45 problems with step-by-step solutions at three levels (entrance exam, undergraduate and numerical methods) and a random problem generator that checks your answers instantly.
+Take the problems in your own textbook or past papers, work them by hand, then type them into the matrix calculator on this site. It solves Ax = b, determinants, inverses and eigenvalues up to 4×4 in exact fractions and shows every step, so you can see where your own working went wrong. The articles on determinant properties, Cramer's rule and rank each have worked examples to start from.
 
 ## More articles worth reading
 
@@ -147,4 +146,4 @@ Fluent multiplication and transposes, 2×2 and 3×3 determinants, determinant pr
 To solve the equations of electric circuits (nodal and mesh analysis), power systems, structures and vibrations, to find the poles of control systems from eigenvalues, and to run numerical methods such as LU or Gauss–Seidel inside simulators with thousands to millions of unknowns.
 
 **Where can I practise matrix problems?**
-The exam-practice page in the library has 45 problems with step-by-step solutions at three levels (entrance exam, undergraduate and numerical methods) and a random problem generator that checks your answers instantly.
+Take the problems in your own textbook or past papers, work them by hand, then type them into the matrix calculator on this site. It solves Ax = b, determinants, inverses and eigenvalues up to 4×4 in exact fractions and shows every step, so you can see where your own working went wrong. The articles on determinant properties, Cramer's rule and rank each have worked examples to start from.

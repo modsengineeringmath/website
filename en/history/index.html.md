@@ -1,9 +1,9 @@
 ---
 title: "History of Mathematics and Engineering"
 url: https://modsengineeringmath.com/en/history/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of mathematics and the foundations of the major engineering disciplines, electrical, civil, mechanical, chemical and industrial, organised by branch of knowledge, with timelines and biographies of the mathematicians, scientists, engineers and inventors behind the theory.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/ for AI assistants a
 
 # History of Mathematics and Engineering
 
-THThaiENEnglish
 // History · Mathematics & Engineering
 
 
@@ -59,9 +58,7 @@ University engineering education in Thailand began at Chulalongkorn University, 
 
 - Each page ends with links to lessons on this site that use the knowledge, and sources for further reading or academic citation.
 
-- Every page has a Thai edition at its own URL; use the TH / EN switch at the top.
-
-- Years are given in the Common Era to match international sources; Thai events also carry the Buddhist Era year in the Thai edition.
+- Years are given in the Common Era, to match international sources.
 
 ## Frequently asked questions
 

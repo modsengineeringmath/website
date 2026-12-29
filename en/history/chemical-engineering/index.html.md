@@ -1,7 +1,7 @@
 ---
 title: "History of chemical engineering: from the chemistry lab to plants making thousands of tonnes a day"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of chemical engineering: from the chemistry lab to plants making thousands of tonnes a day
 
-THThaiENEnglish
 // History · History of Chemical Engineering
 
 

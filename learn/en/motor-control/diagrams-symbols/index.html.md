@@ -1,9 +1,9 @@
 ---
 title: "Reading Motor Control Diagrams: IEC 60617 Symbols vs NEMA, IEC 81346 Reference Designations, Terminal Numbers, Wire Numbers and Cross-References"
 url: https://modsengineeringmath.com/learn/en/motor-control/diagrams-symbols/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > How to read motor control circuit diagrams in the European (IEC), American (NEMA) and Japanese styles: power circuit versus control circuit, symbols for contacts, coils, timers and overload relays, the device letter codes -Q -K -F -S -P -M of IEC 81346, terminal numbers 1/L1 2/T1 A1 A2 13 14 21 22 95 96, wire numbers, terminal strips, cross-page references, and turning relay circuits into Boolean algebra. Adds IEC and ANSI/NEMA single-line diagrams, NEMA/JIC ladder diagrams, the NEMA starter size table and an IEC-to-NEMA device-code comparison.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/diagrams
 
 # Reading Motor Control Diagrams: IEC 60617 Symbols vs NEMA, IEC 81346 Reference Designations, Terminal Numbers, Wire Numbers and Cross-References
 
-THThaiENEnglish
-
-// Chapter 21.5 · AC Motor Control · Symbols & Reading Diagrams
+// AC Motor Control · Chapter 5 · Symbols & Reading Diagrams
 
 
 A circuit diagram is the common language of the designer, the panel builder and the maintenance technician. If you read it fluently you will wire it right the first time and find faults from the drawing without tearing the panel apart. This page teaches you to read drawings in the IEC convention used throughout this series, and compares them with the American style found on imported machines.

@@ -1,9 +1,9 @@
 ---
 title: "Thailand Electricity Bill Calculator (MEA and PEA): Every Customer Category, Rates from September 2026"
 url: https://modsengineeringmath.com/en/tools/electricity-bill-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Calculate a Thai electricity bill online, free, at the actual MEA and PEA rates for all 8 categories: the new residential tariff (first 200 units at 3 baht), TOU, small, medium and large business, demand charge, power factor charge, Ft at 16.23 satang and 7% VAT, itemised line by line.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/electricity-bill-calcu
 
 # Thailand Electricity Bill Calculator (MEA and PEA): Every Customer Category, Rates from September 2026
 
-THThaiENEnglish
 // Tool · Electricity Bill Calculator
 
 
@@ -100,15 +99,15 @@ The rates come from the Provincial Electricity Authority's tariff schedule (effe
 
 The result is an estimate for planning. A real bill can differ slightly because of satang rounding, government relief measures, the number of days in the billing cycle and penalties. When the ERC announces a new Ft, you can type it into the Ft box yourself until the site is updated.
 
-## Learn the theory
+## Read more
 
 - Power factor calculator
 
 - What is power factor?
 
-- Solar PV design calculators (in Thai)
+- Charging an electric car at home: battery myths and facts
 
-- Home EV charging (in Thai)
+- How much a variable-frequency drive saves on pumps and fans
 
 ## Frequently asked questions
 

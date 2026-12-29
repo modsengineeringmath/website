@@ -1,9 +1,9 @@
 ---
 title: "Star and Delta Motor Connections: the U1 V1 W1 / W2 U2 V2 Terminal Box, 230/400 V vs 400/690 V Motors and Reversing"
 url: https://modsengineeringmath.com/learn/en/motor-control/motor-connections/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > Connect a three-phase motor in star (Y) or delta (Δ) correctly: winding voltage, line versus phase current, placing the copper links in the U1 V1 W1 W2 U2 V2 terminal box to IEC 60034-8, choosing the connection from a 230/400 V or 400/690 V nameplate, which motors can be star–delta started, reversing rotation, and the mistakes that burn motors out.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/motor-co
 
 # Star and Delta Motor Connections: the U1 V1 W1 / W2 U2 V2 Terminal Box, 230/400 V vs 400/690 V Motors and Reversing
 
-THThaiENEnglish
-
-// Chapter 21.3 · AC Motor Control · Star & Delta Connections
+// AC Motor Control · Chapter 3 · Star & Delta Connections
 
 
 The mistake that most often burns out a new motor is not in the control circuit — it is connecting the terminals the wrong way. This page explains that star and delta differ in the voltage across each winding, and how to read the nameplate so you choose the right connection for a 400 V system every time.

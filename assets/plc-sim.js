@@ -198,7 +198,7 @@
     };
     host.innerHTML = "";
     var bar = el("div", "ps-bar"); host.appendChild(bar);
-    var sel = el("select"); Object.keys(PRESETS).forEach(function (k) { var o = el("option", "", PRESETS[k].t); o.value = k; sel.appendChild(o); }); bar.appendChild(sel);
+    var sel = el("select"); sel.setAttribute("aria-label", L("เลือกโปรแกรมตัวอย่าง", "Example program")); Object.keys(PRESETS).forEach(function (k) { var o = el("option", "", PRESETS[k].t); o.value = k; sel.appendChild(o); }); bar.appendChild(sel);
     var runB = el("button", "ps-run", "RUN"); runB.type = "button"; bar.appendChild(runB);
     var scanL = el("label", "ps-scan"); var scanR = el("input"); scanR.type = "range"; scanR.min = 1; scanR.max = 200; scanR.value = 10;
     var scanO = el("output"); scanL.appendChild(el("span", "", L("เวลาสแกน", "Scan time"))); scanL.appendChild(scanR); scanL.appendChild(scanO); bar.appendChild(scanL);

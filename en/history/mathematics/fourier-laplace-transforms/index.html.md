@@ -1,9 +1,9 @@
 ---
 title: "History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT"
 url: https://modsengineeringmath.com/en/history/mathematics/fourier-laplace-transforms/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > Where the Fourier series came from in the theory of heat, how the Laplace transform grew from probability through Heaviside's operational calculus, the Gibbs phenomenon, the z-transform and the Cooley–Tukey FFT.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/fourier-
 
 # History of the Fourier and Laplace transforms: from heat flow to circuits and the FFT
 
-THThaiENEnglish
 // History · History of Mathematics · 4/6
 
 
@@ -96,19 +95,17 @@ A statistician at Princeton and Bell Labs who, with James Cooley of IBM, publish
 
 ## Where this continues on the site
 
-- Fourier series and harmonic analysis (in Thai)
+- What is a Fourier series? Every periodic wave is a sum of sines
 
-- Convergence, the Gibbs phenomenon and Parseval (in Thai)
-
-- The DFT and FFT (in Thai)
-
-- The Laplace transform (in Thai)
-
-- The inverse Laplace transform and residues (in Thai)
+- Fourier series calculator
 
 - What is the Laplace transform? A plain explanation
 
-- Fourier series calculator
+- Laplace transform table: the pairs engineers use most
+
+- The inverse Laplace transform by partial fractions
+
+- Why the Laplace transform needs Re{s} > 0
 
 ## Frequently asked questions
 

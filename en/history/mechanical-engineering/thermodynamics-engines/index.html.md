@@ -1,9 +1,9 @@
 ---
 title: "History of thermodynamics and engines: from mine pumps to power stations and air conditioning"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/thermodynamics-engines/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of Newcomen's and Watt's steam engines, Carnot's theory, Joule's experiments, Clausius's second law and entropy, the Rankine cycle, the Otto and Diesel engines, Parsons' steam turbine and Carrier's air conditioning.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of thermodynamics and engines: from mine pumps to power stations and air conditioning
 
-THThaiENEnglish
 // History · History of Mechanical Engineering · 2/4
 
 
@@ -96,13 +95,13 @@ A young engineer asked to stop paper in a printing plant from swelling with humi
 
 ## Where this continues on the site
 
-- Power plants and power systems, where the Rankine cycle ends up (in Thai)
+- Integral calculator, for the work done by a gas in a cylinder
 
-- Solar-powered air conditioning (in Thai)
+- Electric vehicles, the challenger to the combustion engine: battery myths and facts
 
-- Electric vehicles, the challenger to the combustion engine (in Thai)
+- Thailand electricity bill calculator: what cooling a home costs
 
-- Integrals for the work done by gas in a cylinder (in Thai)
+- History of power systems, where the steam turbine ended up
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value"
 url: https://modsengineeringmath.com/learn/en/precalculus/algebra/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > The algebra you need before functions and calculus: laws of exponents and radicals, rationalizing denominators, every factoring pattern, the quadratic formula and discriminant, sum and product of roots, quadratic and rational inequalities with a sign chart, and absolute-value equations and inequalities, with an interactive parabola lab.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/algebra/ f
 
 # Algebra Review for Precalculus: Exponents, Radicals, Factoring, Quadratic Equations and Inequalities, Absolute Value
 
-THThaiENEnglish
-
-// Chapter 27.1 · Precalculus · Algebra Review
+// Precalculus · Chapter 1 · Algebra Review
 
 
 When students get stuck on a function or limit problem, the new idea is rarely the obstacle. The obstacle is the algebra that has to happen first: a factorization that will not come, forgetting that $\sqrt{x^2}$ is $|x|$, or multiplying an inequality by a denominator and flipping the sign without noticing. This page collects the algebra that every later page in the chapter calls on, from exponents and radicals through factoring to quadratic equations, inequalities and absolute value, and it explains where each rule comes from so that you can rebuild it instead of memorising it.
@@ -33,7 +31,7 @@ In 30 seconds
 
 ## Exponents and radicals
 
-A positive whole-number exponent means repeated multiplication, so every rule in the cards below comes from counting factors: $a^3 \cdot a^2$ has 3 + 2 = 5 factors of a. When we extend exponents to zero, negative numbers and fractions, we choose the definitions that keep those rules working, which is why $a^0 = 1$ and $a^{-n} = 1/a^n$. Fractional exponents are roots of powers, and they lead straight to exponential functions on page 27.7.
+A positive whole-number exponent means repeated multiplication, so every rule in the cards below comes from counting factors: $a^3 \cdot a^2$ has 3 + 2 = 5 factors of a. When we extend exponents to zero, negative numbers and fractions, we choose the definitions that keep those rules working, which is why $a^0 = 1$ and $a^{-n} = 1/a^n$. Fractional exponents are roots of powers, and they lead straight to exponential functions on chapter 7.
 
 A1 Laws of exponents
 
@@ -245,9 +243,9 @@ $x^2 - 4x + 1 = 0$
 
 ## Read next
 
-- 27.2 Functions — factoring and inequalities find domains and ranges
+- Chapter 2: Functions — factoring and inequalities find domains and ranges
 
-- 27.4 Polynomial functions — factoring grows into synthetic division and the factor theorem
+- Chapter 4: Polynomial functions — factoring grows into synthetic division and the factor theorem
 
 ## Frequently asked questions
 

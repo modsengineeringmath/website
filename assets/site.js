@@ -40,7 +40,11 @@
     // keep the button's own label language (English pages translate "เปิดเมนู" at build time)
     menuBtn.setAttribute("data-l-open", menuBtn.getAttribute("aria-label"));
     menuBtn.setAttribute("data-l-close", /[ก-๙]/.test(menuBtn.getAttribute("aria-label")) ? "ปิดเมนู" : "Close menu");
-    menuBtn.addEventListener("click", function () { setMenu(!header.hasAttribute("data-open")); });
+    menuBtn.addEventListener("click", function (e) {
+      var open = !header.hasAttribute("data-open"), first = nav.querySelector("a,button");
+      setMenu(open);
+      if (open && !e.detail && first) first.focus(); // opened with the keyboard: the drawer stands before ☰ in the page, so Tab alone would miss it
+    });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && header.hasAttribute("data-open")) { setMenu(false); menuBtn.focus(); }
@@ -64,7 +68,7 @@
     };
     Array.prototype.forEach.call(grps, function (g) {
       Array.prototype.forEach.call(g.querySelectorAll(".nav-list a"), function (a) { if (a.getAttribute("href") === location.pathname) a.classList.add("nav-here"); });
-      if (g.querySelector('.nav-here, [aria-current="page"], .np-here')) g.classList.add("nav-cur");
+      if (g.querySelector(".nav-here, [aria-current], .np-here")) g.classList.add("nav-cur");
       trigger(g).addEventListener("click", function (e) {
         e.stopPropagation();
         var open = !g.hasAttribute("data-open");
@@ -97,19 +101,23 @@
   // site search: header button, "/" or Ctrl/⌘+K opens a dialog over /search-index.json (written by build.mjs, loaded on first open).
   // Also: /search-synonyms.json (spelling variants, Thai⇄English terms), /search-body.json (Thai body text, loaded only when the
   // index finds few pages), ?search=<words> on any URL opens the dialog with that query.
-  // On an English page the English pages are listed; pages in Thai come behind a button ("Show 12 more in Thai").
-  // Order of attempts: words as typed (+ synonyms) → Thai compounds split into known terms → Thai without tone marks.
+  // English pages search /en/search-index.json, which holds the English pages only: no result ever leads to a page in Thai.
+  // Nothing found: links to the main lists (T.browse) instead of an empty box.
+  // Order of attempts: words as typed (+ synonyms) → Thai compounds split into known terms → Latin typos → Thai without tone marks.
   var dlg = document.getElementById("searchDlg"), sBtn = document.getElementById("searchBtn");
   if (dlg && sBtn && dlg.showModal) {
     var sIn = document.getElementById("searchInput"), sList = document.getElementById("searchResults"), sStat = document.getElementById("searchStatus");
     var EN = root.lang === "en", pages = null, loading = null, hits = [], act = -1, timer;
-    var syn = [], synOf = {}, body = null, bodyLoading = null, showTh = !EN;
+    var syn = [], synOf = {}, body = null, bodyLoading = null;
     var T = EN
       ? { hint: sStat.textContent, load: "Loading the index…", fail: "Could not load the search index. Please try again.", none: function (q) { return "No results for “" + q + "”"; }, n: function (n) { return n + (n === 1 ? " result" : " results"); }, th: "Thai", en: "English",
           near: "No exact match — showing close matches", deep: "Searching the full text of every page…", inText: "found in the text", google: "Search this site on Google",
-          onlyTh: "Nothing in English yet. These pages are in Thai", moreTh: function (n) { return "Show " + n + " more in Thai"; } }
+          site: "(site:modsengineeringmath.com/en OR site:modsengineeringmath.com/learn/en) ",
+          browse: [["/learn/en/", "All lessons", "Courses and single lessons with interactive labs"], ["/en/tools/", "Calculators", "Derivative, integral, matrix, Laplace, Fourier and more, with steps"], ["/en/blog/", "Articles", "One question at a time, with worked numbers"], ["/en/history/", "History", "The people behind the formulas"]] }
       : { hint: sStat.textContent, load: "กำลังโหลดดัชนี…", fail: "โหลดดัชนีค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง", none: function (q) { return "ไม่พบผลลัพธ์สำหรับ “" + q + "”"; }, n: function (n) { return "พบ " + n + " หน้า"; }, th: "ไทย", en: "English",
-          near: "ไม่พบคำนี้ตรงตัว แสดงผลที่ใกล้เคียง", deep: "กำลังค้นในเนื้อหาทุกหน้า…", inText: "พบในเนื้อหา", google: "ลองค้นเว็บนี้ด้วย Google" };
+          near: "ไม่พบคำนี้ตรงตัว แสดงผลที่ใกล้เคียง", deep: "กำลังค้นในเนื้อหาทุกหน้า…", inText: "พบในเนื้อหา", google: "ลองค้นเว็บนี้ด้วย Google",
+          site: "site:modsengineeringmath.com ",
+          browse: [["/learn/", "คลังความรู้", "บทเรียนทุกบท เรียงตามลำดับการเรียน"], ["/tools/", "เครื่องมือคำนวณ", "อนุพันธ์ ปริพันธ์ ลาปลาซ ฟูเรียร์ ค่าไฟ พร้อมวิธีทำ"], ["/blog/", "บทความ", "ตอบทีละคำถาม พร้อมตัวเลขจริง"], ["/solutions/", "เฉลยโจทย์", "วิธีทำทีละขั้น แยกตามเรื่อง"]] };
     var norm = function (x) { return (x || "").normalize("NFKC").toLowerCase().replace(/[​-‍﻿]/g, ""); };
     var fold = function (x) { return x.replace(/[็-๎]/g, ""); }; // Thai without tone marks / ์ / ็ (typo-tolerant pass)
     var hasThai = function (x) { return /[ก-๛]/.test(x); };
@@ -119,7 +127,7 @@
     var load = function () {
       if (!loading) {
         sStat.textContent = T.load;
-        loading = Promise.all([getJSON("/search-index.json"), getJSON("/search-synonyms.json").catch(function () { return []; })]).then(function (res) {
+        loading = Promise.all([getJSON(EN ? "/en/search-index.json" : "/search-index.json"), getJSON("/search-synonyms.json").catch(function () { return []; })]).then(function (res) {
           pages = res[0].map(function (p) {
             return { p: p, t: norm(p.t), d: norm(p.d), k: norm(p.k), c: norm(p.c), w: p.w || "", h: p.h.map(function (h) { return norm(h[1]); }) };
           });
@@ -201,7 +209,8 @@
       }
       if (ms.length > 1 && t.indexOf(phrase) >= 0) s += 10;
       else if (ms.length > 1 && (F(x, "k", folded).indexOf(phrase) >= 0 || F(x, "d", folded).indexOf(phrase) >= 0 || F(x, "h", folded).some(function (h) { return h.indexOf(phrase) >= 0; }))) s += 8;
-      return { s: s + (x.p.l === (root.lang || "th") ? 3 : 0) - x.p.u.split("/").length * 0.1, body: inBody };
+      // the reader's language first; the home pages, which mention every subject, after the pages about it
+      return { s: Math.max(0.01, s + (x.p.l === (root.lang || "th") ? 6 : 0) - (/^\/(en\/)?$/.test(x.p.u) ? 6 : 0) - x.p.u.split("/").length * 0.1), body: inBody };
     };
     var search = function (words, folded) {
       var ms = words.map(function (w) { return matcher(w, folded); }), phrase = folded ? fold(words.join(" ")) : words.join(" ");
@@ -209,6 +218,36 @@
       pages.forEach(function (x) { var r = score(x, ms, phrase, folded); if (r.s > 0) list.push({ x: x, s: r.s, b: r.body }); });
       list.sort(function (a, b) { return b.s - a.s; });
       return { list: list, ms: ms };
+    };
+    // a Latin word with a typo ("laplase", "matirx") → the nearest word in titles, headings and keywords: one letter wrong, two from 8 letters
+    var vocab = null;
+    var edits = function (a, b) { // changed, missing, extra or swapped letters
+      var p2, p1 = [], row, i, j;
+      for (j = 0; j <= b.length; j++) p1[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        row = [i];
+        for (j = 1; j <= b.length; j++) {
+          row[j] = Math.min(p1[j] + 1, row[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], p2[j - 2] + 1);
+        }
+        p2 = p1; p1 = row;
+      }
+      return p1[b.length];
+    };
+    var nearest = function (w) {
+      if (!/^[a-z]{4,}$/.test(w)) return w;
+      if (!vocab) {
+        vocab = {};
+        pages.forEach(function (x) { (x.t + " " + x.k + " " + x.h.join(" ")).replace(/[a-z]{4,}/g, function (v) { vocab[v] = (vocab[v] || 0) + 1; }); });
+      }
+      var best = w, bd = w.length > 7 ? 2 : 1, bn = 0;
+      for (var v in vocab) {
+        if (v.indexOf(w) === 0) return w; // spelled right (or the start of a word)
+        if (Math.abs(v.length - w.length) > bd) continue;
+        var d = edits(w, v);
+        if (d < bd || (d === bd && vocab[v] > bn)) { best = v; bd = d; bn = vocab[v]; }
+      }
+      return best;
     };
     var mark = function (text, re) {
       if (!re) return escH(text);
@@ -239,17 +278,19 @@
       // a whole query that is one synonym ("op amp", "power factor") counts as one word
       if (words.length > 1 && synOf[words.join(" ")]) words = [words.join(" ")];
       var r = search(words, false);
+      if (r.list.every(function (h) { return h.b; })) { // nothing, or only in running text: pages about the parts of the word come first
+        var split = [].concat.apply([], words.map(splitWord)), r2 = split.length > words.length ? search(split, false) : null;
+        if (r2 && r2.list.length) {
+          near = !r.list.length;
+          r = { list: r2.list.concat(r.list.filter(function (h) { return !r2.list.some(function (g) { return g.x === h.x; }); })), ms: r2.ms };
+        }
+      }
       if (!r.list.length) {
-        var split = [].concat.apply([], words.map(splitWord));
-        if (split.length > words.length) { r = search(split, false); near = r.list.length > 0; }
+        var fixed = words.map(nearest);
+        if (fixed.join(" ") !== words.join(" ")) { r = search(fixed, false); near = r.list.length > 0; }
       }
       if (!r.list.length && hasThai(q)) { r = search([].concat.apply([], words.map(splitWord)), true); folded = near = r.list.length > 0; }
-      var thai = 0, onlyTh = false;
-      if (!showTh) {
-        var enL = r.list.filter(function (h) { return h.x.p.l === "en"; });
-        if (enL.length) { thai = r.list.length - enL.length; r.list = enL; } else onlyTh = r.list.length > 0;
-      }
-      if (r.list.length < 8 && !body && showTh) loadBody();
+      if (r.list.length < 8 && !body && !EN) loadBody();
       var alts = [];
       r.ms.forEach(function (m) { m.alts.forEach(function (v) { if (v && alts.indexOf(v) < 0) alts.push(v); }); });
       var re = folded ? null : new RegExp(alts.map(escR).sort(function (a, b) { return b.length - a.length; }).join("|"), "gi");
@@ -269,15 +310,13 @@
             return '<li><a id="sr' + n++ + '" role="option" href="' + escH(p.u + "#" + hh[0]) + '">' + mark(hh[1], re) + "</a></li>";
           }).join("") + "</ul>" : "") + "</li>";
       }).join("");
-      var g = '<a href="https://www.google.com/search?q=' + encodeURIComponent("site:modsengineeringmath.com " + q) + '" target="_blank" rel="noopener">' + T.google + "</a>";
-      if (total) sStat.textContent = (near ? T.near + " · " : "") + (onlyTh ? T.onlyTh + " · " : "") + T.n(total) + (bodyLoading && !body ? " · " + T.deep : "");
+      if (total) sStat.textContent = (near ? T.near + " · " : "") + T.n(total) + (bodyLoading && !body ? " · " + T.deep : "");
       else if (bodyLoading && !body) sStat.textContent = T.deep;
-      else sStat.innerHTML = escH(T.none(q)) + " · " + g;
-      if (thai) {
-        var more = document.createElement("button");
-        more.type = "button"; more.className = "search-more"; more.textContent = T.moreTh(thai);
-        more.addEventListener("click", function () { showTh = true; run(); sIn.focus(); });
-        sStat.append(" ", more);
+      else {
+        sStat.innerHTML = escH(T.none(q)) + ' · <a href="https://www.google.com/search?q=' + encodeURIComponent(T.site + q) + '" target="_blank" rel="noopener">' + T.google + "</a>";
+        sList.innerHTML = T.browse.map(function (b, i) { return '<li><a id="sr' + i + '" role="option" href="' + b[0] + '"><b>' + b[1] + "</b><span>" + b[2] + "</span></a></li>"; }).join("");
+        act = -1; sIn.removeAttribute("aria-activedescendant"); // Enter must not open a list nobody asked for; the arrow keys reach it
+        return;
       }
       setAct(0);
     };
@@ -290,9 +329,10 @@
       load();
     };
     sBtn.addEventListener("click", openS);
-    sIn.addEventListener("input", function () { showTh = !EN; clearTimeout(timer); timer = setTimeout(run, 90); });
+    sIn.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 90); });
     sIn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setAct(act + (e.key === "ArrowDown" ? 1 : -1)); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setAct(e.key === "ArrowDown" ? act + 1 : Math.max(act, 0) - 1); }
+      else if (e.key === "Escape") { e.preventDefault(); dlg.close(); } // a search box only clears itself on the first Esc; the button promises to close
       else if (e.key === "Enter") {
         e.preventDefault();
         clearTimeout(timer);
@@ -398,4 +438,49 @@
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-print]")) window.print();
   });
+
+  // Labs write "f(x) = [box]" without tying the two together. Give such a box the text beside it (in a table: row and column heading) as
+  // its name, so that a screen reader or voice control can tell the boxes apart. Runs again after a click, because labs redraw their forms.
+  var main = document.getElementById("main");
+  function nameControls() {
+    Array.prototype.forEach.call(main.querySelectorAll("input,select,textarea"), function (c) {
+      if (c.type === "hidden" || (c.labels && c.labels.length) || c.title || c.getAttribute("aria-label") || c.getAttribute("aria-labelledby")) return;
+      var t = "", e = c, td = c.closest("td"), n = 1, th;
+      while (!t && (e = e.previousElementSibling)) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) n++; else t = e.textContent.trim(); }
+      if (!t && td) {
+        th = td.closest("table").querySelector("tr").children[td.cellIndex];
+        t = [td.cellIndex ? td.parentElement.children[0].textContent.trim() : "", th ? th.textContent.trim() : ""].filter(Boolean).join(" · ");
+      }
+      t = t.replace(/\s+/g, " ").replace(/\s*[=→:]$/, "").slice(0, 80);
+      if (t) c.setAttribute("aria-label", n > 1 ? t + " (" + n + ")" : t);
+    });
+  }
+  if (main) {
+    var nameTimer, nameLater = function () { clearTimeout(nameTimer); nameTimer = setTimeout(nameControls, 300); };
+    addEventListener("load", nameLater);
+    main.addEventListener("click", nameLater);
+    main.addEventListener("change", nameLater);
+  }
+
+  // phones: one long root or fraction inside a sentence cannot wrap. If it is wider than the screen it becomes a line of its own that
+  // scrolls (.kx-wide in site.css), so the page itself never moves sideways. A displayed equation that has to be scrolled gets a shadow
+  // at the edge (.kx-more).
+  function wideMath() {
+    var W = root.clientWidth, hit = [], eq = document.querySelectorAll("main .katex-display");
+    if (W > 760) return;
+    Array.prototype.map.call(eq, function (d) { return d.scrollWidth > d.clientWidth + 1; }).forEach(function (more, i) { eq[i].classList.toggle("kx-more", more); });
+    Array.prototype.forEach.call(document.querySelectorAll("main .katex .base"), function (b) { if (b.getBoundingClientRect().right > W + 1) hit.push(b.closest(".katex")); });
+    hit.forEach(function (k) {
+      for (var a = k.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return;
+      k.classList.add("kx-wide");
+    });
+  }
+  if (main) {
+    var mathTimer, later = function () { clearTimeout(mathTimer); mathTimer = setTimeout(wideMath, 200); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+    addEventListener("load", later);
+    addEventListener("resize", later);
+    main.addEventListener("click", later);
+    main.addEventListener("change", later);
+  }
 })();

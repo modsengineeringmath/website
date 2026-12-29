@@ -1,9 +1,9 @@
 ---
 title: "History of structural engineering and materials: beams, columns, concrete and finite elements"
 url: https://modsengineeringmath.com/en/history/civil-engineering/structures-materials/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of structural engineering: Galileo's beam, Hooke's law, Euler buckling, Navier and elastic stress, Portland cement, reinforced concrete, the Eiffel Tower, Hardy Cross, the Tacoma Narrows Bridge and the finite element method.
@@ -56,13 +56,13 @@ A UC Berkeley professor who worked at Boeing on analysing wings as assemblies of
 
 ## Where this continues on the site
 
-- Matrices, trusses and the stiffness method (in Thai)
+- Matrix calculator, with the inverse of a stiffness matrix ready to load
 
-- Integrals for moments of inertia and beams (in Thai)
+- Integral calculator, for moments of inertia and beam loads
 
-- Derivatives for optimisation in design (in Thai)
+- Numerical methods for large linear systems, used in finite element software
 
-- Numerical methods used in finite element software (in Thai)
+- A 7-step roadmap for matrices and determinants
 
 ## Frequently asked questions
 

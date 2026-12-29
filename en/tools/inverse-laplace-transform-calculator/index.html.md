@@ -1,9 +1,9 @@
 ---
 title: "Inverse Laplace Transform Calculator: Partial Fractions, Step by Step"
 url: https://modsengineeringmath.com/en/tools/inverse-laplace-transform-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Find f(t) from F(s) online, free. Partial fractions are worked step by step for real, repeated and complex-conjugate poles, improper fractions and time delays e^{-as}, with a graph of f(t) and a numerical check of the answer.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/inverse-laplace-transf
 
 # Inverse Laplace Transform Calculator: Partial Fractions, Step by Step
 
-THThaiENEnglish
 // Tool · Inverse Laplace Calculator
 
 
@@ -62,15 +61,15 @@ $$f(t) = 2e^{-t} - 2e^{-2t} - te^{-2t}, \quad t \ge 0$$
 
 Poles are found numerically and snapped to simple fractions when they match. Irrational roots are shown to four decimal places. After $f(t)$ is found, $\int_0^\infty f(t)e^{-st}\,dt$ is evaluated numerically and compared with $F(s)$; if they disagree, no answer is shown. Only ratios of polynomials (optionally times $e^{-as}$) are accepted. Functions such as $\dfrac{1}{\sqrt{s}}$ or $\ln s$ are out of scope.
 
-## Learn the theory
+## Read more
 
-- Article: inverse Laplace by partial fractions
-
-- Laplace transform calculator (forward)
+- The inverse Laplace transform by partial fractions, step by step
 
 - Laplace transform table
 
-- Inverse Laplace lesson (in Thai)
+- Laplace transform calculator, from f(t) to F(s)
+
+- Differential equation solver, where the inverse transform is used most
 
 ## Frequently asked questions
 

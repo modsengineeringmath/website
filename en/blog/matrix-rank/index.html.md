@@ -1,9 +1,9 @@
 ---
 title: "What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System"
 url: https://modsengineeringmath.com/en/blog/matrix-rank/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > The rank of a matrix explained visually: finding it by row reduction and by minors, using rank to decide whether Ax = b has one, infinitely many or no solutions, parameter-k problems and circuit uses.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/matrix-rank/ for AI ass
 
 # What Is the Rank of a Matrix? How to Find It and What It Tells You About a Linear System
 
-THThaiENEnglish
 // Article · Linear algebra
 
 
@@ -52,7 +51,7 @@ $$R_3 - R_2:\quad \begin{pmatrix} 1 & 2 & -1 \\ 0 & -1 & 3 \\ 0 & 0 & 0 \end{pma
 
 Two non-zero rows, so $\operatorname{rank}A = 2$
 
-This works for every size, including non-square matrices. Type your own matrix into the step-by-step rank lab (in Thai), which shows every step with exact fractions.
+This works for every size, including non-square matrices. To check your row reduction of a linear system, use the matrix calculator: it shows every step in exact fractions and reports the ranks.
 
 ## Method 2: minors (sub-determinants)
 
@@ -68,7 +67,7 @@ This is the main reason to learn rank. Compare the rank of the coefficient matri
 
 $$\begin{cases} \operatorname{rank}A \lt \operatorname{rank}[A\mid\mathbf b] & \text{no solution} \\ \operatorname{rank}A = \operatorname{rank}[A\mid\mathbf b] = n & \text{unique solution} \\ \operatorname{rank}A = \operatorname{rank}[A\mid\mathbf b] = r \lt n & \text{infinitely many, } n - r \text{ free variables} \end{cases}$$
 
-Three equations in three unknowns are three planes; the two ranks tell you how they meet (rotate them in the 3-D three-planes lab, in Thai).
+Three equations in three unknowns are three planes; the two ranks tell you how they meet.
 
 Example
 
@@ -88,7 +87,7 @@ Exams love “find the rank of $A$ for every value of $k$”. Compute $\det A(k)
 
 $$A = \begin{pmatrix} 1 & 1 & k \\ 1 & k & 1 \\ k & 1 & 1 \end{pmatrix},\quad \det A = -(k - 1)^2(k + 2)$$
 
-gives rank 3 for $k \ne 1, -2$, rank 1 for $k = 1$ (all rows equal) and rank 2 for $k = -2$. Slide $k$ yourself in the rank-versus-k lab (in Thai).
+gives rank 3 for $k \ne 1, -2$, rank 1 for $k = 1$ (all rows equal) and rank 2 for $k = -2$.
 
 ## Rank in engineering
 
@@ -98,17 +97,15 @@ gives rank 3 for $k \ne 1, -2$, rank 1 for $k = 1$ (all rows equal) and rank 2 f
 
 - Measured data: real data contain errors, so the numerical rank from the singular values (SVD) counts only the values above the noise level.
 
-## Continue in the library (in Thai)
+## Keep learning
 
-- Rank of a matrix in full: minors, null space, rank–nullity and the 3-D lab
+- Matrix calculator: row reduction in exact fractions, with the ranks of A and [A | b]
 
-- Systems of linear equations and Gaussian elimination
+- Article: a 7-step roadmap for matrices and determinants
 
-- Cramer's rule: when Δ = 0, rank decides
+- Article: Cramer's rule, and what to do when Δ = 0
 
-- Rank and linear-system exam problems with solutions
-
-- Article: a roadmap for matrices and determinants
+- Article: solving large linear systems numerically
 
 ## Frequently asked questions
 

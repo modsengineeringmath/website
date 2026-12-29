@@ -1,9 +1,9 @@
 ---
 title: "Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Logarithmic Scales"
 url: https://modsengineeringmath.com/learn/en/precalculus/logarithmic-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Logarithms on one page: a log is an exponent, the graph of y = log_b x as the reflection of bˣ, the domain x > 0, the product, quotient and power rules, change of base, common log and ln, solving exponential equations with logs, rejecting extraneous solutions, log inequalities, and the pH, decibel and Richter scales, with a calculator that shows the working.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/logarithmi
 
 # Logarithmic Functions: Definition, Laws of Logarithms, Change of Base, Graphs, Equations, Inequalities and Logarithmic Scales
 
-THThaiENEnglish
-
-// Chapter 27.8 · Precalculus · Logarithmic Functions
+// Precalculus · Chapter 8 · Logarithmic Functions
 
 
 A logarithm answers one question: which power? For example, $\log_2 8 = 3$ because 2 must be raised to the power 3 to give 8. Seen this way, every law of logarithms is just a law of exponents written backwards, and the graph of a logarithm is the graph of an exponential reflected in the line $y = x$. This page uses that idea to explain the laws, change of base, how to solve equations with the unknown in the exponent, how to spot extraneous solutions, and the scales used to measure sound, acidity and earthquakes.
@@ -193,7 +191,7 @@ $20\log 50$
 
 ## Read next
 
-- 27.9 Trigonometric functions — the family of periodic functions
+- Chapter 9: Trigonometric functions — the family of periodic functions
 
 - What is the Laplace transform? — exponentials and logs at work in circuit and control analysis
 

@@ -1,9 +1,9 @@
 ---
 title: "PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation"
 url: https://modsengineeringmath.com/learn/en/plc/commissioning-safety/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > The steps for testing and commissioning a PLC system: pre-energisation checks, point-by-point I/O testing, analog loop checks, the dangers of forcing bits, program backup and version control, stop categories 0, 1 and 2 per IEC 60204-1, emergency stop with a dual-channel safety relay, Performance Level (PL) per ISO 13849-1 and SIL per IEC 62061, light-curtain safety distances per ISO 13855, and a troubleshooting flow for when a machine will not run.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/commissioning-safe
 
 # PLC Commissioning, Machine Safety and Troubleshooting: Loop Checks, Forcing, Emergency Stop, IEC 60204-1, ISO 13849 and Documentation
 
-THThaiENEnglish
-
-// Chapter 22.9 · PLC · Commissioning & Safety
+// PLC · Chapter 9 · Commissioning & Safety
 
 
 A program that passes in the simulator is not yet a machine ready for use. Commissioning is when accidents happen most often, because the wiring is incomplete, people are not yet familiar with the machine and the program is being edited live. This page gives a systematic procedure, the safety principles the standards require, and a disciplined way to find faults.

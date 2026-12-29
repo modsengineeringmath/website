@@ -1,9 +1,9 @@
 ---
 title: "What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)"
 url: https://modsengineeringmath.com/en/blog/laurent-series-vs-taylor-series/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-24
+updated: 2026-12-29
 ---
 
 > Laurent series vs Taylor series: negative powers, the principal part, the annulus of convergence, types of singularity, residues and the link to the z-transform, with step-by-step examples.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/laurent-series-vs-taylo
 
 # What Is a Laurent Series and How Is It Different from a Taylor Series? (Explained with Pictures)
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -64,7 +63,7 @@ There is one trick: split into partial fractions, $f = \dfrac{1}{z-2} - \dfrac{1
 
 - (c) $|z| > 2$: $f = \tfrac{1}{z^2} + \tfrac{3}{z^3} + \tfrac{7}{z^4} + \cdots$ (negative powers only)
 
-You can check by substitution: at $z = 1.5$ series (b) converges to $f(1.5) = -4$, but series (a) diverges there, even though f(1.5) is perfectly ordinary. Drag the test point yourself in the Laurent annulus lab (in Thai).
+You can check by substitution: at $z = 1.5$ series (b) converges to $f(1.5) = -4$, but series (a) diverges there, even though f(1.5) is perfectly ordinary.
 
 ## Reading the type of singularity from the principal part
 
@@ -78,7 +77,7 @@ Removable: bounded · pole: blows up from every direction · essential: the beha
 
 ## The residue: the one number left after integration
 
-When you integrate a Laurent series around a circle inside its annulus, every term $(z-c)^n$ gives zero except $n = -1$, which gives $2\pi i$. So $\oint f\,dz = 2\pi i\,a_{-1}$; the number $a_{-1}$ is called the residue (what remains). It is also where the “cover-up” trick for partial fractions in the inverse Laplace transform (in Thai) comes from — it is really computing the residue at each pole.
+When you integrate a Laurent series around a circle inside its annulus, every term $(z-c)^n$ gives zero except $n = -1$, which gives $2\pi i$. So $\oint f\,dz = 2\pi i\,a_{-1}$; the number $a_{-1}$ is called the residue (what remains). It is also where the “cover-up” trick for partial fractions in the inverse Laplace transform comes from — it is really computing the residue at each pole.
 
 ## Why electrical engineers need it: the z-transform
 
@@ -88,7 +87,7 @@ The z-transform of a digital signal, $X(z) = \sum x[n]z^{-n}$, is literally a La
 
 - ROC $|z| < 0.5$ (inside the pole): expand in positive powers ⇒ $x[n] = -0.5^n u[-n-1]$, a left-sided signal
 
-Same formula, two signals, different annuli. And the system is stable when the annulus contains the unit circle, which is exactly absolute convergence, $\sum|h[n]| < \infty$. A full three-region example is in the z-transform section (in Thai).
+Same formula, two signals, different annuli. And the system is stable when the annulus contains the unit circle, which is exactly absolute convergence, $\sum|h[n]| < \infty$.
 
 ## Summary: which one to use
 
@@ -98,15 +97,15 @@ Same formula, two signals, different annuli. And the system is stable when the a
 
 - If the region of interest contains no singularity, the two are the same series
 
-## Continue in the library (in Thai)
+## Keep learning
 
-- Laurent series in full: annuli, singularities, residues, real integrals, the z-transform
+- Article: what a Taylor series is and what it is used for
 
-- Taylor and Maclaurin series: tables, remainders, shortcuts
+- Article: the radius of convergence and the complex-plane reason behind it
 
-- Complex numbers, analytic functions and the residue theorem
+- Article: residues at work, the inverse Laplace transform by partial fractions
 
-- Engineering mathematics practice set C
+- Lesson: the region of convergence of 1/s, with an s-plane lab
 
 ## Frequently asked questions
 

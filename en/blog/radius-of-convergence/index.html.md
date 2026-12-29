@@ -1,9 +1,9 @@
 ---
 title: "How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason"
 url: https://modsengineeringmath.com/en/blog/radius-of-convergence/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-24
+updated: 2026-12-29
 ---
 
 > Three ways to find the radius of convergence of a power series (ratio test, root test, nearest complex singularity), plus the endpoint checks for the interval of convergence, with examples.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/radius-of-convergence/ 
 
 # How to Find the Radius of Convergence: 3 Methods, Endpoint Checks and the Complex-Plane Reason
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -100,19 +99,15 @@ This method is an excellent check on Methods 1–2, and it explains why $\tan x$
 
 Keep these standard examples for comparison: $\sum x^n$ gives $(-1, 1)$ · $\sum\tfrac{x^n}{n}$ gives $[-1, 1)$ · $\sum\tfrac{x^n}{n^2}$ gives $[-1, 1]$ — the same radius, but all three endpoint behaviours differ.
 
-## Try it in the lab
+## Keep learning
 
-The radius-of-convergence lab (in Thai) plots the partial sums against the function on the real line, with the disc in the complex plane beside it. Move the degree slider: inside the interval the partial sums hug the function more tightly, outside they swing away. You can also type your own $c_n$.
+- Article: Taylor series, the power series of a function
 
-## Continue in the library (in Thai)
+- Article: Laurent series, when the centre is a singularity
 
-- Power series in full: term-by-term calculus, Abel's theorem, solving differential equations
+- Article: how to choose a convergence test, for the endpoints
 
-- Taylor and Maclaurin series: the table to memorise, remainders
-
-- Laurent series: when the centre is a singularity
-
-- Interval-of-convergence problems B7–B10 with solutions
+- Article: the whole sequences and series chapter on one page
 
 ## Frequently asked questions
 

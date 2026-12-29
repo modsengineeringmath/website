@@ -1,9 +1,9 @@
 ---
 title: "Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines"
 url: https://modsengineeringmath.com/learn/en/precalculus/graphs/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Read a graph completely, use slope and every form of the equation of a line, parallel and perpendicular lines, circles, ten parent functions, vertical and horizontal shifts, stretches and compressions, reflections, the order of transformations in y = a·f(b(x − h)) + k, and even and odd functions, with a slider transformation lab that works on a phone.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/graphs/ fo
 
 # Graphs of Functions and Transformations: Shifts, Stretches, Reflections, Symmetry, Even and Odd Functions, and Lines
 
-THThaiENEnglish
-
-// Chapter 27.3 · Precalculus · Graphs & Transformations
+// Precalculus · Chapter 3 · Graphs & Transformations
 
 
 If you know the shapes of ten parent graphs and understand what the numbers a, b, h and k do in $y = a\,f\big(b(x - h)\big) + k$, you can sketch hundreds of other functions without plotting point after point. This page starts by reading a graph for all the information it holds, reviews lines and circles, the graphs you meet most often, and then takes shifts, stretches and reflections one at a time, with a lab where dragging a slider visibly moves each point of the graph.
@@ -231,9 +229,9 @@ $\sqrt{36 + 64}$
 
 ## Read next
 
-- 27.4 Polynomial functions — graphs read from zeros and end behavior
+- Chapter 4: Polynomial functions — graphs read from zeros and end behavior
 
-- 27.5 Rational functions — transformations of $1/x$ and asymptotes
+- Chapter 5: Rational functions — transformations of $1/x$ and asymptotes
 
 ## Frequently asked questions
 

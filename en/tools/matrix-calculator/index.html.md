@@ -1,7 +1,7 @@
 ---
 title: "Matrix Calculator With Steps: Determinant, Inverse, Linear Systems and Eigenvalues"
 url: https://modsengineeringmath.com/en/tools/matrix-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-12-28
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/matrix-calculator/ for
 
 # Matrix Calculator With Steps: Determinant, Inverse, Linear Systems and Eigenvalues
 
-THThaiENEnglish
 // Tools · Matrix Calculator
 
 

@@ -11,7 +11,8 @@ The site was getting cluttered; the online classroom `/courses/` was removed on 
 - **Calculators** live only under `/tools/<name>/` (English `/en/tools/<name>/`). A lesson that needs one embeds it or links to it.
 - **Articles** `/blog/<slug>/`, **solutions** `/solutions/<slug>/`, **videos** `/videos/<slug>/`, **history** `/history/…`.
 - **English pages**: `/en/` is the English home page (see "English edition: /en/"). New English sections go under `/en/…` mirroring the Thai path. The existing `/learn/en/…` lessons stay where
-  they are (they already rank); do not move them.
+  they are (they already rank); do not move them. **An English page has no Thai text and no link to a page in Thai** except the TH | EN switch in the
+  header (owner's rule, 2026-12-29); Thai pages may use English.
 - **Never change or delete a live URL** without adding a 301 line to `_redirects` in the same commit.
 - **Never type counts or chapter numbers by hand** on hub/home pages: use `<!--page-count:<topic>-->`, `<!--chapter:<topic>-->`,
   `<!--formula-count:<topic>-->`, `<!--solution-count-->`, `<!--blog-count-->`, `<!--video-count-->` (build.mjs fills them in).
@@ -106,7 +107,7 @@ Hub `src/pages/history/index.html` + 6 discipline hubs (`mathematics`, `electric
   meta block and the `FAQPage` in sync when editing a question.
 - Writing rules used: Thai and English are full parallel texts (no Thai left in English pages; Thai government sources get an
   English description in the English edition). Years in Common Era; Thai events also carry B.E. in the Thai text. Every factual
-  page lists its sources. In English pages, links to Thai-only lessons carry `hreflang="th"` and "(in Thai)".
+  page lists its sources. English pages link to English pages only (see "English edition: /en/").
 - History links in the header menu "เพิ่มเติม" (`aria-controls="navmore"`, English labels in `EN_CHROME`), footer link, home section `#history`,
   llms.txt section "History of mathematics and engineering". Short URLs (`/history-of-mathematics`, `/war-of-the-currents`,
   `/history-of-calculus`, `/mathematicians` …) are in `_redirects`.
@@ -179,7 +180,11 @@ below 1900 px the ☰ panel was a full-width list longer than the screen. Now:
 - **เครื่องมือ** and **เพิ่มเติม** (history · English sections · about) are hand-edited lists in `src/layout.html`; their English text is
   `EN_CHROME` pairs, which match exact strings — after editing one of those lines, update its pair (the build prints a warning when a
   pair no longer matches). English pages show
-  Lessons · Calculators · Articles · History · More (Thai-only solutions and videos move into More).
+  Lessons · Calculators · Articles · History · More (history by field, About, Privacy). Solutions and videos exist only in Thai and are not listed there.
+- **Current section:** the menu item of the page's section is underlined. It comes from `"nav"` in the meta block, or from the path for articles, solutions,
+  videos, calculators and history (`navKey` in build.mjs); `aria-current="page"` only on the section's own page.
+- **Keyboard:** Tab reaches every menu, Enter opens it, Esc closes it. On phones and tablets ☰ opened with the keyboard moves the cursor into the drawer,
+  which stands before the button in the page. Esc closes the search box at once.
 - **Below 1100 px** the same `<nav>` is a drawer behind ☰ (full width on phones, a 420 px panel from the right on tablets). Every group
   and each of the four tracks is an accordion; the track of the current chapter opens by itself (`data-open` written at build time).
 - **Footer**: brand + follow links, then one column of site links (with the calculators and English links) and one column per reading
@@ -201,26 +206,34 @@ Goal: a reader who came for English stays in English. Everything below runs at b
   order. The Lessons menu, the footer (`footerEn()`), the cards on `/en/` and the not-found pages (`<!--en-courses-->`, `<!--en-singles-->`) and the
   "More lessons in English" box under single lessons (`enMore()`, needs `<!--pager-->`) are built from it: **a new translation shows up in all of
   them by itself**. Optional meta for a single lesson: `"short"` (menu label) and `"blurb"` (one line for the card); for a course, `blurb` in its topic.
-- **Links in English text** (`linksEn()`): a link to a Thai page that has an English edition is pointed to that edition and a leftover "(in Thai)" is
-  removed; a link to a Thai-only page gets `hreflang="th"` and a small "Thai" tag (`a.th-only`) unless its text already says so. When a page is
-  translated later, every English link to it changes over on the next build. A link with `lang="th"` is left alone.
+- **Links in English text** (changed 2026-12-29; `englishOnly()` and `linksEn()` in build.mjs). Page sources may keep naming the Thai page of a lesson:
+  - the page has an English edition: the link goes there, and a leftover "(in Thai)" is dropped;
+  - it exists only in Thai: a list item that starts with the link, and a button or chip (`a.btn`, `a.chip`), is left out and **comes back by itself once the
+    lesson is translated** (the build ends with "N links on M pages are left out until their lesson is translated");
+  - running text: put the sentence between `<!--en-if-->` and `<!--/en-if-->`; it is shown when every page it links to exists in English;
+  - any other link to a Thai-only page loses its link and is reported as `⚠ English edition — …`: rewrite the sentence or link to an English page.
+  Do not write "in Thai", "Thai edition" or "the Thai library" on an English page. Facts about Thailand and notes on external Thai sources stay.
+- **Chapter numbers:** Thai pages say บทที่ 21.5; English pages count inside their own course (Chapter 5) and name lessons by title, because an English
+  reader never sees the Thai list. `chNo()` in build.mjs writes the numbers on hub cards and share images; eyebrows are typed in the page.
+- **Search, feed, manifest:** English pages load `/en/search-index.json` (English pages only), announce `/en/feed.xml` (the English articles) and
+  use `/en/site.webmanifest`. The share bar has Facebook, X and LinkedIn; LINE is on Thai pages only.
+- **Pictures:** no Thai writing in a picture on an English page. Drawn figures have `-en` versions; two class photos have `-en` copies in which only
+  the Thai handwriting on the board was painted over (see "About page photos"); a photo with a large Thai sign is left out.
 - **"Now" list on /en/about/:** `"en"` next to `"text"` in the `now` items of `data/updates.json`; an item without `"en"` is not shown there.
-- **Warnings:** the build prints `⚠ English edition — …` for Thai text left on an English page. It does not stop (a typo made on github.com must not
-  block the site); `node scripts/test-en.mjs` does fail on it, and also checks the pairs, the switch on every page, the "Thai" tags and that every
-  English page can be reached from `/en/` through English pages only.
+- **Warnings:** the build prints `⚠ English edition — …` for Thai text left on an English page and for links that lost their target. It does not stop (a typo
+  made on github.com must not block the site); `node scripts/test-en.mjs` does fail on it: no Thai letter in the text, source, Markdown copy, search index,
+  feed or manifest, no link to a Thai page, the pairs, the switch on every page, and every English page reachable from `/en/` through English pages only.
 - Share images: `python3 scripts/og.py --key en` and `--prefix en-about`.
-
-- The switch inside the page reads "TH Thai | EN English" on English pages (no Thai script there). When a Thai page has no English edition, the EN
-  switch leads to the English list of that kind with `#thai-only`, which shows one line, "The page you came from is only in Thai for now" (`THAI_ONLY`,
-  `thaiOnlyNote` in build.mjs; hidden without the hash). The search panel on English pages lists English results; Thai ones wait behind "Show N more in
-  Thai", and the 5.6 MB Thai full-text file is not downloaded there.
+- English pages have the switch in the header only; Thai pages also have the one under the breadcrumbs (`<!--lang-switch-->`). When a Thai page has no
+  English edition, the EN switch leads to the English list of that kind with `#thai-only`, which shows one line, "The page you came from is only in Thai for
+  now" (`THAI_ONLY`, `thaiOnlyNote` in build.mjs; hidden without the hash).
 
 ## Visitors from abroad: `/` sends them to `/en/` (added 2026-12-28)
 `functions/index.js` (Pages Function, runs for `/` only) answers 302 → `/en/` when **all** of this is true, otherwise the static Thai home page is served:
 the country (`CF-IPCountry`) is known and is not TH; `Accept-Language` names languages and Thai is not among them; the request is a person opening a page
 (`Sec-Fetch-Mode: navigate`, `Sec-Fetch-Dest: document`); and it does not come from a page of this site (`Sec-Fetch-Site`, `Referer`). So:
 - Search engines, link previews and the IndexNow check name no language or send no `Sec-Fetch-*` headers and always get the Thai page; `hreflang` tells
-  them about the English one. The answer is never cached (`private, no-store`) and nothing is stored: no cookie, no log (said on `/privacy/`).
+  them about the English one. The answer is never cached (`private, no-store`) and nothing is stored: no cookie, no log (said on `/privacy/` and `/en/privacy/`).
 - The TH switch, the site name on Thai pages and every link to `/` keep working from abroad, because they come from this site.
 - **Only `/` does this.** A visitor who opens a Thai lesson from a search result stays there and has the TH | EN switch.
 - A Thai reader abroad has Thai in the browser's language list and stays on the Thai page; a foreigner in Thailand gets the Thai page and the switch.
@@ -236,6 +249,17 @@ the built site itself; about five minutes for all pages, `--phone` for a 390 px 
 - Labels on curves: charts from the figure scripts carry `xf-plot` (mc_figs.py) or `mf-halo` (roc_figs.py), which draws the text with an outline in the
   card colour. Move a label off the line first; the outline is for what still crosses a grid line. Figures are drawn by `scripts/*_figs.py`: change the
   script and redraw, never the SVG in the page. (`int_adv_figs.py --all` does not reproduce its pages any more: do not run it with `--all`.)
+
+## Phones, keyboard, screen readers (added 2026-12-29)
+Done by `assets/site.js` and the shared scripts, nothing to add in a page:
+- **Long formulas:** `wideMath()` lets an inline formula wider than the screen scroll by itself (`.kx-wide`) and puts a shadow at the edge of a display
+  equation only when there is more to scroll (`.kx-more`). A page must never be wider than the screen; code blocks and tables scroll inside their own box.
+- **Names of fields:** `nameControls()` gives an input or list without a label the text beside it, or its row and column heading in a table, as `aria-label`.
+  A `<label>` or an `aria-label` typed in the page wins.
+- **Names of graphs:** `plotName()` in `assets/mathkit.js` says "กราฟ … เทียบกับ …" / "Graph of y against x" when a plot has no label of its own.
+- **Colours:** small grey text uses `--ink-3` (4.5:1 or better on every paper colour); text on an orange or blue fill uses `--accent-ink`, not white,
+  because the fills are light in the dark theme.
+- **Touch:** sliders are at least 24 px high on touch screens.
 
 ## Pages on the same subject: `PAGE_TWINS` (added 2026-12-04)
 Some subjects are taught on more than one page at different levels or from different angles (ฟังก์ชัน: chapter 1 and precalculus;
@@ -270,13 +294,16 @@ the build stops otherwise), in the prev/next links, sitemap.xml and llms.txt aut
   **add a group there when a reader's spelling finds nothing**) and `search-body.json` (Thai phrases of each page's body, grouped by the h2/h3 id they
   first appear under; loaded only when the index finds fewer than 8 pages, results then deep-link to that section). `assets/site.js` tries, in order:
   the words as typed + synonyms (Latin words match at the start of a word, so "op" no longer hits "properties") → Thai words typed without spaces split
-  into known terms (บักคอนเวอร์เตอร์ → บัก + คอนเวอร์เตอร์) → Thai without tone marks; "close matches" is shown when a fallback was used, and a
-  "search on Google (site:)" link when nothing is found. `?search=<words>` on any URL opens the dialog with that query (home page JSON-LD has the
+  into known terms (บักคอนเวอร์เตอร์ → บัก + คอนเวอร์เตอร์; also when the whole word is found only in running text) → Latin words with a typo ("laplase",
+  "matirx": one letter wrong, two from 8 letters) → Thai without tone marks; "close matches" is shown when a fallback was used. When nothing is found: links to
+  the main lists and a "search on Google (site:)" link. Pages in the reader's language come first and the two home pages last. English pages search
+  `/en/search-index.json` and never load the Thai full text. `?search=<words>` on any URL opens the dialog with that query (home page JSON-LD has the
   matching `SearchAction`). `/mcp` still uses only `mcp-index.json`.
 - Social share images: `python3 scripts/og.py && node build.mjs` renders `images/og/<page>.jpg` (1200×630) from `src/og-manifest.json`. Run it after adding a page or changing a title. A page can set `"og": {"title","sub","eyebrow","sym"}` in its meta block.
 - `robots.txt` explicitly allows AI crawlers and carries a `Content-Signal: search=yes, ai-input=yes, ai-train=yes` line (contentsignals.org); `_headers` sets UTF-8 for text files and `noindex` on source files.
 - **`_headers` limit:** Cloudflare Pages applies only the first **100** rules in `_headers` and ignores the rest. Keep per-file rules out of it; the build throws if the file goes over 100 rules. Markdown copies share three splat rules (see below).
-- Lesson pages get a share bar (LINE, Facebook, X, copy link) automatically.
+- Lesson pages get previous / next links and a share bar (Thai: LINE, Facebook, X, copy link; English: Facebook, X, LinkedIn, copy link) from
+  `<!--pager-->` before `</article>`. The build prints `⚠ …: add <!--pager-->` for a lesson page without it.
 - New pages are picked up by `sitemap.xml`, `llms.txt`, `llms-full.txt`, `search-index.json`, the Markdown copies and the RSS feed on the next `node build.mjs`; nothing is edited by hand. Latest additions (2026-10-19): `/learn/motor-control/star-delta-analysis/`, `/learn/en/motor-control/star-delta-analysis/`, `/blog/star-delta-timer-setting/`, `/en/blog/star-delta-timer-setting/` (short URLs `/star-delta-timer`, `/star-delta-research`, `/closed-transition`, `/wye-delta` … in `_redirects`).
 
 ## Integral calculus hub (reworked 2026-12-02)
@@ -375,7 +402,8 @@ compensators C, pid P, pid-tuning Z, state-space X, controllability-observabilit
 nonlinear-robust U, mechatronics K, robotics A, power-electronics-control H, examples gallery).
 - A sub-page goes live as soon as `src/pages/learn/control-systems/<slug>.html` exists; until then the hub shows its card
   as "เร็วๆ นี้" and it is left out of the pager, sitemap and llms.txt (`live()` in build.mjs). Numbering never shifts.
-- The series nav groups pages by part (`<details class="sn-all">`); the hub groups cards with `.cs-part`.
+- The series nav groups pages by part (`<details class="sn-all">`); the hub groups cards with `.cs-part`. On the main page of a course with `parts` the
+  build moves the open list below the lede and the buttons, so the title is the first thing on the screen (2026-12-29); lesson pages keep it closed above the title.
 - Interactive tools (all plain JS, no dependencies):
   - `assets/cs-core.js` — math engine: TF parser (`1/(s(s+1)(s+2))`, `e^(-0.5s)/(s+1)`), roots, Bode, margins, root locus
     with all sketching-rule quantities, Nyquist counting, step response, state space, ZOH. Verified against python-control.
@@ -583,8 +611,8 @@ All numbers are for 230/400 V 50 Hz (TH, LA, KH, VN, MM, MY, SG). Motor model: d
 - **i18n:** a topic with `lang: "en"` (`en/motor-control`, `en/plc`, pages in `src/pages/learn/en/<series>/` → `/learn/en/…`) is an English edition;
   `enSlug`/`thSlug` link the twins. `UI` dict in build.mjs localises TOC, series nav, pager, FAQ, formula index, share, dates. `<!--lang-switch-->`
   renders the TH/EN pill switch to the twin page (same sub slug, or `meta.alt` for stand-alone pages such as `/learn/en/`). `meta.lang` sets the
-  language of a page without a lesson. hreflang/og:locale come from the layout vars. `EN_CHROME` translates header/footer strings on English pages;
-  the subject menu stays Thai (menu group `navg9` + top-level "English" link). lesson.js / ee-kit.js switch UI strings when `<html lang="en">`.
+  language of a page without a lesson. hreflang/og:locale come from the layout vars. Menu, footer and links of English pages: see
+  "English edition: /en/". lesson.js / ee-kit.js switch UI strings when `<html lang="en">`.
 - Figures: `python3 scripts/mc_figs.py [files]` fills empty `<!--FIG:mc-…-->` / `<!--FIG:plc-…-->` blocks (`--all` redraws, `--list`, `--preview out.html`);
   a key ending `-en` draws English labels. Control circuits use a small layout engine in the script (IEC 60617 symbols, IEC 81346 codes).
 - `assets/mc-calc.js` calculators `data-mc="current|speed|stardelta|starting|cable|vf|energy|scale|scan"`; `assets/mc-lab.js` starting simulator
@@ -601,7 +629,7 @@ All numbers are for 230/400 V 50 Hz (TH, LA, KH, VN, MM, MY, SG). Motor model: d
 - A post is `src/pages/blog/<slug>.html` with a meta block containing `"blog": true`, `"tag"` (label on the card), `"series"` (lesson slug(s), e.g. `["laplace-transform"]`), `"published"`, `"updated"`, `"keywords"`, `"faq"` and `"og"`. Copy an existing post as the template. Add `"draft": true` to hide a post (noindex, not listed, not in sitemap/llms.txt).
 - Write the in-body links by hand (descriptive anchor text, at least 3 links into `/learn/`, plus a `post-next` box). The build adds the rest automatically: hub list (`<!--blog-list-->`), "more articles" and share bar at the bottom of each post (`<!--pager-->`), BlogPosting + BreadcrumbList + FAQPage JSON-LD, sitemap.xml, llms.txt and llms-full.txt.
 - Reverse links: every page of a lesson series listed in a post's `"series"` shows an "บทความอ่านง่ายเกี่ยวกับหัวข้อนี้" box (`blogForTopic()` in build.mjs). The home page shows the 3 newest posts (`<!--blog-latest-->`).
-- **English edition** (`/en/blog/`): every Thai post has a full translation (not a summary; formulas and worked numbers unchanged) at `src/pages/en/blog/<same slug>.html`, route `/en/blog/<slug>/`, and the hub is `src/pages/en/blog/index.html`. Use the same slug as the Thai post: the two are paired by slug, so the build adds the reciprocal `hreflang` (th ⇄ en, `x-default` = Thai), `og:locale` (`th_TH` / `en_US`) plus `og:locale:alternate` for the twin, and the TH/EN switch (put `<!--lang-switch-->` under the breadcrumb in both files). An English post needs `"lang": "en"` and its own English `title`, `description`, `ogTitle`, `keywords`, `tag`, `faq` and `og` (the Thai `tag` and `og` are not reused). In-body links go to `/en/blog/…` for other articles and to the Thai lessons under `/learn/…` marked "(in Thai)". Cards, "more articles", JSON-LD (`inLanguage`, breadcrumbs, `Blog`), sitemap.xml, llms.txt and llms-full.txt are language-aware. The English social images are `images/og/en-blog-*.jpg` (`python3 scripts/og.py --prefix en-blog`).
+- **English edition** (`/en/blog/`): every Thai post has a full translation (not a summary; formulas and worked numbers unchanged) at `src/pages/en/blog/<same slug>.html`, route `/en/blog/<slug>/`, and the hub is `src/pages/en/blog/index.html`. Use the same slug as the Thai post: the two are paired by slug, so the build adds the reciprocal `hreflang` (th ⇄ en, `x-default` = Thai), `og:locale` (`th_TH` / `en_US`) plus `og:locale:alternate` for the twin, and the TH/EN switch (`<!--lang-switch-->` under the breadcrumb of the Thai file; the English page has it in the header). An English post needs `"lang": "en"` and its own English `title`, `description`, `ogTitle`, `keywords`, `tag`, `faq` and `og` (the Thai `tag` and `og` are not reused). In-body links go to English pages: at least 3 different lessons, calculators, history pages or articles; a link to a lesson that exists only in Thai is left out (rules under "English edition: /en/"). Cards, "more articles", JSON-LD (`inLanguage`, breadcrumbs, `Blog`), sitemap.xml, llms.txt and llms-full.txt are language-aware. The English social images are `images/og/en-blog-*.jpg` (`python3 scripts/og.py --prefix en-blog`).
 - **YouTube Shorts in a post** (added 2026-10-17, first used in `3-phase-motor-delta-connection`): `<div class="screen short" data-yt-id="VIDEO_ID" data-yt-title="…">` with the usual `.facade` and `.play` button gives a 9:16 click-to-load player (`assets/site.js`); add a `VideoObject` to the meta `"jsonld"` array (name, description, thumbnailUrl `https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`, uploadDate, duration, embedUrl). Paired figures that stack on phones: `<figure class="post-fig"><div class="fig-pair"><svg class="xf">…</svg><svg class="xf">…</svg></div>`; `xf-big`, `xf-lbl`, `xf-note` are larger text classes for small viewBoxes.
 - `"keywords"` in a page's meta block is also written as `<meta name="keywords">` (`{{keywords}}` in `src/layout.html`); Google ignores it, other engines may read it. `"ogDescription"` overrides the description for og:/twitter: tags.
 - `"featured": true` pins a post first in the hub list and the home-page strip (used for the long-form guide).
@@ -613,7 +641,7 @@ All numbers are for 230/400 V 50 Hz (TH, LA, KH, VN, MM, MY, SG). Motor model: d
   category at `/blog/category/<key>/` and `/en/blog/category/<key>/` (no source file; TH ⇄ EN hreflang and switch, CollectionPage + ItemList +
   BreadcrumbList JSON-LD, sitemap, search index, llms.txt grouped by category); the category level in every post's breadcrumbs
   (Home › Articles › category › post, visible and in JSON-LD) and `articleSection`; "ดูบทความทั้งหมดในหมวด…" under "more articles".
-  To add a category, add an entry to `BLOG_CATS` (name, h1, title, desc, lede, keywords in both languages, `sym`, 3 `learn` links), then
+  To add a category, add an entry to `BLOG_CATS` (name, h1, title, desc, lede, keywords in both languages, `sym`, 3 `learn` links to Thai lessons and `learnEn`, the buttons of the English page, to English ones), then
   `python3 scripts/og.py --prefix blog-category && python3 scripts/og.py --prefix en-blog-category && node build.mjs`.
 - `"time": "HH:MM"` (optional, Bangkok time) orders posts published on the same day; the newest goes first in "บทความล่าสุด".
 - First `programming-ai` article: `learn-programming-ai-era-python` (TH/EN), short URLs `/python` `/learn-python` `/learn-programming`
@@ -694,7 +722,8 @@ English main terms, first technical term as "ไทย (English)", FAQ ×4–5, 
 Photos live in `images/about/` as WebP in several widths (no metadata, licence plates blurred) and are used with `srcset`/`sizes`
 in `src/pages/about.html`: profile photo `teerawut-savangboon-160/320.webp`, classroom strip `teaching-*-480/800/1200.webp`,
 field trip `egat-lamtakhong-*-360/640.webp`. `teerawut-savangboon-ajarn-mod.jpg` (800×800) is the Person `image` in the
-JSON-LD of the about and home pages. The About page's share card is the hand-made `images/about/og-about.jpg`
+JSON-LD of the about and home pages. `/en/about/` uses `teaching-derivative-en-*` and `teaching-laplace-en-*`: the same photos with the Thai handwriting
+on the board painted over in the board's colour, nothing else changed; the learning-centre photo (large Thai sign) is only on the Thai page. The About page's share card is the hand-made `images/about/og-about.jpg`
 (set with `"ogImage"` in its meta block), so `scripts/og.py` no longer decides that page's preview.
 Credentials (education, position, ORCID, Scopus, Google Scholar) are the `#credentials` section of `src/pages/about.html`;
 the same facts are in the Person JSON-LD (`alumniOf`, `hasCredential`, `identifier`, `sameAs`) on the about and home pages — update both together.
@@ -785,7 +814,7 @@ Two sub-pages appended to `sequences-and-series` in `TOPICS` (new part `tools`, 
 - Short URLs: `/series-calculator` (now → 26.11) `/sequence-calculator` `/sigma-calculator` `/summation-calculator` `/recurrence-solver`
   `/arithmetic-sequence-calculator` `/geometric-sequence-calculator` `/finite-differences` `/euler-maclaurin` `/repeating-decimal`
   `/strong-induction` (now → 26.12) `/frobenius` `/postage-stamp` `/zeckendorf` `/well-ordering` `/privacy-policy`.
-- `/privacy/` (`src/pages/privacy.html`, `noLlms`): factual privacy policy (no ads, no analytics, no cookies, no accounts, tools run in the
+- `/privacy/` and `/en/privacy/` (`src/pages/privacy.html`, `src/pages/en/privacy.html`, `noLlms`; **change both together**): factual privacy policy (no ads, no analytics, no cookies, no accounts, tools run in the
   browser, localStorage, Cloudflare, self-hosted fonts, youtube-nocookie); linked from the footer. Update it if a form, analytics or sign-in is ever added.
 
 ## Precalculus — chapter 27, Thai + English (added 2026-11-09)
@@ -806,8 +835,7 @@ statistics (D), statistical-tables (Z); hub formulas H1–H8. 154 formula cards 
 - Tables: `python3 scripts/pc_tables.py` fills every `<!--TABLE:pc-…-->…<!--/TABLE-->` block in both languages from NumPy/SciPy
   (trig 0°–360° all six functions, exact values, z negative/positive/0-to-z/critical, t, χ², F 0.05 and 0.01); then `node build.mjs`.
 - Mobile: plots use the real box width, `touch-action: pan-y`; big tables sit in `.pc-scroll` with sticky header row and first column.
-- Menu: group "พรีแคลคูลัส" (`navpre`, data-nav `pre`) first in the maths menu; on English pages build.mjs swaps the whole list for
-  English links generated from the EN topic (`EN_CHROME`). Home card "00", `/learn/en/` card + `hasPart`.
+- Home card "00", `/learn/en/` card + `hasPart`. The Thai pages are numbered 27.1–27.16, the English ones Chapter 1–16.
 - Markdown guides (MD_GUIDES): `src/md/precalculus.md` → `/learn/precalculus/guide.md`, `src/md/precalculus-en.md` → `/learn/en/precalculus/guide.md`.
 - Test: `node scripts/test-precalc.mjs` (engine vs scipy values). Share images: `python3 scripts/og.py --prefix learn-precalculus` and
   `--prefix learn-en-precalculus`, then `node build.mjs`.
@@ -839,8 +867,8 @@ Short URLs `/whats-new` `/changelog` `/news` → `/updates/`.
 `src/pages/en/learn/fourier-series/introduction.html` → `/en/learn/fourier-series/introduction/`, a full translation of 14.1, paired with the
 Thai page by `"alt"` in both meta blocks (same pattern as the Laplace 8.6 English edition: JSON-LD written in the meta block, keep the FAQPage
 in step with `"faq"`). Added because Search Console showed "fourier series" with ~950 impressions and no clicks. The two figures are static
-SVG copies with English labels (no `<!--FIG-->` markers, so `fs_figs.py` never overwrites them); the Thai-only synthesis lab is linked "(Thai interface)"
-and the English calculator `/en/tools/fourier-series-calculator/` is linked instead. Card on `/learn/en/`.
+SVG copies with English labels (no `<!--FIG-->` markers, so `fs_figs.py` never overwrites them); the synthesis lab exists only in Thai,
+so the English calculator `/en/tools/fourier-series-calculator/` is linked instead. Card on `/learn/en/`.
 
 ## Solutions / เฉลยโจทย์ (added 2026-10-24)
 ส่วนเฉลยโจทย์ทีละขั้น ข้อละหน้า สำหรับโพสต์โจทย์บนเพจ Facebook แล้วส่งลิงก์มาที่เว็บ
@@ -1053,6 +1081,6 @@ w = 1/s mapping) · bilateral (u(t) vs −u(−t), constant for all t has no tra
 - **English edition (2026-11-25):** `src/pages/en/learn/laplace-transform/why-re-s-positive.html` → `/en/learn/laplace-transform/why-re-s-positive/`, a stand-alone page
   paired with the Thai lesson by `"alt"` in both meta blocks (the Laplace series has no English topic). Its JSON-LD (Article + LearningResource, BreadcrumbList, FAQPage)
   is written in the meta block: keep the FAQPage in step with `"faq"`. Figures use the `-en` keys of `roc_figs.py` (the `EN` table; the script stops if Thai is left).
-  The Thai-only reused labs (lap-map, lap-surf, lap-pz) are linked "(in Thai)" instead of embedded. Card on `/learn/en/`.
+  The Thai-only reused labs (lap-map, lap-surf, lap-pz) are left out. Card on `/learn/en/`.
 - **Short articles:** `why-laplace-transform-needs-re-s-greater-than-zero` (TH `/blog/…`, EN `/en/blog/…`), category laplace-transform. Short URLs `/why-1-over-s`,
   `/en/why-1-over-s`, `/en/why-re-s`, `/en/laplace-unit-step`, `/en/laplace-of-constant`.

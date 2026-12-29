@@ -1,9 +1,9 @@
 ---
 title: "Applied Motor Control Circuits in Practice: Sequence Starting, Float-Switch Pumps, Pump Alternation, Pressure-Switch Compressors, Two-Speed Motors and Phase Protection Relays"
 url: https://modsengineeringmath.com/learn/en/motor-control/applied-circuits/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > Contactor circuits used in real buildings and factories: timed sequence starting of conveyors, automatic water pumps with float switches or electrodes, Hand-Off-Auto selector switches, duty/standby pump alternation, air compressors with pressure switches, Dahlander two-speed motors, phase-failure, phase-reversal and voltage relays, and the formula for a pump's starts per hour.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/applied-
 
 # Applied Motor Control Circuits in Practice: Sequence Starting, Float-Switch Pumps, Pump Alternation, Pressure-Switch Compressors, Two-Speed Motors and Phase Protection Relays
 
-THThaiENEnglish
-
-// Chapter 21.11 · AC Motor Control · Applied Circuits
+// AC Motor Control · Chapter 11 · Applied Circuits
 
 
 Once you understand self-holding, interlocking and timers, almost every circuit in buildings and factories is just these three ideas combined with sensors. This page collects the circuits electricians meet most often, with the reason behind each point in the circuit.

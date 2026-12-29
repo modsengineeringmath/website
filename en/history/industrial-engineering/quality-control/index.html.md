@@ -1,9 +1,9 @@
 ---
 title: "History of quality control: from a one-page control chart to Six Sigma"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/quality-control/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of statistical quality control: Shewhart's 1924 control chart, Dodge–Romig sampling, Fisher's design of experiments, Deming and Juran in Japan, Ishikawa's QC circles and fishbone diagram, Taguchi methods, Six Sigma and ISO 9000.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of quality control: from a one-page control chart to Six Sigma
 
-THThaiENEnglish
 // History · History of Industrial Engineering · 3/4
 
 
@@ -86,13 +85,13 @@ An engineer with Japan's telephone system who argued that good design must be ro
 
 ## Where this continues on the site
 
+- Statistics: spread, z-scores and the normal distribution
+
 - Statistical tables z, t, χ², F with a p-value finder
 
-- Metrology and measurement traceability (in Thai)
+- Probability and the binomial distribution, the basis of acceptance sampling
 
-- Instrument calibration (in Thai)
-
-- Electrical standards and standards bodies (in Thai)
+- Testing and commissioning a PLC system
 
 ## Frequently asked questions
 

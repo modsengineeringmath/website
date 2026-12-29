@@ -1,9 +1,9 @@
 ---
 title: "EV Battery Myths: 12 Beliefs That Research Has Already Answered"
 url: https://modsengineeringmath.com/en/blog/ev-battery-myths/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Drain before charging? Does DC fast charging ruin the battery? Is 100 % safe? Does three-phase wear it faster? Twelve EV battery myths checked against real-world fleet data and published research.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/ev-battery-myths/ for A
 
 # EV Battery Myths: 12 Beliefs That Research Has Already Answered
 
-THThaiENEnglish
 // Article · Electric vehicle batteries
 
 
@@ -62,15 +61,13 @@ A good rule of thumb, but nothing to lose sleep over. Geotab concludes from flee
 
 False. The car's battery management system (BMS) watches every cell group and stops charging at the set limit. Staying plugged in even helps in two ways: the BMS gets time to balance the cells at the end of the charge (a slow job done with small currents), and the car can cool or warm the battery from the grid instead of from the battery itself.
 
-The cell-balancing section of the full lesson, with a formula for balancing time, is at EV battery health: cell balancing (in Thai).
-
 ## 6. “Three-phase 11 kW charging wears the battery faster than single-phase” and “you must balance the phases to protect the battery”
 
 Both false. All AC charging goes through the car's on-board charger first and is converted to DC; the battery never knows how many phases the house has. The difference is power, and divided by battery size both give a very low C-rate.
 
 $$\frac{7.4\ \text{kW}}{60\ \text{kWh}} \approx 0.12C \qquad \frac{11\ \text{kW}}{60\ \text{kWh}} \approx 0.18C \qquad \frac{150\ \text{kW}}{60\ \text{kWh}} = 2.5C\ \ (\text{DC charger})$$
 
-Balancing load across three phases is a matter for the house wiring and the utility: it reduces neutral current and keeps each phase within its rating. It has nothing to do with battery life. The “balance” that does matter for the battery is cell balancing by the BMS, as in myth 5. Choosing single- or three-phase is covered in home wallbox and Control Pilot (in Thai) and meter sizing in home electrical system (in Thai).
+Balancing load across three phases is a matter for the house wiring and the utility: it reduces neutral current and keeps each phase within its rating. It has nothing to do with battery life. The “balance” that does matter for the battery is cell balancing by the BMS, as in myth 5.
 
 ## 7. “EV batteries have to be replaced every 5–8 years”
 
@@ -112,8 +109,6 @@ Not necessarily. The range estimate is computed from recent driving, air-conditi
 
 - Judge battery health by the SOH from the car's own test or a service centre, not the range display, and keep the report every year.
 
-To see how much capacity a car like yours might keep under different charging habits, try the SOH estimator in the full lesson (in Thai), which also covers cell chemistry, formulas and worked examples.
-
 ### References
 
 - Geotab, EV battery health study (2025 data, published 13 January 2026) — geotab.com
@@ -134,17 +129,17 @@ To see how much capacity a car like yours might keep under different charging ha
 
 - U.S. DOE Vehicle Technologies Office, FOTW #1339 (22 April 2024) — energy.gov
 
-- Tesla, Inc., 2023 Impact Report (2024) · Tesla, Model 3 owner's manual (Thai edition), charge limits for LFP vehicles — tesla.com/ownersmanual
+- Tesla, Inc., 2023 Impact Report (2024) · Tesla, Model 3 owner's manual, charge limits for LFP vehicles — tesla.com/ownersmanual
 
 ## Keep learning
 
-- EV battery health: ageing mechanisms, formulas, SOH estimator and research table (in Thai)
+- Lesson: how a variable-frequency drive turns DC into variable-frequency AC, the job of the inverter in an EV
 
-- EV battery and charging time: SOC, CC-CV and why charging slows after 80 % (in Thai)
+- Electricity bill calculator with time-of-use rates: what a month of home charging adds in Thailand
 
-- Home charging cost: TOU tariffs and scheduled charging (in Thai)
+- Article: what power factor is and why it matters to a home or a plant
 
-- The complete home EV charging series (in Thai)
+- History: the war of the currents and how the grid was built
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply"
 url: https://modsengineeringmath.com/learn/en/plc/io-wiring/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > Wire PLC I/O correctly every time: 24 VDC Type 1, 2 and 3 inputs to IEC 61131-2, sinking and sourcing inputs, 3-wire PNP and NPN sensors with brown, black and blue wire colours, 2-wire sensors and leakage current, relay, transistor and triac outputs, flyback diodes, RC snubbers, interposing relays, 4–20 mA analog signals, shielding, earthing the 0 V, and sizing the power supply.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/io-wiring/ for AI 
 
 # PLC Input/Output Wiring: Sinking and Sourcing, PNP/NPN Sensors, Relay and Transistor Outputs, Inductive Loads and the 24 VDC Supply
 
-THThaiENEnglish
-
-// Chapter 22.2 · PLC · I/O Wiring
+// PLC · Chapter 2 · I/O Wiring
 
 
 A correct program is worthless if the inputs read wrong or the outputs burn out. This page explains wiring by the direction of current, not by memorising rules. Once you understand “who supplies and who receives”, sinking versus sourcing and PNP versus NPN will never confuse you again.
@@ -103,7 +101,7 @@ When a load exceeds the output rating, needs a different voltage, or the PLC cir
 
 - Use shielded twisted-pair cable and earth the shield at the panel end only (unless the manual specifies both ends with an equipotential bonding conductor).
 
-- 4–20 mA tolerates noise and long cable runs better than 0–10 V and can detect a broken wire (below 3.6 mA) — details in 4–20 mA · NE 43 (Thai).
+- 4–20 mA tolerates noise and long cable runs better than 0–10 V and can detect a broken wire (below 3.6 mA, the NAMUR NE 43 fault limit).
 
 - A 2-wire transmitter is wired as a loop: +24 V → transmitter → current input → 0 V. Check the loop voltage budget as well.
 

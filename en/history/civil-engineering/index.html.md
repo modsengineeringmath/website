@@ -1,7 +1,7 @@
 ---
 title: "History of civil engineering: the engineers who built the world, and the theory behind them"
 url: https://modsengineeringmath.com/en/history/civil-engineering/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/ f
 
 # History of civil engineering: the engineers who built the world, and the theory behind them
 
-THThaiENEnglish
 // History · History of Civil Engineering
 
 

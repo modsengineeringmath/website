@@ -1,9 +1,9 @@
 ---
 title: "Series in Precalculus: Sigma Notation, Arithmetic Series, Geometric Series, Infinite Geometric Series, and Savings and Loan Payments"
 url: https://modsengineeringmath.com/learn/en/precalculus/series/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Series for precalculus: reading and writing sigma notation, properties of sigma, the formulas for Σk, Σk² and Σk³, the sum of n terms of arithmetic and geometric series, infinite geometric series and the condition |r| < 1, repeating decimals, telescoping series, the bouncing ball, savings plans and loan payments, with a partial-sum lab and a sigma calculator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/series/ fo
 
 # Series in Precalculus: Sigma Notation, Arithmetic Series, Geometric Series, Infinite Geometric Series, and Savings and Loan Payments
 
-THThaiENEnglish
-
-// Chapter 27.13 · Precalculus · Series
+// Precalculus · Chapter 13 · Series
 
 
 A series is what you get when you add up the terms of a sequence. The favourite story is of the young Gauss adding 1 to 100 in seconds by pairing the first number with the last, and that same idea gives the sum of every arithmetic series. Geometric series have their own trick, multiplying by r and subtracting, which makes almost all the middle terms cancel. This page practises sigma notation and the standard sum formulas, explains how an infinite geometric series can add forever and still give a finite value, and then uses series to compute savings plans and car or mortgage payments, the place where most people meet series in real life.
@@ -188,7 +186,7 @@ $\left(\tfrac{10\cdot11}{2}\right)^2 = 55^2$
 
 ## Read next
 
-- 27.14 Counting and probability
+- Chapter 14: Counting and probability
 
 - Geometric series formula → Convergence test flowchart
 

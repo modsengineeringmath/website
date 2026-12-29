@@ -3,7 +3,7 @@
    window.MK in the browser, module.exports in Node.
    - MK.nice(x)        → TeX for a real number: integers, fractions p/q, a√b/q, otherwise 4 significant figures
    - MK.niceC(re, im)  → TeX for a complex number a ± jb
-   - MK.plot(o)        → SVG string: o = { w, h, xmin, xmax, ymin, ymax, series:[{pts, color, dash, width, fill}], marks, vlines, hlines, xlabel, ylabel, grid }
+   - MK.plot(o)        → SVG string: o = { w, h, xmin, xmax, ymin, ymax, series:[{pts, color, dash, width, fill}], marks, vlines, hlines, xlabel, ylabel, grid, label (what a screen reader says) }
    - MK.tex(el, src, display) renders TeX into an element (falls back to text)
    - MK.fn(src, v)     → compiled real function x ↦ f(x) (SigExpr), throws a Thai error message on bad input
    - MK.svgPoint(svg, evt) → user-space coordinates of a pointer event */
@@ -23,6 +23,11 @@
     return null;
   }
   MK.rational = rational;
+  // what a screen reader says for a graph whose lab gives no "label": "Graph of y(t) against t"
+  function plotName(o) {
+    var en = typeof document !== "undefined" && document.documentElement.lang === "en";
+    return (en ? "Graph" : "กราฟ") + (o.ylabel ? (en ? " of " : " ") + o.ylabel : "") + (o.xlabel ? (en ? " against " : " เทียบกับ ") + o.xlabel : "");
+  }
   function sigfig(x, s) {
     if (x === 0) return "0";
     var a = Math.abs(x), d = Math.max(0, (s || 4) - 1 - Math.floor(Math.log10(a)));
@@ -148,7 +153,7 @@
     if (!o.left) L = Math.max(L, Math.min(96, 11 + 6.7 * Math.max.apply(null, [0].concat(yt.map(function (t) { return MK.tick(t).length; })))));  // room for long numbers
     var sx = function (x) { return L + (x - xmin) / (xmax - xmin) * (W - L - R); };
     var sy = function (y) { return T + (ymax - y) / (ymax - ymin) * (H - T - B); };
-    var s = '<svg class="mk-plot" viewBox="0 0 ' + W + " " + H + '" role="img"' + (o.label ? ' aria-label="' + o.label.replace(/"/g, "") + '"' : "") + ">";
+    var s = '<svg class="mk-plot" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.label || plotName(o)).replace(/["<>&]/g, "") + '">';
     s += '<g class="mk-grid">';
     xt.forEach(function (t) { s += '<line x1="' + sx(t).toFixed(1) + '" x2="' + sx(t).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/>'; });
     yt.forEach(function (t) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(t).toFixed(1) + '" y2="' + sy(t).toFixed(1) + '"/>'; });

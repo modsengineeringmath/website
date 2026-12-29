@@ -1,9 +1,9 @@
 ---
 title: "History of circuit theory: from Ohm's law to computer simulation"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/circuit-theory/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > Where Ohm's law, Kirchhoff's laws, the Thévenin and Norton theorems, Steinmetz's phasors, symmetrical components, network synthesis and SPICE came from, with a timeline and short biographies.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of circuit theory: from Ohm's law to computer simulation
 
-THThaiENEnglish
 // History · History of Electrical Engineering · 2/5
 
 
@@ -98,15 +97,13 @@ A Westinghouse engineer who showed how to split an unbalanced three-phase system
 
 ## Where this continues on the site
 
-- DC circuit analysis: Ohm, Kirchhoff, Thévenin, Norton (in Thai)
+- What is the Laplace transform? The heir to Heaviside's operational calculus
 
-- Matrices for mesh and nodal analysis (in Thai)
+- Differential equation solver for RC, RL and RLC circuits
 
-- The Laplace transform, heir to Heaviside's operational calculus (in Thai)
+- Matrix calculator, with mesh and nodal analysis ready to load
 
-- Power systems and symmetrical components (in Thai)
-
-- Phasors, power and power factor (in Thai)
+- What is power factor? The power triangle with worked numbers
 
 ## Frequently asked questions
 

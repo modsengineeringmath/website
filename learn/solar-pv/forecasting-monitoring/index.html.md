@@ -3,7 +3,7 @@ title: "พยากรณ์กำลังผลิตโซลาร์ล่
 url: https://modsengineeringmath.com/learn/solar-pv/forecasting-monitoring/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > การคาดการณ์ล่วงหน้าของระบบโซลาร์: ระยะพยากรณ์ตั้งแต่นาทีถึงวัน แบบจำลองท้องฟ้าแจ่มใส clear-sky index persistence การพยากรณ์จากภาพดาวเทียม กล้องท้องฟ้า และแบบจำลองอากาศเชิงตัวเลข (NWP) machine learning และการพยากรณ์เชิงความน่าจะเป็น ตัวชี้วัด MAE RMSE skill score ระบบเฝ้าติดตาม KPI PR availability performance index และการตรวจจับความผิดปกติอัตโนมัติ พร้อมตัวอย่างและโค้ด
@@ -134,9 +134,9 @@ $$SS = 1 - \frac{RMSE_{model}}{RMSE_{persistence}}$$
 
 - ความคลาดเคลื่อนของพยากรณ์: −0.2, +0.3, −0.3, −0.4, +0.8 → MAE = 2.0/5 = 0.40 MWh
 
-- $RMSE_{model} = \sqrt{(0.04+0.09+0.09+0.16+0.64)/5} = 0.45$ MWh
+- ผลรวมกำลังสอง $0.04+0.09+0.09+0.16+0.64 = 1.02$ → $RMSE_{model} = \sqrt{1.02/5} = 0.45$ MWh
 
-- $RMSE_{pers} = \sqrt{(0.09+0.81+0.25+0.49+3.24)/5} = 0.99$ MWh
+- ผลรวมกำลังสอง $0.09+0.81+0.25+0.49+3.24 = 4.88$ → $RMSE_{pers} = \sqrt{4.88/5} = 0.99$ MWh
 
 - A5: $SS = 1 - 0.45/0.99 = 0.54$ — ดีกว่า persistence 54 % · วันที่ 5 พลาดมากสุด (พายุฝนที่พยากรณ์ไม่ทัน) RMSE ลงโทษความผิดพลาดใหญ่มากกว่า MAE
 

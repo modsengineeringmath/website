@@ -48,13 +48,13 @@ for (const slug of dirs) {
   if (!html.includes(`<link rel="canonical" href="${url}">`)) bad("canonical");
   if (!sitemap.includes(`<loc>${url}</loc>`)) bad("not in sitemap");
   if (!llms.includes(url)) bad("not in llms.txt");
-  // language pair: html lang, og:locale, canonical, reciprocal hreflang, visible TH/EN switch
+  // language pair: html lang, og:locale, canonical, reciprocal hreflang, visible TH/EN switch (English posts: in the header only)
   if (!html.includes(`<html lang="${lang}">`)) bad("html lang");
   if (!html.includes(`<meta property="og:locale" content="${lang === "en" ? "en_US" : "th_TH"}">`)) bad("og:locale");
   if (!html.includes(`<meta property="og:url" content="${url}">`)) bad("og:url");
   for (const [h, u] of [[lang, url], [lang === "th" ? "en" : "th", twinUrl], ["x-default", `${SITE}/blog/${slug}/`]])
     if (!html.includes(`<link rel="alternate" hreflang="${h}" href="${u}">`)) bad(`hreflang ${h}`);
-  if (!html.includes(`class="lang-sw"`) || !html.includes(`href="${twinUrl.replace(SITE, "")}" hreflang="${lang === "th" ? "en" : "th"}"`)) bad("language switch");
+  if (html.includes(`class="lang-sw"`) !== (lang === "th") || !html.includes(`href="${twinUrl.replace(SITE, "")}" hreflang="${lang === "th" ? "en" : "th"}"`)) bad("language switch");
   if (!sitemap.includes(`<loc>${twinUrl}</loc>`)) bad("twin not in sitemap");
   // meta keywords + Open Graph twin locale + twitter card
   if (!/<meta name="keywords" content="[^"]{10,}">/.test(html)) bad("meta keywords");
@@ -82,10 +82,12 @@ for (const slug of dirs) {
   }
   const main = html.slice(html.indexOf('<article'), html.indexOf("</article>"));
   const hrefs = [...main.replace(/<nav class="lang-sw"[\s\S]*?<\/nav>/, "").matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
-  const lessonLinks = hrefs.filter((h) => h.startsWith("/learn/")).length;
-  const twinCheck = lang === "en" ? hrefs.filter((h) => h.startsWith("/blog/")) : [];
-  if (twinCheck.length) bad("English post links to a Thai article: " + twinCheck[0]);
-  if (lessonLinks < 3) bad(`only ${lessonLinks} links into /learn/`);
+  // where a reader goes on: Thai posts into the lessons, English posts to English lessons, calculators, history and other articles
+  const EN_NEXT = /^\/(?:learn\/en|en\/(?:learn|tools|history|blog(?!\/category)))\/./;
+  const lessonLinks = new Set(hrefs.filter((h) => (lang === "en" ? EN_NEXT.test(h) && !h.startsWith(`/${base}/${slug}/`) : h.startsWith("/learn/")))).size;
+  const twinCheck = lang === "en" ? hrefs.filter((h) => !/^\/(?:en|learn\/en)\//.test(h) && !/\.\w+$/.test(h)) : [];
+  if (twinCheck.length) bad("English post links to a Thai page: " + twinCheck[0]);
+  if (lessonLinks < 3) bad(`only ${lessonLinks} links to read on`);
   // category: breadcrumb link (visible + JSON-LD), articleSection, link under "more articles", listed on the category page
   const catHref = (main.match(/<ol class="crumbs">[\s\S]*?<\/ol>/)?.[0].match(/href="(\/(?:en\/)?blog\/category\/[a-z0-9-]+\/)"/) || [])[1];
   if (!catHref) bad("no category in the breadcrumbs");
@@ -128,7 +130,7 @@ for (const [lang, base] of [["th", "blog"], ["en", "en/blog"]]) {
     if (!html.includes(`<link rel="canonical" href="${url}">`)) bad(`${route} canonical`);
     if (!html.includes(`<html lang="${lang}">`)) bad(`${route} html lang`);
     if (!html.includes(`<link rel="alternate" hreflang="${lang === "th" ? "en" : "th"}" href="${SITE}/${other}/category/${key}/">`)) bad(`${route} hreflang twin`);
-    if (!html.includes('class="lang-sw"')) bad(`${route} language switch`);
+    if (html.includes('class="lang-sw"') !== (lang === "th") || !html.includes('class="nav-lang"')) bad(`${route} language switch`);
     if (!sitemap.includes(`<loc>${url}</loc>`)) bad(`${route} not in sitemap`);
     if (!llms.includes(url)) bad(`${route} not in llms.txt`);
     if ((html.match(/<h1[ >]/g) || []).length !== 1) bad(`${route} h1 count != 1`);

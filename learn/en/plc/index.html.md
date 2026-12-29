@@ -1,9 +1,9 @@
 ---
 title: "PLC Automation"
 url: https://modsengineeringmath.com/learn/en/plc/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > A complete PLC course: what a PLC is, the scan cycle, input and output wiring with PNP, NPN, sinking and sourcing, ladder diagrams, timers, counters, the IEC 61131-3 languages (LD, FBD, ST, SFC), DOL, reversing and star–delta motor control, sequential control, 4–20 mA analog and PID, commanding VFDs over Modbus, commissioning and machine safety, with an in-browser ladder simulator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/ for AI assistants
 
 # PLC Automation
 
-THThaiENEnglish
-
-// Chapter 22 · PLC Automation · electrician → student → engineer
+// Course · PLC Automation · electrician → student → engineer
 
 
 A PLC (Programmable Logic Controller) replaces panels of hundreds of relays with a program you can edit. This course runs from how a PLC scans, through wiring PNP/NPN sensors correctly, writing ladder logic, timers and counters, to motor control, star–delta, sequential systems, analog and PID, and commanding VFDs. Every example can be tried straight away in the simulator on the page. There are formulas with citable IDs and worked examples.
@@ -100,13 +98,13 @@ Part 1
 ### PLC Basics & Hardware
 What a PLC is, its architecture, the scan cycle, IEC 61131 and PNP/NPN input-output wiring
 
-CPU22.1
+CPU1
 What a PLC is: CPU, memory and I/O architecture, the scan cycle, scan time, IEC 61131 and choosing a PLC
 What a PLC is
 From relays to PLCs, architecture, the input–program–output scan, scan and response time, compact, modular and safety PLCs, PLC vs relays vs microcontrollers, and brands used in the region
 Open →Formulas F1, F2, …
 
-24V22.2
+24V2
 Wiring PLC inputs and outputs: sinking and sourcing, PNP/NPN sensors, relay vs transistor outputs, inductive loads and the 24 VDC supply
 Wiring PLC inputs and outputs
 24 VDC inputs per IEC 61131-2, sink vs source, 3-wire PNP/NPN and 2-wire sensors, relay, transistor and triac outputs, diodes and RC snubbers, interposing relays, 4–20 mA analog and power-supply sizing
@@ -117,19 +115,19 @@ Part 2
 ### Programming
 Ladder logic, timers, counters and the five IEC 61131-3 languages, with the same program in several languages
 
-┤├22.3
+┤├3
 Ladder diagram basics: NO and NC contacts, coils, AND, OR, self-holding, SET/RESET, edges and Boolean algebra
 Ladder diagram basics
 Reading ladder like a relay circuit, truth tables, why a STOP button wired NC is programmed with an NO contact, double coils, rising and falling edges, and Mitsubishi, Omron, Siemens and IEC addressing
 Open →Formulas B1, B2, …
 
-TON22.4
+TON4
 IEC 61131-3 timers and counters: TON, TOF, TP, CTU, CTD and CTUD with timing diagrams and real examples
 IEC 61131-3 timers and counters
 On-delay, off-delay, pulse, flasher circuits, part counting, reset, high-speed counters and scan-time pitfalls
 Open →Formulas T1, T2, …
 
-ST22.5
+ST5
 PLC programming languages in IEC 61131-3: LD, FBD, ST, SFC and IL — one program in several languages, data types and when to use which
 PLC programming languages in IEC 61131-3
 Ladder, function block diagram, Structured Text and Sequential Function Chart, data types BOOL INT REAL TIME, user function blocks, and choosing a language
@@ -140,19 +138,19 @@ Part 3
 ### Industrial Applications
 Motor control with a PLC, sequential control, analog and PID, and commanding a VFD
 
-M22.6
+M6
 Motor control with a PLC: DOL, reversing, star–delta, I/O lists, wiring, hard-wired interlocks and contactor feedback monitoring
 Motor control with a PLC
 Translating contactor circuits into ladder and ST, what must stay in hardware, overload inputs, detecting welded contactors, and a complete PLC star–delta drawing
 Open →Formulas M1, M2, …
 
-SFC22.7
+SFC7
 Sequential control: state machines, SFC/GRAFCET, traffic lights, sorting conveyors and batch mixing tanks
 Sequential control
 Designing with state diagrams, steps and transitions, implementing in ladder with SET/RESET and in ST with CASE, auto/manual modes, emergency stop and homing
 Open →Formulas S1, S2, …
 
-PID22.8
+PID8
 Analog, PID and commanding VFDs from a PLC: 4–20 mA scaling, the PID block, constant-pressure pumping and Modbus RTU
 Analog, PID and commanding VFDs from a PLC
 Scaling raw counts to engineering units, wire-break detection, positional PID and tuning, commanding a VFD by digital, analog and Modbus RTU, with a sample register map
@@ -163,13 +161,13 @@ Part 4
 ### Commissioning, Safety & Lab
 Commissioning procedure, machine safety, troubleshooting and an in-browser ladder simulator
 
-⚠22.9
+⚠9
 PLC commissioning, machine safety and troubleshooting: loop checks, forcing, emergency stop, IEC 60204-1, ISO 13849 and documentation
 PLC commissioning, machine safety and troubleshooting
 Pre-power checks, point-by-point I/O tests, the dangers of forcing, stop categories 0/1/2, safety relays, PL and SIL, program backups and a troubleshooting flow
 Open →Formulas K1, K2, …
 
-▶22.10
+▶10
 In-browser PLC ladder simulator: write a program, watch power flow, timers and counters, with ready-made examples
 In-browser PLC ladder simulator
 Edit the program as text, see it drawn as ladder automatically, toggle inputs and watch the scan, TON TOF CTU SET RESET and edges, with DOL, reversing, star–delta, traffic light and tank examples and worksheets
@@ -183,9 +181,11 @@ Prefixes: H overview · F fundamentals · W I/O wiring · B ladder · T timers/c
 
 - AC Motor Control — every contactor circuit that this course rewrites as ladder logic
 
-- 4–20 mA signals and HART (Thai) · Modbus RTU/TCP (Thai) · Virtual instrumentation lab with a PLC (Thai)
+- What is a PID controller? — the theory behind the PLC's PID block
 
-- Control systems: PID (Thai) — the theory behind the PLC's PID block
+- PID tuning guide — Ziegler–Nichols, Cohen–Coon and other ways to find Kp, Ti and Td
+
+- Root locus, Bode and Nyquist plotter — check the stability of a loop before you close it
 
 ## Standards and references
 

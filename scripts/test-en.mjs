@@ -1,13 +1,13 @@
 // Checks for the English edition:  node build.mjs && node scripts/test-en.mjs
-// A reader who starts at /en/ must be able to reach every English page through English pages only, see no Thai text, and be told
-// before a link leads to a page in Thai. Also checks the TH | EN switch in the header of every page. README "English edition: /en/".
+// The English edition reads like an international site: a reader who starts at /en/ reaches every English page through English pages
+// only, sees no Thai text, and is never led to a page in Thai; the TH | EN switch in the header is the only way over. Also checks that
+// switch on every page. README "English edition: /en/".
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, ".."), SITE = "https://modsengineeringmath.com";
 let n = 0, bad = 0;
 const ok = (c, msg) => { n++; if (!c) { bad++; console.error("✗ " + msg); } };
-const WANTS_THAI = /\bThai (?:library|edition|version|page|home page)\b/i; // as in build.mjs: such a link must lead to the Thai page
 const isEn = (p) => /^\/(?:en|learn\/en)(?:\/|$)/.test(p);
 const file = (p) => path.join(ROOT, p, p.endsWith("/") ? "index.html" : "");
 const read = (p) => fs.readFileSync(file(p), "utf8");
@@ -43,32 +43,39 @@ for (const p of en) {
   ok(a.en === p && a.th && enOf.get(a.th) === p, `${p}: hreflang pair is not reciprocal (th: ${a.th})`);
 }
 
-// 3. nothing in Thai on an English page, menus and switches included (<code> samples are fine; amounts say THB or baht, not ฿)
+// 3. nothing in Thai on an English page, menus and switches included (<code> samples are fine; amounts say THB or baht, not ฿),
+//    nor in what the browser, a search engine or a feed reader gets with it: page source, Markdown copy, search index, feed, manifest
+const thaiIn = (s) => (s.replace(/<code>[\s\S]*?<\/code>|`[^`\n]*`/g, " ").match(/[^<>"\n]*[\u0E01-\u0E7F][^<>"\n]*/g) || []).slice(0, 2).map((x) => x.trim().slice(0, 60)).join(" | ");
 for (const p of en) {
-  const left = html.get(p).replace(/<code>[\s\S]*?<\/code>/g, " ").match(/[^<>"]*[\u0E01-\u0E7F][^<>"]*/g) || [];
-  ok(!left.length, `${p}: Thai text: ${left.slice(0, 2).map((x) => x.trim().slice(0, 60)).join(" | ")}`);
+  const left = thaiIn(html.get(p)), src = thaiIn(read(p)), md = file(p) + ".md";
+  ok(!left, `${p}: Thai text: ${left}`);
+  ok(left || !src, `${p}: Thai text in the page source (comment, script or JSON-LD): ${src}`);
+  if (fs.existsSync(md)) { const m = thaiIn(fs.readFileSync(md, "utf8")); ok(!m, `${p}index.html.md: Thai text: ${m}`); }
 }
+for (const f of ["en/404.html", "learn/en/404.html", "en/search-index.json", "en/feed.xml", "en/site.webmanifest", "learn/en/precalculus/guide.md"]) {
+  const t = thaiIn(fs.readFileSync(path.join(ROOT, f), "utf8")); ok(!t, `${f}: Thai text: ${t}`);
+}
+const index = fs.readFileSync(path.join(ROOT, "en/search-index.json"), "utf8");
+for (const p of en) ok(index.includes(`"${p}"`), `en/search-index.json: ${p} is missing`);
+for (const p of th) ok(!index.includes(`"${p}"`), `en/search-index.json: lists the Thai page ${p}`);
 
 // 4. site name, Home and breadcrumbs stay in the English edition
 for (const p of en) {
   const h = html.get(p);
   for (const m of h.matchAll(/<a class="(?:brand|nav-home)" href="([^"]*)"/g)) ok(m[1] === "/en/", `${p}: site name / Home leads to ${m[1]}`);
-  for (const l of links(h)) if (WANTS_THAI.test(l.text)) ok(!isEn(l.href), `${p}: "${l.text.slice(0, 40)}" leads to the English page ${l.href}`);
-  for (const l of links(h)) if (l.href === "/") ok(/hreflang="th"/.test(l.attrs), `${p}: "${l.text}" leads to the Thai home page`);
   const ld = read(p).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  for (const g of ld ? JSON.parse(ld[1])["@graph"] : []) if (g["@type"] === "BreadcrumbList") ok(g.itemListElement[0].item !== SITE + "/", `${p}: breadcrumb JSON-LD starts at the Thai home page`);
+  for (const g of ld ? JSON.parse(ld[1])["@graph"] : []) if (g["@type"] === "BreadcrumbList") for (const x of g.itemListElement) ok(!x.item || isEn(x.item.replace(SITE, "")), `${p}: breadcrumb JSON-LD leads to ${x.item}`);
 }
 
-// 5. links from English text to Thai pages: marked, and only when there is no English edition of that page (or of that section)
+// 5. no link on an English page leads to a page in Thai, except the TH | EN switch in the header; no text points to a Thai edition
 for (const p of en) {
-  const main = html.get(p).match(/<main id="main">([\s\S]*)<\/main>/)[1].replace(/<nav class="lang-sw"[\s\S]*?<\/nav>/g, "");
-  for (const l of links(main)) {
-    const [q, id] = l.href.split("#"), base = q.split("?")[0];
-    if (!base.startsWith("/") || isEn(base) || /\.\w+$/.test(base)) continue;
-    ok(/hreflang="th"/.test(l.attrs) && (/class="[^"]*\bth-only\b/.test(l.attrs) || /\bthai\b/i.test(l.text)), `${p}: link to ${l.href} ("${l.text.slice(0, 40)}") does not say it is in Thai`);
-    const e = enOf.get(base);
-    ok(!e || WANTS_THAI.test(l.text) || (id && !html.get(e)?.includes(`id="${id}"`)), `${p}: link to ${l.href} although ${e} exists`);
+  const h = html.get(p).replace(/<nav class="nav-lang"[\s\S]*?<\/nav>/g, "");
+  for (const l of links(h)) {
+    const base = l.href.replace(SITE, "").split(/[?#]/)[0];
+    ok(!base.startsWith("/") || isEn(base) || /\.\w+$/.test(base), `${p}: "${l.text.slice(0, 40)}" leads to ${l.href}, a page in Thai`);
   }
+  const note = text(h).match(/.{0,30}\b(?:Thai (?:library|edition|version|original|page)|English (?:version|lessons|articles))\b.{0,30}/i);
+  ok(!note, `${p}: speaks of a Thai or an English edition: "${note?.[0]}"`);
 }
 
 // 6. every English page can be reached from /en/ without leaving the English edition

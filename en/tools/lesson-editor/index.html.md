@@ -1,7 +1,7 @@
 ---
 title: "Maths Lesson Editor: Markdown and LaTeX With Live Preview"
 url: https://modsengineeringmath.com/en/tools/lesson-editor/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-12-28
 ---
@@ -11,8 +11,6 @@ updated: 2026-12-28
 Markdown copy of https://modsengineeringmath.com/en/tools/lesson-editor/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Maths Lesson Editor: Markdown and LaTeX With Live Preview
-
-THThaiENEnglish
 
 // Tools · Lesson Editor
 

@@ -1,9 +1,9 @@
 ---
 title: "Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?"
 url: https://modsengineeringmath.com/en/blog/jacobi-vs-gauss-seidel/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > Numerical methods for linear systems compared: Gaussian elimination with pivoting, LU, Cholesky, Jacobi, Gauss–Seidel, SOR, convergence and the condition number, plus a decision table.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/jacobi-vs-gauss-seidel/
 
 # Solving Linear Systems Numerically: Gauss, LU, Jacobi or Gauss–Seidel — Which Should You Use?
 
-THThaiENEnglish
 // Article · Numerical methods
 
 
@@ -40,7 +39,7 @@ Gaussian elimination zeroes everything below the diagonal and then back-substitu
 
 $$\begin{aligned} 0.0001x + y &= 1 \\ x + y &= 2 \end{aligned} \qquad \text{no pivoting: } x = 0\ (\text{wrong}),\qquad \text{pivoting: } x = 1.00\ (\text{right})$$
 
-The multiplier $1/0.0001 = 10^4$ makes $1 - 10^4$ round to $-1.00\times10^4$, wiping out the information in the first equation. Try other digit counts in the pivoting lab (in Thai).
+The multiplier $1/0.0001 = 10^4$ makes $1 - 10^4$ round to $-1.00\times10^4$, wiping out the information in the first equation.
 
 - LU factorisation is Gaussian elimination that keeps the multipliers in $L$. Factor once, then each new $\mathbf b$ costs only $\approx 2n^2$ — ideal for a circuit whose sources change but whose structure does not.
 
@@ -74,8 +73,6 @@ Gauss–Seidel's error shrinks about 8× per sweep ($\rho = 0.125$), Jacobi's ab
 
 - SOR overshoots the Gauss–Seidel value by a factor $1 \lt \omega \lt 2$. A 10-unknown heat rod needs about 334 sweeps (Jacobi) and 167 (Gauss–Seidel), but SOR with $\omega \approx 1.56$ needs only about 24.
 
-Compare all three side by side in the Jacobi · Gauss–Seidel · SOR simulator and watch heat spread through a plate sweep by sweep in the heat-plate lab (both in Thai).
-
 ## The condition number: how far can you trust the answer?
 
 When equations are nearly parallel, a tiny change in the data moves the answer a lot. $x + y = 2,\ x + 1.0001y = 2.0001$ has solution $(1, 1)$, but changing the right-hand side to $2.0002$ gives $(0, 2)$. Its condition number $\kappa_\infty \approx 4\times10^4$ means 4–5 digits may be lost.
@@ -98,17 +95,15 @@ $$\frac{\lVert\delta\mathbf x\rVert}{\lVert\mathbf x\rVert} \le \kappa(A)\,\frac
 
 | Very large, symmetric positive definite | Conjugate gradient + preconditioner |
 
-## Continue in the library (in Thai)
+## Keep learning
 
-- Numerical solution of linear systems in full: formulas N1–N26, examples and five simulators
-
-- Systems of linear equations and Gaussian elimination by hand
-
-- Eigenvalues: where the spectral radius comes from
-
-- Numerical-methods exam problems with solutions
+- Matrix calculator: Gauss–Jordan elimination and eigenvalues in exact fractions
 
 - Article: the rank of a matrix and the existence of solutions
+
+- Article: Cramer's rule, and why it is not for large systems
+
+- Article: learning to program, with Python as the first language
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "What Is a Taylor Series, What Is It Used For, with Examples"
 url: https://modsengineeringmath.com/en/blog/what-is-taylor-series/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > What a Taylor series is, the Maclaurin series table to memorise, and 8 worked examples: approximation, expanding about other points, how many terms, integrals, limits and engineering uses.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-taylor-series/ 
 
 # What Is a Taylor Series, What Is It Used For, with Examples
 
-THThaiENEnglish
 // Article · Sequences & series
 
 
@@ -84,7 +83,7 @@ Example 2 · The small-angle approximation
 
 - $\theta - \theta^3/6 = 0.0871557$, off by only $4.2\times10^{-8}$
 
-At 5°, $\sin\theta \approx \theta$ is only 0.13% off, but only in radians (see the error table by angle in the trigonometry lesson, in Thai).
+At 5°, $\sin\theta \approx \theta$ is only 0.13% off, but only in radians.
 
 Example 3
 
@@ -176,25 +175,15 @@ $\approx 1.077\ \text{mA}$. This is where every small-signal equivalent circuit 
 
 - Firmware Microcontrollers without a floating-point sine unit use a Taylor polynomial of a few terms over a narrow angle range.
 
-## Keep learning in the library
-
-The full lessons are in Thai, with English technical terms and the same formulas.
-
-- The full Taylor and Maclaurin series lesson: the table to memorise, Lagrange remainder and how many terms (in Thai)
-
-- Power series and the radius of convergence, with a complex-plane disc lab (in Thai)
-
-- Taylor polynomial lab: choose the function, centre and degree (in Thai)
-
-- Next article: Laurent series vs Taylor series
-
-- Finding the nth-derivative formula by induction, for use in Taylor series (in Thai)
-
-- Next article: 14 mathematical induction examples, including an nth-derivative formula
+## Keep learning
 
 - Next article: how to find the radius of convergence of a power series
 
-- Derivatives, the foundation of Taylor coefficients (in Thai)
+- Next article: Laurent series vs Taylor series
+
+- Derivative calculator: derivatives up to the 4th order for the coefficients
+
+- Article: 14 mathematical induction examples, including an nth-derivative formula
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "What Is the Laplace Transform and What Is It Used For?"
 url: https://modsengineeringmath.com/en/blog/what-is-laplace-transform/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 > The Laplace transform turns differential equations into algebraic equations. See the definition, the 3-step method, a worked y′ + 3y = 6 example and an RC circuit calculated line by line.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-laplace-transfo
 
 # What Is the Laplace Transform and What Is It Used For?
 
-THThaiENEnglish
 // Article · Laplace Transform
 
 
@@ -118,17 +117,17 @@ At $t = \tau = 0.1$ s the capacitor voltage is $5(1 - e^{-1}) \approx 3.16$ V (a
 
 - Confusing $s$ with $\omega$: in the time domain there is no $j$, but in the $s$ domain the oscillation frequency is the imaginary part of the pole.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Next: the table of the most used Laplace pairs
 
-- The Laplace transform: definition and transform-pair table with ROC (in Thai)
+- Then: the inverse Laplace transform by partial fractions
 
-- All the properties of the Laplace transform (in Thai)
+- Laplace transform calculator: F(s) from f(t), with steps
 
-- Solving first- and second-order differential equations with Laplace, with an interactive solver (in Thai)
+- Differential equation solver: first and second order, with every step
 
-- First-order system lab: the time constant of RC and RL circuits (in Thai)
+- Lesson: where the condition Re{s} > 0 comes from, with an s-plane lab
 
 ## Frequently asked questions
 

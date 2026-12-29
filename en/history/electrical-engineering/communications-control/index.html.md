@@ -1,9 +1,9 @@
 ---
 title: "History of communications, signals and control: from the telegraph to the Kalman filter"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/communications-control/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-21
+updated: 2026-12-29
 ---
 
 > The history of the telegraph, telephone, radio and Shannon's information theory, and of control from Watt's governor and Maxwell's On Governors to Routh–Hurwitz, Nyquist, Bode, PID, Ziegler–Nichols, the root locus and Kalman.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of communications, signals and control: from the telegraph to the Kalman filter
 
-THThaiENEnglish
 // History · History of Electrical Engineering · 5/5
 
 
@@ -100,15 +99,15 @@ A Cambridge mathematics coach who trained more Senior Wranglers than anyone else
 
 ## Where this continues on the site
 
-- Control systems: stability, root locus, Bode, Nyquist, PID (in Thai)
-
-- The Routh–Hurwitz criterion (in Thai)
-
-- The Nyquist stability criterion (in Thai)
+- What is a PID controller?
 
 - PID tuning guide, from Ziegler–Nichols onwards
 
-- Signals and systems, sampling (in Thai)
+- Root locus, Bode and Nyquist plotter with draggable poles and zeros
+
+- What is a Fourier series? The language of signals
+
+- Discrete convolution calculator, the operation behind every digital filter
 
 ## Frequently asked questions
 

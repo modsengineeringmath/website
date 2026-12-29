@@ -1,9 +1,9 @@
 ---
 title: "Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and of the Unit Step (1/s)"
 url: https://modsengineeringmath.com/en/learn/laplace-transform/why-re-s-positive/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > Why do L{c} = c/s and L{u(t)} = 1/s only hold for s > 0, and why does it become Re{s} > 0 once s is complex? A step-by-step proof with Euler's formula |e^(−st)| = e^(−σt), what goes wrong on the jω axis, the half-plane ROC, 1/s as a complex function, the two-sided transform, the Bromwich line and the final value theorem, with interactive labs.
@@ -12,8 +12,7 @@ Markdown copy of https://modsengineeringmath.com/en/learn/laplace-transform/why-
 
 # Why s > 0 and Re{s} > 0? The Laplace Transform of a Constant (c/s) and of the Unit Step (1/s)
 
-THThaiENEnglish
-// Lesson 8.6 · Laplace transform · Why Re s > 0
+// Laplace transform · Why Re s > 0
 
 
 The first pair everyone learns is $\mathcal{L}\{c\} = c/s$ and $\mathcal{L}\{u(t)\} = 1/s$, usually followed by a small condition: $s > 0$, or $\operatorname{Re}\{s\} > 0$. This page explains where that condition comes from, why it is the real part that matters, why ω has nothing to do with it, why the inequality has to be strict, and how this small condition leads straight to the ROC, complex functions, the Bromwich integral and the final value theorem in control. Euler's formula does most of the work. There are labs where you can drag $s$ around and watch the integral either home in on the answer or run away.
@@ -104,7 +103,7 @@ $$\left|\frac{I(T) - c/s}{c/s}\right| = e^{-\sigma T}\quad\Rightarrow\quad T > \
 
 This holds for complex $s$ too (proved in section 5). With $\sigma = 0.1$ and a 1 % error you need $T > \ln 100/0.1 \approx 46.05$.
 
-The method in the video Laplace transform of a constant function (in Thai) substitutes $u = -st$ and gets the same answer. The limits change from $t: 0 \to \infty$ to $u: 0 \to -\infty$, and that step only works because $s > 0$. If $s < 0$ the upper limit would become $u \to +\infty$ and $e^{u}$ would not vanish. The same condition is hiding in the change of limits.
+Many textbooks substitute $u = -st$ instead and get the same answer. The limits change from $t: 0 \to \infty$ to $u: 0 \to -\infty$, and that step only works because $s > 0$. If $s < 0$ the upper limit would become $u \to +\infty$ and $e^{u}$ would not vanish. The same condition is hiding in the change of limits.
 
 ## When s is complex: splitting e−st with Euler's formula Basic
 
@@ -114,7 +113,7 @@ U5 Euler's formula
 
 $$e^{j\theta} = \cos\theta + j\sin\theta,\qquad e^{-j\theta} = \cos\theta - j\sin\theta$$
 
-It comes from the Taylor series of $e^x$ with $x = j\theta$: the even terms collect into $\cos\theta$ and the odd terms into $j\sin\theta$. See Euler's formula in the trigonometry lesson (in Thai).
+It comes from the Taylor series of $e^x$ with $x = j\theta$: the even terms collect into $\cos\theta$ and the odd terms into $j\sin\theta$. More on that series in What is a Taylor series?
 
 U6 Unit modulus
 
@@ -296,7 +295,7 @@ U15 Exponential order
 
 $$|f(t)| \le M e^{\alpha t}\ \Rightarrow\ \operatorname{Re}s > \alpha\ \text{ is in the ROC},\qquad \mathcal{L}\{e^{at}\} = \frac{1}{s - a},\ \operatorname{Re}s > a$$
 
-A constant and $u(t)$ are the case $\alpha = 0$, which gives $\operatorname{Re}s > 0$. This is the existence condition L4 (in Thai).
+A constant and $u(t)$ are the case $\alpha = 0$, which gives $\operatorname{Re}s > 0$. This is the usual existence condition in textbooks: $f$ is piecewise continuous and of exponential order.
 
 | $f(t),\ t \ge 0$ | $F(s)$ | ROC | Why, briefly |
 
@@ -343,13 +342,11 @@ $$\underbrace{\int_0^\infty e^{-st}dt}_{\text{exists only for } \operatorname{Re
 
 Analytic functions that agree on an open set (the right half-plane) have only one possible extension (the identity theorem). That is why engineers can use $1/s$ over the whole plane to find poles or draw Bode plots and root loci. Just remember that a value like $F(-1) = -1$ is not a value of the integral.
 
-The edge of the ROC always passes through a pole. The ROC of $1/s$ stops at $\sigma = 0$ not by accident but because the pole $s = 0$ sits there. If the ROC could reach further left, the integral would be finite near $s = 0$, which contradicts $|1/s| \to \infty$. The general rule for the one-sided transform is that the ROC lies to the right of the rightmost pole (in Thai). For $1/s$ the rightmost pole is 0, so we get $\operatorname{Re}s > 0$, exactly what Euler's formula told us.
+The edge of the ROC always passes through a pole. The ROC of $1/s$ stops at $\sigma = 0$ not by accident but because the pole $s = 0$ sits there. If the ROC could reach further left, the integral would be finite near $s = 0$, which contradicts $|1/s| \to \infty$. The general rule for the one-sided transform is that the ROC lies to the right of the rightmost pole. For $1/s$ the rightmost pole is 0, so we get $\operatorname{Re}s > 0$, exactly what Euler's formula told us.
 
 The map w = 1/s. A vertical line $\operatorname{Re}s = \sigma_0$ is sent to a circle through the origin, with centre $1/(2\sigma_0)$ and radius $1/(2\sigma_0)$. Since $\operatorname{Re}(1/s) = \sigma/|s|^2$ has the same sign as σ, the right half-plane is sent to the right half-plane: the whole ROC becomes the right half of the w-plane.
 
 w = 1/s sends the vertical lines Re s = σ₀ in the ROC (left) to circles through the origin with centre 1/(2σ₀) (right, same colours). The smaller σ₀, the bigger the circle, and because Re(1/s) = σ/(σ² + ω²) > 0 whenever σ > 0, the right half-plane maps to the right half-plane.
-
-To play with this, the Thai edition of this page has a mapping lab for $w = 1/z$ and the $|1/s|$ landscape over the s-plane: complex-function labs (in Thai). The controls are simple enough to use without reading the labels.
 
 ## Constant vs step in the two-sided transform: a clear difference Advanced
 
@@ -367,11 +364,11 @@ $$x(t) = c\ \ (-\infty < t < \infty):\quad \underbrace{\operatorname{Re}s > 0}_{
 
 No two-sided Laplace transform. The same goes for $\operatorname{sgn}(t) = u(t) - u(-t)$.
 
-So the condition $\operatorname{Re}s > 0$ on $u(t)$ means more than “the integral exists”. It says the signal is right-sided: it starts at some moment and carries on into the future. The pole–zero lab (in Thai) lets you put a single pole at $s = 0$, switch to a two-sided signal, and flip the ROC between right and left to get $u(t)$ and $-u(-t)$.
+So the condition $\operatorname{Re}s > 0$ on $u(t)$ means more than “the integral exists”. It says the signal is right-sided: it starts at some moment and carries on into the future. One pole at $s = 0$ therefore allows two signals: take the ROC on its right and you have $u(t)$; take it on its left and you have $-u(-t)$.
 
 ## Going back: the Bromwich line must lie in the ROC Advanced
 
-The Bromwich inversion integral (in Thai) integrates along a vertical line $\operatorname{Re}s = \gamma$, and that line has to be inside the ROC. For $1/s$ we must take $\gamma > 0$. This is where the condition $\operatorname{Re}s > 0$ comes back to do real work.
+The Bromwich inversion integral integrates along a vertical line $\operatorname{Re}s = \gamma$, and that line has to be inside the ROC. For $1/s$ we must take $\gamma > 0$. This is where the condition $\operatorname{Re}s > 0$ comes back to do real work.
 
 Example U-7 · Inverting with residues
 
@@ -395,7 +392,7 @@ The Fourier transform is the two-sided Laplace transform on the jω axis, provid
 
 $$\mathcal{F}\{u(t)\} = \pi\,\delta(\omega) + \frac{1}{j\omega}$$
 
-The $1/(j\omega)$ term is the centre of the circle from section 7. The $\pi\delta(\omega)$ has to be added because $u(t)$ has a non-zero average (a DC part); it is the price of working on the edge of the ROC. For signals whose ROC already contains the jω axis, such as $e^{-2t}u(t)$ (ROC $\operatorname{Re}s > -2$), you can substitute $s = j\omega$ directly: $\mathcal{F} = 1/(j\omega + 2)$. More in the Fourier transform (in Thai).
+The $1/(j\omega)$ term is the centre of the circle from section 7. The $\pi\delta(\omega)$ has to be added because $u(t)$ has a non-zero average (a DC part); it is the price of working on the edge of the ROC. For signals whose ROC already contains the jω axis, such as $e^{-2t}u(t)$ (ROC $\operatorname{Re}s > -2$), you can substitute $s = j\omega$ directly: $\mathcal{F} = 1/(j\omega + 2)$.
 
 ## Re{s} > 0 in control systems: step inputs and the final value theorem Intermediate
 
@@ -403,7 +400,7 @@ In control, $s$ is not a frequency you read off an instrument; it is the complex
 
 - Stable system (poles of $G$ in the left half-plane): the rightmost pole of $Y$ is the 0 from the input, so the ROC of $Y$ is exactly $\operatorname{Re}s > 0$. The condition on $1/s$ is passed straight through.
 
-- Final value theorem $\lim_{t\to\infty}y(t) = \lim_{s\to 0}sY(s)$ means letting $s$ approach zero from inside the ROC (along the real axis, from the positive side). It is valid when all poles of $sY(s)$ are in the left half-plane. See steady-state error (in Thai).
+- Final value theorem $\lim_{t\to\infty}y(t) = \lim_{s\to 0}sY(s)$ means letting $s$ approach zero from inside the ROC (along the real axis, from the positive side). It is valid when all poles of $sY(s)$ are in the left half-plane.
 
 - Unstable system: a pole of $G$ in the right half-plane pushes the ROC of $Y$ to the right of that pole. $s \to 0$ is no longer inside the ROC, and the final value theorem gives a number that means nothing.
 
@@ -422,7 +419,7 @@ $$y(\infty) = \lim_{s\to 0^+} \frac{15}{2s + 1} = 15$$
 
 $y(\infty) = 15$ V; ROC of $Y(s)$: $\operatorname{Re}s > 0$. Change it to $G = 5/(2s - 1)$ (unstable) and the ROC becomes $\operatorname{Re}s > \tfrac12$, while $\lim_{s\to0}sY = -15$ is simply wrong, because $y(t)$ grows without bound.
 
-Carry on in the first-order system lab (in Thai), or see how pole positions in the s-plane shape the response in time response (in Thai).
+To see how pole positions shape the response, drag the poles in the root locus, Bode and Nyquist plotter and watch the closed-loop step response change.
 
 ## Common mistakes
 
@@ -480,7 +477,7 @@ $|\cos 2t| \le 1$ is of exponential order 0 (U15), and the poles of $s/(s^2+4)$ 
 
 - R. V. Churchill, J. W. Brown, Complex Variables and Applications: Euler's formula, the map 1/z and analytic continuation.
 
-- On this site: the short article version of this page · Laplace transform calculator · inverse Laplace calculator · the full Laplace transform series (in Thai)
+- On this site: the short article version of this page · Laplace transform calculator · inverse Laplace calculator · Laplace transform table
 
 ## Frequently asked questions
 

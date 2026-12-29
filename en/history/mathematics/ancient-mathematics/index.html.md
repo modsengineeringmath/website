@@ -1,9 +1,9 @@
 ---
 title: "Ancient mathematics: from Babylonian clay tablets to India's zero"
 url: https://modsengineeringmath.com/en/history/mathematics/ancient-mathematics/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > Ancient mathematics: Babylonian base 60, the Rhind papyrus, Pythagoras, Euclid, Archimedes, Ptolemy, China's Nine Chapters, Aryabhata and Brahmagupta, and the origins of zero and of the word sine.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/ancient-
 
 # Ancient mathematics: from Babylonian clay tablets to India's zero
 
-THThaiENEnglish
 // History · History of Mathematics · 1/6
 
 
@@ -90,13 +89,15 @@ The first woman mathematician whose life is reasonably well documented. She taug
 
 ## Where this continues on the site
 
-- Trigonometry, heir to Ptolemy's chords and Aryabhata's sines (in Thai)
+- Trigonometric functions, heirs to Ptolemy's chords and Aryabhata's sines
 
-- Precalculus: numbers, functions and basic geometry
+- Trigonometric table for every degree from 0° to 360°
 
-- Area calculator (the Egyptians' problem, now in Thai land units)
+- Area calculator, for the problem the Egyptian rope stretchers solved
 
-- Limits, the idea Archimedes used before it had a name (in Thai)
+- The geometric series, which Archimedes summed to find the area under a parabola
+
+- Precalculus: the full course
 
 ## Frequently asked questions
 

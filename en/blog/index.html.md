@@ -1,22 +1,21 @@
 ---
 title: "Engineering Math, Power & Programming Articles: PID, Laplace, Matrices, Python | Ajarn Mod"
 url: https://modsengineeringmath.com/en/blog/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
-> English articles from Ajarn Mod in six categories: sequences and series, vectors and linear algebra, the Laplace transform, control and PID, power and motors, and programming in the AI era.
+> Short articles by Ajarn Mod in six categories: sequences and series, vectors and linear algebra, the Laplace transform, control and PID, power and motors, and programming in the AI era.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Engineering Math, Power & Programming Articles: PID, Laplace, Matrices, Python | Ajarn Mod
 
-THThaiENEnglish
-// Articles · 28 in English · 6 categories
+// 28 articles · 6 categories
 
 
-Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the full lessons, interactive labs and reference formulas in the library. Pick a category below.
+Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the lessons, labs and calculators that go further. Pick a category below.
 
 ✎All 28ΣSequences & Series 8[A]Vectors & Linear Algebra 7ℒLaplace Transform 4PIDControl Systems & PID 23φPower Systems & Motors 6</>Programming & AI 1
 
@@ -213,12 +212,11 @@ AI writes code in any language, but if you cannot read code you cannot tell whet
 
 ## Want to go deeper than an article?
 
-An article is a shortcut for one specific question. For the full background, derivations and labs where you can change the values, open the library. The lessons are written in Thai with English technical terms, and the formulas are the same as in these articles. The motor control and PLC courses are also available in full English editions.
+An article is a shortcut for one specific question. For the full background, derivations and labs where you can change the values, open a lesson. To check a result, use a calculator that shows its steps.
 
-English lessons →
-Thai library
-Laplace transform (Thai)
-Vectors (Thai)
-Power factor (Thai)
-Linear algebra (Thai)
-Control systems (Thai)
+All lessons →
+Precalculus
+AC motor control
+PLC automation
+What is a Fourier series?
+Calculators

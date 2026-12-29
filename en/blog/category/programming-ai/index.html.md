@@ -1,9 +1,9 @@
 ---
 title: "Programming & AI Articles for Engineering Students and Engineers"
 url: https://modsengineeringmath.com/en/blog/category/programming-ai/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on programming for engineering students and engineers in the AI era: start with Python, master the core concepts, give AI clear instructions and verify its code with engineering knowledge.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/programming-ai
 
 # Programming & AI Articles for Engineering Students and Engineers
 
-THThaiENEnglish
 // Article category · 1 article
 
 
@@ -29,9 +28,9 @@ AI writes code in any language, but if you cannot read code you cannot tell whet
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Numerical methods with NumPy/SciPy code (Thai) →
-DC circuits and circuit lab (Thai)
-PLC languages, IEC 61131-3 (Thai)
+Course: PLC automation →
+Ladder logic simulator
+Differential equation solver, to check your code against
 All articles

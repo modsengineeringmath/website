@@ -1,9 +1,9 @@
 ---
 title: "History of probability, statistics and computing: from the gaming table to the computer"
 url: https://modsengineeringmath.com/en/history/mathematics/probability-computing/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of probability from Pascal and Fermat's letters, Bayes' theorem, the normal distribution, Student's t, Fisher and Kolmogorov's axioms, to Babbage, Ada Lovelace, Boolean algebra, Turing and ENIAC.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/probabil
 
 # History of probability, statistics and computing: from the gaming table to the computer
 
-THThaiENEnglish
 // History · History of Mathematics · 6/6
 
 
@@ -94,13 +93,13 @@ His 1936 paper defined what computation is, through an imaginary machine reading
 
 ## Where this continues on the site
 
+- Counting and probability, from permutations to the binomial distribution
+
 - Statistical tables z, t, χ², F with a p-value finder
 
 - Learning to program in the AI era with Python
 
-- Numerical methods for linear systems (in Thai)
-
-- AI in converter control (in Thai)
+- Numerical methods for linear systems
 
 - PLCs: Boolean logic in the factory
 

@@ -1,12 +1,12 @@
 ---
 title: "Engineering mathematics you truly understand"
 url: https://modsengineeringmath.com/en/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
-> Free engineering mathematics in English: a precalculus course, AC motor control, PLC automation, calculators that show their steps, and short articles on Laplace, Fourier, matrices and PID.
+> Free engineering mathematics lessons: a precalculus course, AC motor control, PLC automation, calculators that show their steps, and short articles on Laplace, Fourier, matrices and PID.
 
 Markdown copy of https://modsengineeringmath.com/en/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
@@ -21,7 +21,7 @@ Free lessons, interactive labs and calculators by Ajarn Mod, an electrical engin
 Choose a lesson
 Open a calculator
 
-In EnglishFreeNo sign-up
+FreeNo sign-upWorks on a phone
 
 step response · second-order systemy(t)
 
@@ -35,7 +35,7 @@ Drag ζ, the damping ratio, and watch the overshoot change. The PID tuning guide
 
 Read a course from page one, or jump to the page you need. The pages have numbered formulas, worked examples and interactive labs that also work on a phone.
 
-All English lessons →
+All lessons →
 
 f⁻¹PrecalculusFunctions and graphs from algebra review to logarithms and trigonometry, then probability and statistics. 21 interactive labs, a 0°–360° trig table and z, t, χ² and F tables.16 pages →
 M3~AC motor controlContactors, overload relays, DOL, reversing and star–delta starters, soft starters and VFDs on a 400 V 50 Hz supply, with a starting simulator.15 pages →
@@ -50,8 +50,6 @@ R̂3D vectors for electromagneticsR = r − r′, cylindrical and spherical coor
 
 Just need a table?
 Trig table 0°–360°z, t, χ² and F tablesLaplace transform tableUnit circle
-
-Calculus, linear algebra, control systems, power electronics, power systems and solar PV are taught in the Thai library. They are not in English yet.
 
 // Free online calculators
 
@@ -122,7 +120,7 @@ Profile and work →
 ## Where to find Ajarn Mod
 
 YouTube
-All the video lessons, free. They are in Thai, but the equations on the board read the same.
+Free video lessons. The narration is in Thai; the equations on the board need no translation.
 @modsengineeringmath ↗
 
 Facebook Page

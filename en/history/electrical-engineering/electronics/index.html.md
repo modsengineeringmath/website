@@ -1,9 +1,9 @@
 ---
 title: "History of electronics and power electronics: from vacuum tubes to SiC and GaN"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/electronics/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of electronics from the Edison effect, Fleming's valve and the triode to Black's feedback amplifier, the 1947 transistor, the integrated circuit, the MOSFET and the microprocessor, then the thyristor, IGBT and modern power electronics.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of electronics and power electronics: from vacuum tubes to SiC and GaN
 
-THThaiENEnglish
 // History · History of Electrical Engineering · 4/5
 
 
@@ -102,15 +101,13 @@ A Caltech professor who built one of the most influential power electronics grou
 
 ## Where this continues on the site
 
-- Power electronics: buck, boost, Ćuk and control (in Thai)
+- Variable-frequency drives: rectifier, DC bus and IGBT inverter
 
-- The averaged buck model, Middlebrook and Ćuk's legacy (in Thai)
+- Soft starters: thyristors that ramp the motor voltage
 
-- The Ćuk converter (in Thai)
+- What is a Fourier series? The way to see harmonics
 
-- Function generators, oscilloscopes and op-amp circuits (in Thai)
-
-- Rectifiers and harmonics (in Thai)
+- Transistor and relay outputs, PNP and NPN sensors: wiring a PLC
 
 ## Frequently asked questions
 

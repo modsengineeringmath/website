@@ -1,9 +1,9 @@
 ---
 title: "What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them"
 url: https://modsengineeringmath.com/en/blog/what-is-pid-controller/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > A PID controller adds proportional, integral and derivative action on the error. See what Kp, Ki and Kd do, the step-response table, a Ziegler–Nichols example and field problems.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/what-is-pid-controller/
 
 # What Is a PID Controller? How Kp, Ki and Kd Work and How to Tune Them
 
-THThaiENEnglish
 // Article · Control systems
 
 
@@ -90,17 +89,15 @@ Starting values: $K_p=4.8$, $K_i=4.8\ \text{s}^{-1}$, $K_d=1.2\ \text{s}$. This 
 
 - Dead time: the larger it is, the more you must reduce $K_p$, and the D term helps little.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Next: the complete PID tuning guide, from the step test to anti-windup
 
-- The PID controller: structure, effects and a browser simulation lab (in Thai)
+- Lesson: the PID block in a PLC, driving a VFD
 
-- PID tuning: Ziegler–Nichols, Cohen–Coon and other methods (in Thai)
+- Root locus, Bode and Nyquist plotter: see how the gain moves the poles
 
-- Stability of control systems (in Thai)
-
-- The whole control systems series: feedback, root locus, Bode (in Thai)
+- History: how PID control and Ziegler–Nichols tuning came about
 
 ## Frequently asked questions
 

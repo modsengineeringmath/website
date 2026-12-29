@@ -1,9 +1,9 @@
 ---
 title: "How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example"
 url: https://modsengineeringmath.com/en/blog/power-factor-correction-capacitor-calculation/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > The formula Qc = P(tan φ1 − tan φ2) with a 100 kW, 400 V load corrected from PF 0.75 to 0.95 giving 55.3 kvar, microfarads per phase, a multiplier table and cautions about harmonics.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/power-factor-correction
 
 # How to Calculate the Size of a Power Factor Correction Capacitor (kvar) with an Example
 
-THThaiENEnglish
 // Article · Power Factor Correction
 
 
@@ -80,19 +79,15 @@ Multiply the real power in kW by $k=\tan\varphi_1-\tan\varphi_2$ to get kvar dir
 
 - Voltage rating: choose capacitors with a voltage rating comfortably above the system voltage, as the manufacturer recommends.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
-
-- Power factor correction: the complete capacitor calculation (in Thai)
-
-- Automatic capacitor banks and detuned reactors (in Thai)
-
-- kvar penalties on the electricity bill and whether it pays off (in Thai)
-
-- Simulator: add a capacitor bank and watch the current fall (in Thai)
+- Power factor calculator: kvar, µF per phase and the drop in current
 
 - Read first: what is power factor?
+
+- Lesson: why the mains carries harmonics, the thing to check before adding capacitors
+
+- Lesson: the 400 V 50 Hz supply, earthing and power quality
 
 ## Frequently asked questions
 

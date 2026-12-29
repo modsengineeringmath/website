@@ -1,7 +1,7 @@
 ---
 title: "History of industrial engineering: engineers who design systems, people and processes"
 url: https://modsengineeringmath.com/en/history/industrial-engineering/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/industrial-engineeri
 
 # History of industrial engineering: engineers who design systems, people and processes
 
-THThaiENEnglish
 // History · History of Industrial Engineering
 
 

@@ -1,7 +1,7 @@
 ---
 title: "History of Electrical Engineering: who worked out what, branch by branch"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-12
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of Electrical Engineering: who worked out what, branch by branch
 
-THThaiENEnglish
 // History · History of Electrical Engineering
 
 

@@ -1,9 +1,9 @@
 ---
 title: "Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them"
 url: https://modsengineeringmath.com/learn/en/precalculus/rational-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Rational functions p(x)/q(x) step by step: the reciprocal functions 1/x and 1/x², the domain, telling holes from vertical asymptotes, the degree rule for horizontal asymptotes, long division for slant (oblique) asymptotes, intercepts, crossing an asymptote, sign charts and rational inequalities, with an analyzer that graphs any rational function with its asymptotes.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/rational-f
 
 # Rational Functions: Vertical, Horizontal and Slant Asymptotes, Holes and How to Graph Them
 
-THThaiENEnglish
-
-// Chapter 27.5 · Precalculus · Rational Functions
+// Precalculus · Chapter 5 · Rational Functions
 
 
 A rational function is a polynomial divided by a polynomial. It looks like an ordinary fraction, yet its graph has features polynomials never have: asymptotes that the graph approaches without end, and holes where a single point is missing. Such functions turn up often, in the average cost per item that falls as production grows, in intensity that weakens with distance, and in the transfer functions of control systems. This page gives a seven-step graphing method that works for every exercise, and an analyzer that checks your answer immediately.
@@ -192,7 +190,7 @@ $f(x) = -\dfrac{2}{x - 2} - 1 = \dfrac{-x}{x - 2}$
 
 ## Read next
 
-- 27.6 Inverse functions — the inverse of $(ax + b)/(cx + d)$ is also rational
+- Chapter 6: Inverse functions — the inverse of $(ax + b)/(cx + d)$ is also rational
 
 - Inverse Laplace transform by partial fractions — splitting rational functions in engineering
 

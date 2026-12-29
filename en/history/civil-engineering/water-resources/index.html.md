@@ -1,9 +1,9 @@
 ---
 title: "History of water resources, hydraulics and sanitation engineering"
 url: https://modsengineeringmath.com/en/history/civil-engineering/water-resources/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of water engineering: Persian qanats, Roman aqueducts, Bernoulli's principle, the Chézy and Manning formulas, John Snow and cholera, London's sewers, Hoover Dam, and irrigation and water supply in Thailand.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/civil-engineering/wa
 
 # History of water resources, hydraulics and sanitation engineering
 
-THThaiENEnglish
 // History · History of Civil Engineering · 3/4
 
 
@@ -94,13 +93,13 @@ A Dutch irrigation engineer hired by the Siamese government in 1902. He proposed
 
 ## Where this continues on the site
 
-- Integrals for water pressure on dams and reservoir volume (in Thai)
+- Integral calculator, for water pressure on a dam and reservoir volume
 
-- Flow measurement to ISO 5167, built on Bernoulli's principle (in Thai)
+- Pump control circuits: float switches, alternation and pressure
 
-- Level measurement (in Thai)
+- Constant-pressure water pumping with a variable-frequency drive
 
-- Solar PV for agricultural pumping (in Thai)
+- A constant-pressure pump under PLC and PID control
 
 ## Frequently asked questions
 

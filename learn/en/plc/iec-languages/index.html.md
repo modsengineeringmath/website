@@ -1,9 +1,9 @@
 ---
 title: "PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language"
 url: https://modsengineeringmath.com/learn/en/plc/iec-languages/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > The standard languages of every PLC brand under IEC 61131-3: Ladder Diagram (LD), Function Block Diagram (FBD), Structured Text (ST), Sequential Function Chart (SFC) and the withdrawn Instruction List (IL). The same motor-control program written in every language, the BOOL, INT, DINT, REAL and TIME data types, literals such as T#5s, functions versus function blocks, building a reusable motor FB, and when to use which language.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/iec-languages/ for
 
 # PLC Programming Languages to IEC 61131-3: LD, FBD, ST, SFC and IL — One Program in Several Languages, Data Types and Choosing a Language
 
-THThaiENEnglish
-
-// Chapter 22.5 · PLC · IEC 61131-3 Languages
+// PLC · Chapter 5 · IEC 61131-3 Languages
 
 
 IEC 61131-3 defines five languages for every PLC brand, so that someone who learned on one brand can read another. This page writes the same task — a self-holding motor with a 5-second warning horn — in every language, so you can see what each one is good at.

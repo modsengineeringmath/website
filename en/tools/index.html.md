@@ -1,9 +1,9 @@
 ---
 title: "Calculators for Engineering Mathematics and Electrical Engineering"
 url: https://modsengineeringmath.com/en/tools/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > Free online calculators from Mod's Engineering Mathematics: derivative, integral, matrices, Laplace and inverse Laplace transform, Fourier series, root locus and Bode plots, power factor, and a LaTeX equation editor that exports images. Answers come with working and a check.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/ for AI assistants and
 
 # Calculators for Engineering Mathematics and Electrical Engineering
 
-THThaiENEnglish
 // Tools · Free online calculators
 
 
@@ -65,4 +64,4 @@ THB/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, 
 
 - 3D vectors and coordinate systems you can turn by hand
 
-- All lessons in English and all articles in English
+- All lessons and all articles

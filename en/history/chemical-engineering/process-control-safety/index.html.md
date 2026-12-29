@@ -1,9 +1,9 @@
 ---
 title: "History of process control and safety: from pneumatic controllers to SIL"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/process-control-safety/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of process control in the chemical industry: pneumatic controllers, Ziegler–Nichols tuning, 4–20 mA, the DCS, model predictive control, and the safety lessons of Flixborough, Seveso, Bhopal and Piper Alpha that led to HAZOP and IEC 61511.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of process control and safety: from pneumatic controllers to SIL
 
-THThaiENEnglish
 // History · History of Chemical Engineering · 4/4
 
 
@@ -80,17 +79,15 @@ A Shell engineer who developed Dynamic Matrix Control in the late 1970s, using a
 
 ## Where this continues on the site
 
-- The PID controller (in Thai)
+- What is a PID controller?
 
-- PID tuning, including Ziegler–Nichols (in Thai)
+- PID tuning guide, including Ziegler–Nichols and anti-windup
 
-- 4–20 mA signals and HART (in Thai)
+- 4–20 mA signals, scaling and the PID block in a PLC
 
-- Installation, calibration, hazardous areas and SIL (in Thai)
+- Commissioning, emergency stops and machine safety
 
-- Virtual process plant lab with two PID loops (in Thai)
-
-- P&ID drawings and ISA-5.1 tags (in Thai)
+- Root locus, Bode and Nyquist plotter for a control loop
 
 ## Frequently asked questions
 

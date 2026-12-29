@@ -1,9 +1,9 @@
 ---
 title: "Soft Starters, Autotransformers and Motor Starting Methods Compared: Current, Torque, Voltage Dip and Cost"
 url: https://modsengineeringmath.com/learn/en/motor-control/soft-starters/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > How a soft starter works: anti-parallel thyristors, firing-angle control, voltage ramp, current limit, torque control, bypass contactor and soft stop against water hammer in pumps. Autotransformer starting, the current and torque formula for each method, and a comparison of DOL, star–delta, soft starter and VFD with a voltage-dip calculator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/soft-sta
 
 # Soft Starters, Autotransformers and Motor Starting Methods Compared: Current, Torque, Voltage Dip and Cost
 
-THThaiENEnglish
-
-// Chapter 21.10 · AC Motor Control · Soft Starters & Autotransformers
+// AC Motor Control · Chapter 10 · Soft Starters & Autotransformers
 
 
 Every method that lowers the voltage at start-up obeys the same rule: current falls in proportion to voltage, but torque falls with the square of voltage. This page uses that rule to compare starting methods with numbers, and explains the soft starter, now a favourite choice for modern pump installations.

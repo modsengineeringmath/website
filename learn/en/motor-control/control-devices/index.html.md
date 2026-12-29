@@ -1,9 +1,9 @@
 ---
 title: "Magnetic Contactors, Overload Relays, Motor Protection Breakers and Control Devices: AC-3, Trip Classes, Timers, Push-Buttons and Pilot Lights"
 url: https://modsengineeringmath.com/learn/en/motor-control/control-devices/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > Every device in a motor control panel: how a magnetic contactor is built (coil, main and auxiliary contacts), utilization categories AC-1, AC-3, AC-3e and AC-4 to IEC 60947-4-1, a kW-at-400 V sizing table, overload relays and trip classes 10, 20 and 30, motor protection circuit breakers (MPCB), aM fuses, Type 1 and Type 2 coordination, timers, push-button and pilot-light colours to IEC 60204-1, and control transformers.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/control-
 
 # Magnetic Contactors, Overload Relays, Motor Protection Breakers and Control Devices: AC-3, Trip Classes, Timers, Push-Buttons and Pilot Lights
 
-THThaiENEnglish
-
-// Chapter 21.4 · AC Motor Control · Contactors & Overloads
+// AC Motor Control · Chapter 4 · Contactors & Overloads
 
 
 Every motor circuit is built from the same set of devices: a short-circuit protective device, a switching device, an overload protective device and the command devices. This page explains how each one works, what the ratings printed on it mean, and how to choose it so that it lasts on a 400 V 50 Hz system.

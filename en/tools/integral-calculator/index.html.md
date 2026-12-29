@@ -1,9 +1,9 @@
 ---
 title: "Integral Calculator: Indefinite and Definite Integrals, Checked by Differentiation"
 url: https://modsengineeringmath.com/en/tools/integral-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-10
+updated: 2026-12-29
 ---
 
 > Integrate a function online, free: antiderivatives and definite integrals. Handles substitution, integration by parts, partial fractions and trigonometric integrals, and gives the exact value, a decimal and a shaded graph. Every answer is checked by differentiating it back.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/integral-calculator/ f
 
 # Integral Calculator: Indefinite and Definite Integrals, Checked by Differentiation
 
-THThaiENEnglish
 // Tool · Integral Calculator
 
 
@@ -64,15 +63,15 @@ Example: $\displaystyle\int_{0}^{\pi}\sin x\,dx = \left[-\cos x\right]_{0}^{\pi}
 
 The derivative of the $F(x)$ found is compared numerically with $f(x)$ at 10 points; if they differ, no answer is shown. For a definite integral both $F(b) - F(a)$ and a Gauss–Kronrod numerical value are computed. If they disagree (the antiderivative is discontinuous on the interval, or the function is undefined somewhere), the numerical value is shown with a warning. Divergent improper integrals are flagged as unreliable.
 
-## Learn the theory
+## Read more
 
-- Derivative calculator
+- What is a Taylor series? A way in when an integral has no closed form
 
-- Area calculator
+- The history of calculus: Newton, Leibniz and the limit
 
-- Fourier series calculator
+- Area calculator, for areas under and between curves
 
-- Integration formulas and methods (in Thai)
+- Integrals at work: transformer flux, inrush current and core loss
 
 ## Frequently asked questions
 

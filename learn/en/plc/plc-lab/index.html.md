@@ -1,9 +1,9 @@
 ---
 title: "PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples"
 url: https://modsengineeringmath.com/learn/en/plc/plc-lab/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > A free PLC simulator with nothing to install: write programs as text (Boolean/ST) and see them drawn as ladder automatically, operate NO and NC push-button and switch inputs, watch power flow through each rung, TON TOF TP timers, CTU counters, SET/RESET, edge detection, adjustable scan time, examples for DOL, reversing, star–delta, a flasher, traffic lights, tank filling with a simulated plant, a parts-counting conveyor, and 8 worksheets.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/plc/plc-lab/ for AI as
 
 # PLC Ladder Simulator in the Browser: Write Programs, See Power Flow, Timers, Counters and Ready-Made Examples
 
-THThaiENEnglish
-
-// Chapter 22.10 · PLC · Ladder Simulator
+// PLC · Chapter 10 · Ladder Simulator
 
 
 Open this page and start programming a PLC straight away. Pick an example from the menu, press the inputs on the left, watch the green lines showing how far power flows, then open “Edit the program” to write your own rungs. The program is drawn as ladder for you automatically.

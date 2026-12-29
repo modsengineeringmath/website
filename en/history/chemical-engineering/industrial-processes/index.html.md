@@ -1,9 +1,9 @@
 ---
 title: "Chemical processes that changed the world: Haber–Bosch, oil refining, plastics and antibiotics"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/industrial-processes/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of key industrial chemical processes: Haber–Bosch ammonia, Houdry catalytic cracking and FCC, Carothers's nylon, polyethylene, Ziegler–Natta catalysts, penicillin production, and the petrochemical industry in Thailand.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # Chemical processes that changed the world: Haber–Bosch, oil refining, plastics and antibiotics
 
-THThaiENEnglish
 // History · History of Chemical Engineering · 3/4
 
 
@@ -88,13 +87,13 @@ The first woman to earn a doctorate in chemical engineering at MIT and the first
 
 ## Where this continues on the site
 
-- Flow measurement in process plants (in Thai)
+- Sequential control, with a batch mixing tank and a sorting conveyor as examples
 
-- Temperature measurement, Pt100 and thermocouples (in Thai)
+- Analog signals and PID in a plant: 4–20 mA scaling and a constant-pressure pump
 
-- Pressure sensors for high-pressure service (in Thai)
+- PID tuning guide for temperature, flow and pressure loops
 
-- Power systems in industrial estates (in Thai)
+- How to size a power factor correction capacitor for a plant
 
 ## Frequently asked questions
 

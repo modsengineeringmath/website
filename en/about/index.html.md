@@ -1,9 +1,9 @@
 ---
 title: "Teerawut Savangboon"
 url: https://modsengineeringmath.com/en/about/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 > Teerawut Savangboon (Ajarn Mod), lecturer in Electrical Engineering at Dhonburi Rajabhat University, Thailand. M.Eng. in Control Engineering, KMITL. Education, courses, projects, ORCID, Scopus and a bio to copy.
@@ -188,10 +188,6 @@ A trip to see real generation: the learning centre and wind turbines of the Elec
 
 Read on: how power systems grew up
 
-Wind turbine, Lam Takhong
-
-EGAT Learning Center, Lam Takhong
-
 🚵
 
 ### Cycling
@@ -206,6 +202,8 @@ Likes to find the physiology behind advice on health, training and nutrition
 
 ### Music and films
 Good songs and good films, as a rest from equations
+
+Wind turbine, Lam Takhong
 
 // Bio for event organisers
 

@@ -1,9 +1,9 @@
 ---
 title: "3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate"
 url: https://modsengineeringmath.com/en/blog/3-phase-motor-delta-connection/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-14
+updated: 2026-12-29
 ---
 
 > What U1 V1 W1 U2 V2 W2 mean on a 3-phase motor (IEC 60034-8), which wire colours go where, and how to link U1-W2, V1-U2, W1-V2 for delta, with line vs phase values and the nameplate check.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/3-phase-motor-delta-con
 
 # 3-Phase Motor Delta (Δ) Connection: Remember U1–W2, V1–U2, W1–V2 and Choose from the Nameplate
 
-THThaiENEnglish
 // Article · 3-phase motors
 
 
@@ -97,7 +96,7 @@ $$I_{ph}=\frac{I_L}{\sqrt{3}}=\frac{15}{1.732}\approx 8.66\ \text{A}$$
 
 A clamp meter around a supply cable reads the line current, not the winding current. Divide by √3 to get the current in a winding.
 
-Where the $\sqrt{3}$ comes from, and the full comparison of star and delta, is covered in phasors and three-phase systems: Y and Δ (in Thai).
+The full comparison of star and delta, with the terminal box and the nameplate, is in star and delta motor connections.
 
 ## Choosing delta or star from the nameplate
 
@@ -123,7 +122,7 @@ Rule of thumb: the Δ figure on the nameplate must equal the supply's line volta
 
 - Test run. If it turns the wrong way, swap any two supply lines; see forward-reverse control of a 3-phase motor
 
-## Continue in the library
+## Keep learning
 
 - Star and delta motor connections: terminal box, nameplate and what happens when it is wrong
 

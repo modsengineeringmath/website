@@ -1,9 +1,9 @@
 ---
 title: "Laplace Transform Table: The Most Commonly Used Pairs"
 url: https://modsengineeringmath.com/en/blog/laplace-transform-table/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > The 15 most common Laplace transform pairs and a table of properties (time shift, frequency shift, derivative, integral, convolution, initial and final value), with tips for remembering them.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/laplace-transform-table
 
 # Laplace Transform Table: The Most Commonly Used Pairs
 
-THThaiENEnglish
 // Article · Laplace Transform Table
 
 
@@ -100,17 +99,15 @@ $$-\frac{d}{ds}\frac{s}{s^2+\omega^2} = -\frac{(s^2+\omega^2) - s(2s)}{(s^2+\ome
 
 This matches pair 15 in the table ✓
 
-## Keep learning in the library
-
-The full lessons are in Thai, with English technical terms and the same formulas.
-
-- The table of 22 transform pairs with regions of convergence (ROC) and a searchable formula index (in Thai)
-
-- Proofs of every property, with an experiment lab (in Thai)
-
-- Use the table to solve differential equations for RC, RL and RLC circuits, with an interactive solver (in Thai)
+## Keep learning
 
 - Use this table to invert with partial fractions
+
+- Laplace transform calculator: F(s) from f(t), with steps and the region of convergence
+
+- Differential equation solver: put the table to work on RC, RL and RLC circuits
+
+- Lesson: why the pairs c/s and 1/s come with the condition Re{s} > 0
 
 ## Frequently asked questions
 

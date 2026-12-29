@@ -1,9 +1,9 @@
 ---
 title: "History of electromagnetism: from lodestones to Maxwell's equations"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/electromagnetism/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of electromagnetism from Gilbert, Franklin, Coulomb and Volta to Ørsted, Ampère, Faraday, Maxwell, Heaviside and Hertz, with a timeline and the story behind each law taught in electrical engineering.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/electrical-engineeri
 
 # History of electromagnetism: from lodestones to Maxwell's equations
 
-THThaiENEnglish
 // History · History of Electrical Engineering · 1/5
 
 
@@ -98,13 +97,13 @@ Proved experimentally that electromagnetic waves exist and that they reflect, re
 
 ## Where this continues on the site
 
-- Vector algebra, the language of Maxwell's equations (in Thai)
+- 3D vectors for electromagnetics, the language of Maxwell's equations
 
-- Multivariable and vector calculus (div, curl, Stokes' theorem) (in Thai)
+- Transformers through integrals, a direct use of Faraday's law
 
-- Current sensing with CTs and Hall sensors, a direct use of Faraday's law (in Thai)
+- Dot product versus cross product
 
-- History of electrical measuring instruments (in Thai)
+- The three-phase induction motor and its rotating field
 
 ## Frequently asked questions
 

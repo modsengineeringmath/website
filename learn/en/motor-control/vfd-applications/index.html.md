@@ -1,9 +1,9 @@
 ---
 title: "VFD Setup and Applications: Basic Parameters, Multi-Step Speeds, 0–10 V / 4–20 mA, Constant-Pressure PID Pumps and Energy Savings from the Affinity Laws"
 url: https://modsengineeringmath.com/learn/en/motor-control/vfd-applications/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-19
+updated: 2026-12-29
 ---
 
 > A 12-step VFD commissioning procedure that works for any brand: nameplate data, auto-tune, acceleration and deceleration times, command sources, preset speeds from digital inputs, 0–10 V and 4–20 mA analog inputs, constant-pressure water pumps with the drive's built-in PID, conveyors, fans, the affinity laws Q ∝ n, H ∝ n², P ∝ n³, calculating energy savings and payback, temperature derating in hot and humid climates, bypass, and common fault codes.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/vfd-appl
 
 # VFD Setup and Applications: Basic Parameters, Multi-Step Speeds, 0–10 V / 4–20 mA, Constant-Pressure PID Pumps and Energy Savings from the Affinity Laws
 
-THThaiENEnglish
-
-// Chapter 21.13 · AC Motor Control · VFD Setup & Applications
+// AC Motor Control · Chapter 13 · VFD Setup & Applications
 
 
 Every drive manufacturer names its parameters differently, but what has to be set is the same on every brand. This page gives a commissioning sequence that works in general, the most common applications, and how to prove with numbers whether a VFD is worth the money.
@@ -113,7 +111,7 @@ A building booster water system uses a 4–20 mA pressure transmitter wired to t
 
 - Multi-pump: many drives can start a second pump (DOL or another drive) when demand exceeds one pump
 
-PID theory and tuning are in Control systems: PID (Thai), and an example of a PLC commanding a VFD is in PLC analog, PID and VFD.
+PID theory is in What is a PID controller? and tuning in the PID tuning guide; an example of a PLC commanding a VFD is in PLC analog, PID and VFD.
 
 ## The affinity laws and energy savings Intermediate
 

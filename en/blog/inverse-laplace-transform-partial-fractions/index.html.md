@@ -1,9 +1,9 @@
 ---
 title: "How to Find the Inverse Laplace Transform: 3 Partial-Fraction Cases with Examples"
 url: https://modsengineeringmath.com/en/blog/inverse-laplace-transform-partial-fractions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > Invert the Laplace transform with partial fractions for distinct, repeated and complex poles, with checked examples and what to do when the numerator degree is too high.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/inverse-laplace-transfo
 
 # How to Find the Inverse Laplace Transform: 3 Partial-Fraction Cases with Examples
 
-THThaiENEnglish
 // Article · Inverse Laplace Transform
 
 
@@ -120,17 +119,15 @@ Partial fractions work only for proper fractions. If the numerator degree ≥ th
 
 - Add the partial fractions back together; you must recover the original numerator.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas.
+- Inverse Laplace calculator: partial fractions step by step, with a graph of f(t)
 
-- The inverse Laplace transform in every case, with a calculator that shows the working (in Thai)
-
-- Pole-zero diagrams and the ROC (in Thai)
-
-- Properties of the Laplace transform: time shift, convolution and more (in Thai)
+- Article: the table of Laplace pairs used here
 
 - Read first: what is the Laplace transform?
+
+- Differential equation solver: first and second order, with every step
 
 ## Frequently asked questions
 

@@ -1,9 +1,9 @@
 ---
 title: "Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution"
 url: https://modsengineeringmath.com/learn/en/precalculus/probability/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Counting and probability for precalculus: the addition and multiplication principles, factorials, linear, circular and repeated permutations, combinations, the binomial theorem and Pascal's triangle, sample spaces, conditional probability, independent events, Bayes' theorem, expected value and the binomial distribution, with a counting calculator, a simulator and a binomial graph.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/probabilit
 
 # Counting and Probability: Permutations, Combinations, the Binomial Theorem, Conditional Probability and the Binomial Distribution
 
-THThaiENEnglish
-
-// Chapter 27.14 · Precalculus · Counting & Probability
+// Precalculus · Chapter 14 · Counting & Probability
 
 
 Most high-school probability is counting done twice: counting how many outcomes there are in total, and counting how many of them you want. The hard part is counting everything exactly once, which is difficult without the right tools. This page starts with the multiplication principle, moves on to permutations and combinations together with a way to decide which one to use, and then covers the binomial theorem, conditional probability, Bayes' theorem, which explains why a positive medical test may not mean you are ill, and the binomial distribution, which leads into statistics on the next page.
@@ -227,9 +225,9 @@ $0.95^{20}$
 
 ## Read next
 
-- 27.15 Statistics — center, spread and the normal distribution
+- Chapter 15: Statistics — center, spread and the normal distribution
 
-- 27.16 Statistical tables — the z table approximates the binomial distribution when n is large
+- Chapter 16: Statistical tables — the z table approximates the binomial distribution when n is large
 
 - Mathematical induction examples — proving formulas such as the binomial theorem
 

@@ -1,9 +1,9 @@
 ---
 title: "Power Systems & Motors Articles: Power Factor, Delta Connection and Star–Delta"
 url: https://modsengineeringmath.com/en/blog/category/power-motors/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on power systems and motors: what power factor is, sizing a correction capacitor, connecting a three-phase motor in delta, and setting a star–delta timer, with real 400 V 50 Hz numbers.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/power-motors/ 
 
 # Power Systems & Motors Articles: Power Factor, Delta Connection and Star–Delta
 
-THThaiENEnglish
 // Article category · 6 articles
 
 
@@ -54,9 +53,9 @@ Power factor is the ratio of real power to apparent power. See the P Q S power t
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Power factor (Thai) →
-Motor control (English edition available)
-AC induction motors (Thai)
+Course: AC motor control →
+Motor starter simulator
+Power factor calculator
 All articles

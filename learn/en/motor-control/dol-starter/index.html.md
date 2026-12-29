@@ -1,9 +1,9 @@
 ---
 title: "Direct-On-Line (DOL) Motor Starter: Power Circuit, Self-Holding Control Circuit, Two-Location Control, Jogging and Step-by-Step Device Selection"
 url: https://modsengineeringmath.com/learn/en/motor-control/dol-starter/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-15
+updated: 2026-12-29
 ---
 
 > The direct-on-line circuit for 400 V three-phase motors: power circuit with MPCB, contactor and overload relay; the self-holding (seal-in) control circuit; why the STOP button must be NC and wired in series; multi-location control; jog buttons; pilot lights; the sequence of operation; panel wiring; and a complete device-selection example for a 7.5 kW motor.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/dol-star
 
 # Direct-On-Line (DOL) Motor Starter: Power Circuit, Self-Holding Control Circuit, Two-Location Control, Jogging and Step-by-Step Device Selection
 
-THThaiENEnglish
-
-// Chapter 21.6 · AC Motor Control · Direct-On-Line Starter
+// AC Motor Control · Chapter 6 · Direct-On-Line Starter
 
 
 DOL is the simplest and most common motor circuit, and the template for all the others: a reversing starter is two interlocked DOL starters, and a star–delta starter is a DOL starter with extra contactors and a timer. Understand this page in depth and the following pages become much easier.

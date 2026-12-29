@@ -1,9 +1,9 @@
 ---
 title: "12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps"
 url: https://modsengineeringmath.com/en/blog/determinant-properties/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-25
+updated: 2026-12-29
 ---
 
 > The 12 determinant properties used in entrance exams and engineering mathematics: row operations, det(kA) = kⁿ det A, products, inverses and the adjugate, with examples and traps.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/determinant-properties/
 
 # 12 Determinant Properties That Appear on Every Exam: det(kA), det(A⁻¹), det(adj A) and the Traps
 
-THThaiENEnglish
 // Article · Linear algebra
 
 
@@ -107,17 +106,15 @@ Traps that appear every year
 
 A bonus trick: if every row has the same sum, add all columns into the first column and take that sum out as a factor. For example, the matrix with $a$ on the diagonal and $b$ elsewhere has $\det = (a - b)^{n-1}(a + (n - 1)b)$.
 
-## Continue in the library (in Thai)
-
-- Determinants in full: exam shortcuts D22–D25 with proofs
-
-- The inverse of a matrix and the adjugate
-
-- Exam set A: 18 determinant and matrix problems
+## Keep learning
 
 - Article: how to find a determinant and an inverse (2×2, 3×3)
 
 - Article: how to use Cramer's rule
+
+- Matrix calculator: check a determinant and see the cofactor expansion
+
+- Article: a 7-step roadmap for matrices and determinants
 
 ## Frequently asked questions
 

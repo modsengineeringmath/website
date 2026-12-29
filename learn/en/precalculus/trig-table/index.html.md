@@ -1,9 +1,9 @@
 ---
 title: "Trigonometric Table 0°–360° for All Six Functions: sin, cos, tan, cot, sec and csc with Radians, Exact Values and an Angle Finder"
 url: https://modsengineeringmath.com/learn/en/precalculus/trig-table/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > A table of trigonometric values for every degree from 0° to 360°, with sin, cos, tan, cot, sec and csc to six decimal places, radians and π forms, an exact-value table for the 16 special angles of the unit circle, a lookup that accepts degrees, minutes and seconds or radians and also works backwards from a value such as sin θ = 0.6 to every angle, quadrant filters, and how to read the table with reference angles and interpolation.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/trig-table
 
 # Trigonometric Table 0°–360° for All Six Functions: sin, cos, tan, cot, sec and csc with Radians, Exact Values and an Angle Finder
 
-THThaiENEnglish
-
-// Chapter 27.11 · Precalculus · Trigonometric Table 0°–360°
+// Precalculus · Chapter 11 · Trigonometric Table 0°–360°
 
 
 This page is a reference table built to be searched quickly on a computer or a phone. At the top is a lookup that accepts angles in many forms (degrees, decimals, degrees-minutes-seconds, or radians such as 2pi/3) and can also work backwards from a value to the angle. Below it is an exact-value table for the 16 special angles on the unit circle, followed by the full table for every degree from 0° to 360° for all six functions, which you can filter by quadrant or jump straight into. Every value was recomputed by program and rounded to six decimal places.

@@ -1,9 +1,9 @@
 ---
 title: "Control Systems & PID Articles: How PID Works and How to Tune It"
 url: https://modsengineeringmath.com/en/blog/category/control-systems/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on control systems: what a PID controller is and how it works, and a complete PID tuning guide from the step test and Ziegler–Nichols to anti-windup, with checked simulations.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/control-system
 
 # Control Systems & PID Articles: How PID Works and How to Tune It
 
-THThaiENEnglish
 // Article category · 2 articles
 
 
@@ -34,9 +33,9 @@ A PID controller adds proportional, integral and derivative action on the error.
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Control systems engineering (Thai) →
-PID controller (Thai)
-PID tuning lab (Thai)
+Root locus, Bode and Nyquist plotter →
+Lesson: PID and drives with a PLC
+The history of feedback control
 All articles

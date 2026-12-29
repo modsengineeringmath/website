@@ -1,9 +1,9 @@
 ---
 title: "Algebra and analytic geometry: from al-Khwarizmi to Descartes and Galois"
 url: https://modsengineeringmath.com/en/history/mathematics/algebra-analytic-geometry/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of algebra from al-Khwarizmi and the origin of the words algebra and algorithm, through Cardano's cubic, Bombelli's complex numbers, Napier's logarithms, Descartes' and Fermat's analytic geometry, to Abel and Galois.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mathematics/algebra-
 
 # Algebra and analytic geometry: from al-Khwarizmi to Descartes and Galois
 
-THThaiENEnglish
 // History · History of Mathematics · 2/6
 
 
@@ -88,13 +87,15 @@ Failed the École Polytechnique entrance twice, was jailed for politics and died
 
 ## Where this continues on the site
 
-- Precalculus: equations, inequalities, logarithms and complex numbers
+- Precalculus: equations, functions, logarithms and trigonometry
 
-- Functions and graphs, the legacy of analytic geometry (in Thai)
+- Algebra review: factoring, quadratic equations and inequalities
 
-- Complex numbers and complex analysis (in Thai)
+- Graphs of functions, the legacy of analytic geometry
 
-- Linear algebra, the next step from systems of equations (in Thai)
+- Polynomial functions, their zeros and conjugate pairs
+
+- A roadmap for matrices, the next step from systems of equations
 
 ## Frequently asked questions
 

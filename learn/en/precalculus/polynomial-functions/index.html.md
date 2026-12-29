@@ -1,9 +1,9 @@
 ---
 title: "Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems"
 url: https://modsengineeringmath.com/learn/en/precalculus/polynomial-functions/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-09
+updated: 2026-12-29
 ---
 
 > Polynomial functions on one page: degree and leading coefficient, the four end-behavior patterns, zeros that cross versus touch, turning points, long division and synthetic division, the remainder theorem, the factor theorem, the rational root theorem and polynomial inequalities, with a build-from-zeros lab and a synthetic division calculator.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/precalculus/polynomial
 
 # Polynomial Functions: Graphs, Zeros and Multiplicity, End Behavior, Synthetic Division, Remainder and Factor Theorems
 
-THThaiENEnglish
-
-// Chapter 27.4 · Precalculus · Polynomial Functions
+// Precalculus · Chapter 4 · Polynomial Functions
 
 
 Polynomials are the functions computers evaluate most easily, since they need only addition and multiplication. Road curves, reservoir levels and the routine inside a calculator that approximates sin x are often polynomials underneath. This page shows how to sketch a polynomial from three facts without plotting points: the end behavior from the leading term, the zeros and how the graph meets the axis at each one, and the y-intercept. Then it builds the toolkit for finding zeros: synthetic division and the remainder, factor and rational root theorems.
@@ -166,7 +164,7 @@ $x = -1,\ 2,\ 3$ (Vieta check: the sum is 4 = −(−4)/1)
 
 ## Polynomial inequalities
 
-The method is the same as for quadratic inequalities on page 27.1: factor, place the zeros on a number line and read the signs. Be careful with zeros of even multiplicity, where the sign does not change; the shortcut “alternate the sign in every interval” fails there.
+The method is the same as for quadratic inequalities on chapter 1: factor, place the zeros on a number line and read the signs. Be careful with zeros of even multiplicity, where the sign does not change; the shortcut “alternate the sign in every interval” fails there.
 
 Example P-7 · An inequality with a repeated zero
 
@@ -216,7 +214,7 @@ $1 - 2i$
 
 ## Read next
 
-- 27.5 Rational functions — a polynomial over a polynomial; zeros of the denominator become asymptotes
+- Chapter 5: Rational functions — a polynomial over a polynomial; zeros of the denominator become asymptotes
 
 - What is a Taylor series? — approximating any smooth function by polynomials
 

@@ -1,9 +1,9 @@
 ---
 title: "Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods"
 url: https://modsengineeringmath.com/en/blog/category/linear-algebra/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
 > Articles on vectors and linear algebra: dot and cross products, determinants, the inverse matrix, rank, Cramer's rule and Jacobi vs Gauss–Seidel, each with step-by-step worked examples.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/linear-algebra
 
 # Vectors & Linear Algebra Articles: Matrices, Determinants, Rank and Numerical Methods
 
-THThaiENEnglish
 // Article category · 7 articles
 
 
@@ -59,9 +58,9 @@ Compare the dot product (scalar product) and cross product (vector product): for
 
 // Keep reading
 
-## Go deeper in the lessons
+## Go deeper: lessons and calculators
 
-Linear algebra, 12 pages (Thai) →
-Vectors (Thai)
-Step-by-step matrix calculator
+Matrix calculator with steps →
+Lesson: 3D vectors for electromagnetics
+How matrices and vectors were invented
 All articles

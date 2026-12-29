@@ -1,7 +1,7 @@
 ---
 title: "Root Locus, Bode and Nyquist Plotter With Draggable Poles and Zeros"
 url: https://modsengineeringmath.com/en/tools/root-locus-bode-nyquist/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-12-28
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/root-locus-bode-nyquis
 
 # Root Locus, Bode and Nyquist Plotter With Draggable Poles and Zeros
 
-THThaiENEnglish
 // Tools · Control Systems
 
 

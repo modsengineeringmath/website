@@ -1,9 +1,9 @@
 ---
 title: "History of chemical thermodynamics, transport phenomena and reaction engineering"
 url: https://modsengineeringmath.com/en/history/chemical-engineering/thermo-transport-reaction/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The scientific history of chemical engineering: Gibbs's thermodynamics, Fick's law, the Arrhenius equation, McCabe–Thiele, the Thiele modulus, Danckwerts's residence time distribution, the Transport Phenomena textbook and process simulation software.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/chemical-engineering
 
 # History of chemical thermodynamics, transport phenomena and reaction engineering
 
-THThaiENEnglish
 // History · History of Chemical Engineering · 2/4
 
 
@@ -86,13 +85,13 @@ A University of Wisconsin professor who co-wrote Transport Phenomena (1960), whi
 
 ## Where this continues on the site
 
-- Multivariable calculus, the language of transport phenomena (in Thai)
+- What is a Fourier series? The tool invented to solve the heat equation
 
-- Fourier series, invented to solve the heat equation (in Thai)
+- Differential equation solver: first and second order, with every step
 
-- Solving differential equations with the Laplace transform (in Thai)
+- Solving large linear systems numerically, the heart of process simulators
 
-- Numerical methods, the heart of process simulators (in Thai)
+- Exponential functions: growth, decay and half-life
 
 ## Frequently asked questions
 

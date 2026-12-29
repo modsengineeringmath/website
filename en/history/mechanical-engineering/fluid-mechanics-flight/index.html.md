@@ -1,9 +1,9 @@
 ---
 title: "History of fluid mechanics and flight: from Bernoulli's principle to the jet engine"
 url: https://modsengineeringmath.com/en/history/mechanical-engineering/fluid-mechanics-flight/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-12
+updated: 2026-12-29
 ---
 
 > The history of fluid mechanics: Torricelli, Bernoulli, Euler, d'Alembert's paradox, the Navier–Stokes equations, Reynolds's experiment, the Wright brothers, Prandtl's boundary layer, lift theory, the jet engine and supersonic flight.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/history/mechanical-engineeri
 
 # History of fluid mechanics and flight: from Bernoulli's principle to the jet engine
 
-THThaiENEnglish
 // History · History of Mechanical Engineering · 3/4
 
 
@@ -90,13 +89,13 @@ An RAF cadet whose thesis argued that aircraft would have to fly high and fast o
 
 ## Where this continues on the site
 
-- Flow measurement, Reynolds number and orifice plates (in Thai)
+- 3D vectors and coordinate systems, the language of field equations
 
-- Pressure sensors (in Thai)
+- Pumps and fans on a drive: the affinity laws and the energy they save
 
-- Vector calculus, the language of the Navier–Stokes equations (in Thai)
+- Root locus, Bode and Nyquist plotter, the design tools of flight control
 
-- Control systems, which every aircraft needs (in Thai)
+- What is a PID controller?
 
 ## Frequently asked questions
 

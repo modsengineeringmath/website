@@ -1,9 +1,9 @@
 ---
 title: "Three-Phase Induction Motor Principles for Industry: Rotating Field, Slip, Torque–Speed Curve, Starting Current and the Nameplate"
 url: https://modsengineeringmath.com/learn/en/motor-control/induction-motor/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-14
+updated: 2026-12-29
 ---
 
 > How a three-phase induction motor works: the rotating magnetic field n_s = 120f/p, slip, the equivalent circuit, the torque–speed curve, starting current of 6–8 times rated, torque proportional to V², IE2 IE3 IE4 efficiency classes to IEC 60034-30-1, reading the nameplate (IP, IC, insulation class, S1 duty) and calculating rated current from kW for a 400 V 50 Hz system.
@@ -12,9 +12,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/motor-control/inductio
 
 # Three-Phase Induction Motor Principles for Industry: Rotating Field, Slip, Torque–Speed Curve, Starting Current and the Nameplate
 
-THThaiENEnglish
-
-// Chapter 21.1 · AC Motor Control · Induction Motor
+// AC Motor Control · Chapter 1 · Induction Motor
 
 
 Before choosing a contactor or designing a starter you need to know what the motor “wants” from the circuit: how much current it draws when starting, how much torque it gives, and what a voltage dip does to it. This page goes from the physics to the numbers on the nameplate, using the same 7.5 kW 4-pole 400 V 50 Hz motor throughout the course.

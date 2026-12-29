@@ -1,7 +1,7 @@
 ---
 title: "Discrete Convolution Calculator: Multiplication Table, Exact Fractions and Plots"
 url: https://modsengineeringmath.com/en/tools/convolution-calculator/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
 updated: 2026-11-14
 ---
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/tools/convolution-calculator
 
 # Discrete Convolution Calculator: Multiplication Table, Exact Fractions and Plots
 
-THThaiENEnglish
 // Tools · Convolution Calculator
 
 

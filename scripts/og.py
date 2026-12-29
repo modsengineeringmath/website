@@ -236,7 +236,7 @@ def main():
                 size = 66 if len(t) <= 22 else 56 if len(t) <= 40 else 48
                 doc = TEMPLATE.format(fonts=fonts, sym=html.escape(e["sym"]), eyebrow=html.escape(e["eyebrow"]),
                                       title=html.escape(t), sub=html.escape(e["sub"]), size=size,
-                                      foot="Ajarn Mod · English edition" if e["key"] == "en" or e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
+                                      foot="Taught by Ajarn Mod · Free" if e["key"] == "en" or e["key"].startswith(("en-", "learn-en")) else "สอนโดยอาจารย์มด · ภาษาไทย · ฟรี")
                 # any card can carry an illustration: images/og-art/<key>.svg replaces the big symbol (added 2026-12-02, first used by the integral hub)
                 art_file = ROOT / "images/og-art" / f"{e['key']}.svg"
                 if art_file.is_file() and not e["key"].startswith("learn-vector-algebra"):

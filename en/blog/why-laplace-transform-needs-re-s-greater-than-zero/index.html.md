@@ -1,9 +1,9 @@
 ---
 title: "Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?"
 url: https://modsengineeringmath.com/en/blog/why-laplace-transform-needs-re-s-greater-than-zero/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 > Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's formula.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/why-laplace-transform-n
 
 # Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 
-THThaiENEnglish
 // Article · Laplace Transform
 
 
@@ -54,17 +53,17 @@ This is where people slip, because at $s = j\omega$ nothing blows up. The integr
 
 ## Why bother, if the exam only wants the formula?
 
-Because the condition keeps coming back. When you invert with the Bromwich integral, the line you integrate along has to sit inside the ROC. When you use the final value theorem (in Thai) in control, letting $s \to 0$ means approaching zero from inside the ROC; if the system is unstable, the ROC gets pushed to the right and the theorem hands you a wrong number. And in signals and systems, the same $1/s$ can mean $u(t)$ or $-u(-t)$, depending on the ROC.
+Because the condition keeps coming back. When you invert with the Bromwich integral, the line you integrate along has to sit inside the ROC. When you use the final value theorem in control, letting $s \to 0$ means approaching zero from inside the ROC; if the system is unstable, the ROC gets pushed to the right and the theorem hands you a wrong number. And in signals and systems, the same $1/s$ can mean $u(t)$ or $-u(-t)$, depending on the ROC.
 
-If you want to drag $s$ around the plane and watch the Euler spiral turn, the lab is in lesson 8.6. And if complex numbers still feel shaky, complex variables and analytic functions (in Thai) is a good place to shore them up first.
+If you want to drag $s$ around the plane and watch the Euler spiral turn, the lab is in the full lesson.
 
 ## Keep learning
 
 - Why s > 0 and Re{s} > 0: the full lesson with proofs and labs
 
-- The Laplace transform: definition and table of pairs with ROC (in Thai)
+- Article: what is the Laplace transform and what is it used for?
 
-- Pole–zero diagrams and the region of convergence (in Thai)
+- Article: the table of the most used Laplace pairs
 
 - Laplace transform calculator
 

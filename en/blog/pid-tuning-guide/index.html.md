@@ -1,9 +1,9 @@
 ---
 title: "PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup"
 url: https://modsengineeringmath.com/en/blog/pid-tuning-guide/
-site: "Mod's Engineering Mathematics (อาจารย์มด)"
+site: "Mod's Engineering Mathematics (Ajarn Mod)"
 language: en
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 > A full PID tuning course in one article: identify the process with a step test, tune with Ziegler–Nichols, Cohen–Coon, SIMC or relay, compare the results by simulation, then fix windup and noise.
@@ -12,7 +12,6 @@ Markdown copy of https://modsengineeringmath.com/en/blog/pid-tuning-guide/ for A
 
 # PID Tuning: The Complete Guide from Step Test to Ziegler–Nichols, SIMC and Anti-Windup
 
-THThaiENEnglish
 // Guide · PID Academy · Control systems
 
 
@@ -546,23 +545,15 @@ $$K_i=\frac{2}{8}=0.25,\qquad \text{IAE}\approx\frac{0.4}{0.25}=1.6;\qquad T_i=4
 
 Halving $T_i$ halves the error area, but it also lowers the margins, so check the response.
 
-## Keep learning in the library
+## Keep learning
 
-The full lessons are in Thai, with English technical terms and the same formulas; the interactive labs run in the browser.
+- Root locus, Bode and Nyquist plotter: read the gain and phase margins of your own loop
 
-- The PID controller: structure, effects and a simulation lab (in Thai)
-
-- PID tuning: Ziegler–Nichols, Cohen–Coon, SIMC, relay and a try-it lab (in Thai)
-
-- Gain and phase margins, the robustness numbers used here (in Thai)
-
-- Time response: rise time, overshoot, settling time (in Thai)
-
-- Digital control and choosing the sample time (in Thai)
-
-- Analog I/O, PID blocks and VFDs in a PLC (English)
+- Lesson: analog I/O, PID blocks and VFDs in a PLC
 
 - Short article: what is a PID controller?
+
+- History: process control, from Ziegler–Nichols to safety systems
 
 ## Frequently asked questions
 
