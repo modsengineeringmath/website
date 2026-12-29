@@ -3351,6 +3351,7 @@ ${items
 );
 
 // en/feed.xml — the articles of the English edition, newest first (the updates log of feed.xml is written in Thai)
+// No build time in it: a file that changes on every build makes .github/workflows/build.yml commit for nothing.
 {
   const posts = blogRecent("en", 30);
   fs.writeFileSync(
@@ -3362,7 +3363,7 @@ ${items
   <link>${SITE}/en/</link>
   <description>Short articles on engineering mathematics, control, power and motors by Ajarn Mod: one question at a time, with worked numbers.</description>
   <language>en</language>
-  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+  <lastBuildDate>${rfc822(posts[0].published)}</lastBuildDate>
   <atom:link href="${SITE}/en/feed.xml" rel="self" type="application/rss+xml"/>
 ${posts.map((p) => `  <item>
     <title>${xmlEsc(p.h1 || p.title)}</title>
