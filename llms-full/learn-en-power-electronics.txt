@@ -1,0 +1,1801 @@
+# Mod's Engineering Mathematics — full text: Power Electronics — lessons (English)
+
+> Engineering mathematics lessons in English (Teerawut Savangboon). Source: https://modsengineeringmath.com/ · Math in LaTeX ($...$ inline, $$...$$ display). Generated 2026-12-31.
+
+Part of https://modsengineeringmath.com/llms-full.txt (all parts are listed in https://modsengineeringmath.com/llms.txt under "Full text by section").
+
+---
+
+# Power Electronics: Closed-Loop Buck Converter Control
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/
+Updated: 2026-12-31
+Summary: Free course on closed-loop buck converter control: voltage mode, peak current mode and average current mode design with a loop simulator in your browser.
+
+// Course · For electrical engineering students and power supply designers
+
+# Power Electronics: Closed-Loop Buck Converter Control
+
+One 12 V to 5 V buck converter, three ways to control it. The course goes from a voltage divider to a finished compensator with standard resistor and capacitor values, then tests every design on a switching simulation. There are 35 numbered formulas, 7 worked examples and a design program that runs in your browser.
+
+In 30 seconds
+
+- Voltage mode senses only the output voltage. It needs the fewest parts, but the compensator has to deal with the LC resonance and with input voltage changes
+
+- Peak current mode turns the switch off at a commanded current. The LC resonance disappears, the input voltage hardly matters, and a compensation ramp keeps it stable
+
+- Average current mode adds a second amplifier so that the average inductor current follows the command exactly, which suits chargers, LED drivers and parallel supplies
+
+- On the same converter, a 0.5 A → 2 A load step makes the output dip by 80 mV, 83 mV and 170 mV
+
+## Learning path
+
+Step 1 · one model for all
+
+### See the converter as a voltage divider
+Averaging, one block diagram for three methods, loop gain, output impedance and line response
+Compare the three methods
+
+Step 2 · design by hand
+
+### Compute every resistor and capacitor
+Place zeros and poles, solve for the parts, round them and check four corners
+Voltage mode → Peak current mode → Average current mode
+
+Step 3 · test your own design
+
+### Simulate it at the switching level
+Load and line steps, loop measurement, worksheets with answers, netlist and script export
+Design program
+
+## The buck converter in four formulas
+
+A buck converter connects its switch node to the input for a fraction $D$ of each cycle and to ground for the rest. The inductor and the output capacitor average the result. In continuous conduction mode, where the inductor current never reaches zero, four formulas describe the steady state.
+
+PE1 Duty cycle
+
+$$D = \frac{V_o + I_o r_L}{V_{in}} \approx \frac{V_o}{V_{in}}$$
+
+PE2 Inductor ripple current
+
+$$\Delta i_L = \frac{(V_{in} - V_o)\,D}{L f_s}$$
+
+PE3 Output ripple voltage (upper bound)
+
+$$\Delta v_o \lesssim \Delta i_L\left(r_C + \frac{1}{8 f_s C}\right)$$
+
+PE4 LC corner and ESR zero
+
+$$f_0 = \frac{1}{2\pi\sqrt{LC}},\qquad f_{esr} = \frac{1}{2\pi r_C C}$$
+
+Here $r_L$ is the resistance of the inductor winding (DCR) and $r_C$ is the series resistance of the capacitor (ESR). For the converter below: $D$ = 0.42, $\Delta i_L$ = 0.59 A, $\Delta v_o$ ≤ 27 mV, $f_0$ = 734 Hz and $f_{esr}$ = 8.47 kHz.
+
+## The converter used in every lesson
+
+| Item | Value |
+
+| Input voltage | 12 V (10–15 V) |
+
+| Output voltage | 5 V |
+
+| Load current | 0.5–2 A |
+
+| Switching frequency | 50 kHz |
+
+| Inductor | 100 µH, DCR 40 mΩ |
+
+| Output capacitor | 470 µF, ESR 40 mΩ |
+
+The program also has a 3.3 V, 5 A converter at 300 kHz with ceramic capacitors, a 24 V to 12 V converter and one with a duty cycle above 50%.
+
+## The same load step with three controllers
+
+Switching simulation, averaged cycle by cycle. Voltage mode and peak current mode have the same crossover frequency; average current mode is slower because its voltage loop must stay below the current loop
+
+All results in one table
+
+## How to choose a control method
+
+| Your supply | Start with | Why |
+
+| General purpose, wide input range, needs a fast current limit | Peak current mode | Line rejection and a current limit in every cycle come built in |
+
+| Steady input, very high current or a very narrow duty cycle | Voltage mode | No current signal to corrupt; a tall ramp tolerates switching noise |
+
+| Battery charger, LED driver, power factor correction, supplies in parallel | Average current mode | The control voltage is the average current |
+
+## Every page in this course
+
+Part 1
+
+### Closed-loop control of the buck converter
+One power stage, three controllers: voltage mode, peak current mode and average current mode, from the equations to standard part values, and a design and simulation program that runs in the browser
+
+⟲1
+Buck Converter Control: Voltage, Peak Current and Average Current Mode
+Why a buck converter needs feedback, the power stage as a voltage divider, one block diagram for all three methods, loop gain, output impedance, line response and a table for choosing.
+Open →Formulas CM1, CM2, …
+
+Vₘ2
+Voltage Mode Control: Type III Compensator Design Step by Step
+From the control-to-output response to the loop gain: where to put two zeros and two poles, all six part values, standard parts, phase margin at four corners, load and line steps.
+Open →Formulas VL1, VL2, …
+
+Sₑ3
+Peak Current Mode Control: Slope Compensation and Type II Design
+The geometry of the peak comparison, why it oscillates above 50% duty cycle, why half the down-slope cancels the line response, a model with sampling, and a Type II design.
+Open →Formulas PK1, PK2, …
+
+⟨i⟩4
+Average Current Mode Control: Designing the Two Loops
+The current amplifier and its slope limit, a fast inner loop and an outer loop three times slower, how it relates to peak current mode, current limiting and test results.
+Open →Formulas AV1, AV2, …
+
+▶5
+Buck Converter Control Loop Designer and Simulator
+Enter a specification and get the compensator parts, Bode plots, output impedance and switching-level step tests for all three methods, checked against ngspice, with a netlist to export.
+Open →Design program + worksheets
+
+## Search every formula in one place
+
+Prefixes: PE basics · CM comparison · VL voltage mode · PK peak current mode · AV average current mode
+
+## Related on this site
+
+- Root locus, Bode and Nyquist plotter: enter any loop gain and read its margins
+
+- What is a PID controller? and the PID tuning guide: the same integrator and zeros in another form
+
+- What is the Laplace transform?: where $s$ comes from
+
+- Transformers through integrals: flux as volt-seconds, the rule that also sets the duty cycle of a buck
+
+- Variable-frequency drives: pulse-width modulation at a few kilowatts
+
+## References
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020. doi:10.1007/978-3-030-43881-4
+
+- R. B. Ridley, "A new, continuous-time model for current-mode control," IEEE Trans. Power Electron., 6(2), 271–280, 1991. doi:10.1109/63.76813
+
+- L. Dixon, "Average Current Mode Control of Switching Power Supplies," Unitrode Application Note U-140 (Texas Instruments SLUA079). ti.com
+
+## Frequently asked questions
+
+What do I need to know before starting?
+Basic circuit analysis with complex impedance and the idea of a Bode plot. The four formulas on this page cover the steady state of a buck converter, and the first lesson builds the small-signal model from a voltage divider, so you do not need state-space averaging.
+
+Which control method should I learn first?
+Read the comparison first, then voltage mode. Its single loop shows how zeros, poles and phase margin work together. Peak current mode and average current mode reuse the same steps and add an inner current loop.
+
+Do the designs work for other voltages and power levels?
+The equations and the placement rules do. Enter your own input voltage, output voltage, load, switching frequency and filter in the design program, and it computes new part values and checks the margins at the corners of the input and load range.
+
+Can I use the results in LTspice or MATLAB?
+Yes. The program exports a switching netlist written with elements that LTspice and ngspice share, plus Python and MATLAB/Octave scripts of the loop gain. The netlists were tested in ngspice 42.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**What do I need to know before starting?**
+Basic circuit analysis with complex impedance and the idea of a Bode plot. The four formulas on this page cover the steady state of a buck converter, and the first lesson builds the small-signal model from a voltage divider, so you do not need state-space averaging.
+
+**Which control method should I learn first?**
+Read the comparison first, then voltage mode. Its single loop shows how zeros, poles and phase margin work together. Peak current mode and average current mode reuse the same steps and add an inner current loop.
+
+**Do the designs work for other voltages and power levels?**
+The equations and the placement rules do. Enter your own input voltage, output voltage, load, switching frequency and filter in the design program, and it computes new part values and checks the margins at the corners of the input and load range.
+
+**Can I use the results in LTspice or MATLAB?**
+Yes. The program exports a switching netlist written with elements that LTspice and ngspice share, plus Python and MATLAB/Octave scripts of the loop gain. The netlists were tested in ngspice 42.
+
+---
+
+# Average Current Mode Control: Designing the Two Loops
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/buck-average-current-mode-control/
+Updated: 2026-12-31
+Summary: Design average current mode control for a buck: current amplifier, slope limit, 8 kHz inner loop, 2.5 kHz outer loop, current limiting and test results.
+
+// Power electronics · Chapter 4
+
+# Average Current Mode Control: Designing the Two Loops
+
+Add one more op amp, and the average inductor current follows the command exactly. That suits battery chargers, LED drivers and supplies that work in parallel. This lesson designs the inner loop first, checks it against the slope limit and then wraps the voltage loop around it.
+
+In 30 seconds
+
+- The current amplifier produces $v_{ci} = v_c + G_{ci}(v_c - R_i i_L)$, which meets a fixed ramp. Its integrator makes $\langle i_L\rangle = v_c/R_i$
+
+- The midband gain may not exceed $V_M f_s/S_f$, so the inner loop can cross no higher than $f_s/(2\pi D)$
+
+- Inner loop 8 kHz (71° phase margin), outer loop 2.5 kHz (68°), about a factor of three apart
+
+- Clamping $v_c$ at 1.0 V keeps the average current at 2.50 A even under overload
+
+## The circuit and how it responds Basic
+
+The voltage amplifier commands a current with $v_c$. The current amplifier compares the command with the sensed current and sends $v_{ci}$ to the modulator
+
+- The load draws more current and $v_o$ falls. The voltage amplifier raises $v_c$, which asks for more current
+
+- $R_i i_L$ is still below $v_c$, so the current amplifier pushes $v_{ci}$ up and the duty cycle grows at once
+
+- The current climbs until its average equals the command. The current amplifier then brings $v_{ci}$ back to the steady-state duty cycle
+
+Why the average matters. Compare the command with the current you actually get when the load needs 2.00 A:
+
+| $V_{in}$ | PCMC: $v_c/R_i$ | ACMC: $v_c/R_i$ |
+
+| 10 V | 2.503 A (25% too high) | 2.000 A |
+
+| 12 V | 2.504 A | 2.001 A |
+
+| 15 V | 2.505 A | 2.003 A |
+
+In average current mode you can read $v_c$ directly as a current. Use it to limit the current, to share it between modules or to set a charging current.
+
+## The current amplifier and the inner loop gain Intermediate
+
+The command $v_c$ goes to the non-inverting input and the sensed current to the inverting input through $R_{c1}$. By superposition, the gain from the first is $1 + Z_{c2}/R_{c1}$ and from the second $-Z_{c2}/R_{c1}$. Call $Z_{c2}/R_{c1}$ the current compensator $G_{ci}$:
+
+AV1 Current amplifier
+
+$$v_{ci} = (1 + G_{ci})\,v_c - G_{ci}\,R_i\,i_L$$
+
+$$G_{ci}(s) = \frac{\omega_{ci}}{s}\cdot\frac{1 + s\,R_{c2}C_{c1}}{1 + s\,R_{c2}\frac{C_{c1}C_{c2}}{C_{c1}+C_{c2}}},\quad \omega_{ci} = \frac{1}{R_{c1}(C_{c1}+C_{c2})}$$
+
+The modulator is $d = v_{ci}/V_M$, as in voltage mode. In the terms of CM3, $F_m = 1/V_M$, $H_c = 1 + G_{ci}$ and $H_i = R_iG_{ci}$. The loop gain of the current loop is
+
+AV2 Current-loop gain
+
+$$T_i = \frac{G_{ci}\,R_i\,G_{id}}{V_M},\qquad G_{id} = \frac{V_{in}}{Z_L + Z_p}$$
+
+Well above the LC corner, $Z_p$ is small and $Z_L \approx sL$, so the power stage is a plain integrator, $G_{id} \approx V_{in}/(sL)$. Between its zero and its pole, $G_{ci}$ is flat with a midband gain $G_m = \dfrac{R_{c2}}{R_{c1}}\cdot\dfrac{C_{c1}}{C_{c1}+C_{c2}}$. The inner loop therefore crosses at
+
+AV3 Current-loop crossover
+
+$$f_{ci} \approx \frac{G_m R_i V_{in}}{2\pi L V_M}$$
+
+## The slope limit: how fast can the inner loop be? Intermediate
+
+The current amplifier also amplifies the ripple. While the switch is off, the sensed current falls with slope $S_f$; the amplifier inverts it, and $v_{ci}$ rises with slope $G_m S_f$. If that is steeper than the ramp, $v_{ci}$ catches up with the ramp and crosses it again in the same cycle. Dixon [1] therefore caps the gain at the point where the two lines are parallel:
+
+AV4 Slope limit of the current amplifier
+
+$$G_m S_f \le V_M f_s\quad\Rightarrow\quad G_{m,max} = \frac{V_M f_s}{S_f} = \frac{V_M f_s L}{R_i V_o}$$
+
+Drawn with an amplifier without its high-frequency pole, so the lines stay straight. Top: the gain designed on this page. Bottom: exactly at the limit
+
+Put $G_{m,max}$ into AV3 and almost everything cancels:
+
+AV5 Highest current-loop crossover
+
+$$f_{ci,max} = \frac{f_s}{2\pi D}$$
+
+So if you choose $f_{ci} = 0.16f_s \approx f_s/2\pi$, the gain is automatically $D$ times the limit and can never exceed it.
+
+### How it relates to peak current mode Advanced
+
+Where $G_{ci}$ is flat, take the switching condition $v_{ci} = V_M f_s t$ and divide it by $G_m$. It becomes $R_i i_L + (V_M f_s/G_m)\,t = \text{constant}$, which is peak current mode with a compensation ramp of $V_Mf_s/G_m$:
+
+AV6 Equivalent slope compensation
+
+$$S_{e,eq} = \frac{V_M f_s}{G_m},\qquad \Delta_{k+1} = -\frac{S_f - S_{e,eq}}{S_n + S_{e,eq}}\,\Delta_k$$
+
+The limit AV4 is the same as $S_{e,eq} \ge S_f$. Exactly at the limit an error in the current is gone after one cycle; beyond it the error starts to alternate as in peak current mode. We tested this in the simulation by pushing the current off by 20 mA. After one cycle, a gain of 2.62 leaves 7.1 mA (the formula says 7.3), a gain of 6.15 leaves less than 0.1 mA, and a gain of 12 gives −5.2 mA, all in agreement with the formula.
+
+The gain designed here corresponds to a compensation ramp of 2.35 times $S_f$. It rules out subharmonic oscillation, but the current reacts more slowly than in peak current mode.
+
+## Designing the current loop Intermediate
+
+| Corner | Place it at | Example | Reason |
+
+| Crossover $f_{ci}$ | $0.16\,f_s$ | 8 kHz | Below the slope limit at any duty cycle |
+
+| Zero | $f_{ci}/5$ | 1.6 kHz | High gain at low frequency for only 11° of phase at $f_{ci}$ |
+
+| Pole | $f_s$ | 50 kHz | Filters switching spikes and costs another 9° |
+
+Example AV-1
+
+### Current amplifier for the 12 V to 5 V, 2 A buck
+
+- Current sensor: a 20 mΩ resistor with a gain of 20 gives $R_i$ = 0.4 V/A and $S_f$ = 20.3 mV/µs (DCR included)
+
+- Power stage at 8 kHz: $|G_{id}|$ = 2.41 A, so $R_iG_{id}/V_M$ = 0.4 × 2.41/2.5 = 0.385. The approximation $V_{in}/\omega L$ = 2.39 A is very close
+
+- Integrator frequency: $\dfrac{8000}{0.385}\cdot\dfrac{\sqrt{1+(8/50)^2}}{\sqrt{1+(8/1.6)^2}} = \dfrac{8000}{0.385}\cdot\dfrac{1.013}{5.099}$ = 4.13 kHz
+
+- Parts: $C_{c1}+C_{c2}$ = 3.86 nF, $C_{c2}$ = 3.86 × 1.6/50 = 123 pF, $C_{c1}$ = 3.73 nF, $R_{c2}$ = 26.6 kΩ
+
+- Standard values: Rc2 27 kΩ, Cc1 3.9 nF, Cc2 120 pF, Rc1 10 kΩ → $f_{ci}$ = 8.10 kHz, phase margin 71.2°
+
+- Check AV4: $G_m = 2.7\times3.9/4.02$ = 2.62. The limit is 2.5 × 50000/20320 = 6.15, so it passes
+
+The current-loop gain stays above 28 dB everywhere below 1 kHz, so the current follows its command tightly
+
+As AV3 says, $f_{ci}$ moves with $V_{in}$: 6.8 kHz at 10 V and 10 kHz at 15 V, with a phase margin of 71° throughout. The loop gain measured on the switching circuit is 1.4 dB below the formula because of the large ripple on $v_{ci}$. When you need more accuracy, use the sampled model of Tang, Lee and Ridley [2].
+
+## Designing the voltage loop Intermediate
+
+The closed current loop is a current source steered by $v_c$. Put $H_c/H_i = (1+G_{ci})/(R_iG_{ci})$ into the result of chapter 1:
+
+AV7 What the voltage loop sees
+
+$$G_{vc} = \frac{(1 + G_{ci})\,G_{vd}/V_M}{1 + T_i}\;\approx\;\frac{Z_p}{R_i}\quad (f \ll f_{ci})$$
+
+The two sides differ by 0.1 dB at 100 Hz and 1.2 dB at 1 kHz. Near $f_{ci}$ you need the full expression. With a single pole of R and C the phase does not go far beyond −90°, so a Type II compensator is enough, and the design equations PK7 apply unchanged.
+
+| Corner | Place it at | Example |
+
+| Crossover $f_{cv}$ | $f_s/20$ (about $f_{ci}/3$) | 2.5 kHz |
+
+| Zero | $f_{cv}/3$ | 833 Hz |
+
+| Pole | The ESR zero or $f_s/2$, whichever is lower | 8.47 kHz |
+
+Example AV-2
+
+### Voltage amplifier
+
+- Power stage at 2.5 kHz (full AV7): $G_{vc}$ = 0.497∠−75.4°
+
+- Integrator frequency: $\dfrac{2500}{0.497}\cdot\dfrac{1.043}{3.162}$ = 1.66 kHz
+
+- Parts: $C_1+C_2$ = 9.59 nF, $C_2$ = 944 pF, $C_1$ = 8.65 nF, $R_2$ = 22.1 kΩ
+
+- Standard values: R2 22 kΩ, C1 8.2 nF, C2 1 nF → $f_{cv}$ = 2.46 kHz, phase margin 67.7°, gain margin 27 dB
+
+Loop gain of the voltage loop with the current loop closed
+
+### How close can the outer loop get to the inner loop?
+
+Inner loop fixed at 8 kHz, outer loop moved from 1 to 8.3 kHz
+
+The phase margin shrinks as the two loops approach each other, and the measured value is lower than the formula. At a ratio of 0.5 the formula says 53° and the measurement 48°; at 0.78 it is 34° against 27°, because the averaged model leaves out the sampling of the inner loop. Meanwhile the dip improves less and less. Going from a ratio of 0.3 to 0.5 saves another 40 mV but costs 19° of phase margin, so 0.3 to 0.4 is the best range.
+
+## Test it on the switching circuit Intermediate
+
+In both tests the averaged model lies almost exactly on top of the switching circuit
+
+- Load step: 170 mV down, 177 mV up, back within ±1% in 420 µs. That is about twice the dip of the other two methods, because the crossover is less than half as high (compare with CM8)
+
+- Line step: 18 mV, inside the ±1% band. The current loop corrects it before the voltage loop notices
+
+- For a smaller dip, add output capacitance or raise the switching frequency. Both work better than pushing the outer loop toward the inner loop
+
+## Limit the current by clamping vc Intermediate
+
+Because $v_c$ is the command for the average current, a ceiling on $v_c$ is a ceiling on the current:
+
+AV8 Average-current limit
+
+$$\langle i_L\rangle_{max} = \frac{v_{c,max}}{R_i}$$
+
+$v_c$ clamped at 1.0 V, with a 1 Ω overload for 3 ms
+
+The current rises briefly to 2.75 A and settles at 2.50 A, while the output falls to 2.51 V. The converter has turned from a voltage source into a current source without switching modes. When the load returns to normal, the output is back within ±1% in 1.5 ms and overshoots by only 55 mV. In this simulation the integrator of the voltage amplifier stops while $v_c$ is at the ceiling. A real circuit needs the same feature (anti-windup), or the output will overshoot much more when the overload ends.
+
+This is how a constant-current, constant-voltage (CC/CV) battery charger works. While the battery is low, $v_c$ sits at its ceiling and the current is constant. When the battery reaches the set voltage, the voltage loop takes over by itself.
+
+## Average current mode design program Intermediate
+
+The loop gain tab switches between the outer and the inner loop. The PWM waves tab shows $v_{ci}$ with the ramp, and the command with the sensed current.
+
+JavaScript is needed for the program
+
+Worksheet 1: Raise $f_{ci}$ until the program warns that the gain exceeds the slope limit. Note the frequency and compare it with $f_s/(2\pi D)$. Repeat at $V_{in}$ = 9 V.
+
+Answer
+At 12 V the warning comes at 17.8 kHz and the formula gives 18.8 kHz. At 9 V it is 13.9 kHz against 14.1 kHz. The small difference comes from rounding to standard part values
+
+Worksheet 2: Set $f_{cv}$ to 6 kHz without touching the inner loop and measure the loop on the switching circuit. Compare the phase margin of the measured points with the formula, then look for ringing in the load step.
+
+Answer
+The formula gives 36° and the measurement about 7° less. The dip improves from 170 to 106 mV, but the response starts to ring
+
+Worksheet 3: Load the 24 V to 12 V, 3 A example and compare the midband gain with its limit. Halve L and look again. Which way did the limit move, and does the new gain still pass? Why?
+
+Answer
+The gain is 4.2 against a limit of 8.2. With half the inductance it is 2.1 against 4.1. Both halve together, because $S_f$ and $G_{id}$ both go as $1/L$, so the ratio stays close to $D$, as AV5 says
+
+## Check both loops in Python Intermediate
+
+# Buck converter loop: average current mode control
+# modsengineeringmath.com
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vin, Vo, R, fs = 12, 5, 2.5, 50000
+L, rL, C, rC = 0.0001, 0.04, 0.00047, 0.04
+R1, R2, C1, C2 = 10000, 22000, 8.2e-9, 1e-9 # error amplifier
+VM, Ri = 2.5, 0.4
+Rc1, Rc2, Cc1, Cc2 = 10000, 27000, 3.9e-9, 1.2e-10 # current amplifier
+
+f = np.logspace(1, np.log10(fs/2), 4000)
+s = 2j*np.pi*f
+par = lambda a, b: a*b/(a + b)
+
+# power stage: the averaged switch node drives ZL into Zp
+D = Vo*(1 + rL/R)/Vin
+ZL = rL + s*L
+Zp = par(R, rC + 1/(s*C))
+Gvd = Vin*Zp/(ZL + Zp)
+Gid = Vin/(ZL + Zp)
+
+# current loop
+Gci = par(Rc2 + 1/(s*Cc1), 1/(s*Cc2))/Rc1
+Ti = Gci*Ri*Gid/VM
+Gvc = (1 + Gci)*Gvd/VM/(1 + Ti)
+
+# error amplifier and loop gain
+Z1 = R1
+Z2 = par(R2 + 1/(s*C1), 1/(s*C2))
+Gc = Z2/Z1
+T = Gc*Gvc
+
+def margin(T):
+db, ph = 20*np.log10(abs(T)), np.degrees(np.unwrap(np.angle(T)))
+k = np.argmax(db < 0)
+fc = np.interp(0, [-db[k-1], -db[k]], [f[k-1], f[k]])
+return fc, 180 + np.interp(fc, f, ph)
+
+print("current loop: fc = %.0f Hz, PM = %.1f deg" % margin(Ti))
+print("voltage loop: fc = %.0f Hz, PM = %.1f deg" % margin(T))
+
+fig, ax = plt.subplots(2, 1, sharex=True)
+for G, name in ((T, "T"), (Gvc, "vo/vc"), (Gc, "Gc")):
+ax[0].semilogx(f, 20*np.log10(abs(G)), label=name)
+ax[1].semilogx(f, np.degrees(np.unwrap(np.angle(T))))
+ax[0].set_ylabel("dB"); ax[0].legend()
+ax[1].set_ylabel("phase of T (deg)"); ax[1].set_xlabel("Hz")
+for a in ax: a.grid(True, which="both", alpha=.4)
+plt.show()
+It prints current loop: fc = 8103 Hz, PM = 71.2 deg and voltage loop: fc = 2458 Hz, PM = 67.7 deg
+
+## Common mistakes
+
+- Designing the outer loop first. $G_{vc}$ depends on the current loop, so finish the inner loop with real part values before you start on the outer one
+
+- Sensing the current only at the switch. Average current mode must see the whole cycle, including the time the diode conducts
+
+- Checking the slope limit at the lowest $V_{in}$. $S_f$ depends on $V_o$, not on $V_{in}$. The critical case is the highest $V_o$ with the lowest L, when the core starts to saturate
+
+- Judging it by the voltage dip alone. If the job is to control the average current, compare the accuracy of the current, not the load step of the voltage
+
+## Next steps and references
+
+- The full program: all three methods and the check against ngspice
+
+- Peak current mode · Voltage mode · The three methods compared
+
+- What is power factor? Active correction circuits use average current mode to shape the input current
+
+- L. Dixon, "Average Current Mode Control of Switching Power Supplies," Unitrode Application Note U-140 (Texas Instruments SLUA079). ti.com
+
+- W. Tang, F. C. Lee, R. B. Ridley, "Small-signal modeling of average current-mode control," IEEE Trans. Power Electron., 8(2), 112–119, 1993. doi:10.1109/63.223961
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020. doi:10.1007/978-3-030-43881-4
+
+## Frequently asked questions
+
+How does average current mode differ from peak current mode?
+Peak current mode acts on the peak of the current, so the average depends on the ripple and on the compensation ramp. In this example a 2.50 A command gives 2.00 A on average. Average current mode has an integrator in the current loop: a 2.00 A command gives 2.00 A.
+
+What is the highest gain of the current amplifier?
+The midband gain times the sensed down-slope must not exceed the slope of the ramp, Gm ≤ VM·fs/Sf. In this example the limit is 6.15 and the design uses 2.6.
+
+How much slower should the voltage loop be than the current loop?
+About three times slower is a good starting point. Here the inner loop crosses at 8 kHz and the outer loop at 2.5 kHz with a 68° phase margin. With the outer loop at half the speed of the inner loop, the measured phase margin falls to about 48°.
+
+Does average current mode need slope compensation?
+Not as a separate ramp. The modulator ramp already does the job and is equivalent to a compensation ramp of VM·fs/Gm, which is 2.35 times the down-slope in this example. There is no subharmonic oscillation as long as the gain stays below the slope limit.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**How does average current mode differ from peak current mode?**
+Peak current mode acts on the peak of the current, so the average depends on the ripple and on the compensation ramp. In this example a 2.50 A command gives 2.00 A on average. Average current mode has an integrator in the current loop: a 2.00 A command gives 2.00 A.
+
+**What is the highest gain of the current amplifier?**
+The midband gain times the sensed down-slope must not exceed the slope of the ramp, Gm ≤ VM·fs/Sf. In this example the limit is 6.15 and the design uses 2.6.
+
+**How much slower should the voltage loop be than the current loop?**
+About three times slower is a good starting point. Here the inner loop crosses at 8 kHz and the outer loop at 2.5 kHz with a 68° phase margin. With the outer loop at half the speed of the inner loop, the measured phase margin falls to about 48°.
+
+**Does average current mode need slope compensation?**
+Not as a separate ramp. The modulator ramp already does the job and is equivalent to a compensation ramp of VM·fs/Gm, which is 2.35 times the down-slope in this example. There is no subharmonic oscillation as long as the gain stays below the slope limit.
+
+---
+
+# Buck Converter Control Loop Designer and Simulator
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/buck-control-lab/
+Updated: 2026-12-31
+Summary: Enter Vin, Vout, L, C and ESR to get Type II or Type III parts, Bode plots, phase margin and switching-level step tests for voltage and current mode.
+
+// Power electronics · Chapter 5
+
+# Buck Converter Control Loop Designer and Simulator
+
+Type in the specification of your converter and get a complete compensator for voltage mode, peak current mode or average current mode: standard part values, Bode plots, output impedance and step tests simulated at the switching level. Everything runs in your browser, with nothing to install.
+
+## How to use it, in four steps Basic
+
+- Pick a control method on the top tabs, or Compare to see all three together
+
+- Enter the power stage and the specification: input and output voltage, load range, switching frequency, L, C and ESR. The corner frequencies of the compensator follow the rules of the lessons until you change them
+
+- Read the check list: the lowest phase margin and gain margin over four corners (two input voltages, two loads). A ✗ means fix this first
+
+- Go through the views: loop gain, Zo and line, step tests, PWM waves, export
+
+The formulas and rules come from the three design lessons: voltage mode, peak current mode and average current mode.
+
+## The program
+
+JavaScript is needed for the program
+
+## Worksheets Intermediate
+
+Each button loads its settings into the program above. Try to answer before you open the solution.
+
+Worksheet 1 · An input step: In the Compare tab, choose the line step 12 → 15 V. Which method moves the most, which the least, and by what factor do they differ?
+
+Answer
+VMC 67 mV, ACMC 18 mV, PCMC 0.9 mV, a factor of about 75 between the first and the last. Voltage mode has to wait until the output moves. Peak current mode with a ramp of half $S_f$ corrects the first cycle already
+
+Worksheet 2 · Subharmonic oscillation: Peak current mode at $V_{in}$ = 9 V without a compensation ramp. Read the duty cycle of the last six cycles. Then raise $S_e$ and find the smallest value that makes every cycle equal, and the value that gives 10 dB of gain margin.
+
+Answer
+Without a ramp the duty cycle jumps between about 0.2 and 0.9. It settles at an $S_e$ of about 25% of $S_f$, although the current loop alone would need only 12%. For 10 dB of gain margin you need about 47%
+
+Worksheet 3 · How fast is fast enough: Set $f_c$ = 10 kHz in voltage mode and compare the load step with 5 kHz. Then cut the ESR to 10 mΩ. How much does the dip change each time?
+
+Answer
+80 mV at 5 kHz, 71 mV at 10 kHz and 51 mV at 10 kHz with 10 mΩ. Doubling the speed saves only 9 mV, because 40 mΩ times 1.5 A is already 60 mV
+
+Worksheet 4 · Outer loop close to the inner loop: Set $f_{cv}$ = 6 kHz in average current mode and measure the loop on the switching circuit. How far apart are the phase margins from the formula and from the measurement?
+
+Answer
+The formula gives 36° and the measurement about 7° less. The gap comes from sampling in the inner loop, which the averaged model leaves out. The dip improves from 170 to 106 mV, at the price of ringing that you can see in the step tests
+
+Worksheet 5 · A slow op amp: Set the gain-bandwidth product to 500 kHz in each method. Which one loses the most phase margin?
+
+Answer
+VMC falls from 69 to 63°, PCMC from 66 to 62°, the outer loop of ACMC from 68 to 67° and its inner loop from 71 to 68°. A Type III has the highest gain at high frequency, so it asks the most of the op amp
+
+Worksheet 6 · Ceramic capacitors: Load the 12 V to 3.3 V, 5 A, 300 kHz example and compare the three methods. The ESR zero is at 398 kHz. Does it still matter for the design?
+
+Answer
+Hardly. It lies above $f_s/2$, so the program puts the pole at $f_s/2$ instead. The dips are 62, 65 and 134 mV (VMC, PCMC, ACMC), and now C and $f_c$ alone decide them
+
+## The three methods on the example converter Basic
+
+12 V to 5 V, 0.5–2 A, 50 kHz, with the standard part values of the three design lessons. Every number comes from the switching simulation or from the loop with those parts.
+
+Load step. VMC and PCMC are close because their crossover is the same. ACMC is slower because its voltage loop leaves room for the inner loop
+
+Line step. A current loop corrects the input change before the output moves
+
+| Test | VMC | PCMC | ACMC |
+
+| Crossover, phase margin | 5.29 kHz, 69° | 5.01 kHz, 66° | 2.46 kHz, 68° |
+
+| Load 0.5 → 2 A | −80 mV, 100 µs | −83 mV, 120 µs | −170 mV, 420 µs |
+
+| Load 2 → 0.5 A | +84 mV, 100 µs | +94 mV, 120 µs | +177 mV, 420 µs |
+
+| $V_{in}$ 12 → 15 V | +67 mV, 440 µs | +0.9 mV | +18 mV |
+
+| $V_{in}$ 15 → 12 V | −68 mV, 440 µs | −1.1 mV | −18 mV |
+
+| Peak of $|Z_o|$, loops closed | 72 mΩ | 75 mΩ | 145 mΩ |
+
+| $v_o/v_{in}$ at 100 Hz | −40 dB | −116 dB | −78 dB |
+
+The times say how long the cycle-averaged output stays outside ±1% (50 mV). Where no time is given, it never leaves the band.
+
+### When in the cycle the load changes Advanced
+
+The same load step, moved in 1 µs steps across one cycle
+
+The modulator decides once per cycle. If the load rises just after the switch has turned off (around 0.45 of the cycle), the converter must wait more than half a cycle before it can respond, and the dip is deeper. In voltage mode it ranges from 75 to 106 mV. In average current mode it hardly changes, because the dip takes many cycles to build up. When you compare with an oscilloscope, capture several steps. The table above starts every step at the beginning of a cycle.
+
+## How the program was checked Intermediate
+
+A simulation is useful only if you know it is right. We checked it in three ways that share no code.
+
+### 1. Against ngspice
+
+Load step from 0.5 to 2 A. The dots are cycle averages from ngspice 42
+
+| Test | Largest difference | RMS difference | ngspice min / max | This program |
+
+| VMC load | 2.5 mV | 0.30 mV | 4.911 / 5.090 V | 4.911 / 5.090 V |
+
+| PCMC load | 2.4 mV | 0.22 mV | 4.905 / 5.099 V | 4.904 / 5.099 V |
+
+| ACMC load | 2.8 mV | 0.26 mV | 4.817 / 5.188 V | 4.818 / 5.188 V |
+
+| VMC line | 1.0 mV | 0.32 mV | 4.920 / 5.079 V | 4.920 / 5.080 V |
+
+| PCMC line | 0.2 mV | 0.03 mV | 4.986 / 5.013 V | 4.986 / 5.013 V |
+
+| ACMC line | 0.5 mV | 0.07 mV | 4.970 / 5.030 V | 4.970 / 5.030 V |
+
+The first two columns compare the averages of 260 cycles, the last two the instantaneous voltage. Most of the difference falls in the cycle of the load step itself: the ngspice netlist uses a 1 µs edge and a switch resistance of 1 mΩ.
+
+### 2. Against a second program in Python
+
+The circuit equations were written again from scratch for SciPy (solve_ivp with a relative tolerance of 10⁻⁹). In the load step of all three methods, the cycle averages differ from this page by less than 0.002 mV.
+
+### 3. Formulas against the measured loop
+
+The program measures loop gain the way a frequency response analyzer does on the bench: it injects a small sine wave in series with the feedback path and takes the ratio of the signals on both sides [1]. The loop never has to be opened.
+
+| Frequency | VMC: measured − formula | PCMC: measured − formula | ACMC: measured − formula |
+
+| 500 Hz | −0.68 dB, −0.1° | 0.02 dB, 0.1° | −0.03 dB, −0.1° |
+
+| 1 kHz | −0.68 dB, −0.1° | 0.02 dB, −0.1° | 0.03 dB, −0.3° |
+
+| 2.5 kHz | −0.68 dB, −0.3° | 0.00 dB, −0.4° | 0.15 dB, −2.6° |
+
+| 5 kHz | −0.67 dB, −0.7° | −0.06 dB, −0.8° | −0.08 dB, −6.1° |
+
+| 10 kHz | −0.63 dB, −1.4° | −0.28 dB, −0.8° | −0.60 dB, −8.7° |
+
+The peak current mode model is the most accurate because it includes sampling. Voltage mode is a constant 0.7 dB low because of ripple on $v_c$, and average current mode loses more phase than the formula near the crossover of the inner loop. None of this changes a design with 60° or more of phase margin.
+
+## What the program computes Advanced
+
+There are seven state variables: the inductor current and the capacitor voltage of the power stage, three capacitor voltages in the voltage compensator and two in the current amplifier. Within each switching interval the equations are linear:
+
+$$L\frac{di_L}{dt} = v_{sw} - r_L i_L - v_o,\qquad C\frac{dv_C}{dt} = i_L - i_z - \frac{v_o}{R}$$
+
+$$v_o = \frac{v_C + r_C(i_L - i_z)}{1 + r_C/R}$$
+
+$v_{sw}$ equals $V_{in}$ while the switch is on, zero while the diode conducts and $v_o$ once the current has run out. The program uses fourth-order Runge–Kutta with 60 steps per cycle and then refines the instant of the comparator crossing until the two signals agree within $10^{-12}$ V, so the time step adds no jitter. If a light load pushes the converter into discontinuous conduction mode (DCM), the simulation is still right, although the Bode plots, which assume CCM, no longer apply.
+
+| Included | Not included |
+
+| DCR and ESR | $R_{DS(on)}$, diode forward drop and switching times |
+
+| Every op amp circuit, with outputs limited to 0–5 V | Op amp gain-bandwidth product (Bode plots only) |
+
+| One pulse per cycle and a maximum duty cycle of 0.9 | Delay of the comparator and the gate driver |
+
+| DCM when the current reaches zero before the cycle ends | Core saturation and capacitance lost to DC bias |
+
+| The moment of the step within the cycle | Noise and layout effects |
+
+## Take the design with you Intermediate
+
+- Netlist (.cir): the whole switching circuit with your part values, tested in ngspice 42 and written with basic elements that LTspice shares. Use it as a base and add $R_{DS(on)}$, a real diode model or stray inductance
+
+- Python (.py) and MATLAB/Octave (.m) scripts: loop gain, crossover, phase margin and Bode plot, with no extra toolbox
+
+- Plot data (.csv): time, output voltage, inductor current, control voltage and the averaged model, ready for a spreadsheet
+
+One line runs the netlist in ngspice. It prints the lowest and highest output voltage, which you can compare with the table above:
+
+ngspice -b buck-pcmc-load-step.cir
+
+vo_min = 4.904930e+00 at= 2.040004e-03
+vo_max = 5.099327e+00 at= 4.544558e-03
+
+## Next steps and references
+
+- The three methods compared, and how to choose
+
+- Root locus, Bode and Nyquist plotter for any L(s)
+
+- All calculators
+
+- R. D. Middlebrook, "Measurement of loop gain in feedback systems," Int. J. Electronics, 38(4), 485–512, 1975. doi:10.1080/00207217508920421
+
+- ngspice, ngspice.sourceforge.io (the circuit simulator used for the check)
+
+## Frequently asked questions
+
+How does the simulator work?
+It solves the power stage and the op amp circuits together in every switching interval with fourth-order Runge-Kutta steps, and it locates the comparator crossing and the moment the diode current reaches zero precisely. It uses no transfer functions, so it can be used to check them.
+
+How accurate are the results?
+The same circuits were run in ngspice from the exported netlists. Over six tests the cycle-averaged output differs by less than 3 mV out of 5 V. A separate Python program agrees within 0.002 mV. Switch resistance, switching times, core saturation and noise are not included.
+
+Can I build a circuit with the part values from this program?
+They are a good starting point, but measure the loop gain of the real board. Capacitor ESR, stray inductance, layout and op amp speed all move the result away from the model.
+
+Does the netlist open in LTspice?
+It is written with basic elements that LTspice and ngspice share, and it was tested in ngspice. In LTspice, open the .cir file and press Run.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**How does the simulator work?**
+It solves the power stage and the op amp circuits together in every switching interval with fourth-order Runge-Kutta steps, and it locates the comparator crossing and the moment the diode current reaches zero precisely. It uses no transfer functions, so it can be used to check them.
+
+**How accurate are the results?**
+The same circuits were run in ngspice from the exported netlists. Over six tests the cycle-averaged output differs by less than 3 mV out of 5 V. A separate Python program agrees within 0.002 mV. Switch resistance, switching times, core saturation and noise are not included.
+
+**Can I build a circuit with the part values from this program?**
+They are a good starting point, but measure the loop gain of the real board. Capacitor ESR, stray inductance, layout and op amp speed all move the result away from the model.
+
+**Does the netlist open in LTspice?**
+It is written with basic elements that LTspice and ngspice share, and it was tested in ngspice. In LTspice, open the .cir file and press Run.
+
+---
+
+# Buck Converter Control: Voltage, Peak Current and Average Current Mode
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/buck-control-modes/
+Updated: 2026-12-31
+Summary: Voltage, peak current and average current mode control on one 12 V to 5 V buck: one block diagram, loop gain, output impedance and how to choose.
+
+// Power electronics · Chapter 1
+
+# Buck Converter Control: Voltage, Peak Current and Average Current Mode
+
+The same buck converter can be controlled in several ways. This lesson puts the three most common ones on a single block diagram. It starts by treating the power stage as a voltage divider, then compares the methods with numbers from one converter, so you can pick the right one before you design anything.
+
+In 30 seconds
+
+- Averaged over a cycle, the power stage is a voltage divider: a source $d\,v_{in}$ drives $Z_L = r_L + sL$ in series with $Z_p = R\parallel(r_C + 1/sC)$
+
+- All three methods obey one equation, $\hat d = F_m\,(H_c\,\hat v_c - H_i\,\hat i_L)$. Only $F_m$, $H_c$ and $H_i$ differ
+
+- A strong current loop turns the inductor into a current source, so the LC double pole and the effect of $V_{in}$ vanish from the voltage loop
+
+- In the 12 V to 5 V example, adding 1.5 A of load makes the output dip 80 mV (VMC), 83 mV (PCMC) or 170 mV (ACMC)
+
+## Why a buck converter needs feedback Basic
+
+With a fixed duty cycle a buck converter does step the voltage down (PE1), but it cannot hold the output in place. Three things keep pushing it away:
+
+- The input moves. At the same duty cycle, raising $V_{in}$ from 12 V to 15 V takes the output from 5 V to 6.25 V
+
+- The load moves. A jump from 0.5 A to 2 A pulls the output down by 577 mV. It rings with the LC filter and settles at 4.94 V
+
+- The parts move. Temperature, age and manufacturing tolerance change L, C and ESR
+
+Switching simulation of the converter in this lesson, averaged cycle by cycle. The blue curve uses the voltage mode controller from the next chapter
+
+The duty cycle is the only thing a controller can change. It has to correct the duty cycle before the output has moved far, and it must not correct so hard that the loop oscillates. The three methods differ in what they look at when they decide, once per cycle, how long the switch stays on.
+
+## The converter used throughout Basic
+
+Every number in this course comes from the same power stage, so the methods can be compared directly.
+
+| Item | Value |
+
+| Input voltage | 12 V (10–15 V) |
+
+| Output voltage | 5 V |
+
+| Load current | 0.5–2 A (R 10–2.5 Ω) |
+
+| Switching frequency | 50 kHz ($T_s$ = 20 µs) |
+
+| Inductor | 100 µH, DCR 40 mΩ |
+
+| Output capacitor | 470 µF, ESR 40 mΩ |
+
+| Reference | 2.5 V, $R_1 = R_b$ = 10 kΩ |
+
+| Ramp of VMC and ACMC | $V_M$ = 2.5 V |
+
+These values give a duty cycle $D = (V_o + I_o r_L)/V_{in}$ = (5 + 0.08)/12 = 0.423, a ripple current of 0.586 A peak to peak, an LC corner at 734 Hz and an ESR zero at 8.47 kHz. The converter stays in continuous conduction mode (CCM) over the whole load range.
+
+## The power stage is a voltage divider Intermediate
+
+The switch node sits at $v_{in}$ while the switch is on and close to zero while the diode conducts, so its average over one cycle is $d\,v_{in}$. For changes much slower than the switching frequency, a single source $d\,v_{in}$ can stand in for the switch and the diode. What remains is an ordinary linear circuit.
+
+The averaged source $d\,v_{in}$ drives $Z_L$ in series with $Z_p$, the load in parallel with the capacitor. The source $i_z$ is any change in load current
+
+CM1 Averaged power stage
+
+$$Z_L = r_L + sL,\qquad Z_p = R\,\Big\|\left(r_C + \frac{1}{sC}\right)$$
+
+$$D = \frac{V_o + I_o r_L}{V_{in}}$$
+
+The product $d\,v_{in}$ is not linear. Write each factor as a constant plus a small change, $d = D + \hat d$ and $v_{in} = V_{in} + \hat v_{in}$, and drop the tiny product $\hat d\,\hat v_{in}$:
+
+$$d\,v_{in} \approx D V_{in} + V_{in}\,\hat d + D\,\hat v_{in}$$
+
+The first term is the operating point. The other two drive the voltage and the current away from it. Apply the divider rule and Ohm's law once, and every transfer function follows:
+
+CM2 Six power-stage functions from two impedances
+
+$$G_{vd} = \frac{\hat v_o}{\hat d} = \frac{V_{in} Z_p}{Z_L + Z_p},\qquad G_{id} = \frac{\hat i_L}{\hat d} = \frac{V_{in}}{Z_L + Z_p}$$
+
+$$G_{vg} = \frac{\hat v_o}{\hat v_{in}} = \frac{D Z_p}{Z_L + Z_p},\qquad G_{ig} = \frac{\hat i_L}{\hat v_{in}} = \frac{D}{Z_L + Z_p}$$
+
+$$Z_o = -\frac{\hat v_o}{\hat i_z} = \frac{Z_L Z_p}{Z_L + Z_p},\qquad G_{iz} = \frac{\hat i_L}{\hat i_z} = \frac{Z_p}{Z_L + Z_p}$$
+
+All causes together give $\hat v_o = G_{vd}\,\hat d + G_{vg}\,\hat v_{in} - Z_o\,\hat i_z$. The minus sign says that a load drawing more current pulls the voltage down. Expand $Z_L$ and $Z_p$ and you get the textbook polynomials with an LC double pole and an ESR zero. The impedance form has two advantages: complex arithmetic evaluates it with no polynomials to expand, and you can still see where each part sits.
+
+| Frequency | $|Z_L|$ | $|Z_p|$ | $G_{vd}$ | $Z_o$ | $G_{vg}$ |
+
+| 100 Hz | 74 mΩ | 2.00 Ω | 21.6 dB, −2° | 75 mΩ | −7.5 dB |
+
+| 734 Hz ($f_0$) | 463 mΩ | 448 mΩ | 30.5 dB, −85° | 1.29 Ω | +1.5 dB |
+
+| 5 kHz | 3.14 Ω | 77 mΩ | −10.4 dB, −146° | 79 mΩ | −39.5 dB |
+
+At $f_0$ the two impedances are the same size with nearly opposite phase. Their sum is small, so every function peaks at once. That is the LC resonance, and it is the main obstacle for the controller.
+
+## Three ways to make a duty cycle Basic
+
+All three methods begin with the same error amplifier, which compares the output with a reference and produces the control voltage $v_c$. What differs is the signal that $v_c$ is compared with.
+
+Signals at the comparator at a 2 A load, from the switching simulation. The switch turns on at the start of each cycle and turns off where the two curves cross
+
+- Voltage mode control (VMC) compares $v_c$ with a ramp of fixed height $V_M$. The duty cycle is $v_c/V_M$, and nothing in the circuit knows the current
+
+- Peak current mode control (PCMC) compares $v_c$ with the sensed inductor current $R_i i_L$ plus a compensation ramp. The switch turns off when the current reaches the commanded peak, so $v_c$ is a current command
+
+- Average current mode control (ACMC) adds a second op amp that amplifies the difference between $v_c$ and $R_i i_L$. Its output $v_{ci}$ meets a fixed ramp. The gain is very high at low frequency, so the average current matches the command
+
+Suppose the input voltage jumps while $v_c$ stays put. In both current modes the current climbs faster and the switch turns off sooner within the same cycle, before the voltage loop has done anything. In voltage mode nothing happens until the output has already moved.
+
+## One block diagram for all three methods Intermediate
+
+For small signals, the rule at the comparator takes the same form in every method:
+
+CM3 One control law
+
+$$\hat d = F_m\left(H_c\,\hat v_c - H_i\,\hat i_L\right)$$
+
+| Method | $F_m$ | $H_c$ | $H_i$ |
+
+| VMC | $\dfrac{1}{V_M}$ | 1 | 0 |
+
+| PCMC | $\dfrac{1}{(S_n + S_e)\,T_s}$ | 1 | $R_i$, plus small corrections (see the sampled model) |
+
+| ACMC | $\dfrac{1}{V_M}$ | $1 + G_{ci}(s)$ | $R_i\,G_{ci}(s)$ |
+
+$R_i$ is the gain of the current sensor in V/A, $S_n$ the up-slope of the sensed current, $S_e$ the slope of the compensation ramp and $G_{ci}$ the compensator of the current loop. Connect the equation to the power stage and you get this diagram:
+
+The inner loop senses $\hat i_L$ and the outer loop senses $\hat v_o$. In VMC, $H_i$ is zero and the inner loop is gone. Disturbances enter at the two summing points on the right
+
+## Loop gain: the inner loop, then the outer loop Intermediate
+
+Solve the inner loop first. With no disturbances, put $\hat i_L = G_{id}\,\hat d$ into CM3 to get $\hat d\,(1 + F_m H_i G_{id}) = F_m H_c\,\hat v_c$. The term added to 1 is the loop gain of the current loop:
+
+CM4 Current-loop gain and control-to-output function
+
+$$T_i = F_m H_i G_{id},\qquad G_{vc} = \frac{\hat v_o}{\hat v_c} = \frac{H_c F_m G_{vd}}{1 + T_i}$$
+
+The outer loop sees nothing but $G_{vc}$, so the voltage compensator $G_c$ is designed from this loop gain:
+
+CM5 Voltage-loop gain and its margins
+
+$$T = G_c\,G_{vc},\qquad |T(j2\pi f_c)| = 1$$
+
+$$\mathrm{PM} = 180^\circ + \angle T(j2\pi f_c)$$
+
+This course aims for a phase margin of at least 45° (60–70° gives a response with almost no ringing), a gain margin of at least 6 dB and a crossover frequency $f_c$ of at most one fifth of the switching frequency, because the averaged model starts to fail near $f_s/2$. To practice reading margins, try the Bode and Nyquist plotter.
+
+What a strong inner loop does. When $|T_i| \gg 1$, the 1 in the denominator no longer matters and $F_m$ cancels. Because $G_{vd}/G_{id} = Z_p$, what is left is
+
+$$G_{vc} \approx \frac{H_c}{H_i}\,Z_p$$
+
+The inductor impedance $Z_L$ has dropped out. The LC double pole becomes a single pole of R and C, and the inductor behaves like a current source steered by $v_c$. That is why current mode gets by with a Type II compensator while voltage mode needs a Type III.
+
+## Output impedance and line response Advanced
+
+Treat the disturbances the same way. Hold $\hat v_c = 0$ and let the current loop react on its own. The current has three causes, $\hat i_L = G_{id}\hat d + G_{ig}\hat v_{in} + G_{iz}\hat i_z$, and the loop answers with $\hat d = -F_m H_i\,\hat i_L$. Solve for $\hat d$ and substitute it into $\hat v_o$.
+
+For the input voltage, use $Z_p G_{ig} = G_{vg}$ and $F_m H_i G_{vd} = T_i Z_p$:
+
+$$\frac{\hat v_o}{\hat v_{in}} = G_{vg} - \frac{T_i\,Z_p\,G_{ig}}{1 + T_i} = \frac{G_{vg}}{1 + T_i}$$
+
+For the load, use $Z_o + Z_p G_{iz} = Z_p$, which follows from CM2. The two results are
+
+CM6 Disturbances with only the current loop closed
+
+$$Z_{o}' = \frac{Z_o + T_i\,Z_p}{1 + T_i},\qquad G_{vg}' = \frac{G_{vg}}{1 + T_i}$$
+
+With a large $T_i$, $G_{vg}'$ goes to zero and input ripple never reaches the load. $Z_o'$ goes the other way, toward $Z_p$, which at low frequency is the whole load resistance, because a current source does not adjust itself to the load. At 100 Hz our example rises from 75 mΩ to almost 2 Ω. The voltage loop has to finish the job:
+
+CM7 Closed-loop functions
+
+$$Z_{o,cl} = \frac{Z_{o}'}{1 + T},\qquad G_{vg,cl} = \frac{G_{vg}'}{1 + T}$$
+
+$$\frac{\hat v_o}{\hat v_{ref}} = \left(1 + \frac{R_1}{R_b}\right)\frac{T}{1 + T}$$
+
+Top: before the voltage loop is closed, VMC shows the LC peak while PCMC and ACMC start near 2 Ω. Bottom: with the voltage loop closed, all three stay below 150 mΩ. ACMC is highest because its voltage loop is half as fast
+
+Below crossover, $1+T$ pushes $Z_o$ down. Above crossover only the capacitor still holds the voltage. The peak of $Z_{o,cl}$ is therefore close to the impedance of the capacitor at $f_c$, and that gives an estimate of the dip before any simulation:
+
+CM8 Load-step dip estimate
+
+$$|\Delta v_o| \lesssim \Delta I_o\,\sqrt{r_C^2 + \left(\frac{1}{2\pi f_c C}\right)^2}$$
+
+For 12 designs in the program (four converters, three methods), the square root came within 12% of the true peak of $|Z_{o,cl}|$. It also shows where a faster loop stops helping: once the ESR dominates, only a better capacitor reduces the dip. In our converter, 40 mΩ times 1.5 A is already 60 mV.
+
+## The three methods side by side Basic
+
+The numbers come from the example converter, designed with the rules of the next three chapters and built from standard E24 and E12 values.
+
+| | VMC | PCMC | ACMC |
+
+| $v_c$ is compared with | A fixed ramp | Peak current + compensation ramp | Average current, through a current amplifier |
+
+| Signals to sense | $v_o$ | $v_o$ and the current while the switch is on | $v_o$ and $i_L$ for the whole cycle |
+
+| The voltage loop sees | LC double pole | Single pole | Single pole |
+
+| Compensator | Type III | Type II | Two Type II |
+
+| Crossover, phase margin | 5.3 kHz, 69° | 5.0 kHz, 66° | 2.5 kHz, 68° |
+
+| $f_c$ when $V_{in}$ goes 10 → 15 V | 4.5 → 6.5 kHz | 5.0 → 5.0 kHz | 2.5 → 2.4 kHz |
+
+| Dip, load 0.5 → 2 A | 80 mV | 83 mV | 170 mV |
+
+| Back within ±1% in | 100 µs | 120 µs | 420 µs |
+
+| Rise, $V_{in}$ 12 → 15 V | 67 mV | 0.9 mV | 18 mV |
+
+| Current limit | Needs extra parts | Built in, every cycle | Built in, average current |
+
+| Duty cycle above 50% | No problem | Needs a compensation ramp | No problem below the slope limit |
+
+| Switching noise | Tolerant: 2.5 V ramp | Most sensitive: the current signal swings only 0.23 V | Tolerant: 2.5 V ramp |
+
+### How to choose
+
+- Start with PCMC for a general-purpose supply with a wide input range that needs a current limit in every cycle. There are many controller ICs for it
+
+- Use VMC when the input is steady, when the current is too high to sense easily or when the duty cycle is so narrow that the current signal drowns in switching noise. If the input varies as well, make the ramp follow $V_{in}$ (feedforward)
+
+- Use ACMC when the average current is what you need to control: battery chargers, LED drivers, power factor correction and supplies that share a load
+
+## Try it: watch the inner loop at work Intermediate
+
+Pick a method and look at $Z_o$ and the line response in three states: no feedback, current loop only and both loops closed. Change the specification and the compensator is redesigned for you. The Compare tab simulates all three methods at once.
+
+JavaScript is needed for the program
+
+Worksheet 1: Look at $Z_o$ of PCMC at low frequency. How many times higher is the dashed curve (current loop only) than the curve without feedback, and why did it get worse?
+
+Answer
+At 100 Hz the curve without feedback is at 75 mΩ and the dashed curve at 1.8 Ω, about 25 times higher. The current loop holds $i_L$ constant, so any extra load current has to come out of R and C (CM6). Closing the voltage loop as well brings it down to 5.4 mΩ
+
+Worksheet 2: Open the Compare tab, choose the line step and note how far each output moves. Does the ranking agree with $v_o/v_{in}$ at 100 Hz in the table?
+
+Answer
+VMC moves 67 mV, ACMC 18 mV and PCMC 0.9 mV. The ranking agrees with $v_o/v_{in}$ at 100 Hz: −40, −78 and −116 dB
+
+## Worked examples
+
+Example CM-1
+
+### Gvd at 5 kHz from the voltage divider
+
+- $\omega = 2\pi(5000) = 31416$ rad/s, so $Z_L = 0.04 + j(31416)(100\times10^{-6}) = 0.04 + j3.142\ \Omega$
+
+- Capacitor: $1/(\omega C) = 0.0677\ \Omega$. With its ESR the branch is $0.04 - j0.0677\ \Omega$, and in parallel with 2.5 Ω it gives $Z_p = 0.0774\angle{-57.9^\circ}\ \Omega$
+
+- Sum: $Z_L + Z_p = 3.077\angle 88.5^\circ\ \Omega$
+
+- $G_{vd} = 12\times\dfrac{0.0774}{3.077}\angle(-57.9^\circ - 88.5^\circ) = 0.302\angle{-146.4^\circ}$, or −10.4 dB, as in the table above
+
+Example CM-2
+
+### Estimate the dip of VMC and ACMC before simulating
+
+- VMC: $f_c$ = 5.29 kHz → $1/(2\pi f_c C)$ = 64.0 mΩ → $\sqrt{40^2 + 64.0^2}$ = 75.4 mΩ → times 1.5 A = 113 mV
+
+- ACMC: $f_c$ = 2.46 kHz → 137.7 mΩ → $\sqrt{40^2 + 137.7^2}$ = 143.4 mΩ → 215 mV
+
+- The switching simulation gives 80 mV and 170 mV as cycle averages. Both estimates are on the high side, which is the safe side when you choose $f_c$ and the capacitor
+
+Example CM-3
+
+### The input carries 1 V p-p of 100 Hz ripple from a rectifier. How much reaches the output?
+
+- Fixed duty cycle: $G_{vg}$ at 100 Hz is −7.45 dB = 0.424 → 424 mV p-p
+
+- VMC: the loop gain at 100 Hz is 32.2 dB (a factor of 41) → 10.3 mV p-p
+
+- ACMC: the current loop brings it down to −39.2 dB and the voltage loop takes off another 38.7 dB → 0.13 mV p-p
+
+- PCMC with a compensation ramp of half the down-slope: below 0.01 mV p-p in the model. On a real board, ramp tolerance and layout decide what is left
+
+## Common misconceptions
+
+- "Current mode has only one loop." Every method needs a voltage loop. A current loop alone lets the output drift with the load (see $Z_o'$ in CM6)
+
+- "The loop gain always includes the divider ratio." When $R_1$ runs from $v_o$ straight to the inverting input of the op amp, the lower resistor $R_b$ has no small-signal effect, because that input sits at a constant voltage. The loop gain is exactly CM5. The ratio counts only when a buffer follows the divider or when the error amplifier is a transconductance type
+
+- "Compare the methods at the same $f_c$." ACMC has to leave room for its inner loop, so its $f_c$ is lower by nature. The table above uses what each method can really do
+
+- "The model covers every load." It assumes CCM. At a load so light that the current reaches zero, trust the switching simulation, not the Bode plot
+
+## Next steps and references
+
+- Voltage mode: Type III compensator design
+
+- Peak current mode: slope compensation and Type II
+
+- Average current mode: designing two loops
+
+- The full design program, checked against ngspice
+
+Comparing the three methods on a single power stage follows the approach of a thesis from King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand. The derivations, the example converter, the figures and the program on this page were made for this site.
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020. doi:10.1007/978-3-030-43881-4
+
+- R. B. Ridley, "A new, continuous-time model for current-mode control," IEEE Trans. Power Electron., 6(2), 271–280, 1991. doi:10.1109/63.76813
+
+- W. Tang, F. C. Lee, R. B. Ridley, "Small-signal modeling of average current-mode control," IEEE Trans. Power Electron., 8(2), 112–119, 1993. doi:10.1109/63.223961
+
+- S. Trakuldit, C. Bunlaksananusorn, "Compensator design for a peak current mode controlled buck converter," ECTI-CON 2019, 341–344. doi:10.1109/ECTI-CON47248.2019.8955232
+
+## Frequently asked questions
+
+What is the difference between voltage mode and current mode control?
+Voltage mode compares the control voltage with a fixed ramp to make the duty cycle, so it senses only the output voltage. Current mode adds an inner loop that forces the inductor current to follow a command. The LC double pole then disappears from the voltage loop, a simpler compensator is enough, and changes in the input voltage have much less effect on the output.
+
+What is the difference between peak and average current mode control?
+Peak current mode turns the switch off when the current reaches the commanded peak. The average is lower than the command, and a compensation ramp is needed at high duty cycle. Average current mode uses a second op amp to regulate the average current itself, at the cost of a second compensator and a slower voltage loop.
+
+How do I estimate the output voltage dip of a load step?
+Multiply the current step by the magnitude of rC + 1/(jωC) at the crossover frequency. With 470 µF, 40 mΩ ESR and a 5.3 kHz crossover the impedance is 75 mΩ, so a 1.5 A step gives about 113 mV at most. The switching simulation gives 80 mV as a cycle average.
+
+Which control method is best for a buck converter?
+No method wins everywhere. General-purpose supplies with a wide input range usually use peak current mode. Chargers and LED drivers, which must regulate the average current, use average current mode. Voltage mode suits a steady input or a noisy current signal.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**What is the difference between voltage mode and current mode control?**
+Voltage mode compares the control voltage with a fixed ramp to make the duty cycle, so it senses only the output voltage. Current mode adds an inner loop that forces the inductor current to follow a command. The LC double pole then disappears from the voltage loop, a simpler compensator is enough, and changes in the input voltage have much less effect on the output.
+
+**What is the difference between peak and average current mode control?**
+Peak current mode turns the switch off when the current reaches the commanded peak. The average is lower than the command, and a compensation ramp is needed at high duty cycle. Average current mode uses a second op amp to regulate the average current itself, at the cost of a second compensator and a slower voltage loop.
+
+**How do I estimate the output voltage dip of a load step?**
+Multiply the current step by the magnitude of rC + 1/(jωC) at the crossover frequency. With 470 µF, 40 mΩ ESR and a 5.3 kHz crossover the impedance is 75 mΩ, so a 1.5 A step gives about 113 mV at most. The switching simulation gives 80 mV as a cycle average.
+
+**Which control method is best for a buck converter?**
+No method wins everywhere. General-purpose supplies with a wide input range usually use peak current mode. Chargers and LED drivers, which must regulate the average current, use average current mode. Voltage mode suits a steady input or a noisy current signal.
+
+---
+
+# Peak Current Mode Control: Slope Compensation and Type II Design
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/buck-peak-current-mode-control/
+Updated: 2026-12-31
+Summary: Why peak current mode control oscillates above 50% duty cycle, how much slope compensation to add, and a complete Type II compensator design for a buck.
+
+// Power electronics · Chapter 3
+
+# Peak Current Mode Control: Slope Compensation and Type II Design
+
+Let the control voltage command the peak of the inductor current instead of the duty cycle. The input voltage then hardly affects the output, and every cycle has a current limit. This lesson starts with a few straight lines in one switching cycle and ends with real part values and test results.
+
+In 30 seconds
+
+- The switch turns off when $R_i i_L + S_e t = v_c$, so the control voltage is a current command
+
+- An error in the current is multiplied by $-(S_f - S_e)/(S_n + S_e)$ every cycle. The size of this factor must stay below 1
+
+- With $S_e = S_f/2$ the average current does not depend on $V_{in}$, and the current loop is stable at any duty cycle
+
+- In the example, a Type II with 68 kΩ, 1.8 nF and 330 pF gives $f_c$ = 5.0 kHz and a 66° phase margin. Raising $V_{in}$ from 12 to 15 V moves the output by less than 1 mV
+
+## One cycle, step by step Basic
+
+The clock sets the latch and turns the switch on. The comparator resets it when the sensed current plus the compensation ramp reaches $v_c$
+
+- The clock turns the switch on, and the inductor current rises with slope $(V_{in} - V_o)/L$
+
+- The sensor voltage $R_i i_L$ plus the ramp $S_e t$ rises with it. When the sum reaches $v_c$, the comparator resets the latch and the switch turns off
+
+- The current continues through the diode and falls with slope $V_o/L$ until the next clock pulse
+
+The latch allows one pulse per cycle, so noise after the switch has turned off cannot turn it on again.
+
+## The geometry of the peak comparison Intermediate
+
+Work with the signal the comparator sees, the current times $R_i$. Its slopes are in V/s:
+
+PK1 Slopes of the sensed current
+
+$$S_n = R_i\,\frac{V_{in} - V_o}{L}\ \ (\text{up}),\qquad S_f = R_i\,\frac{V_o}{L}\ \ (\text{down})$$
+
+The example at 2 A: average 0.80 V, peak 0.917 V and $v_c$ = 1.002 V. Half the ripple plus the compensation ramp separates $v_c$ from the average
+
+At time $dT_s$ the current is at its peak and touches the line $v_c - S_e t$. The average lies half the ripple below the peak. Writing the ripple with the down-slope gives
+
+PK2 Average current set by the control voltage
+
+$$R_i\,\langle i_L\rangle = v_c - S_e\,dT_s - \tfrac12 S_f\,(1-d)\,T_s$$
+
+The last two terms are why the average current differs from the command. In the example $v_c/R_i$ is 2.50 A while the average is 2.00 A. The voltage loop makes up the difference on its own. If the job itself is an accurate average current, as in battery charging, use average current mode.
+
+## Why it oscillates above 50% duty cycle Intermediate
+
+Hold $v_c$ constant and let the current at the start of a cycle be off by $\Delta_k$. The on-time follows from $R_i i + S_n t = v_c - S_e t$, so it changes by $\Delta t = -R_i\Delta_k/(S_n + S_e)$. During $\Delta t$ the current rises instead of falling, which changes the end of the cycle by $(S_n + S_f)\Delta t/R_i$. Add the original error:
+
+PK3 Error propagation from cycle to cycle
+
+$$\Delta_{k+1} = -\,\frac{S_f - S_e}{S_n + S_e}\,\Delta_k,\qquad \text{stable if}\quad S_e > \frac{S_f - S_n}{2}$$
+
+Without a ramp ($S_e = 0$) the factor is $-S_f/S_n = -D/(1-D)$, larger than 1 in size when $D > 0.5$. The minus sign makes wide and narrow pulses alternate. The pattern repeats every two cycles, at half the switching frequency, hence the name subharmonic oscillation.
+
+$V_{in}$ = 9 V, duty cycle 0.556, with the current pushed 0.1 A off at the start. The gray line is the steady state
+
+### Lab: slope compensation, cycle by cycle
+
+Move $V_{in}$ and the ramp slope $S_e$ and see whether the disturbed current finds its way back. The bottom plot shows how $S_e$ affects the path from input to output, the subject of the next section.
+
+JavaScript is needed for the lab
+
+## How much slope compensation to add Intermediate
+
+For the average current to depend on $v_c$ alone, the terms with $d$ in PK2 must cancel. Expand and collect them:
+
+$$R_i\langle i_L\rangle = v_c - \tfrac12 S_f T_s + \left(\tfrac12 S_f - S_e\right) d\,T_s$$
+
+The bracket is zero when $S_e$ is half of $S_f$:
+
+PK4 Ramp that removes the input voltage
+
+$$S_e = \frac{S_f}{2} = \frac{R_i V_o}{2L}\quad\Rightarrow\quad R_i\langle i_L\rangle = v_c - \tfrac12 S_f T_s$$
+
+When $V_{in}$ changes, the duty cycle changes but the average current does not, so the output never notices. The same choice makes the factor in PK3 $\frac12 S_f/(S_n + \frac12 S_f)$ in size, below 1 at any duty cycle. And because $S_f$ of a buck depends only on the constant $V_o$, one ramp works for the whole input range.
+
+| $v_c$ held constant, $V_{in}$ 12 → 15 V | Average current |
+
+| $S_e = 0$ | 2.000 → 1.957 A |
+
+| $S_e = 0.5\,S_f$ | 2.000 → 1.999 A |
+
+| $S_e = S_f$ | 2.000 → 2.042 A |
+
+Effect of the ramp on $v_o/v_{in}$ with both loops closed. The points measured on the switching circuit are lowest around 40–50%, close to the prediction
+
+### Leave room for the voltage loop
+
+PK3 describes the current loop alone. With the voltage loop closed, its gain $T$ peaks at $f_s/2$ and uses up gain margin, so the ramp must be larger than the minimum. This table uses the compensator designed on this page ($f_c = f_s/10$):
+
+| $V_{in}$ | Duty cycle | Current loop alone | 6 dB gain margin | 10 dB gain margin |
+
+| 15 V | 0.34 | No ramp needed | No ramp needed | 11% |
+
+| 12 V | 0.42 | No ramp needed | 11% | 29% |
+
+| 10 V | 0.51 | 2% | 27% | 41% |
+
+| 9 V | 0.56 | 12% | 34% | 47% |
+
+| 8 V | 0.64 | 22% | 42% | 53% |
+
+| 7 V | 0.73 | 32% | 49% | 60% |
+
+The percentages are the smallest $S_e/S_f$ that works. A 50% ramp therefore leaves about 10 dB up to a duty cycle of 0.6. We checked this criterion against the switching simulation at 117 points ($V_{in}$ 8–16 V, $S_e$ 0–60%): formula and simulation agreed on stable or unstable at 115 of them, and the other two had less than 1 dB of gain margin.
+
+Too much ramp hurts too. When the ramp is much larger than the current signal, the circuit turns back into voltage mode: the LC double pole returns, $V_{in}$ shows up at the output, and the peak current limit drops as the duty cycle rises.
+
+## A small-signal model with sampling Advanced
+
+The current is compared once per cycle. If it drifts off, the error stays until the next comparison, as if the current were sampled and held. Ridley [1] showed that a second-order polynomial $H_e(s)$ in the current path captures this effect, together with two small terms for slopes that change with $v_{in}$ and $v_o$:
+
+PK5 Modulator with sampling
+
+$$\hat d = F_m\left[\hat v_c - R_i H_e(s)\,\hat i_L + k_f\,\hat v_{in} + k_r\,\hat v_o\right]$$
+
+$$F_m = \frac{1}{(S_n+S_e)T_s},\qquad H_e(s) = 1 - \frac{sT_s}{2} + \frac{s^2T_s^2}{\pi^2}$$
+
+$$k_f = -\frac{D T_s R_i}{L}\left(1 - \frac D2\right),\qquad k_r = \frac{T_s R_i}{2L}$$
+
+Put this into the power stage (CM2), keep the dominant terms, and the shape of what the voltage loop has to deal with becomes clear:
+
+PK6 Control-to-output function in peak current mode
+
+$$G_{vc}(s) \approx G_0\cdot\frac{1 + s\,r_C C}{1 + s/\omega_p}\cdot\frac{1}{1 + \dfrac{s}{\omega_n Q_p} + \dfrac{s^2}{\omega_n^2}}$$
+
+$$m_c = 1 + \frac{S_e}{S_n},\qquad G_0 = \frac{R/R_i}{1 + \frac{RT_s}{L}\left(m_cD' - \frac12\right)}$$
+
+$$\omega_p = \frac{1}{RC} + \frac{T_s}{LC}\left(m_cD' - \tfrac12\right)$$
+
+$$\omega_n = \frac{\pi}{T_s},\qquad Q_p = \frac{1}{\pi\left(m_cD' - \frac12\right)}$$
+
+- A single low-frequency pole (155 Hz in the example) replaces the LC double pole, and it hardly moves with $V_{in}$
+
+- The ESR zero stays at 8.47 kHz
+
+- The double pole at $f_s/2$ comes from sampling. $Q_p$ turns negative when the current loop is unstable; a 50% ramp gives $Q_p$ = 1.12 in the example
+
+At $V_{in}$ = 10 V. A small ramp lets a peak build up near 25 kHz; a large ramp flattens it but costs phase. The dots were measured by injecting a sine wave into the switching circuit
+
+The short form PK6 is within about 0.2 dB of PK5 in this example. The program and every table use the full PK5.
+
+## Type II compensator design, step by step Intermediate
+
+The phase of the power stage at 5 kHz is −68°. A 67° phase margin needs 67 + 68 − 90 = 45° of boost, which one zero can give. Take the R3, C3 branch out of the Type III and you have a Type II.
+
+PK7 Type II compensator and its design equations
+
+$$G_c(s) = \frac{\omega_i}{s}\cdot\frac{1 + s/\omega_z}{1 + s/\omega_p},\quad f_i = \frac{f_c}{|G_{vc}(f_c)|}\sqrt{\frac{1 + (f_c/f_p)^2}{1 + (f_c/f_z)^2}}$$
+
+$$C_1 + C_2 = \frac{1}{2\pi f_i R_1},\qquad C_2 = (C_1 + C_2)\frac{f_z}{f_p}$$
+
+$$R_2 = \frac{1}{2\pi f_z C_1}$$
+
+| Corner | Place it at | Example | Reason |
+
+| Crossover | $f_s/10$ | 5 kHz | Above this, the gain margin at $f_s/2$ shrinks quickly |
+
+| Zero | $f_c/4$ | 1.25 kHz | Quick recovery with 67° of phase margin left |
+
+| Pole | The ESR zero or $f_s/2$, whichever is lower | 8.47 kHz | Cancels the ESR zero so the loop gain does not level off before $f_s/2$ |
+
+Example PK-1
+
+### Compensation ramp and Type II for the 12 V to 5 V, 2 A buck
+
+- Current sensor: a 1:100 current transformer with a 40 Ω burden resistor gives $R_i$ = 40/100 = 0.4 V/A
+
+- Slopes: $S_f = 0.4\times5/100\,\mu$ = 20 mV/µs → $S_e$ = 10 mV/µs, a ramp of 200 mV per cycle
+
+- Check PK3 at the lowest $V_{in}$, 10 V: $S_n = 0.4\times5/100\,\mu$ = 20 mV/µs. The factor is $-(20-10)/(20+10)$ = −0.33, so an error dies out in 3 to 4 cycles
+
+- Power stage at 5 kHz (from PK5): $G_{vc}$ = 0.1965∠−68.2°
+
+- Integrator frequency: $f_i = \dfrac{5000}{0.1965}\cdot\dfrac{1.161}{4.123}$ = 7.17 kHz
+
+- Parts: $C_1+C_2$ = 2.22 nF, $C_2$ = 2.22 × 1.25/8.47 = 328 pF, $C_1$ = 1.89 nF, $R_2$ = 67.3 kΩ
+
+- Standard values: R2 68 kΩ, C1 1.8 nF, C2 330 pF → $f_c$ = 5.01 kHz, phase margin 66.5°, gain margin 13.1 dB
+
+No LC peak. The loop gain falls smoothly from 51 dB at 100 Hz
+
+| $V_{in}$ | 2 A load | 0.5 A load | Gain margin |
+
+| 10 V | 5.04 kHz, 68.0° | 5.10 kHz, 66.7° | 11.8 dB |
+
+| 12 V | 5.01 kHz, 66.5° | 5.07 kHz, 65.2° | 13.1 dB |
+
+| 15 V | 4.98 kHz, 65.0° | 5.04 kHz, 63.7° | 14.3 dB |
+
+The crossover moves by less than 3% while $V_{in}$ changes by 50%. In voltage mode it went from 4.5 to 6.6 kHz.
+
+Moving the zero to $f_c/10$ raises the phase margin to 76° but stretches the recovery to 240 µs. At $f_c/2$ you get 55° and 80 µs.
+
+## Test it on the switching circuit Intermediate
+
+Look at the vertical axis of the lower plot: the line step is drawn on a scale of only ±4 mV
+
+- Load step: 83 mV down, 94 mV up, back within ±1% in 120 µs. That is close to voltage mode, because the crossover and the capacitor are the same
+
+- Line step: less than 1.2 mV in either direction, against 67 mV in voltage mode
+
+- When the load rises, the averaged model predicts 95 mV but the switching circuit gives 83 mV, because the comparator reacts within the same cycle. The averaged model cannot see that timing (see when in the cycle the load changes)
+
+## Current sensing and current limit Intermediate
+
+Peak current mode uses the current only while the switch is on, so sensing it at the switch is enough.
+
+| Method | $R_i$ | Good | Watch out for |
+
+| Series resistor + amplifier | $R_s A$, such as 20 mΩ × 20 = 0.4 V/A | Accurate and linear | Loss $I^2R_s$ (80 mW at 2 A); the amplifier must be fast enough |
+
+| 1:N current transformer | $R_b/N$ | Low loss, isolated, large signal | The core must reset every cycle, which limits the duty cycle |
+
+| $R_{DS(on)}$ of the switch | $R_{DS(on)}$ × gain | No extra parts | Strong temperature drift: fine for a current limit, poor for an accurate $R_i$ |
+
+| DCR of the inductor | $r_L$ × gain | No extra loss | Needs $R_xC_x = L/r_L$ (2.5 ms in the example) and compensation for the drift of copper |
+
+At turn-on, diode recovery charge and stray capacitance put a narrow spike on the current signal. Blank the comparator for about 100–200 ns (leading-edge blanking) or use an RC filter with a similar time constant. Otherwise the comparator ends the pulse as soon as it begins.
+
+PK8 Cycle-by-cycle current limit
+
+$$I_{pk,max} = \frac{v_{c,max} - S_e\,dT_s}{R_i}$$
+
+Clamping $v_c$ is all it takes. With $v_{c,max}$ = 1.2 V and an overload of 1 Ω in the simulation, the peak current stops at 2.88 A, the average at 2.67 A and the output falls to 2.67 V, with no overshoot of the current in any cycle.
+
+## Peak current mode design program Intermediate
+
+Adjust $R_i$, $S_e$ and $f_c$, and look at the gain margin at $f_s/2$ before any other plot. The PWM waves tab tells you at once whether every cycle has the same duty cycle.
+
+JavaScript is needed for the program
+
+Worksheet 1: $V_{in}$ = 9 V and $S_e$ = 20%. PK3 gives a factor of −0.83, so the current loop alone is stable, yet the duty cycle in the plot changes from cycle to cycle. Find the reason in the gain margin, then raise $S_e$ until the duty cycle settles.
+
+Answer
+The gain margin is −2.3 dB: the voltage loop lifts $T$ above 0 dB at $f_s/2$, and the duty cycle alternates between 0.87 and 0.26. It settles at about $S_e$ = 25%, where the gain margin is 1.7 dB
+
+Worksheet 2: Run the line step with $S_e$ at 25, 50, 75 and 100%. Note the sign and the size of the output change. Where does the sign flip, and does that agree with PK4?
+
+Answer
+−1.2, +0.9, +1.9 and +3.1 mV. The sign flips around 35–40%, close to the 50% that PK4 predicts from the steady state. Every value is a small fraction of the 67 mV of voltage mode
+
+Worksheet 3: Raise $f_c$ to 8 kHz and then to 10 kHz. What is left of the gain margin? If you really need 10 kHz, is it better to add ramp or to raise the switching frequency?
+
+Answer
+9.2 dB at 8 kHz and 7.5 dB at 10 kHz. A 75% ramp brings back 9.7 dB, but the phase margin falls from 54° to 47°. Switching at 100 kHz gives 13.8 dB and 64°. The second option is better if you can afford the switching loss
+
+## Check the loop in Python Intermediate
+
+The full model PK5 in about 50 lines. Change the values at the top to check your own design.
+
+# Buck converter loop: peak current mode control
+# modsengineeringmath.com
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vin, Vo, R, fs = 12, 5, 2.5, 50000
+L, rL, C, rC = 0.0001, 0.04, 0.00047, 0.04
+R1, R2, C1, C2 = 10000, 68000, 1.8e-9, 3.3e-10 # error amplifier
+Ri, Se = 0.4, 10000 # current sense (V/A), slope compensation (V/s)
+
+f = np.logspace(1, np.log10(fs/2), 4000)
+s = 2j*np.pi*f
+par = lambda a, b: a*b/(a + b)
+
+# power stage: the averaged switch node drives ZL into Zp
+D = Vo*(1 + rL/R)/Vin
+ZL = rL + s*L
+Zp = par(R, rC + 1/(s*C))
+Gvd = Vin*Zp/(ZL + Zp)
+Gid = Vin/(ZL + Zp)
+
+# current loop
+Ts, wn = 1/fs, np.pi*fs
+Sn = Ri*(Vin - Vo - Vo/R*rL)/L # up-slope of the sensed current
+Fm = 1/((Sn + Se)*Ts)
+He = 1 - s*Ts/2 + (s/wn)**2 # sampling
+kr = Ts*Ri/(2*L)
+Gvc = Fm*Gvd/(1 + Fm*Ri*He*Gid - Fm*kr*Gvd)
+
+# error amplifier and loop gain
+Z1 = R1
+Z2 = par(R2 + 1/(s*C1), 1/(s*C2))
+Gc = Z2/Z1
+T = Gc*Gvc
+
+def margin(T):
+db, ph = 20*np.log10(abs(T)), np.degrees(np.unwrap(np.angle(T)))
+k = np.argmax(db < 0)
+fc = np.interp(0, [-db[k-1], -db[k]], [f[k-1], f[k]])
+return fc, 180 + np.interp(fc, f, ph)
+
+print("voltage loop: fc = %.0f Hz, PM = %.1f deg" % margin(T))
+
+fig, ax = plt.subplots(2, 1, sharex=True)
+for G, name in ((T, "T"), (Gvc, "vo/vc"), (Gc, "Gc")):
+ax[0].semilogx(f, 20*np.log10(abs(G)), label=name)
+ax[1].semilogx(f, np.degrees(np.unwrap(np.angle(T))))
+ax[0].set_ylabel("dB"); ax[0].legend()
+ax[1].set_ylabel("phase of T (deg)"); ax[1].set_xlabel("Hz")
+for a in ax: a.grid(True, which="both", alpha=.4)
+plt.show()
+It prints voltage loop: fc = 5013 Hz, PM = 66.5 deg
+
+## Common mistakes
+
+- Checking only whether the duty cycle exceeds 50%. A fast voltage loop can start the oscillation below that. Check the gain margin at $f_s/2$ instead
+
+- Comparing amperes per second with a ramp in volts. Multiply the current slopes by $R_i$ first; then both are in V/s
+
+- Choosing the ramp at the nominal input voltage. The hard case is the highest duty cycle, at the lowest $V_{in}$ and full load
+
+- Forgetting that the ramp uses up part of $v_c$. The peak current limit falls as the duty cycle rises (PK8). Make sure full load is still available at the lowest $V_{in}$
+
+## Next steps and references
+
+- Average current mode: the same ramp in disguise
+
+- Voltage mode: compare the design steps
+
+- The full program and the comparison of all three methods
+
+- R. B. Ridley, "A new, continuous-time model for current-mode control," IEEE Trans. Power Electron., 6(2), 271–280, 1991. doi:10.1109/63.76813
+
+- S. Trakuldit, C. Bunlaksananusorn, "Compensator design for a peak current mode controlled buck converter," ECTI-CON 2019, 341–344. doi:10.1109/ECTI-CON47248.2019.8955232
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020. doi:10.1007/978-3-030-43881-4
+
+## Frequently asked questions
+
+What causes subharmonic oscillation?
+The current is compared only once per cycle. An error in the current at the start of a cycle is multiplied by −(Sf − Se)/(Sn + Se) by the end of it. If that factor is larger than 1 in size, the error grows and changes sign every cycle, which shows up as alternating wide and narrow pulses at half the switching frequency. Without a compensation ramp this happens above 50% duty cycle.
+
+How much slope compensation do I need?
+Half of the sensed down-slope (Se = Sf/2) is a good starting point for a buck. It is stable at any duty cycle, makes the average current independent of the input voltage and, in this example, leaves about 10 dB of gain margin up to a duty cycle near 60%.
+
+Can I skip slope compensation below 50% duty cycle?
+The current loop alone is stable, but once the voltage loop is closed its gain peaks at fs/2 and uses up gain margin. In this example, with a 42% duty cycle and no ramp, only 2 dB is left. A ramp of half the down-slope gives 13 dB, so it is worth adding in every design.
+
+Why does peak current mode need only a Type II compensator?
+The current loop makes the inductor behave like a current source, so the voltage loop sees a single pole from the load and the output capacitor instead of the LC double pole. The phase at crossover is only −68° in this example, and the single zero of a Type II is enough.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**What causes subharmonic oscillation?**
+The current is compared only once per cycle. An error in the current at the start of a cycle is multiplied by −(Sf − Se)/(Sn + Se) by the end of it. If that factor is larger than 1 in size, the error grows and changes sign every cycle, which shows up as alternating wide and narrow pulses at half the switching frequency. Without a compensation ramp this happens above 50% duty cycle.
+
+**How much slope compensation do I need?**
+Half of the sensed down-slope (Se = Sf/2) is a good starting point for a buck. It is stable at any duty cycle, makes the average current independent of the input voltage and, in this example, leaves about 10 dB of gain margin up to a duty cycle near 60%.
+
+**Can I skip slope compensation below 50% duty cycle?**
+The current loop alone is stable, but once the voltage loop is closed its gain peaks at fs/2 and uses up gain margin. In this example, with a 42% duty cycle and no ramp, only 2 dB is left. A ramp of half the down-slope gives 13 dB, so it is worth adding in every design.
+
+**Why does peak current mode need only a Type II compensator?**
+The current loop makes the inductor behave like a current source, so the voltage loop sees a single pole from the load and the output capacitor instead of the LC double pole. The phase at crossover is only −68° in this example, and the single zero of a Type II is enough.
+
+---
+
+# Voltage Mode Control: Type III Compensator Design Step by Step
+
+URL: https://modsengineeringmath.com/en/learn/power-electronics/buck-voltage-mode-control/
+Updated: 2026-12-31
+Summary: Design a Type III compensator for a voltage mode buck: place the zeros and poles, compute R and C, round to standard parts and check the step response.
+
+// Power electronics · Chapter 2
+
+# Voltage Mode Control: Type III Compensator Design Step by Step
+
+Voltage mode needs the fewest parts: sense the output, compare it with a fixed ramp, done. The price is an LC double pole that the compensator has to handle alone. This lesson goes from the equations to standard resistor and capacitor values, then tests them on a switching circuit.
+
+In 30 seconds
+
+- The duty cycle is $d = v_c/V_M$. The compensator sees $G_{vd}/V_M$, with a double pole at $f_0 = 1/(2\pi\sqrt{LC})$ and an ESR zero at $1/(2\pi r_C C)$
+
+- Placement: zeros at $0.75f_0$ and $f_0$, poles at the ESR zero and $f_s/2$, crossover at $f_s/10$
+
+- For 12 V to 5 V at 2 A: 15 kΩ, 300 Ω, 18 nF, 1.2 nF and 22 nF give $f_c$ = 5.3 kHz with a 69° phase margin
+
+- Load 0.5 → 2 A: 80 mV dip. $V_{in}$ 12 → 15 V: 67 mV rise
+
+## The circuit and how it responds Basic
+
+One op amp and one comparator. R3 and C3 are what a Type III has and a Type II does not
+
+When the load draws more current, things happen in this order:
+
+- The capacitor supplies the missing current first, and $v_o$ starts to fall
+
+- The inverting input of the op amp falls with it, so the output $v_c$ rises
+
+- $v_c$ crosses the ramp later, the switch stays on longer and the duty cycle goes up
+
+- The inductor current climbs above the load current, the capacitor recharges and the voltage returns
+
+The ramp reaches its height $V_M$ in exactly one cycle. With $v_c$ at half the ramp, the switch is on for half the cycle:
+
+VL1 Modulator gain
+
+$$d = \frac{v_c}{V_M}\quad\Rightarrow\quad F_m = \frac{\hat d}{\hat v_c} = \frac{1}{V_M}$$
+
+## What the compensator sees Intermediate
+
+Voltage mode has no current loop. In the block diagram of chapter 1, $T_i$ is zero, which leaves
+
+VL2 Control-to-output function in voltage mode
+
+$$G_{vc} = \frac{G_{vd}}{V_M} = \frac{V_{in}}{V_M}\cdot\frac{Z_p}{Z_L + Z_p}$$
+
+$$G_{vc}(0) \approx \frac{V_{in}}{V_M},\qquad f_0 = \frac{1}{2\pi\sqrt{LC}},\qquad f_{esr} = \frac{1}{2\pi r_C C}$$
+
+The example converter at 2 A. The gain moves up and down with $V_{in}$; the phase does not change
+
+- At low frequency the gain is 12/2.5 = 4.8 (13.5 dB with the DCR included)
+
+- The resonance at 734 Hz has $Q$ = 2.83 at full load, and more at light load
+
+- The phase drops to −158° around 1.9 kHz, then recovers slowly because of the ESR zero at 8.47 kHz
+
+- At 5 kHz, the planned crossover, the gain is 0.121 (−18.4 dB) and the phase −146°
+
+### Why a Type II is not enough
+
+The integrator in the compensator makes the output match the reference in steady state, but it costs 90° of phase from the start. The compensator has to give back
+
+VL3 Phase boost needed
+
+$$\text{Boost} = \mathrm{PM} - \angle G_{vc}(j2\pi f_c) - 90^\circ$$
+
+A phase margin of 67° at 5 kHz takes 67 + 146 − 90 = 123° of boost. The single zero of a Type II gives less than 90°, so we need two zeros.
+
+## The Type III compensator from two impedances Intermediate
+
+The op amp here is a plain inverting amplifier. Its gain is the feedback impedance divided by the input impedance:
+
+$$Z_1 = R_1\,\Big\|\left(R_3 + \frac{1}{sC_3}\right),\quad Z_2 = \left(R_2 + \frac{1}{sC_1}\right)\Big\|\,\frac{1}{sC_2}$$
+
+Rearranged so that every corner frequency shows:
+
+VL4 Type III compensator
+
+$$G_c(s) = \frac{Z_2}{Z_1} = \frac{\omega_i}{s}\cdot\frac{(1 + s/\omega_{z1})(1 + s/\omega_{z2})}{(1 + s/\omega_{p1})(1 + s/\omega_{p2})}$$
+
+$$\omega_i = \frac{1}{R_1(C_1+C_2)}$$
+
+$$\omega_{z1} = \frac{1}{R_2C_1},\qquad \omega_{z2} = \frac{1}{(R_1+R_3)C_3}$$
+
+$$\omega_{p1} = \frac{C_1+C_2}{R_2C_1C_2},\qquad \omega_{p2} = \frac{1}{R_3C_3}$$
+
+The minus sign of the inverting amplifier is already counted as the negative feedback of the loop, so it does not appear in $G_c$.
+
+The parts designed below. Dashed lines are the asymptotes. Between the zeros and the poles the slope is positive and the phase is lifted
+
+The lower resistor $R_b$ does not appear in $G_c$ at all. The inverting input stays at $V_{ref}$, so the current in $R_b$ never changes. It has one job, setting the output voltage:
+
+VL5 Resistor that sets the output voltage
+
+$$R_b = \frac{R_1\,V_{ref}}{V_o - V_{ref}}$$
+
+## Where to put the zeros and poles Intermediate
+
+| Corner | Place it at | Example | Reason |
+
+| Crossover $f_c$ | $f_s/10$ | 5 kHz | Fast enough, while switching ripple on $v_c$ stays far smaller than the ramp |
+
+| Zero 1 | $0.75\,f_0$ | 551 Hz | Starts lifting the phase before the LC double pole pulls it down |
+
+| Zero 2 | $f_0$ | 734 Hz | Cancels the rest of the double pole |
+
+| Pole 1 | The ESR zero, or $f_s/2$ if that is lower | 8.47 kHz | Keeps the loop falling at 20 dB per decade after $f_c$ |
+
+| Pole 2 | $f_s/2$ | 25 kHz | Cuts switching ripple before it reaches the comparator |
+
+With every corner fixed, only the gain is left. Choose it so that $|T(j2\pi f_c)| = 1$, then turn the corners back into parts:
+
+VL6 Design equations for Type III
+
+$$f_i = \frac{f_c}{|G_{vc}(f_c)|}\cdot\frac{\sqrt{1+(f_c/f_{p1})^2}\,\sqrt{1+(f_c/f_{p2})^2}}{\sqrt{1+(f_c/f_{z1})^2}\,\sqrt{1+(f_c/f_{z2})^2}}$$
+
+$$C_1 + C_2 = \frac{1}{2\pi f_i R_1},\qquad C_2 = (C_1+C_2)\frac{f_{z1}}{f_{p1}}$$
+
+$$R_2 = \frac{1}{2\pi f_{z1} C_1},\quad R_3 = \frac{R_1}{f_{p2}/f_{z2} - 1},\quad C_3 = \frac{1}{2\pi f_{p2} R_3}$$
+
+## The design, step by step Intermediate
+
+We use the example converter: 12 V to 5 V, 2 A, 50 kHz, 100 µH with 40 mΩ, 470 µF with 40 mΩ, $V_M$ = 2.5 V, $V_{ref}$ = 2.5 V.
+
+Example VL-1
+
+### Compute the Type III compensator
+
+- Power stage at $f_c$ = 5 kHz: from example CM-1, $G_{vd} = 0.302\angle{-146.4^\circ}$. Divide by 2.5 to get $|G_{vc}|$ = 0.1207
+
+- Factor of each corner at $f_c$: zero at 551 Hz 9.136, zero at 734 Hz 6.884, pole at 8.47 kHz 1.161, pole at 25 kHz 1.020
+
+- Integrator frequency: $f_i = \dfrac{5000}{0.1207}\cdot\dfrac{1.161\times1.020}{9.136\times6.884} = 780$ Hz
+
+- Total capacitance: $C_1 + C_2 = 1/(2\pi\cdot780\cdot10^4)$ = 20.4 nF, split into $C_2 = 20.4\times551/8466$ = 1.33 nF and $C_1$ = 19.1 nF
+
+- Feedback resistor: $R_2 = 1/(2\pi\cdot551\cdot19.1\text{ nF})$ = 15.2 kΩ
+
+- The R3, C3 branch: $R_3 = 10^4/(25000/734 - 1)$ = 303 Ω and $C_3 = 1/(2\pi\cdot25000\cdot303)$ = 21.0 nF
+
+- Standard values: R2 15 kΩ, R3 300 Ω, C1 18 nF, C2 1.2 nF, C3 22 nF, $R_1 = R_b$ = 10 kΩ
+
+- Check with the rounded parts: $f_c$ = 5.29 kHz and a phase margin of 69.3°, close to the calculated 5.00 kHz and 67.1°
+
+$T = G_c\,G_{vc}$ with the standard parts. The LC peak is still visible, but the phase keeps clear of −180° all the way to crossover
+
+### Check every corner of the operating range
+
+| $V_{in}$ | 2 A load | 0.5 A load |
+
+| 10 V | 4.47 kHz, 68.9° | 4.52 kHz, 67.7° |
+
+| 12 V | 5.29 kHz, 69.3° | 5.36 kHz, 68.2° |
+
+| 15 V | 6.53 kHz, 68.8° | 6.60 kHz, 67.9° |
+
+Let L and C vary by ±20% while the ESR goes from half to twice its value, and the worst case still has 44° of phase margin, with a crossover anywhere from 3.1 to 13.8 kHz. The ESR matters most (half: 55°, twice: 87°), so check its range in the datasheet at the lowest temperature and at end of life.
+
+## Test it on the switching circuit Intermediate
+
+Solid: switching circuit, averaged cycle by cycle. Dashed: the averaged model used in the design. Horizontal dashed lines mark ±1%
+
+- Load step: 80 mV down, 84 mV up, back within ±1% in 100 µs, or five cycles
+
+- Line step: 67 mV for 440 µs. This is the weak spot of voltage mode: the controller does not know that $V_{in}$ has changed until the output moves
+
+- Loop gain measured on the switching circuit: 0.7 dB below the formula from 500 Hz to 5 kHz, with less than 1° of phase difference. The gap comes from ripple on $v_c$ (151 mV p-p), which the averaged model ignores. With $f_c$ at 1.5 kHz the ripple is 27 mV and the gap 0.13 dB
+
+## What each choice buys you Advanced
+
+Moving the crossover (calculated parts, not rounded)
+
+| $f_c$ | Phase margin | Dip, load up | Rise, $V_{in}$ up |
+
+| 2.5 kHz | 62° | 140 mV | 158 mV |
+
+| 5 kHz | 67° | 84 mV | 70 mV |
+
+| 8 kHz | 65° | 71 mV | 43 mV |
+
+| 10 kHz | 62° | 71 mV | 34 mV |
+
+From 8 to 10 kHz the dip no longer shrinks. The current step through the ESR (40 mΩ × 1.5 A = 60 mV) is a floor that no controller can lower.
+
+Moving the zeros. Higher zeros mean more gain at low frequency and a quicker recovery, but less phase margin.
+
+| Zero 1 | Phase margin | Line step | Back within ±1% |
+
+| $0.5f_0$ | 69° | 80 mV | 660 µs |
+
+| $0.75f_0$ | 67° | 70 mV | 460 µs |
+
+| $f_0$ | 65° | 63 mV | 340 µs |
+
+| $1.5f_0$ (both zeros) | 57° | 47 mV | Never leaves the band |
+
+The K factor method [2] puts both zeros at one frequency and both poles at another, spaced to give exactly the phase margin you ask for. For 60° at 5 kHz the double zero lands at 1.42 kHz and the double pole at 17.6 kHz. The line step is better (43 mV), but around 1 kHz the phase of the loop falls to −171° at full load and −180° at light load while the gain is still above 20 dB. Such a loop is stable only because of its high gain: if the gain drops during startup or while the op amp is saturated, it can oscillate. The placement on this page keeps the phase above −138° at every frequency below crossover.
+
+Gain-bandwidth product of the op amp. This compensator reaches a gain of 13.6 around 15 kHz. A 3 MHz op amp leaves 68° of phase margin, a 1 MHz op amp 66° and a 500 kHz op amp 63°.
+
+### Input-voltage feedforward
+
+The weakness against $V_{in}$ can be fixed at the modulator. Make the height of the ramp follow the input, $V_M = k\,v_{in}$:
+
+VL7 Input-voltage feedforward
+
+$$d\,v_{in} = \frac{v_c}{k\,v_{in}}\,v_{in} = \frac{v_c}{k}$$
+
+The averaged source no longer depends on $v_{in}$. Input variation drops out of the equation, and $f_c$ stays at 5.29 kHz from 10 to 15 V. Many controller ICs do this by charging the ramp capacitor through a resistor from $V_{in}$.
+
+## Voltage mode design program Intermediate
+
+Enter your own specification. The program computes the parts, checks four corners of input voltage and load, runs the switching simulation and measures the loop gain on it. Export the result as a netlist, Python or MATLAB.
+
+JavaScript is needed for the program
+
+Worksheet 1: Set $V_{in}$ to 10 V and then to 15 V without touching the compensator. Note $f_c$ and compare it with the table above. Is the ratio of the two crossovers close to the ratio of the input voltages? Why?
+
+Answer
+4.47, 5.29 and 6.53 kHz. From 10 to 15 V the crossover rises by a factor of 1.46, close to 1.5, because the gain is proportional to $V_{in}$ and the loop falls at about 20 dB per decade around crossover
+
+Worksheet 2: Cut the ESR to 5 mΩ, as with ceramic capacitors. The ESR zero moves to 67.7 kHz. How much phase margin is left? Then ask the K factor method for 65° and see where the poles have to go.
+
+Answer
+59°, down from 69°. The K factor method does deliver 65°, but its double pole has to sit near 37 kHz, above $f_s/2$, so more switching ripple reaches the comparator
+
+Worksheet 3: Set $f_c$ to 10 kHz and look at the load step. Then cut the ESR to 10 mΩ. How many millivolts did each change save, and which one came from the loop?
+
+Answer
+The dip is 80 mV at 5 kHz, 71 mV at 10 kHz and 51 mV at 10 kHz with 10 mΩ. Doubling the speed of the loop saved 9 mV; the better capacitor saved 20 mV
+
+## Check the loop in Python Intermediate
+
+This script needs only numpy and matplotlib. It evaluates the impedances of CM1 and VL4 directly. The program above exports the same script with the values of your own design.
+
+# Buck converter loop: voltage mode control
+# modsengineeringmath.com
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vin, Vo, R, fs = 12, 5, 2.5, 50000
+L, rL, C, rC = 0.0001, 0.04, 0.00047, 0.04
+R1, R2, C1, C2 = 10000, 15000, 1.8e-8, 1.2e-9 # error amplifier
+R3, C3 = 300, 2.2e-8
+VM = 2.5 # ramp height
+
+f = np.logspace(1, np.log10(fs/2), 4000)
+s = 2j*np.pi*f
+par = lambda a, b: a*b/(a + b)
+
+# power stage: the averaged switch node drives ZL into Zp
+D = Vo*(1 + rL/R)/Vin
+ZL = rL + s*L
+Zp = par(R, rC + 1/(s*C))
+Gvd = Vin*Zp/(ZL + Zp)
+
+Gvc = Gvd/VM # control voltage to output
+
+# error amplifier and loop gain
+Z1 = par(R1, R3 + 1/(s*C3))
+Z2 = par(R2 + 1/(s*C1), 1/(s*C2))
+Gc = Z2/Z1
+T = Gc*Gvc
+
+def margin(T):
+db, ph = 20*np.log10(abs(T)), np.degrees(np.unwrap(np.angle(T)))
+k = np.argmax(db < 0)
+fc = np.interp(0, [-db[k-1], -db[k]], [f[k-1], f[k]])
+return fc, 180 + np.interp(fc, f, ph)
+
+print("voltage loop: fc = %.0f Hz, PM = %.1f deg" % margin(T))
+
+fig, ax = plt.subplots(2, 1, sharex=True)
+for G, name in ((T, "T"), (Gvc, "vo/vc"), (Gc, "Gc")):
+ax[0].semilogx(f, 20*np.log10(abs(G)), label=name)
+ax[1].semilogx(f, np.degrees(np.unwrap(np.angle(T))))
+ax[0].set_ylabel("dB"); ax[0].legend()
+ax[1].set_ylabel("phase of T (deg)"); ax[1].set_xlabel("Hz")
+for a in ax: a.grid(True, which="both", alpha=.4)
+plt.show()
+It prints voltage loop: fc = 5293 Hz, PM = 69.3 deg
+
+## Common mistakes
+
+- Designing at one input voltage. $f_c$ moves with $V_{in}$. Always check the highest $V_{in}$, where the loop is fastest
+
+- Using the capacitance printed on a ceramic capacitor. At its working voltage it can lose half of its value or more. $f_0$ then rises and both zeros end up in the wrong place
+
+- Raising $f_c$ without looking at the ripple on $v_c$. At 5 kHz the ripple is about 6% of the ramp, at 20 kHz it is 28%. The real loop gain drifts away from the formula and noise reaches the comparator more easily. Look at the PWM waves tab
+
+- Forgetting the current limit. Voltage mode knows nothing about the current. A shorted output needs a separate protection circuit, and the reference should rise slowly at startup (soft start)
+
+## Next steps and references
+
+- Peak current mode: take the LC double pole out of the voltage loop
+
+- Average current mode: make the current match the command
+
+- The full program and the comparison of all three methods
+
+- Bode and Nyquist plotter for any loop gain
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020. doi:10.1007/978-3-030-43881-4
+
+- H. D. Venable, "Optimum feedback amplifier design for control systems," Venable Technical Paper #3 (the source of the K factor method)
+
+- R. D. Middlebrook, "Measurement of loop gain in feedback systems," Int. J. Electronics, 38(4), 485–512, 1975. doi:10.1080/00207217508920421 (how the program measures loop gain)
+
+## Frequently asked questions
+
+Why does a voltage mode buck need a Type III compensator?
+The LC double pole takes almost 180° of phase before crossover. In this example the phase of the power stage at 5 kHz is −146°. A phase margin of 67° needs 123° of boost, and the single zero of a Type II can give less than 90°, so two zeros are needed.
+
+Can I use a Type II compensator with voltage mode control?
+Yes, when the ESR zero lies well below crossover. With 1000 µF and 80 mΩ the zero is at 2 kHz, the phase at 5 kHz is only −109°, and a 60° phase margin needs just 79° of boost. Low-ESR capacitors such as ceramics do not allow this.
+
+Why does the crossover frequency change with the input voltage?
+The gain of the power stage is proportional to Vin. In this example the crossover moves from 4.5 to 6.5 kHz as Vin goes from 10 to 15 V. A ramp whose height follows Vin, called input-voltage feedforward, keeps Vin/VM constant and removes the change.
+
+Does the lower feedback resistor affect stability?
+No, as long as R1 runs from the output straight to the inverting input of the op amp. That input sits at the constant reference voltage, so the current in the lower resistor does not change with the signal. It sets the output voltage only, and the divider ratio does not appear in the loop gain.
+
+Mod
+
+Teerawut Savangboon
+Lecturer in Electrical Engineering, Dhonburi Rajabhat University, Samut Prakan, Thailand · Profile
+
+## FAQ
+
+**Why does a voltage mode buck need a Type III compensator?**
+The LC double pole takes almost 180° of phase before crossover. In this example the phase of the power stage at 5 kHz is −146°. A phase margin of 67° needs 123° of boost, and the single zero of a Type II can give less than 90°, so two zeros are needed.
+
+**Can I use a Type II compensator with voltage mode control?**
+Yes, when the ESR zero lies well below crossover. With 1000 µF and 80 mΩ the zero is at 2 kHz, the phase at 5 kHz is only −109°, and a 60° phase margin needs just 79° of boost. Low-ESR capacitors such as ceramics do not allow this.
+
+**Why does the crossover frequency change with the input voltage?**
+The gain of the power stage is proportional to Vin. In this example the crossover moves from 4.5 to 6.5 kHz as Vin goes from 10 to 15 V. A ramp whose height follows Vin, called input-voltage feedforward, keeps Vin/VM constant and removes the change.
+
+**Does the lower feedback resistor affect stability?**
+No, as long as R1 runs from the output straight to the inverting input of the op amp. That input sits at the constant reference voltage, so the current in the lower resistor does not change with the signal. It sets the output voltage only, and the divider ratio does not appear in the loop gain.

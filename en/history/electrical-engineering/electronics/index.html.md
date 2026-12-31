@@ -3,7 +3,7 @@ title: "History of Electronics: From Vacuum Tubes to SiC and GaN"
 url: https://modsengineeringmath.com/en/history/electrical-engineering/electronics/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > From the Edison effect and the triode to the transistor, the integrated circuit, the microprocessor, the thyristor, the IGBT and wide-bandgap devices.
@@ -108,6 +108,8 @@ A Caltech professor who built one of the most influential power electronics grou
 - What is a Fourier series? The way to see harmonics
 
 - Transistor and relay outputs, PNP and NPN sensors: wiring a PLC
+
+- Power electronics: closed-loop control of a buck converter
 
 ## Frequently asked questions
 

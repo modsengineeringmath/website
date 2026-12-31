@@ -3,7 +3,7 @@ title: "Root Locus, Bode and Nyquist Plotter With Draggable Poles"
 url: https://modsengineeringmath.com/en/tools/root-locus-bode-nyquist/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Enter a transfer function or drag its poles and zeros to see the root locus, Bode and Nyquist plots, step response, stability margins and overshoot.
@@ -77,6 +77,8 @@ Any proper ratio of polynomials in s up to degree 9, with powers written as s^2 
 - What is a PID controller?
 
 - PID tuning guide: Ziegler–Nichols, Cohen–Coon, SIMC
+
+- Buck converter loop designer: compensator parts, Bode plots and a switching simulation
 
 - Why the Laplace transform needs Re(s) > 0
 

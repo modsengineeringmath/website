@@ -3,7 +3,7 @@ title: "PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC"
 url: https://modsengineeringmath.com/en/blog/pid-tuning-guide/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and noise.
@@ -548,6 +548,8 @@ Halving $T_i$ halves the error area, but it also lowers the margins, so check th
 ## Keep learning
 
 - Root locus, Bode and Nyquist plotter: read the gain and phase margins of your own loop
+
+- Course: closed-loop control of a buck converter, where the integrator and zeros become resistors and capacitors
 
 - Lesson: analog I/O, PID blocks and VFDs in a PLC
 

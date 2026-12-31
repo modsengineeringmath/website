@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import katex from "katex";
 import { MC_PLC_TOPICS } from "./src/topics-mc-plc.mjs";
 import { PRECALC_TOPICS } from "./src/topics-precalc.mjs";
+import { BUCK_LOOP_PART, BUCK_LOOP_SUB, PE_EN } from "./src/topics-buck-loop.mjs";
 
 import { openLedger } from "./src/lastmod.mjs";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -448,6 +449,7 @@ export const TOPICS = [
     // Topic 13: Power electronics — DC-DC converters, modeling & control, hardware, practice, with the switching-level
     // converter lab (assets/pe-sim.js + pe-lab.js). Same series machinery as control-systems (parts, live(), formula index).
     slug: "power-electronics",
+    enSlug: "en/power-electronics",
     title: "อิเล็กทรอนิกส์กำลัง",
     en: "Power Electronics",
     sym: "⚡",
@@ -458,6 +460,7 @@ export const TOPICS = [
       { id: "control", n: 2, title: "การควบคุมและตัวชดเชย", en: "Modeling & Control", blurb: "แบบจำลองสัญญาณเล็ก ออกแบบตัวชดเชย Type II/III ควบคุมด้วยออปแอมป์และไมโครคอนโทรลเลอร์ ตัวสังเกตสถานะ และ AI ช่วยควบคุม" },
       { id: "hardware", n: 3, title: "ออกแบบฮาร์ดแวร์", en: "Hardware Design", blurb: "พันตัวเหนี่ยวนำ เลือกแหล่งจ่ายทดสอบ เลือกชิปควบคุมและไมโครคอนโทรลเลอร์ และภาพรวมแหล่งจ่ายไฟสวิตชิ่ง" },
       { id: "practice", n: 4, title: "ภาคปฏิบัติและแล็บ", en: "Practice & Lab", blurb: "เทคนิคหน้างาน การวัด การ bring-up งานบำรุงรักษา วิเคราะห์อาการเสีย และแล็บจำลองคอนเวอร์เตอร์พร้อมใบงาน" },
+      BUCK_LOOP_PART, // src/topics-buck-loop.mjs (added at the end, so the numbers of the other pages do not move)
     ],
     sub: [
       { slug: "buck-converter", part: "dc-dc", short: "บั๊ก", title: "บั๊กคอนเวอร์เตอร์ (Buck Converter): หลักการ สูตร ริปเปิล CCM/DCM การออกแบบ และฟังก์ชันถ่ายโอน", en: "Buck Converter", sym: "↓V", prefix: "B",
@@ -504,6 +507,7 @@ export const TOPICS = [
         summary: "วิธีคิดแบบเป็นระบบ ตาราง 17 อาการ เช่น ไม่มีเอาต์พุต hiccup แกว่ง เสียงหอน MOSFET ระเบิด แกนอิ่มตัว ริปเปิลสูง EMI และวิธีฝึกด้วยซิมูเลเตอร์" },
       { slug: "converter-lab", part: "practice", short: "แล็บจำลอง", title: "แล็บจำลองคอนเวอร์เตอร์ DC-DC: ออสซิลโลสโคป ฟังก์ชันเจนเนอเรเตอร์ แหล่งจ่าย โหลด และคำนวณตัวเหนี่ยวนำ", en: "DC-DC Converter Simulator Lab", sym: "▶", tag: "แล็บโต้ตอบ + ใบงาน 10 ชุด",
         summary: "ซิมูเลเตอร์ระดับการสวิตช์ของบั๊ก บูสต์ บั๊ก-บูสต์ ชุค กับแบตเตอรี่ ไฟบ้าน โซลาร์ โหลด 3 แบบ ตัวควบคุม 4 โหมด สโคป 2 ช่อง ฟังก์ชันเจนฯ คำนวณ L และใบงาน 10 ชุด" },
+      ...BUCK_LOOP_SUB,
     ],
   },
   {
@@ -739,6 +743,7 @@ export const TOPICS = [
   },
   // Topics 21–22 (motor control, PLC) and their English editions live in src/topics-mc-plc.mjs
   ...MC_PLC_TOPICS,
+  PE_EN, // English course on closed-loop buck control (src/topics-buck-loop.mjs)
   {
     // Topic 23 (added 2026-10-17): one long reference page on AC induction motors — Thai grid to shaft, 1-phase and 3-phase
     // rotors, torque–speed curves against load curves, transients, star–delta in depth, cable and breaker design.
@@ -1007,7 +1012,7 @@ const readPos = (t) => READ_ORDER.indexOf(t.lang ? t.thSlug : t.slug);
 const readingList = (lang) => TOPICS.filter((t) => (t.lang || "th") === lang).sort((a, b) => readPos(a) - readPos(b));
 
 // ---------------------------------------------------------------------------
-// Language: a topic with lang: "en" is an English edition (pages under src/pages/learn/en/…). Thai topics name their
+// Language: a topic with lang: "en" is an English edition (pages under src/pages/learn/en/…, or in the folder of its "at"). Thai topics name their
 // English edition with enSlug, English topics their Thai original with thSlug; sub-pages pair up by slug.
 const UI = {
   th: { overview: "ภาพรวม", subIn: "หน้าย่อยใน", all: (n) => `ดูครบทุกส่วน · ${n} หน้า`, part: "ส่วนที่", open: "เปิดหน้า →", soon: "เร็วๆ นี้", fx: "สูตร", lab: "แล็บโต้ตอบ",
@@ -1339,9 +1344,12 @@ function toc(html, lang = "th") {
 // ---------------------------------------------------------------------------
 // Series (a topic with sub-pages, e.g. linear algebra)
 // ---------------------------------------------------------------------------
-const seriesUrl = (t, s) => `/learn/${t.slug}/${s ? s.slug + "/" : ""}`;
+// address of a topic's main page: /learn/<slug>/, or its own "at" (English courses under /en/learn/…); its sources lie in the same folder of src/pages
+const topicUrl = (t) => t.at || `/learn/${t.slug}/`;
+const topicSrc = (t, name) => path.join(ROOT, "src/pages", topicUrl(t), name + ".html");
+const seriesUrl = (t, s) => topicUrl(t) + (s ? s.slug + "/" : "");
 // a sub-page is live once its source file exists; the rest are shown as "coming soon" and left out of prev/next, sitemap and llms.txt
-const subFile = (t, s) => path.join(ROOT, "src/pages/learn", t.slug, s.slug + ".html");
+const subFile = (t, s) => topicSrc(t, s.slug);
 const live = (t) => (t.sub || []).filter((s) => fs.existsSync(subFile(t, s)));
 const subNo = (t, s) => t.sub.indexOf(s) + 1; // stable number, does not shift when pages are added
 
@@ -1412,7 +1420,7 @@ function seriesPager(t, s) {
   return `<nav class="pager" aria-label="${U.pagerL}">${
     prev ? a(seriesUrl(t, prev), "prev", U.prev, prev.title) : a(seriesUrl(t), "prev", U.back, t.title)
   }${
-    next ? a(seriesUrl(t, next), "next", U.next, next.title) : nextTopic ? a(`/learn/${nextTopic.slug}/`, "next", U.nextT, nextTopic.title) : a(U.libUrl, "next", U.more, U.lib)
+    next ? a(seriesUrl(t, next), "next", U.next, next.title) : nextTopic ? a(topicUrl(nextTopic), "next", U.nextT, nextTopic.title) : a(U.libUrl, "next", U.more, U.lib)
   }</nav>`;
 }
 
@@ -1420,7 +1428,7 @@ function seriesPager(t, s) {
 function seriesCount(t, kind) {
   // the main page of the course counts too, so the number in its text is the number its formula index shows
   return [...t.sub.map((s) => s.slug), "index"].reduce((n, slug) => {
-    const file = path.join(ROOT, "src/pages/learn", t.slug, slug + ".html");
+    const file = topicSrc(t, slug);
     if (!fs.existsSync(file)) return n;
     const src = fs.readFileSync(file, "utf8");
     return n + (src.match(kind === "formula" ? /<div class="tf[^"]*" id="[A-Z]{1,2}\d+[a-z]?"/g : /<div class="wx"/g) || []).length;
@@ -1436,7 +1444,7 @@ function formulaIndex(t) {
   const HUB = { slug: "", short: t.hubShort || U.overview, prefix: t.hubPrefix || "", hub: true };
   const pages = (t.hubFx ? [HUB] : []).concat(t.sub);
   pages.forEach((s) => {
-    const file = s.hub ? path.join(ROOT, "src/pages/learn", t.slug, "index.html") : path.join(ROOT, "src/pages/learn", t.slug, s.slug + ".html");
+    const file = topicSrc(t, s.hub ? "index" : s.slug);
     if (!fs.existsSync(file)) return;
     const src = fs.readFileSync(file, "utf8");
     const re = /<div class="tf[^"]*" id="([A-Z]{1,2}\d+[a-z]?)" data-k="([^"]*)">\s*<p class="tf-n"><b><span class="fid">[^<]*<\/span>\s*([\s\S]*?)<\/b>([\s\S]*?)<\/p>\s*(?:<div class="wtfig">[\s\S]*?<\/div>\s*)?(\\\[[\s\S]*?\\\])?/g;
@@ -1479,7 +1487,7 @@ function pager(slug) {
   const prev = list[i - 1], next = list[i + 1];
   const link = (t, dir) =>
     t
-      ? `<a class="pager-${dir}" href="/learn/${t.slug}/"><span class="mono">${dir === "prev" ? (en ? "← Previous chapter" : "← บทก่อนหน้า") : en ? "Next chapter →" : "บทถัดไป →"}</span><b>${esc(t.title)}</b></a>`
+      ? `<a class="pager-${dir}" href="${topicUrl(t)}"><span class="mono">${dir === "prev" ? (en ? "← Previous chapter" : "← บทก่อนหน้า") : en ? "Next chapter →" : "บทถัดไป →"}</span><b>${esc(t.title)}</b></a>`
       : `<a class="pager-${dir}" href="${U.libUrl}"><span class="mono">${dir === "prev" ? (en ? "← Back" : "← กลับ") : en ? "Continue →" : "ไปต่อ →"}</span><b>${U.lib}</b></a>`;
   return `<nav class="pager" aria-label="${en ? "Next lesson" : "บทเรียนถัดไป"}">${link(prev, "prev")}${link(next, "next")}</nav>`;
 }
@@ -1582,7 +1590,7 @@ function lessonSchema(meta, url, topic, ogImageUrl, sub) {
   const crumbs = [
     { "@type": "ListItem", position: 1, name: U.home, item: SITE + "/" },
     { "@type": "ListItem", position: 2, name: U.library, item: SITE + U.libUrl },
-    { "@type": "ListItem", position: 3, name: topic.title, item: SITE + `/learn/${topic.slug}/` },
+    { "@type": "ListItem", position: 3, name: topic.title, item: SITE + topicUrl(topic) },
   ];
   if (sub) crumbs.push({ "@type": "ListItem", position: 4, name: sub.title, item: url });
   const graph = [
@@ -1599,7 +1607,7 @@ function lessonSchema(meta, url, topic, ogImageUrl, sub) {
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
       about: meta.about || [sub ? sub.en : topic.en],
-      isPartOf: sub ? { "@id": SITE + `/learn/${topic.slug}/#article` } : { "@id": `${SITE}${U.libUrl}#library` },
+      isPartOf: sub ? { "@id": SITE + topicUrl(topic) + "#article" } : { "@id": `${SITE}${U.libUrl}#library` },
       ...(!sub && topic.sub ? { hasPart: live(topic).map((s) => ({ "@id": SITE + seriesUrl(topic, s) + "#article" })) } : {}),
       image: [ogImageUrl],
       educationalLevel: meta.level || "Undergraduate",
@@ -2461,7 +2469,7 @@ function twinRoute(rel, meta) {
   const topic = meta.lesson ? TOPICS.find((t) => t.slug === meta.lesson) : null, tw = twin(topic);
   if (tw) {
     const sub = meta.sub ? topic.sub?.find((s) => s.slug === meta.sub) : null, ts = sub ? tw.sub.find((x) => x.slug === sub.slug) : null;
-    if (sub ? ts && fs.existsSync(subFile(tw, ts)) : fs.existsSync(path.join(ROOT, "src/pages/learn", tw.slug, "index.html"))) return seriesUrl(tw, ts);
+    if (sub ? ts && fs.existsSync(subFile(tw, ts)) : fs.existsSync(topicSrc(tw, "index"))) return seriesUrl(tw, ts);
   }
   if (meta.blog || /^(en\/)?blog\/index\.html$/.test(rel.replace(/\\/g, "/"))) return blogTwin(meta.lang || langOf(topic), meta.blog ? path.basename(rel, ".html") : "");
   return null;
@@ -2482,10 +2490,10 @@ const EN_LESSONS = LEARN_TRACKS.map((k) => ({
   key: k.key, name: k.en, level: TRACK_LEVEL_EN[k.key],
   items: k.slugs.flatMap((s) => {
     const t = TOPICS.find((x) => x.slug === s), e = t.enSlug ? TOPICS.find((x) => x.slug === t.enSlug) : null;
-    const course = e && EN_RAW.has(`/learn/${e.slug}/`) ? [{ topic: s, route: `/learn/${e.slug}/`, label: TOPIC_SHORT_EN[s], pages: live(e).length, blurb: e.blurb || e.summary, sym: e.sym }] : [];
+    const course = e && EN_RAW.has(topicUrl(e)) ? [{ topic: s, route: topicUrl(e), label: TOPIC_SHORT_EN[s], pages: live(e).length, blurb: e.blurb || e.summary, sym: e.sym }] : [];
     const order = (r) => { const i = (t.sub || []).findIndex((x) => r.endsWith(`/${x.slug}/`)); return i < 0 ? 999 : i; };
     const single = pageSources.filter((p) => routeFor(p.rel).startsWith(`/en/learn/${s}/`)).map((p) => ({ meta: metaOfSource(p), route: routeFor(p.rel) }))
-      .filter((p) => !p.meta.draft && !p.meta.noindex).sort((a, b) => order(a.route) - order(b.route))
+      .filter((p) => !p.meta.draft && !p.meta.noindex && !p.meta.lesson).sort((a, b) => order(a.route) - order(b.route)) // pages of a course are listed under the course
       .map((p) => { const x = (t.sub || []).find((y) => p.route.endsWith(`/${y.slug}/`)); return { topic: s, route: p.route, label: p.meta.short || x?.en || p.meta.h1 || p.meta.title, blurb: p.meta.blurb || p.meta.description, sym: x?.sym || t.sym }; });
     return [...course, ...single];
   }),
@@ -2794,6 +2802,7 @@ for (const { rel, raw } of pageSources) {
   const topicOf = (s) => { const i = thTopics.findIndex((t) => t.slug === s); if (i < 0) throw new Error(`Unknown topic "${s}" in ${rel}`); return i; };
   body = body.replace(/<!--chapter:([\w-]+)-->/g, (_, s) => String(topicOf(s) + 1));
   body = body.replace(/<!--page-count:([\w-]+)-->/g, (_, s) => String(live(thTopics[topicOf(s)]).length));
+  body = body.replace(/<!--page-count:(en\/[\w-]+)-->/g, (_, s) => String(live(TOPICS.find((t) => t.slug === s)).length)); // an English course can have fewer pages than the Thai topic
   if (TWIN_OF.has(route)) {
     const n = twinNote(route);
     const out = body.replace(/(<div class="lesson-meta">[\s\S]*?<\/div>)/, (m) => m + "\n      " + n);
@@ -2829,7 +2838,7 @@ for (const { rel, raw } of pageSources) {
       mdFiles.push({ path: "/" + mdRel, canonical: url });
     }
   }
-  if (!meta.noindex && /^\/en\/learn\//.test(route)) enLessons.push({ route, name: meta.h1 || meta.title, description: meta.description });
+  if (!meta.noindex && !topic && /^\/en\/learn\//.test(route)) enLessons.push({ route, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex && /^\/(en\/)?history\//.test(route)) histPages.push({ route, lang, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex && /^\/(en\/)?tools\/[\w-]+\/$/.test(route)) toolPages.push({ route, lang, name: meta.h1 || meta.title, description: meta.description });
   if (!meta.noindex) searchIndex.push(searchEntry(meta, route, lang, body, topic, sub, isPost));
@@ -3098,6 +3107,7 @@ const LABS = [
   ["Harmonic analyzer lab: virtual oscilloscope + power analyzer", "fourier-series/analyzer-lab", "free browser-based power-quality bench in three tabs: (1) Fourier synthesis/analysis of 13 waveforms or any typed x(t) with closed-form coefficients, partial sums, Gibbs and σ-smoothing, amplitude/%/dB/phase spectrum and step-by-step working (symmetry, Euler formulas, coefficient table, Parseval check); (2) periodic waveform into RC/RL/LC/RLC solved harmonic by harmonic and compared with the exact periodic steady state; (3) oscilloscope + power analyzer for 10 loads (resistor, RL motor, SMPS/LED capacitor-input bridge, bridge + choke, TRIAC, active PFC, 6-pulse with α and overlap, 12-pulse, VFD, custom spectrum) reading U, I, I1, CF, P, Q1, S, D, PF, DPF, THD-U, THD-I, TDD, K-factor and neutral current, harmonic bars against IEEE 519-2022 / PEA-MEA / IEC 61000-3-2 limits, source strength Isc/IL and X/R, mitigation (line reactor, DC choke, plain/detuned capacitor, tuned filter, active filter) with automatic diagnosis; 16 worksheets with answers and 6 field case studies; presets via #preset=<name>"],
   ["Fourier series formula index", "fourier-series#formulas", "every Fourier-series and harmonics formula with a citable ID (F basics, T coefficients, S symmetry, C complex/spectrum, P convergence/Parseval, W waveform table, A circuit analysis, H power/THD/PF/IEEE 519, R rectifiers, V inverters/PWM, B DC-DC converters, M mitigation, D DFT/FFT) in one searchable list"],
   ["Fourier series table of 18 waveforms", "fourier-series/waveform-table", "Fourier series, RMS and THD of square, pulse, triangle, sawtooth, half/full-wave rectified sine, 6-pulse line current, TRIAC phase control, clipped sine, SMPS current, quasi-square, six-step, SPWM, trapezoid and inductor-ripple waveforms, each with a thumbnail and a link to its derivation"],
+  ["Buck converter control loop designer and simulator", "power-electronics/buck-control-lab", "free browser-based program in Thai and English (English page: /en/learn/power-electronics/buck-control-lab/) for voltage mode, peak current mode and average current mode control of a buck converter: Type II and Type III compensator part values from Vin, Vout, load, fs, L, C and ESR (lesson rules or K factor, E24/E12 rounding), loop gain with phase and gain margin at four corners, output impedance and line response, switching-level load-step and line-step simulation with cycle-by-cycle comparator timing, virtual loop-gain measurement, comparison of the three methods, export of an ngspice/LTspice netlist, Python and MATLAB/Octave scripts and CSV; checked against ngspice 42 (< 3 mV)"],
   ["DC-DC converter simulator lab", "power-electronics/converter-lab", "free browser-based switching-level (cycle-by-cycle) simulator of buck, boost, inverting buck-boost and Cuk converters with Rds(on), diode Vf, inductor DCR and capacitor ESR; sources: battery with internal resistance, 220 V 50 Hz mains through transformer + bridge rectifier + bulk capacitor, or PV panel (single-diode model); loads: resistor, constant current (e-load), step load; control: open loop, digital voltage-mode PI with anti-windup and soft-start, peak current mode with slope compensation, P&O MPPT; 2-channel oscilloscope with min/max envelope, function generator injecting square/sine/triangle into Vref or duty (for Gvd measurement), efficiency/CCM-DCM readouts, L/C design and inductor turns/flux/wire calculator; 10 worksheets with one-click presets via #preset=<name>"],
   ["Buck converter waveform & duty-cycle lab (CCM/DCM)", "power-electronics/buck-ccm-analysis#lab-wave", "free browser lab: choose Vin, D or target Vo, load, L, C, fs and parasitics (Rds(on), DCR, ESR, Vf, synchronous rectifier) and see iL, vsw, vL and output ripple from a switching-level simulation overlaid on the closed-form theory, with a theory-vs-simulation table; derives D = Vo/Vin by volt-second balance, ripple, CCM/DCM boundary K > 1-D and the duty cycle required with parasitics D = (Vo + Vf + IL(rL+Rd))/(Vin + Vf - IL(Ron-Rd)); 5 worksheets"],
   ["Buck duty cycle versus load & DCM conversion ratio", "power-electronics/buck-dcm-analysis#lab-duty", "interactive plot of the duty cycle required to hold Vo as the load changes (flat in CCM, falls as sqrt(Io) in DCM) with the CCM/DCM boundary, and the family M(D,K) = 2/(1+sqrt(1+4K/D^2)); derivation with D1, D2, D3, peak current, RMS currents and ripple in DCM; no-load voltage rise; worked examples (J-1…J-4)"],
@@ -3144,6 +3154,7 @@ const fullPartKey = (url) => {
   const seg = url.slice(SITE.length).split("/").filter(Boolean);
   if (seg[0] === "learn" && seg[1] === "en") return seg[2] ? "learn-en-" + seg[2] : "site";
   if (seg[0] === "learn") return seg[1] ? "learn-" + seg[1] : "site";
+  if (seg[0] === "en" && seg[1] === "learn" && TOPICS.some((t) => t.at === `/en/learn/${seg[2]}/`)) return "learn-en-" + seg[2]; // an English course
   if (seg[0] === "en") return FULL_SECTIONS.has(seg[1]) ? "en-" + seg[1] : "en-site";
   return FULL_SECTIONS.has(seg[0]) ? seg[0] : "site";
 };
@@ -3215,7 +3226,7 @@ When citing, please name "Mod's Engineering Mathematics (อาจารย์�
 ## Lessons (reading order)
 ${[...readingList("th"), ...readingList("en")].map((t) => {
   const name = (x) => (t.lang === "en" ? x.title : `${x.en} — ${x.title}`); // an English title already holds the English name
-  return `- [${name(t)}](${SITE}/learn/${t.slug}/): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${name(s)}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "");
+  return `- [${name(t)}](${SITE}${topicUrl(t)}): ${t.summary}` + (t.sub ? "\n" + live(t).map((s) => `  - [${name(s)}](${SITE}${seriesUrl(t, s)}): ${s.summary}`).join("\n") : "");
 }).join("\n")}
 
 ## Articles (short answers to common search questions, each linking into the lessons; grouped by category)

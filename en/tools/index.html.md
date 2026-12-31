@@ -3,7 +3,7 @@ title: "Calculators for Engineering Math and Electrical Engineering"
 url: https://modsengineeringmath.com/en/tools/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Free online calculators that show every step: derivatives, integrals, matrices, Laplace transforms, Fourier series, root locus, power factor and more.
@@ -57,6 +57,8 @@ THB/kWhThailand electricity bill calculatorMEA and PEA bills, all 8 categories, 
 - PLC ladder simulator with timers, counters and ready-made programs
 
 - Motor starter simulator: DOL, reversing, star-delta, soft starter and VFD
+
+- Buck converter loop designer: Type II and Type III compensators, Bode plots and switching simulation
 
 - Trigonometric table 0°–360° with exact values and an angle finder
 

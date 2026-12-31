@@ -3,7 +3,7 @@
    so they follow the light/dark theme without any JS. */
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
+  var EN = /^en/i.test(document.documentElement.lang || ""); // English pages get English read-outs
 
   // ---------------------------------------------------------------------------------------------- formatting
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -29,13 +29,14 @@
 
   // ---------------------------------------------------------------------------------------------- ticks
   function niceTicks(lo, hi, n) {
-    var span = hi - lo; if (!(span > 0)) return [lo];
+    var span = hi - lo; if (!(span > 0) || !isFinite(span)) return isFinite(lo) ? [lo] : [];
     var raw = span / (n || 5), mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag, step = (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * mag;
     var out = [], v = Math.ceil(lo / step - 1e-9) * step;
-    for (; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(12));
+    for (; v <= hi + step * 1e-9 && out.length < 100; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(12));
     return out;
   }
   function logTicks(lo, hi) {
+    if (!(lo > 0) || !(hi > lo) || !isFinite(hi) || hi / lo > 1e40) return []; // nothing to draw, and the loop below would not end
     var out = [], e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi)), e, m;
     for (e = e0; e <= e1; e++) for (m = 1; m < 10; m++) { var v = m * Math.pow(10, e); if (v >= lo * 0.9999 && v <= hi * 1.0001) out.push([v, m === 1]); }
     return out;
@@ -49,12 +50,19 @@
 
   // ---------------------------------------------------------------------------------------------- chart
   // o: {w,h, xmin,xmax,ymin,ymax, xlog,ylog, xlabel,ylabel, title, series:[{x,y,cls,dash,w,name,step,fill}], bands:[{x0,x1,cls,label}],
-  //     vlines:[{x,label,cls}], hlines:[{y,label,cls}], points:[{x,y,cls,r,label}], legend:true, xfmt, yfmt, hover:true, pad:true}
+  //     vlines:[{x,label,cls}], hlines:[{y,label,cls}], points:[{x,y,cls,r,label}], legend:true, xfmt, yfmt (read-out and ticks), xtick, ytick (ticks only), hover:true, pad:true}
   // y/x auto-range from the series when min/max are omitted.
   function chart(o) {
     var W = o.w || 720, H = o.h || 240, hasLg = o.legend !== false && ((o.series || []).some(function (s) { return s && s.name && s.x && s.x.length; }) || (o.points || []).some(function (q) { return q.name; }));
-    var m = { l: 62, r: 16, t: (o.title ? 26 : 12) + (hasLg ? 18 : 0), b: o.xlabel ? 40 : 26 };
-    if (o.ylabel) m.l = 70;
+    var m = { l: o.ylabel ? 70 : 62, r: 16, t: 0, b: o.xlabel ? 40 : 26 };
+    // legend entries, wrapped to as many rows as they need (Thai vowel and tone marks take no width)
+    var LG = [], lx0 = m.l + 8, lgx = lx0, lgy = o.title ? 34 : 14, lgs = {};
+    if (hasLg) (o.series || []).filter(function (s) { return s && s.name && s.x && s.x.length; }).map(function (s) { return { s: s, n: s.name }; }).concat((o.points || []).filter(function (p) { if (!p.name || lgs[p.name]) return false; lgs[p.name] = 1; return true; }).map(function (p) { return { p: p, n: p.name }; })).forEach(function (e) {
+      var wd = 23 + e.n.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, "").length * 6.4;
+      if (lgx > lx0 && lgx + wd > W - m.r) { lgx = lx0; lgy += 15; }
+      e.x = lgx; e.y = lgy; LG.push(e); lgx += wd + 14;
+    });
+    m.t = (o.title ? 26 : 12) + (hasLg ? 18 + lgy - (o.title ? 34 : 14) : 0);
     var S = (o.series || []).filter(function (s) { return s && s.x && s.x.length; });
     var xmin = o.xmin, xmax = o.xmax, ymin = o.ymin, ymax = o.ymax, i, j;
     if (xmin == null || xmax == null || ymin == null || ymax == null) {
@@ -73,7 +81,7 @@
     var pw = W - m.l - m.r, ph = H - m.t - m.b;
     var fx = o.xlog ? function (x) { return m.l + (Math.log10(x) - Math.log10(xmin)) / (Math.log10(xmax) - Math.log10(xmin)) * pw; } : function (x) { return m.l + (x - xmin) / (xmax - xmin) * pw; };
     var fy = o.ylog ? function (y) { return m.t + ph - (Math.log10(Math.max(y, 1e-300)) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin)) * ph; } : function (y) { return m.t + ph - (y - ymin) / (ymax - ymin) * ph; };
-    var out = '<svg class="bk-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.title || o.ylabel || "กราฟ") + '" preserveAspectRatio="xMidYMid meet">';
+    var out = '<svg class="bk-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.title || o.ylabel || (EN ? "Graph" : "กราฟ")) + '" preserveAspectRatio="xMidYMid meet">';
     if (o.title) out += '<text class="bk-title" x="' + m.l + '" y="16">' + esc(o.title) + "</text>";
     // bands
     (o.bands || []).forEach(function (bd) {
@@ -83,15 +91,16 @@
     // grid + ticks
     var xt, yt;
     if (o.xlog) { xt = logTicks(xmin, xmax); xt.forEach(function (t) { var x = fx(t[0]); out += '<line class="bk-gr' + (t[1] ? " maj" : "") + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '"/>' + (t[1] ? '<text class="bk-tk" x="' + x.toFixed(1) + '" y="' + (m.t + ph + 15) + '" text-anchor="middle">' + tickLabel(t[0], true) + "</text>" : ""); }); }
-    else { xt = niceTicks(xmin, xmax, W < 480 ? 4 : 6); xt.forEach(function (t) { var x = fx(t); out += '<line class="bk-gr maj" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '"/><text class="bk-tk" x="' + x.toFixed(1) + '" y="' + (m.t + ph + 15) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : tickLabel(t)) + "</text>"; }); }
+    else { xt = niceTicks(xmin, xmax, W < 480 ? 4 : 6); xt.forEach(function (t) { var x = fx(t); out += '<line class="bk-gr maj" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '"/><text class="bk-tk" x="' + x.toFixed(1) + '" y="' + (m.t + ph + 15) + '" text-anchor="middle">' + (o.xtick ? o.xtick(t) : o.xfmt ? o.xfmt(t) : tickLabel(t)) + "</text>"; }); }
     if (o.ylog) { logTicks(ymin, ymax).forEach(function (t) { var y = fy(t[0]); out += '<line class="bk-gr' + (t[1] ? " maj" : "") + '" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' + (t[1] ? '<text class="bk-tk" x="' + (m.l - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + tickLabel(t[0], true) + "</text>" : ""); }); }
-    else { niceTicks(ymin, ymax, ph < 160 ? 4 : 5).forEach(function (t) { var y = fy(t); out += '<line class="bk-gr maj" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="bk-tk" x="' + (m.l - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : tickLabel(t)) + "</text>"; }); }
+    else { niceTicks(ymin, ymax, ph < 160 ? 4 : 5).forEach(function (t) { var y = fy(t); out += '<line class="bk-gr maj" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="bk-tk" x="' + (m.l - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + (o.ytick ? o.ytick(t) : o.yfmt ? o.yfmt(t) : tickLabel(t)) + "</text>"; }); }
     out += '<rect class="bk-frame" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '"/>';
     if (o.xlabel) out += '<text class="bk-al" x="' + (m.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(o.xlabel) + "</text>";
     if (o.ylabel) out += '<text class="bk-al" transform="translate(14 ' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(o.ylabel) + "</text>";
-    // reference lines
+    // reference lines (the label of a vertical line goes to its left when there is no room on the right)
+    function rl(v, x) { var flip = x + 6 + v.label.length * 6.4 > m.l + pw; return '<text class="bk-rl ' + (v.cls || "") + '" x="' + (x + (flip ? -4 : 4)).toFixed(1) + '" y="' + (m.t + ph - 8) + '"' + (flip ? ' text-anchor="end"' : "") + ">" + esc(v.label) + "</text>"; }
     (o.hlines || []).forEach(function (h) { if (h.y < ymin || h.y > ymax) return; var y = fy(h.y); out += '<line class="bk-ref ' + (h.cls || "") + '" x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' + (h.label ? '<text class="bk-rl ' + (h.cls || "") + '" x="' + (m.l + pw - 4) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="end">' + esc(h.label) + "</text>" : ""); });
-    (o.vlines || []).forEach(function (v) { if (v.x < xmin || v.x > xmax) return; var x = fx(v.x); out += '<line class="bk-ref ' + (v.cls || "") + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '"/>' + (v.label ? '<text class="bk-rl ' + (v.cls || "") + '" x="' + (x + 4).toFixed(1) + '" y="' + (m.t + ph - 8) + '">' + esc(v.label) + "</text>" : ""); });
+    (o.vlines || []).forEach(function (v) { if (v.x < xmin || v.x > xmax) return; var x = fx(v.x); out += '<line class="bk-ref ' + (v.cls || "") + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '"/>' + (v.label ? rl(v, x) : ""); });
     // series (clipped to plot area)
     out += '<clipPath id="bkc' + (chart.n = (chart.n || 0) + 1) + '"><rect x="' + m.l + '" y="' + (m.t - 2) + '" width="' + pw + '" height="' + (ph + 4) + '"/></clipPath><g clip-path="url(#bkc' + chart.n + ')">';
     S.forEach(function (s) {
@@ -119,15 +128,9 @@
     });
     out += "</g>";
     (o.points || []).forEach(function (p) { if (!isFinite(p.x) || !isFinite(p.y)) return; out += '<circle class="bk-pt ' + (p.cls || "s2") + '" cx="' + fx(p.x).toFixed(1) + '" cy="' + fy(p.y).toFixed(1) + '" r="' + (p.r || 4) + '"/>' + (p.label ? '<text class="bk-pl" x="' + (fx(p.x) + 7).toFixed(1) + '" y="' + (fy(p.y) - 7).toFixed(1) + '">' + esc(p.label) + "</text>" : ""); });
-    if (o.legend !== false) {
-      var lg = S.filter(function (s) { return s.name; }), lx = m.l + 8, ly = (o.title ? 34 : 14);
-      lg.forEach(function (s) {
-        out += '<g class="bk-lg"><line class="bk-line ' + (s.cls || "s1") + (s.dash ? " dash" : "") + '" x1="' + lx + '" x2="' + (lx + 18) + '" y1="' + (ly) + '" y2="' + (ly) + '"/><text x="' + (lx + 23) + '" y="' + (ly + 4) + '">' + esc(s.name) + "</text></g>";
-        lx += 34 + s.name.length * 6.4; if (lx > W - 120) { lx = m.l + 8; ly += 15; }
-      });
-      var pl = (o.points || []).filter(function (p) { return p.name; }), seen = {};
-      pl.forEach(function (p) { if (seen[p.name]) return; seen[p.name] = 1; out += '<g class="bk-lg"><circle class="bk-pt ' + (p.cls || "s2") + '" cx="' + (lx + 6) + '" cy="' + ly + '" r="4"/><text x="' + (lx + 15) + '" y="' + (ly + 4) + '">' + esc(p.name) + "</text></g>"; lx += 30 + p.name.length * 6.4; });
-    }
+    LG.forEach(function (e) {
+      out += '<g class="bk-lg">' + (e.s ? '<line class="bk-line ' + (e.s.cls || "s1") + (e.s.dash ? " dash" : "") + '" x1="' + e.x.toFixed(1) + '" x2="' + (e.x + 18).toFixed(1) + '" y1="' + e.y + '" y2="' + e.y + '"/>' : '<circle class="bk-pt ' + (e.p.cls || "s2") + '" cx="' + (e.x + 9).toFixed(1) + '" cy="' + e.y + '" r="4"/>') + '<text x="' + (e.x + 23).toFixed(1) + '" y="' + (e.y + 4) + '">' + esc(e.n) + "</text></g>";
+    });
     if (o.hover !== false && S.length) out += '<line class="bk-cross" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ph) + '" visibility="hidden"/><rect class="bk-hit" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '"/>';
     out += "</svg>";
     return { html: out, meta: { m: m, W: W, H: H, pw: pw, ph: ph, xmin: xmin, xmax: xmax, xlog: !!o.xlog, series: S, xfmt: o.xfmt, xname: o.xname || "x", yfmt: o.yfmt, fx: fx } };
@@ -156,13 +159,14 @@
   // put a chart into a container <div class="bk-fig"> with its read-out line
   var drawn = [];
   function draw(box, o) {
+    if (!box.firstChild) box.textContent = "\u00a0"; // .bk-fig:empty is display:none and would read as 0 px wide
     var w = box.clientWidth || (box.parentNode && box.parentNode.clientWidth) || 640;
     o = Object.assign({}, o, { w: Math.max(300, Math.round(w)) });
     if (!o.h) o.h = w < 460 ? 250 : 240;
     box._bk = o;
     if (drawn.indexOf(box) < 0) drawn.push(box);
     var c = chart(o);
-    box.innerHTML = c.html + '<div class="bk-ro" aria-live="off">แตะหรือเลื่อนเมาส์บนกราฟเพื่ออ่านค่า</div>';
+    box.innerHTML = c.html + '<div class="bk-ro" aria-live="off">' + (EN ? "Tap the graph or move the pointer over it to read values" : "แตะหรือเลื่อนเมาส์บนกราฟเพื่ออ่านค่า") + "</div>";
     hover(box, c.meta, box.querySelector(".bk-ro"));
     return c;
   }
@@ -187,7 +191,7 @@
       var t = e.target, k = t.getAttribute && t.getAttribute("data-k"); if (!k || !fields[k]) return;
       var sp = fields[k], v;
       if (t.type === "range") v = sp.log ? sp.min * Math.pow(sp.max / sp.min, t.value / 1000) : parseFloat(t.value);
-      else { v = parseFloat(t.value); if (!isFinite(v)) return; }
+      else { v = parseFloat(t.value); if (!isFinite(v)) return; if (sp.lim) v = Math.min(Math.max(v, sp.lim[0]), sp.lim[1]); } // lim: limits for typed numbers
       if (sp.round) v = sp.round(v); else if (t.type === "range" && sp.log) v = +v.toPrecision(3);
       state[k] = v * (sp.scale || 1);
       var shown = state[k] / (sp.scale || 1);
@@ -197,6 +201,9 @@
         else el.value = +shown.toPrecision(5);
       });
       cb(k);
+    });
+    root.addEventListener("change", function (e) { // a typed number beyond the limits, or none at all, is replaced by the value in use
+      var t = e.target, k = t.type === "number" && t.getAttribute("data-k"), sp = k && fields[k]; if (sp && sp.lim) t.value = +(state[k] / (sp.scale || 1)).toPrecision(5);
     });
   }
   function setField(root, k, sp, state) { // refresh both inputs of a field after state[k] changed in code

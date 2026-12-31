@@ -3,7 +3,7 @@ title: "ควบคุมคอนเวอร์เตอร์แบบอน
 url: https://modsengineeringmath.com/learn/power-electronics/analog-control/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-10-15
+updated: 2026-12-31
 ---
 
 > สร้างตัวควบคุมคอนเวอร์เตอร์ DC-DC แบบอนาล็อก: วงจรสร้างคลื่นสามเหลี่ยมด้วยออปแอมป์ comparator PWM error amplifier Type II/III การเลือกออปแอมป์ตาม GBW การวัดกระแสด้วย shunt DCR Hall CT leading-edge blanking และการใช้ TL494 UC3843 TL431 กับ optocoupler
@@ -45,7 +45,7 @@ $$f = \frac{R_B}{4R_A R C},\qquad V_{tri,pp} = 2V_{sat}\frac{R_A}{R_B}$$
 
 ## Error amplifier
 
-- ใช้สูตร Type II/III จาก การออกแบบตัวชดเชย
+- ใช้สูตร Type II/III จาก การออกแบบตัวชดเชย ดูตัวอย่างที่ออกแบบจนได้ค่ามาตรฐานและทดสอบแล้วในโหมดแรงดัน กระแสพีก และกระแสเฉลี่ย
 
 - ต้องเลือก op-amp ให้ GBW ≥ 10× ของ gain ที่ต้องการ ณ ความถี่ขั้วสูงสุด ไม่งั้นขั้วของ op-amp จะกินเฟส
 

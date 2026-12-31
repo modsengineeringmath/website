@@ -485,7 +485,7 @@ the formula (`<div class="wtfig"><!--FIG:fs-wt-…--><!--/FIG--></div>`) and the
   `/spwm`, `/fft` …) are in `_redirects`.
 
 ## Power electronics (added 2026-10-13)
-Series `power-electronics` in `TOPICS` (build.mjs), topic 13 (chapter 15 on the site), 4 parts × 22 sub-pages (17 original + the 5-page buck deep-dive below): DC-DC (buck-converter B, boost-converter U,
+Series `power-electronics` in `TOPICS` (build.mjs), topic 13 (chapter 15 on the site), 5 parts × 27 sub-pages (17 original + the 5-page buck deep-dive and the 5 closed-loop chapters below): DC-DC (buck-converter B, boost-converter U,
 buck-boost-converter W, cuk-converter K), control (small-signal-model S, compensator-design C, analog-control A, digital-control Z,
 observers O, ai-control), hardware (inductor-design L, test-power-sources V, controller-selection, switching-power-supply),
 practice (engineering-techniques, troubleshooting, converter-lab). Formula cards use the same markup as the other series and appear
@@ -525,6 +525,28 @@ up by five — the `// บทที่ 15.N` eyebrows of the older pages were re
 - Figures: `python3 scripts/bk_figs.py` fills empty `<!--FIG:bk-…--><!--/FIG-->` blocks (circuits with the active current path, vL/iL waveforms, averaging concept,
   canonical small-signal circuit, annotated Gvd Bode); `--all` redraws.
 - Short URLs: `/buck-ccm`, `/buck-duty-cycle`, `/buck-dcm`, `/state-space-averaging`, `/buck-averaged-model`, `/buck-transfer-function(s)`, `/gvd`, `/zout`, `/buck-design`, `/buck-load-test` (in `_redirects`).
+
+### Closed-loop buck control: VMC, PCMC, ACMC (added 2026-12-31, Thai and English)
+Five chapters at the end of the series (15.23–15.27), written once per language with the same slugs, section ids, formula ids and numbers:
+`buck-control-modes` (formula prefix CM), `buck-voltage-mode-control` (VL), `buck-peak-current-mode-control` (PK), `buck-average-current-mode-control` (AV),
+`buck-control-lab` (the program). Topic data for both languages: `src/topics-buck-loop.mjs`.
+- **English course at `/en/learn/power-electronics/`** (sources in `src/pages/en/learn/power-electronics/`, hub `index.html`). It is the first English course under `/en/learn/`
+  (the older ones live under `/learn/en/`): its topic entry `PE_EN` has slug `en/power-electronics` plus **`at`**, the real address; `topicUrl()`, `topicSrc()` and `seriesUrl()` in build.mjs
+  use it everywhere. The counters take the slug: `<!--page-count:en/power-electronics-->`. To translate another chapter of the series, add its slug to `PE_EN.sub` and write the source.
+- **Engine** `assets/buck-ctl-core.js` (`window.BuckCtl`; copy to `.cjs` for Node): small-signal model from two impedances (`plant`, `at`, `sweep`, `margins`), design by the rules of the
+  lessons or the K factor (`design`, `roundNet`), switching simulation of the power stage with the op amp networks (`simulate`: RK4 per switch interval, comparator crossing solved, DCM, latch,
+  clamp `vcLim`), averaged simulation, virtual loop-gain measurement (`measure`), exports `netlist` (ngspice/LTspice), `pyscript`, `mscript` (MATLAB/Octave).
+  For peak current mode the gain margin is read at fs/2 with the voltage loop closed; the sign agrees with the simulation at 115 of 117 test points.
+- **Labs** `assets/buck-ctl-lab.js` (needs `buck-ui.js`): `<div class="bk-ctlab" id data-tabs="vmc,pcmc,acmc,cmp" data-mode data-view="loop|zo|step|pwm|out">` and `<div class="bk-slope" id data-preset>`.
+  Language from `<html lang>`. Worksheet buttons: `data-bk-preset data-bk-target data-bk-mode data-bk-view data-bk-set="Vin=9;SeK=20;test=line;vmc_fc=10000"`.
+- **Figures and scripts on the pages:** `node scripts/buck_ctl_figs.mjs` fills empty `<!--FIG:bc-…--><!--/FIG-->` blocks (`--all` redraws, `--preview out.html` shows all of them) and keeps
+  `<!--CODE:vmc|pcmc|acmc--><!--/CODE-->` equal to the exported Python script. English labels on pages below `/en/`.
+- **Tests:** `node scripts/test-buck-ctl.mjs` recomputes every number printed on the ten pages and compares both languages, the simulation and the stored ngspice results
+  (`scripts/buck_ctl_ngspice.json`, made by `python3 scripts/buck_ctl_ngspice.py`, needs ngspice). Run it after touching the engine or a number.
+- The idea of comparing the three methods on one power stage comes from a thesis at KMITL (credited on chapter 15.23); all derivations, numbers, figures and code are our own.
+- `buck-ui.js` changed for these labs (read-outs in English, legends that wrap, labels that stay inside the plot); the older buck labs use the same file.
+- The k-factor example of `compensator-design` multiplies the loop by H. That holds only with a buffer after the divider; the note `#h-in-loop` gives the parts for R1 wired straight to the op amp.
+- Short URLs: `/buck-control`, `/vmc`, `/pcmc`, `/acmc`, `/buck-control-lab`, `/loop-designer`, `/en/power-electronics`, `/en/buck-control`, `/en/buck-control-lab` … (in `_redirects`).
 
 ## Solar PV system design (added 2026-10-13)
 Series `solar-pv` in `TOPICS` (build.mjs), topic 14, 5 parts × 19 sub-pages: basics (pv-cell P, solar-resource R, panel-selection M),

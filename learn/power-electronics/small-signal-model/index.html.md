@@ -3,7 +3,7 @@ title: "แบบจำลองสัญญาณเล็กของคอน
 url: https://modsengineeringmath.com/learn/power-electronics/small-signal-model/
 site: "Mod's Engineering Mathematics (อาจารย์มด)"
 language: th
-updated: 2026-10-15
+updated: 2026-12-31
 ---
 
 > หาฟังก์ชันถ่ายโอนของคอนเวอร์เตอร์ DC-DC ด้วย state-space averaging และ linearization: Gvd Gvg Zout Zin ตารางของบั๊ก บูสต์ บั๊ก-บูสต์ PWM modulator gain ลูปเกน T(s) ดีเลย์ของการควบคุมดิจิทัล เกณฑ์ตัวกรองขาเข้า Middlebrook averaged switch model และสคริปต์ Python วาด Bode
@@ -93,6 +93,8 @@ $D'^2R/(DL)$ |
 S4 Loop gain ลูปเกน
 
 $$T(s) = G_c(s)\cdot \frac{1}{V_M}\cdot G_{vd}(s)\cdot H(s),\qquad H = \frac{R_2}{R_1+R_2}$$
+
+$H$ ใช้เมื่อมีบัฟเฟอร์คั่นหลังตัวแบ่ง หรือวัดผ่าน ADC ถ้าตัวต้านทานบนของตัวแบ่งต่อเข้าขาลบของออปแอมป์โดยตรง ให้ใช้ $H = 1$ (ที่มา) นำไปออกแบบลูปจริงได้ในบท ควบคุมบั๊กสามวิธี
 
 ในตัวควบคุมดิจิทัล $V_M$ เทียบเท่าค่า count เต็มของ PWM และต้องรวม delay $e^{-sT_d}$ ($T_d\approx 1.5T_s$ สำหรับ update ครั้งเดียวต่อคาบ) — ดู การควบคุมดิจิทัล
 

@@ -3,10 +3,10 @@ title: "Lessons in Engineering Math and Electrical Engineering"
 url: https://modsengineeringmath.com/learn/en/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
-> Free courses with diagrams, worked examples and interactive labs: precalculus, AC motor control and PLC automation, plus lessons on Fourier and Laplace.
+> Free courses with diagrams, worked examples and labs: precalculus, power electronics, AC motor control and PLCs, plus lessons on Fourier and Laplace.
 
 Markdown copy of https://modsengineeringmath.com/learn/en/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
@@ -15,7 +15,7 @@ Markdown copy of https://modsengineeringmath.com/learn/en/ for AI assistants and
 // Lessons
 
 
-Complete courses and single lessons with diagrams, numbered formulas, worked examples, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. The electrical courses use the 230/400 V, 50 Hz supply found in Europe and much of Asia, Africa and Oceania, and draw the main motor starters the North American way as well, at 480 V and 60 Hz.
+Complete courses and single lessons with diagrams, numbered formulas, worked examples, calculators and simulators. The precalculus course prepares you for calculus and engineering mathematics, with labs that work on a phone. The power electronics course designs the control loops of a buck converter and tests them on a switching simulation. The motor and PLC courses use the 230/400 V, 50 Hz supply found in Europe and much of Asia, Africa and Oceania, and draw the main motor starters the North American way as well, at 480 V and 60 Hz.
 
 ## Courses
 
@@ -24,6 +24,12 @@ Course · 16 pages
 ### Precalculus: Functions, Graphs, Trigonometry, Probability and Statistics
 Algebra review, functions and graph transformations, polynomial, rational and inverse functions, exponential and logarithmic functions, the unit circle and sinusoids, the laws of sines and cosines, sequences and series, counting and probability, and descriptive statistics, with a searchable 0°–360° trig table, z, t, chi-square and F tables, and 21 interactive labs.
 Open the course Trig table z · t · χ² · F tables Unit circle
+
+Course · 5 pages
+
+### Power Electronics: Closed-Loop Buck Converter Control
+One 12 V to 5 V buck converter controlled in three ways: voltage mode with a Type III compensator, peak current mode with slope compensation and average current mode with two loops. Every design goes from the equations to standard part values and is tested on a switching simulation, with a design program that exports netlists and scripts.
+Open the course Design program Slope compensation lab
 
 Course · 15 pages
 

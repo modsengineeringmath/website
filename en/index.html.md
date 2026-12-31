@@ -3,7 +3,7 @@ title: "Engineering mathematics you truly understand"
 url: https://modsengineeringmath.com/en/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Free engineering math lessons with interactive labs: precalculus, AC motor control and PLC courses, calculators that show every step, and short articles.
@@ -38,6 +38,7 @@ Read a course from page one, or jump to the page you need. The pages have number
 All lessons →
 
 f⁻¹PrecalculusFunctions and graphs from algebra review to logarithms and trigonometry, then probability and statistics. 21 interactive labs, a 0°–360° trig table and z, t, χ² and F tables.16 pages →
+⚡Power electronicsVoltage mode, peak current mode and average current mode control of a buck converter, with a design and simulation program in the browser.5 pages →
 M3~AC motor controlContactors, overload relays, DOL, reversing and star–delta starters, soft starters and VFDs on a 400 V, 50 Hz supply, with a starting simulator.15 pages →
 PLCPLC automationScan cycle, sink and source wiring, ladder logic, timers and counters, sequential control and analog PID, with a ladder simulator in the browser.10 pages →
 
