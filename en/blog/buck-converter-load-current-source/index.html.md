@@ -132,17 +132,17 @@ PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
 
-Control systems
-What Is a PID Controller? Kp, Ki and Kd Explained
-How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
-Oct 16, 2026Read the article →
-
 EV battery
 12 EV Battery Myths, Checked Against Research
 Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
 Dec 9, 2026Read the article →
 
-All 3 articles in Control systems and PID → · All articles
+Laplace
+Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
+Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
+Nov 25, 2026Read the article →
+
+Open the Power electronics category → · All articles
 
 ## Frequently asked questions
 

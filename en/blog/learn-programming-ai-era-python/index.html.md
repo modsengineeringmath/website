@@ -234,7 +234,7 @@ EV battery
 Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
 Dec 9, 2026Read the article →
 
-All 1 article in Programming and AI → · All articles
+Open the Programming and AI category → · All articles
 
 ## Frequently asked questions
 

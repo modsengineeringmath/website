@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/programming-ai
 
 AI can write code in any language, but thinking in steps, reading code and checking the result against engineering knowledge still matter. Start with Python and connect it to circuits, numerical computing and PLCs.
 
-✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 2⚡Power electronics 13φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Programming and AI
 

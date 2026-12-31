@@ -687,7 +687,7 @@ All numbers are for 230/400 V 50 Hz (TH, LA, KH, VN, MM, MY, SG). Motor model: d
 - `"featured": true` pins a post first in the hub list and the home-page strip (used for the long-form guide).
 - **Categories (added 2026-10-25).** Every post needs `"category"` in its meta block, the same key in the Thai post and its English twin
   (the build stops otherwise). Keys and texts live in `BLOG_CATS` in build.mjs: `sequences-series` ลำดับและอนุกรม, `linear-algebra`
-  เวกเตอร์และพีชคณิตเชิงเส้น, `laplace-transform` การแปลงลาปลาซ, `control-systems` ระบบควบคุมและ PID, `power-motors` ไฟฟ้ากำลังและมอเตอร์,
+  เวกเตอร์และพีชคณิตเชิงเส้น, `laplace-transform` การแปลงลาปลาซ, `control-systems` ระบบควบคุมและ PID, `power-electronics` อิเล็กทรอนิกส์กำลัง (added 2026-12-31), `power-motors` ไฟฟ้ากำลังและมอเตอร์,
   `programming-ai` การเขียนโปรแกรมและ AI. From that one field the build makes: category chips + "บทความล่าสุด" + one section per category on
   `/blog/` and `/en/blog/` (markers `<!--blog-chips-->`, `<!--blog-recent-->`, `<!--blog-cats-->`, `<!--blog-cat-count-->`); a generated page per
   category at `/blog/category/<key>/` and `/en/blog/category/<key>/` (no source file; TH ⇄ EN hreflang and switch, CollectionPage + ItemList +

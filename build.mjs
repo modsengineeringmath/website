@@ -1782,7 +1782,7 @@ const BLOG_UI = {
     count: (n) => `${n} เรื่อง`, catPage: "เปิดหน้าหมวด →", catAll: (c, n) => `ดูบทความทั้งหมดในหมวด${c} (${n} เรื่อง) →`, allPosts: "บทความทั้งหมด" },
   en: { tag: "Article", read: "Read the article →", date: (d) => enDate(d), more: "More articles worth reading",
     hub: "Articles", all: "All", cats: "Article categories", catKind: "Article category", recent: "Latest articles", byCat: "Articles by category",
-    count: (n) => `${n} article${n === 1 ? "" : "s"}`, catPage: "Open the category →", catAll: (c, n) => `All ${n} article${n === 1 ? "" : "s"} in ${c} →`, allPosts: "All articles" },
+    count: (n) => `${n} article${n === 1 ? "" : "s"}`, catPage: "Open the category →", catAll: (c, n) => n === 1 ? `Open the ${c} category →` : `All ${n} articles in ${c} →`, allPosts: "All articles" },
 };
 // ---------------------------------------------------------------------------
 // Article categories. Every post needs "category": "<key>" in its meta block (the same key in the Thai post and its
@@ -1900,6 +1900,33 @@ const BLOG_CATS = [
       { href: "/en/tools/root-locus-bode-nyquist/", en: "Root locus, Bode and Nyquist plotter" },
       { href: "/learn/en/plc/analog-pid-vfd/", en: "Lesson: PID and drives with a PLC" },
       { href: "/en/history/electrical-engineering/communications-control/", en: "The history of feedback control" },
+    ],
+  },
+  {
+    key: "power-electronics", sym: "⚡",
+    th: {
+      name: "อิเล็กทรอนิกส์กำลัง", h1: "บทความอิเล็กทรอนิกส์กำลัง: คอนเวอร์เตอร์ แบบจำลอง และการควบคุม",
+      title: "บทความอิเล็กทรอนิกส์กำลัง: บั๊กคอนเวอร์เตอร์ แบบจำลอง การควบคุม | อาจารย์มด",
+      desc: "บทความอิเล็กทรอนิกส์กำลังภาษาไทย ตอบทีละคำถามเรื่องแบบจำลองและการควบคุมบั๊กคอนเวอร์เตอร์ เช่น ทำไมโหลดเป็นแหล่งกระแส และอิมพีแดนซ์ขาออก Zo บอกอะไร พร้อมผลจำลองและเอกสารอ้างอิง",
+      lede: "คอนเวอร์เตอร์สวิตชิ่งอยู่ในแหล่งจ่ายไฟ เครื่องชาร์จ และชุดขับมอเตอร์ บทความหมวดนี้ตอบคำถามที่มักติดตอนอ่านตำราทีละเรื่อง พร้อมผลจำลองวงจรและลิงก์ไปบทเรียนเต็ม",
+      keywords: ["บทความอิเล็กทรอนิกส์กำลัง", "บั๊กคอนเวอร์เตอร์", "แบบจำลองสัญญาณเล็ก", "อิมพีแดนซ์ขาออก", "โหลดสเต็ป", "ควบคุมคอนเวอร์เตอร์", "power electronics"],
+    },
+    en: {
+      name: "Power electronics", h1: "Articles on Power Electronics",
+      title: "Power Electronics Articles: Buck Converters and Control | Mod's Engineering Math",
+      desc: "Short articles on power electronics: why a buck converter model has a current source at the load, what output impedance tells you and how feedback lowers it.",
+      lede: "There is a switching converter in power supplies, chargers and motor drives. Each article answers one question that comes up while reading a textbook, with a circuit simulation and a link to the full lesson.",
+      keywords: ["power electronics articles", "buck converter", "output impedance", "small-signal model", "load transient", "converter control"],
+    },
+    learn: [
+      { href: "/learn/power-electronics/", th: "อิเล็กทรอนิกส์กำลัง ครบทั้งบท" },
+      { href: "/learn/power-electronics/buck-control-modes/", th: "ควบคุมบั๊กสามวิธี: VMC PCMC ACMC" },
+      { href: "/learn/power-electronics/buck-control-lab/", th: "โปรแกรมออกแบบและจำลองลูปบั๊ก" },
+    ],
+    learnEn: [
+      { href: "/en/learn/power-electronics/", en: "Course: closed-loop buck converter control" },
+      { href: "/en/learn/power-electronics/buck-control-lab/", en: "Control loop design program" },
+      { href: "/en/tools/root-locus-bode-nyquist/", en: "Root locus, Bode and Nyquist plotter" },
     ],
   },
   {

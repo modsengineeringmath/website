@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/power-motors/ 
 
 Electrical work in factories and buildings: power factor and the penalty on the bill, choosing a capacitor, connecting and starting three-phase motors, and looking after an EV battery. The numbers are for a 230/400 V, 50 Hz supply.
 
-✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 2⚡Power electronics 13φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Power systems and motors
 

@@ -120,17 +120,17 @@ PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
 
-Power electronics
-Why Is There a Current Source at the Load of a Buck Converter Model?
-The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
-Dec 31, 2026Read the article →
-
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 Nov 25, 2026Read the article →
 
-All 3 articles in Control systems and PID → · All articles
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
+
+All 2 articles in Control systems and PID → · All articles
 
 ## Frequently asked questions
 

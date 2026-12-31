@@ -6,18 +6,18 @@ language: en
 updated: 2026-12-31
 ---
 
-> Short articles that answer one question each, with worked numbers: sequences and series, linear algebra, the Laplace transform, PID control and motors.
+> Short articles that answer one question each, with worked numbers: sequences and series, linear algebra, Laplace transforms, PID, power electronics and motors.
 
 Markdown copy of https://modsengineeringmath.com/en/blog/ for AI assistants and search tools. Math is LaTeX ($…$ and $$…$$); interactive labs and figures are only on the web page.
 
 # Engineering Math Articles: PID, Laplace, Matrices, Power | Mod's Engineering Math
 
-// 29 articles · 6 categories
+// 29 articles · 7 categories
 
 
 Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the lessons, labs and calculators that go further. Pick a category below.
 
-✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 2⚡Power electronics 13φPower systems and motors 6</>Programming and AI 1
 
 ## Latest articles
 
@@ -149,7 +149,7 @@ The Laplace transform turns a differential equation into algebra. See the defini
 Oct 16, 2026Read the article →
 
 ## PIDControl systems and PID
-3 articles · Open the category →
+2 articles · Open the category →
 
 There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.
 
@@ -158,15 +158,20 @@ PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
 
-Power electronics
-Why Is There a Current Source at the Load of a Buck Converter Model?
-The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
-Dec 31, 2026Read the article →
-
 Control systems
 What Is a PID Controller? Kp, Ki and Kd Explained
 How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
 Oct 16, 2026Read the article →
+
+## ⚡Power electronics
+1 article · Open the category →
+
+There is a switching converter in power supplies, chargers and motor drives. Each article answers one question that comes up while reading a textbook, with a circuit simulation and a link to the full lesson.
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 ## 3φPower systems and motors
 6 articles · Open the category →
@@ -223,5 +228,6 @@ All lessons →
 Precalculus
 AC motor control
 PLC automation
+Power electronics
 What is a Fourier series?
 Calculators

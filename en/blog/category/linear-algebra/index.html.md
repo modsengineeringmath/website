@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/linear-algebra
 
 Vectors and matrices are the common language of circuits, forces and control systems. These articles explain how to find a determinant and an inverse, what the rank tells you, and which method to use for a large linear system.
 
-✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 2⚡Power electronics 13φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Vectors and linear algebra
 
