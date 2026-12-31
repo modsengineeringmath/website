@@ -543,7 +543,9 @@ Five chapters at the end of the series (15.23–15.27), written once per languag
   `<!--CODE:vmc|pcmc|acmc--><!--/CODE-->` equal to the exported Python script. English labels on pages below `/en/`.
 - **Tests:** `node scripts/test-buck-ctl.mjs` recomputes every number printed on the ten pages and compares both languages, the simulation and the stored ngspice results
   (`scripts/buck_ctl_ngspice.json`, made by `python3 scripts/buck_ctl_ngspice.py`, needs ngspice). Run it after touching the engine or a number.
-- The idea of comparing the three methods on one power stage comes from a thesis at KMITL (credited on chapter 15.23); all derivations, numbers, figures and code are our own.
+- The idea of comparing the three methods on one power stage and the symbol i_z come from a thesis at KMITL (credited on chapter 15.23); all derivations, numbers, figures and code are our own.
+- Article `buck-converter-load-current-source` (Thai and English, 2026-12-31): why the load change i_z is a current source, and where the model comes from. Its figures `bc-iz-ckt` and `bc-iz-step`
+  come from the same generator, and test-buck-ctl.mjs recomputes its numbers. The short version is the note `#why-iz` under the circuit on chapter 15.23.
 - `buck-ui.js` changed for these labs (read-outs in English, legends that wrap, labels that stay inside the plot); the older buck labs use the same file.
 - The k-factor example of `compensator-design` multiplies the loop by H. That holds only with a buffer after the divider; the note `#h-in-loop` gives the parts for R1 wired straight to the op amp.
 - Short URLs: `/buck-control`, `/vmc`, `/pcmc`, `/acmc`, `/buck-control-lab`, `/loop-designer`, `/en/power-electronics`, `/en/buck-control`, `/en/buck-control-lab` … (in `_redirects`).

@@ -3,7 +3,7 @@ title: "Articles on Sequences and Series"
 url: https://modsengineeringmath.com/en/blog/category/sequences-series/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Short articles on sequences and series: how to choose a convergence test, the geometric series formula, radius of convergence, Taylor and Laurent series.
@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/sequences-seri
 
 Each article answers one question about sequences and series, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering, with worked numbers and a link to the lesson.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Sequences and series
 

@@ -3,7 +3,7 @@ title: "Articles on the Laplace Transform"
 url: https://modsengineeringmath.com/en/blog/category/laplace-transform/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > What the Laplace transform is and why circuits and control use it, a table of common pairs, and the inverse transform by partial fractions, step by step.
@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/laplace-transf
 
 The Laplace transform turns the differential equations of circuits and control systems into algebra. Start with what it means and the table of common pairs, then learn to invert it with partial fractions.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Laplace transform
 

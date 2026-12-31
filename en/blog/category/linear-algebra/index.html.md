@@ -3,7 +3,7 @@ title: "Articles on Vectors and Linear Algebra"
 url: https://modsengineeringmath.com/en/blog/category/linear-algebra/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Short articles on vectors and matrices: determinants, inverses, rank, Cramer's rule, the dot and cross products, and numerical methods for linear systems.
@@ -17,7 +17,7 @@ Markdown copy of https://modsengineeringmath.com/en/blog/category/linear-algebra
 
 Vectors and matrices are the common language of circuits, forces and control systems. These articles explain how to find a determinant and an inverse, what the rank tells you, and which method to use for a large linear system.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Vectors and linear algebra
 

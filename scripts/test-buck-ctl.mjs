@@ -24,6 +24,7 @@ for (const [k, slug] of Object.entries(SLUGS)) {
   const f = [`src/pages/learn/power-electronics/${slug}.html`, `src/pages/en/learn/power-electronics/${slug}.html`];
   raw[k] = f.map((x) => fs.readFileSync(path.join(ROOT, x), "utf8")); txt[k] = raw[k].map(strip);
 }
+raw.iz = ["blog", "en/blog"].map((d) => fs.readFileSync(path.join(ROOT, `src/pages/${d}/buck-converter-load-current-source.html`), "utf8")); txt.iz = raw.iz.map(strip); // the article on the current source at the load
 raw.hub = [null, fs.readFileSync(path.join(ROOT, "src/pages/en/learn/power-electronics/index.html"), "utf8")];
 // say(page, "80 mV", 80.1): the text stands on the page in both languages, and its first number is the computed value, rounded as printed
 function say(page, printed, value, o = {}) {
@@ -194,6 +195,17 @@ for (const k of Object.keys(SLUGS)) {
   for (const [i, [id, t]] of a.entries()) { if (id === "next") continue; const x = NUM(t), y = NUM(b[i][1]), miss = Object.keys(x).filter((z) => !(z in y) && !/^0\.\d+$/.test(z) && !(k === "cm" && id === "divider" && z === "10")); ok(!miss.length, `${k} #${id}: numbers only in Thai: ${miss.join(", ")}`); }
 }
 { const t = strip(raw.hub[1]); for (const [s, v] of [["\\(D\\) = 0.42", q.D], ["= 0.59 A", ((12 - 5) * q.D) / (1e-4 * 5e4)], ["≤ 27 mV", (((12 - 5) * q.D) / (1e-4 * 5e4)) * (0.04 + 1 / (8 * 5e4 * 470e-6)) * 1e3], ["= 734 Hz", q.f0], ["= 8.47 kHz", q.fesr / 1e3], ["80 mV, 83 mV and 170 mV", -LO.vmc.dv * 1e3]]) { ok(t.includes(s), `hub: "${s}"`); const z = s.match(/\d+(?:\.\d+)?/)[0]; near(v, +z, 0.5001 * 10 ** -((z.split(".")[1] || "").length), `hub: "${s}"`); } }
+// the article: a load resistor that changes against a current source added to the old resistor
+{ const run = (ev, open) => B.simulate({ p: { R: 10 }, mode: "vmc", comp: D.vmc, ...(open ? { duty: B.norm({ R: 10 }).D } : {}), settle: 300, tEnd: 12e-3, events: [{ t: 1e-3, ...ev }] });
+  const dip = (r) => (5 - Math.min(...r.vo.filter((v, i) => r.t[i] >= 1e-3))) * 1e3, a = run({ R: 2.5 }), b = run({ Iz: 1.5 }), ao = run({ R: 2.5 }, 1), bo = run({ Iz: 1.5 }, 1), gap = Math.max(...a.vo.map((v, i) => Math.abs(v - b.vo[i]))) * 1e3;
+  const w = B.sweep(q, "vmc", D.vmc, ["Zo", "ZoCl"], 20, 25e3, 4000), lin = (y) => y.map((v) => 10 ** (v / 20)), zo = Math.max(...lin(w.Zo.mag)), fz = w.f[lin(w.Zo.mag).indexOf(zo)], zc = Math.max(...lin(w.ZoCl.mag));
+  say("iz", "= 1.5\\) A", 5 * (1 / 2.5 - 1 / 10)); say("iz", "60 mV", ((0.04 * 10) / 10.04) * 1500); say("iz", ["เหลือ 4.94 V", "to 4.94 V"], 5 - ((0.04 * 10) / 10.04) * 1.5);
+  say("iz", ["นิ่งที่ 4.94 V", "settles at 4.94 V"], ao.vo.at(-1)); say("iz", ["นิ่งที่ 4.94 V เหมือนกัน", "both settle at 4.94 V"], bo.vo.at(-1));
+  say("iz", "1.29 Ω", zo); say("iz", "734 Hz", fz, { tol: 1.5 }); say("iz", "72 mΩ", zc * 1e3); say("iz", ["577 เหลือ 80 mV", "577 to 80 mV"], dip(ao)); say("iz", ["80 กับ 81 mV", "80 and 81 mV"], dip(a)); say("iz", "81 mV", dip(b)); say("iz", "1.4 mV", gap); say("iz", "639 mV", dip(bo)); say("iz", "67 mΩ", 100 / 1.5);
+  const tex = (s) => [...s.matchAll(/\\\[([\s\S]*?)\\\]/g)].map((m) => m[1].replace(/\s+/g, "")).join("|"), body = (s) => s.slice(s.indexOf("-->") + 3), x = NUM(body(raw.iz[0])), y = NUM(body(raw.iz[1]));
+  ok(tex(raw.iz[0]) === tex(raw.iz[1]), "article: the same displayed equations"); const miss = Object.keys(x).filter((z) => !(z in y) && !/^15\.2\d$/.test(z)); ok(!miss.length, `article: numbers only in Thai: ${miss.join(", ")}`);
+  for (const t of raw.iz) { ok((t.match(/<!--FIG:bc-iz-(ckt|step)--><svg/g) || []).length === 2, "article: both figures drawn"); }
+  for (const [i, k] of [[0, "/blog/"], [1, "/en/blog/"]]) ok(raw.cm[i].includes(`href="${k}buck-converter-load-current-source/"`) && raw.cm[i].includes('id="why-iz"'), "lesson 15.23 links to the article in its own language"); }
 { const js = fs.readFileSync(path.join(ROOT, "assets/buck-ctl-lab.js"), "utf8"); let un = 0; for (const m of js.matchAll(/"((?:[^"\\\n]|\\.)*[\u0E00-\u0E7F](?:[^"\\\n]|\\.)*)"/g)) { const before = js.slice(Math.max(0, m.index - 3), m.index); if (!/L\($/.test(before) && !/L\($/.test(js.slice(Math.max(0, m.index - 2), m.index))) { un++; if (un < 4) console.log("  Thai text outside L(…):", m[1].slice(0, 60)); } } ok(un === 0, "every Thai text of the lab has an English one"); }
 
 fs.rmSync(tmp, { recursive: true, force: true });

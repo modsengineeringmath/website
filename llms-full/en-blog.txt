@@ -9,18 +9,23 @@ Part of https://modsengineeringmath.com/llms-full.txt (all parts are listed in h
 # Engineering Math Articles: PID, Laplace, Matrices, Power | Mod's Engineering Math
 
 URL: https://modsengineeringmath.com/en/blog/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: Short articles that answer one question each, with worked numbers: sequences and series, linear algebra, the Laplace transform, PID control and motors.
 
-// 28 articles · 6 categories
+// 29 articles · 6 categories
 
 # Engineering Math, Power and Programming Articles
 
 Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the lessons, labs and calculators that go further. Pick a category below.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## Latest articles
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 EV battery
 12 EV Battery Myths, Checked Against Research
@@ -31,11 +36,6 @@ Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 Nov 25, 2026Read the article →
-
-3-phase motors
-U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
-What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
-Nov 14, 2026Read the article →
 
 ## Articles by category
 
@@ -150,7 +150,7 @@ The Laplace transform turns a differential equation into algebra. See the defini
 Oct 16, 2026Read the article →
 
 ## PIDControl systems and PID
-2 articles · Open the category →
+3 articles · Open the category →
 
 There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.
 
@@ -158,6 +158,11 @@ Control systems
 PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 Control systems
 What Is a PID Controller? Kp, Ki and Kd Explained
@@ -618,19 +623,174 @@ Use $a_n = S_n - S_{n-1}$ for $n \ge 2$ and $a_1 = S_1$. For example $S_n = 3n^2
 
 ---
 
+# Why Is There a Current Source at the Load of a Buck Converter Model?
+
+URL: https://modsengineeringmath.com/en/blog/buck-converter-load-current-source/
+Updated: 2026-12-31
+Summary: The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output impedance.
+
+// Article · Power electronics
+
+# Why Is There a Current Source at the Load of a Buck Converter Model?
+
+Open a textbook at the model of a buck converter and you often find a current source at the output, although the thing we design is a voltage supply. This article explains what that source stands for, why it has to be a current and where the idea comes from.
+
+The 30-second version
+
+- The current source $i_z$ is extra current drawn by the load. The supply we build is $d\,v_{in}$, and that one is a voltage source.
+
+- It has to be a current because the output voltage is what we want to find. Force a voltage onto the output and the answer is fixed before we start.
+
+- The result is the output impedance $Z_o = -\hat v_o/\hat i_z$. The lower it is, the closer the converter comes to an ideal voltage source.
+
+## Two sources with two different jobs
+
+Average the switch-node voltage over one cycle and you get $d\,v_{in}$, so a single voltage source can stand in for the switch and the diode (derived in the lesson on control methods). That source is the supply we build. It feeds the load through the inductor and the capacitor.
+
+Orange frame: the converter. Blue frame: the load. The current source is on the load side
+
+The load side has two parts. R is the load already connected, and $i_z$ is the current drawn on top of it, or taken away from it. While the load stays constant, $i_z$ is zero.
+
+## The extra current comes out of Kirchhoff's current law
+
+At the output, the inductor current splits between the capacitor and the load, $i_L = i_C + i_{load}$. Suppose the load changes from $R$ to $R'$. The new load current can be written as two terms:
+
+$$i_{load} = \frac{v_o}{R'} = \frac{v_o}{R} + i_z$$
+
+$$i_z = v_o\left(\frac{1}{R'} - \frac{1}{R}\right)$$
+
+The first term is the old load, the second is what was added. In the lesson example the load goes from 10 Ω to 2.5 Ω at 5 V, so $i_z = 5\,(0.4 - 0.1) = 1.5$ A, which is exactly the rise from 0.5 to 2 A.
+
+The new term sits in a current equation, so it is drawn as a current source in parallel with the load. A change in the input voltage sits in the voltage equation of the loop, so it is drawn as a voltage source in series.
+
+## Why a voltage source would not work
+
+At one pair of terminals, the outside world can set only one quantity, the current or the voltage. Our supply sets the voltage, so the load is left to set the current. Compare the two choices:
+
+| Question | Current source | Voltage source |
+
+| What is set at the output? | The current, and $v_o$ moves in response | $v_o$ itself, so there is nothing left to observe |
+
+| What does it become when set to zero? | An open circuit; the original circuit is intact | A short circuit; the output voltage is zero |
+
+| Poles of the system | Unchanged | Changed, because it is now a different circuit |
+
+The middle row matters most. Because the original circuit stays intact, the effects of duty cycle, input voltage and load can be worked out one at a time and then added:
+
+$$\hat v_o = G_{vd}\,\hat d + G_{vg}\,\hat v_{in} - Z_o\,\hat i_z$$
+
+The minus sign says that a load drawing more current pulls the voltage down.
+
+## What you get is the output impedance
+
+Hold the duty cycle and the input voltage constant so that only $i_z$ remains. Looking back into the output, you see the inductor in parallel with the capacitor and the load:
+
+$$Z_o = -\frac{\hat v_o}{\hat i_z} = Z_L \parallel Z_p$$
+
+$$Z_L = r_L + sL,\qquad Z_p = R \parallel \left(r_C + \frac{1}{sC}\right)$$
+
+At DC, $Z_o$ comes down to $r_L \parallel R$, that is 40 mΩ in parallel with 10 Ω, or about 40 mΩ. An extra 1.5 A then lowers the output by 60 mV to 4.94 V. The switching simulation with a fixed duty cycle also settles at 4.94 V.
+
+An ideal voltage source has $Z_o = 0$: its voltage never moves, whatever the load draws. A real converter gets close to that with feedback, which divides $Z_o$ by $1 + T$, where $T$ is the loop gain. In this example at 2 A, the highest $Z_o$ is 1.29 Ω at 734 Hz with a fixed duty cycle and 72 mΩ with the voltage mode loop closed. The dip after the load step shrinks from 577 to 80 mV (see how that loop is designed).
+
+So $i_z$ is the tool that tells you how good a voltage source you have built.
+
+## How well does a current source stand in for a real resistor?
+
+The same switching circuit was simulated twice. The first run changes R from 10 to 2.5 Ω. The second keeps R at 10 Ω and adds a 1.5 A current source.
+
+Gray: the resistor changes. Dashed: a current source is added. Computed with the design program of the course
+
+With the loop closed, the two curves lie almost on top of each other. They dip by 80 and 81 mV and never differ by more than 1.4 mV. With a fixed duty cycle both settle at 4.94 V, but the ringing differs: the dips are 577 and 639 mV, because 2.5 Ω damps the LC filter more than 10 Ω does. When the ringing matters, put the new R into $Z_p$.
+
+On the bench there is a real $i_z$: an electronic load in constant-current (CC) mode. Let it step between two currents and measure the dip with an oscilloscope.
+
+## Where the idea comes from
+
+Feeding in a test current to find an impedance is a standard tool of circuit theory, alongside the theorems of Thévenin and Norton. In power electronics, chapter 9 of the textbook by Erickson and Maksimović [1] gives a converter three independent inputs, the duty cycle, the input voltage and the load current, and writes the output voltage as a sum of three terms like the one above.
+
+Replacing the switch and the diode with an average goes back to Wester and Middlebrook [2] in 1973. In 1976 Middlebrook and Ćuk [3] introduced state-space averaging, which covers dc-to-dc converters of any topology. The symbol $i_z$ on this site comes from the KMITL thesis credited in the lesson on control methods; the textbook [1] writes $i_{load}$.
+
+### References
+
+- R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 3rd ed., Springer, 2020, ch. 9. doi:10.1007/978-3-030-43881-4
+
+- G. W. Wester, R. D. Middlebrook, "Low-Frequency Characterization of Switched dc-dc Converters," IEEE Trans. Aerosp. Electron. Syst., AES-9(3), 376–385, 1973. doi:10.1109/TAES.1973.309723
+
+- R. D. Middlebrook, S. Ćuk, "A general unified approach to modelling switching-converter power stages," IEEE Power Electronics Specialists Conf., 1976. doi:10.1109/PESC.1976.7072895
+
+## Keep learning
+
+- Lesson: three control methods, one block diagram and the $Z_o$ of each
+
+- Lesson: voltage mode control and the Type III compensator
+
+- Design program: $Z_o$ and load steps for your own converter
+
+- Root locus, Bode and Nyquist plotter
+
+## Frequently asked questions
+
+Does the current source iz exist in the real circuit?
+Not inside the converter. $i_z$ stands for the current the load draws on top of its present value. On the bench you can create it with an electronic load in constant-current (CC) mode.
+
+Does iz have anything to do with current mode control?
+No. In current mode the controller commands the inductor current, so the inductor acts like a current source on the converter side. $i_z$ is on the load side, where the controller has no say. A voltage mode model has $i_z$ as well.
+
+Why is there a minus sign in the definition of Zo?
+Because $i_z$ flows out of the output into the load. When it rises, the voltage falls, so $\hat v_o/\hat i_z$ is negative. The minus sign makes $Z_o$ positive: an extra 1.5 A that lowers the output by 60 mV means $Z_o$ of about 40 mΩ.
+
+How low should the output impedance of a voltage supply be?
+The lower the better, and over the whole frequency range, not only at DC. To set a target, divide the dip you can accept by the current step: 100 mV at 1.5 A gives a target of about 67 mΩ.
+
+## More articles worth reading
+
+Control systems
+PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
+Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
+Oct 16, 2026Read the article →
+
+Control systems
+What Is a PID Controller? Kp, Ki and Kd Explained
+How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
+Oct 16, 2026Read the article →
+
+EV battery
+12 EV Battery Myths, Checked Against Research
+Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
+Dec 9, 2026Read the article →
+
+All 3 articles in Control systems and PID → · All articles
+
+## FAQ
+
+**Does the current source iz exist in the real circuit?**
+Not inside the converter. $i_z$ stands for the current the load draws on top of its present value. On the bench you can create it with an electronic load in constant-current (CC) mode.
+
+**Does iz have anything to do with current mode control?**
+No. In current mode the controller commands the inductor current, so the inductor acts like a current source on the converter side. $i_z$ is on the load side, where the controller has no say. A voltage mode model has $i_z$ as well.
+
+**Why is there a minus sign in the definition of Zo?**
+Because $i_z$ flows out of the output into the load. When it rises, the voltage falls, so $\hat v_o/\hat i_z$ is negative. The minus sign makes $Z_o$ positive: an extra 1.5 A that lowers the output by 60 mV means $Z_o$ of about 40 mΩ.
+
+**How low should the output impedance of a voltage supply be?**
+The lower the better, and over the whole frequency range, not only at DC. To set a target, divide the dip you can accept by the current step: 100 mV at 1.5 A gives a target of about 67 mΩ.
+
+---
+
 # Articles on Control Systems and PID
 
 URL: https://modsengineeringmath.com/en/blog/category/control-systems/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: How a PID controller works and how to tune it: step tests, Ziegler–Nichols, SIMC, anti-windup and the effect of Kp, Ki and Kd, with checked simulations.
 
-// Article category · 2 articles
+// Article category · 3 articles
 
 # Articles on Control Systems and PID
 
 There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Control systems and PID
 
@@ -638,6 +798,11 @@ Control systems
 PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 Control systems
 What Is a PID Controller? Kp, Ki and Kd Explained
@@ -658,7 +823,7 @@ All articles
 # Articles on the Laplace Transform
 
 URL: https://modsengineeringmath.com/en/blog/category/laplace-transform/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: What the Laplace transform is and why circuits and control use it, a table of common pairs, and the inverse transform by partial fractions, step by step.
 
 // Article category · 4 articles
@@ -667,7 +832,7 @@ Summary: What the Laplace transform is and why circuits and control use it, a ta
 
 The Laplace transform turns the differential equations of circuits and control systems into algebra. Start with what it means and the table of common pairs, then learn to invert it with partial fractions.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Laplace transform
 
@@ -706,7 +871,7 @@ All articles
 # Articles on Vectors and Linear Algebra
 
 URL: https://modsengineeringmath.com/en/blog/category/linear-algebra/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: Short articles on vectors and matrices: determinants, inverses, rank, Cramer's rule, the dot and cross products, and numerical methods for linear systems.
 
 // Article category · 7 articles
@@ -715,7 +880,7 @@ Summary: Short articles on vectors and matrices: determinants, inverses, rank, C
 
 Vectors and matrices are the common language of circuits, forces and control systems. These articles explain how to find a determinant and an inverse, what the rank tells you, and which method to use for a large linear system.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Vectors and linear algebra
 
@@ -768,7 +933,7 @@ All articles
 # Articles on Power Systems and Motors
 
 URL: https://modsengineeringmath.com/en/blog/category/power-motors/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: Power factor, capacitor sizing, three-phase motor terminals, delta connections, star–delta timers and EV batteries, with worked numbers for 400 V systems.
 
 // Article category · 6 articles
@@ -777,7 +942,7 @@ Summary: Power factor, capacitor sizing, three-phase motor terminals, delta conn
 
 Electrical work in factories and buildings: power factor and the penalty on the bill, choosing a capacitor, connecting and starting three-phase motors, and looking after an EV battery. The numbers are for a 230/400 V, 50 Hz supply.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Power systems and motors
 
@@ -825,7 +990,7 @@ All articles
 # Articles on Programming and AI for Engineers
 
 URL: https://modsengineeringmath.com/en/blog/category/programming-ai/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: Programming for engineering students in the AI era: why to start with Python, the core concepts to learn, and how to check the code that AI writes for you.
 
 // Article category · 1 article
@@ -834,7 +999,7 @@ Summary: Programming for engineering students in the AI era: why to start with P
 
 AI can write code in any language, but thinking in steps, reading code and checking the result against engineering knowledge still matter. Start with Python and connect it to circuits, numerical computing and PLCs.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Programming and AI
 
@@ -857,7 +1022,7 @@ All articles
 # Articles on Sequences and Series
 
 URL: https://modsengineeringmath.com/en/blog/category/sequences-series/
-Updated: 2026-12-29
+Updated: 2026-12-31
 Summary: Short articles on sequences and series: how to choose a convergence test, the geometric series formula, radius of convergence, Taylor and Laurent series.
 
 // Article category · 8 articles
@@ -866,7 +1031,7 @@ Summary: Short articles on sequences and series: how to choose a convergence tes
 
 Each article answers one question about sequences and series, from the geometric series formula and a flowchart for choosing a convergence test to the Taylor and Laurent series used in engineering, with worked numbers and a link to the lesson.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## All articles in Sequences and series
 
@@ -2859,15 +3024,15 @@ PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
 
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
+
 EV battery
 12 EV Battery Myths, Checked Against Research
 Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
 Dec 9, 2026Read the article →
-
-Laplace
-Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
-Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
-Nov 25, 2026Read the article →
 
 All 1 article in Programming and AI → · All articles
 
@@ -4321,17 +4486,17 @@ What Is a PID Controller? Kp, Ki and Kd Explained
 How a PID controller works: what Kp, Ki and Kd do to the step response, a Ziegler–Nichols tuning example and the problems you will meet in the field.
 Oct 16, 2026Read the article →
 
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
+
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 Nov 25, 2026Read the article →
 
-EV battery
-12 EV Battery Myths, Checked Against Research
-Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
-Dec 9, 2026Read the article →
-
-All 2 articles in Control systems and PID → · All articles
+All 3 articles in Control systems and PID → · All articles
 
 ## FAQ
 
@@ -5441,17 +5606,17 @@ PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
 
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
+
 Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 Nov 25, 2026Read the article →
 
-EV battery
-12 EV Battery Myths, Checked Against Research
-Does DC fast charging ruin an EV battery? Is charging to 100% safe? Twelve common EV battery myths checked against fleet data and published research.
-Dec 9, 2026Read the article →
-
-All 2 articles in Control systems and PID → · All articles
+All 3 articles in Control systems and PID → · All articles
 
 ## FAQ
 

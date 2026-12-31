@@ -308,6 +308,26 @@ const FIGS = {
     for (const m of ["vmc", "pcmc", "acmc"]) { const r = sim(m, "load"), y = NG.vo[m + "_load"].map((v) => (v - 5) * 1e3); S.push({ x: ms(r), y: mv(r), c: C[m], w: 2.4 }); S.pts = (S.pts || []).concat(y.map((v, i) => ({ x: T0(i), y: v, c: C[m], r: 2.6 })).filter((p, i) => p.x > -0.1 && p.x < 0.9 && i % 2 === 0)); }
     return stack(L("เทียบโปรแกรมบนเว็บกับ ngspice", "The program on this site against ngspice"), 470, 262, [{ x: 46, y: 26, w: 408, h: 190, X: [-0.1, 0.9], Y: [-200, 40], xt: [0, 0.2, 0.4, 0.6, 0.8], yt: [-200, -150, -100, -50, 0], title: L("โหลดเพิ่ม: v_o − 5 V (mV)", "Load up: v_o − 5 V (mV)"), xlab: L("เวลา (ms) · เส้น = โปรแกรมบนเว็บ จุด = ngspice", "Time (ms); lines = this site, dots = ngspice"), series: S, pts: S.pts, tx: [{ x: 0.2, y: -140, t: "ACMC", c: "s5", dx: 8 }, { x: 0.17, y: 16, t: "VMC", c: "s1" }, { x: 0.02, y: -96, t: "PCMC", c: "s2", dx: 34, dy: 8 }] }]);
   },
+
+  // ------------------------------------------------------------------ article: the current source at the load (src/pages/(en/)blog/buck-converter-load-current-source.html)
+  "bc-iz-ckt"() {
+    const t = 74, g = 196, grp = (x, w, v) => `<rect x="${x}" y="34" width="${w}" height="178" rx="10" style="stroke:var(${v});stroke-width:1.6;stroke-dasharray:6 5"/>`; let s = grp(14, 276, "--accent") + grp(310, 146, "--signal");
+    s += T(16, 25, L("คอนเวอร์เตอร์: แหล่งจ่ายแรงดันของเรา", "converter: our voltage source"), "lbl") + T(312, 25, L("โหลด", "load"), "lbl2");
+    s += wire([56, 117], [56, t], [92, t]) + src(56, 135, 18) + T(56, 132, "+", "", "middle") + T(56, 146, "−", "", "middle") + wire([56, 153], [56, g]) + T(82, 140, "d·v_{in}", "lbl") + box(92, 56, 122, 36, "Z_L = r_L + sL") + T(153, 110, "i_L →", "bc-nm", "middle");
+    s += wire([214, t], [426, t], [426, 117]) + dot(252, t) + wire([252, t], [252, 96]) + capV(252, 96) + wire([252, 103], [252, 120]) + resV(252, 120) + wire([252, 160], [252, g]) + T(268, 105, "C", "bc-nm") + T(265, 145, "r_C", "bc-nm");
+    s += dot(300, t) + T(300, 62, "v_o", "lbl2", "middle") + dot(346, t) + wire([346, t], [346, 115]) + resV(346, 115) + wire([346, 155], [346, g]) + T(361, 140, "R", "bc-nm") + src(426, 135, 18) + wire([426, 125], [426, 139]) + head(426, 147, "d") + wire([426, 153], [426, g]) + T(402, 140, "i_z", "lbl2", "end");
+    s += wire([56, g], [426, g]) + dot(252, g) + dot(346, g) + gnd(152, g) + T(346, 230, L("โหลดเดิม", "present load"), "bc-nm", "middle") + T(426, 230, L("ดึงเพิ่ม", "extra"), "bc-nm", "middle");
+    return svg(470, 240, L("แบบจำลองเฉลี่ยของบั๊ก แยกคอนเวอร์เตอร์ออกจากโหลด โหลดคือ R ขนานกับแหล่งกระแส iz", "Averaged buck converter model with the converter and the load marked; the load is R in parallel with the current source iz"), s, "bk-sch bc-sch");
+  },
+  "bc-iz-step"() {
+    const go = (k, ev, open) => once("iz" + k, () => B.simulate({ p: { R: 10 }, mode: "vmc", comp: D.vmc, ...(open ? { duty: B.norm({ R: 10 }).D } : {}), settle: 300, tEnd: 9e-3, events: [{ t: 1e-3, ...ev }] }));
+    const R = [go("Rc", { R: 2.5 }), go("Ro", { R: 2.5 }, 1)], I = [go("Ic", { Iz: 1.5 }), go("Io", { Iz: 1.5 }, 1)], dip = (r) => (-mv(r).filter((v, i) => r.t[i] >= 1e-3).reduce((a, b) => Math.min(a, b), 0)).toFixed(0);
+    const pn = (i, y, h, X, xt, Y, yt, title, tx) => ({ x: 46, y, w: 408, h, X, Y, xt, yt, title, xlab: L("เวลาหลังโหลดเปลี่ยน (ms)", "Time after the load change (ms)"), series: [{ x: ms(R[i]), y: mv(R[i]), c: "s4", w: 4.6 }, { x: ms(I[i]), y: mv(I[i]), c: "s1", w: 2.2, dash: true }], tx });
+    return stack(L("เปลี่ยนตัวต้านทานโหลดจริง เทียบกับใส่แหล่งกระแส 1.5 A", "Changing the load resistor compared with adding a 1.5 A current source"), 470, 452, [
+      pn(0, 26, 156, [-0.1, 1.2], [0, 0.2, 0.4, 0.6, 0.8, 1], [-100, 40], [-80, -40, 0, 40], L("ปิดลูป: v_o − 5 V (mV)", "Loop closed: v_o − 5 V (mV)"), [{ x: 0.17, y: -58, t: L("เส้นเทา: เปลี่ยน R 10 → 2.5 Ω ตก " + dip(R[0]) + " mV", "gray: R 10 → 2.5 Ω, dips " + dip(R[0]) + " mV"), c: "s4" }, { x: 0.17, y: -78, t: L("เส้นประ: R 10 Ω + i_z 1.5 A ตก " + dip(I[0]) + " mV", "dashed: R 10 Ω + i_z 1.5 A, dips " + dip(I[0]) + " mV"), c: "s1" }]),
+      pn(1, 256, 156, [-0.4, 7], [0, 1, 2, 3, 4, 5, 6, 7], [-720, 420], [-600, -300, 0, 300], L("ดิวตี้คงที่: v_o − 5 V (mV)", "Fixed duty cycle: v_o − 5 V (mV)"), [{ x: 2.9, y: -480, t: L("เส้นเทา: ตก " + dip(R[1]) + " mV", "gray: dips " + dip(R[1]) + " mV"), c: "s4" }, { x: 2.9, y: -620, t: L("เส้นประ: ตก " + dip(I[1]) + " mV", "dashed: dips " + dip(I[1]) + " mV"), c: "s1" }]),
+    ]);
+  },
 };
 
 // ================================================================================================ runner

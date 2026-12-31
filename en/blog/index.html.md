@@ -3,7 +3,7 @@ title: "Engineering Math Articles: PID, Laplace, Matrices, Power | Mod's Enginee
 url: https://modsengineeringmath.com/en/blog/
 site: "Mod's Engineering Math"
 language: en
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 > Short articles that answer one question each, with worked numbers: sequences and series, linear algebra, the Laplace transform, PID control and motors.
@@ -12,14 +12,19 @@ Markdown copy of https://modsengineeringmath.com/en/blog/ for AI assistants and 
 
 # Engineering Math Articles: PID, Laplace, Matrices, Power | Mod's Engineering Math
 
-// 28 articles · 6 categories
+// 29 articles · 6 categories
 
 
 Each short article answers one question that students and engineers search for again and again: what the Laplace transform is, how to invert it, how to correct a low power factor, or which programming language to start with in the AI era. Read one through and you can do the work yourself. The complete PID tuning guide is the long one, a full PID Academy lesson. Every article links to the lessons, labs and calculators that go further. Pick a category below.
 
-✎All 28ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 23φPower systems and motors 6</>Programming and AI 1
+✎All 29ΣSequences and series 8[A]Vectors and linear algebra 7ℒLaplace transform 4PIDControl systems and PID 33φPower systems and motors 6</>Programming and AI 1
 
 ## Latest articles
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 EV battery
 12 EV Battery Myths, Checked Against Research
@@ -30,11 +35,6 @@ Laplace
 Why Does ℒ{1} = 1/s Come With the Condition Re(s) > 0?
 Why do the Laplace transforms c/s and 1/s only hold for Re(s) > 0? Why ω doesn't matter and why the jω axis fails, explained briefly with Euler's…
 Nov 25, 2026Read the article →
-
-3-phase motors
-U1 V1 W1 U2 V2 W2: 3-Phase Motor Terminals Explained
-What U1, V1, W1, U2, V2 and W2 mean on a 3-phase motor (IEC 60034-8), with star and delta wiring, wire colors, reversing and finding unmarked leads.
-Nov 14, 2026Read the article →
 
 ## Articles by category
 
@@ -149,7 +149,7 @@ The Laplace transform turns a differential equation into algebra. See the defini
 Oct 16, 2026Read the article →
 
 ## PIDControl systems and PID
-2 articles · Open the category →
+3 articles · Open the category →
 
 There is a PID controller inside almost every machine. These articles explain what the P, I and D terms do and walk through tuning a real loop step by step on a checked plant model.
 
@@ -157,6 +157,11 @@ Control systems
 PID Tuning Guide: From Step Test to Ziegler–Nichols and SIMC
 Tune a PID loop from start to finish: run a step test, apply Ziegler–Nichols, Cohen–Coon, SIMC or relay tuning, compare them, then fix windup and…
 Oct 16, 2026Read the article →
+
+Power electronics
+Why Is There a Current Source at the Load of a Buck Converter Model?
+The current source at the output of a buck converter model is the load, not the supply. See why it has to be a current and how it gives output…
+Dec 31, 2026Read the article →
 
 Control systems
 What Is a PID Controller? Kp, Ki and Kd Explained
